@@ -12,6 +12,7 @@ import type { PortChannel } from '@shared/port-channel'
 import { InboxAsks } from './inbox-asks'
 import { CONTROL_RULES, HOST_PORT_RULES } from './main-states'
 import { startRemoteHost } from './start'
+import { sshProfileMessage } from './ssh-profile-control'
 
 startHostLog('remote-host')
 startHostInspector()
@@ -69,7 +70,8 @@ const started = startRemoteHost(
     onMessage: (listener) =>
       parentPort.on('message', ({ data, ports }) => {
         if (paced.take(data)) return
-        const message = data as MainToRemoteHost
+        const message = sshProfileMessage(data as MainToRemoteHost)
+        if (!message) return
         if (message?.type === 'remote-host:connect-window') {
           const port = ports[0]
           if (port && Number.isSafeInteger(message.windowId)) {
@@ -103,6 +105,7 @@ const started = startRemoteHost(
       }),
   },
   {
+    sshOnly: true,
     openAgentPort: (device) =>
       askPort((requestId) => ({ type: 'remote-host:open-port', requestId, device })),
     openTerminalPort: (device) =>

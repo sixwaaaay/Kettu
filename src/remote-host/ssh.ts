@@ -27,6 +27,7 @@ import {
 } from '../daemon/update'
 import { CLOSE_GRACE_MS } from './limits'
 import { streamTransport } from './stream-transport'
+import { sshScopeScript } from './ssh-scope'
 
 /** The program run as ssh, and arguments before Kettu's own; tests run a fake one with node. */
 export interface SshProgram {
@@ -147,7 +148,7 @@ export function runSsh(
   options: { timeoutMs: number; signal: AbortSignal },
 ): Promise<SshRun | null> {
   return spawnSshCommand(program, address, 'sh -s', options, (stdin) => {
-    stdin.end(script)
+    stdin.end(sshScopeScript(address.serverId) + script)
   })
 }
 
@@ -251,6 +252,8 @@ export interface SshDevice {
 
 /** What `kettu ssh-setup` prints of the host. */
 export interface SshHostInfo {
+  /** The daemon is this fork and supports detached startup and server-scoped data. */
+  sshOnly?: boolean
   /** Its X25519 public key, in base64. */
   publicKey: string
   name: string
@@ -286,7 +289,8 @@ export function setupScript(device: SshDevice | null): string {
   const request = quotePosix(JSON.stringify(device ? { device } : {}))
   return [
     `printf '${MARK} system %s %s\\n' "$(uname -s 2>/dev/null)" "$(uname -m 2>/dev/null)"`,
-    'kettu=$HOME/.local/bin/kettu',
+    'kettu=${KETTU_INSTALL_ROOT:-$HOME/.local}/bin/kettu',
+    '[ -x "$kettu" ] || kettu=$HOME/.local/bin/kettu',
     `[ -x "$kettu" ] || kettu=$(command -v kettu 2>/dev/null) || kettu=''`,
     'if [ -n "$kettu" ]; then',
     `  printf '${MARK} version %s\\n' "$("$kettu" --version 2>/dev/null | head -n 1)"`,
@@ -320,7 +324,10 @@ function parseHostInfo(text: string): SshHostInfo | null {
     return null
   }
   if (typeof value !== 'object' || value === null) return null
-  const { publicKey, name, platform, version, port, service } = value as Record<string, unknown>
+  const { publicKey, name, platform, version, port, service, sshOnly } = value as Record<
+    string,
+    unknown
+  >
   const isText = (item: unknown): item is string =>
     typeof item === 'string' && item.length > 0 && item.length <= 256
   if (!isText(publicKey) || !isText(name) || !isText(platform) || !isText(version)) return null
@@ -332,6 +339,7 @@ function parseHostInfo(text: string): SshHostInfo | null {
     version,
     port: port as number,
     ...(typeof service === 'boolean' ? { service } : {}),
+    ...(sshOnly === true ? { sshOnly: true } : {}),
   }
 }
 
@@ -616,6 +624,22 @@ export function localArchiveInstallRun(
         ]
       : []),
     '(',
+    'if [ -n "${KETTU_INSTALL_ROOT:-}" ]; then',
+    '  umask 077',
+    '  mkdir -p "$KETTU_INSTALL_ROOT" || exit 1',
+    '  command -v flock >/dev/null 2>&1 || { echo "SSH installation needs flock" >&2; exit 1; }',
+    '  exec 9>"$KETTU_INSTALL_ROOT/install.lock"',
+    '  flock -w 60 9 || exit 1',
+    ...(options?.noService
+      ? [
+          '  if [ -x "$KETTU_INSTALL_ROOT/bin/kettu" ] &&',
+          `     [ "$("$KETTU_INSTALL_ROOT/bin/kettu" --version 2>/dev/null)" = ${quotePosix(version)} ]; then`,
+          '    echo "The fork daemon package is already installed"',
+          '    exit 0',
+          '  fi',
+        ]
+      : []),
+    'fi',
     `set -- --version ${quotePosix(version)} --local-archive ${quotedArchive}${extra}`,
     `${CHECKSUMS_ENV}=${quotePosix(checksums)}`,
     `export ${CHECKSUMS_ENV}`,
@@ -796,7 +820,20 @@ export async function relayInstallOverSsh(options: RelayInstallOptions): Promise
  * and logs too with `data`.
  */
 export function uninstallRun(data: boolean): string {
-  return ['exec 2>&1', data ? 'set -- --data' : 'set --', uninstallScript].join('\n')
+  return [
+    'exec 2>&1',
+    'if [ -n "${KETTU_INSTALL_ROOT:-}" ]; then',
+    '  kettu="$KETTU_INSTALL_ROOT/bin/kettu"',
+    '  if [ -x "$kettu" ]; then "$kettu" stop || exit 1; fi',
+    '  rm -f -- "$KETTU_INSTALL_ROOT/bin/kettu"',
+    '  rm -rf -- "$KETTU_INSTALL_ROOT/versions"',
+    ...(data ? ['  rm -rf -- "$KETTU_DAEMON_DATA"'] : []),
+    '  echo "kettu-uninstall done"',
+    '  exit 0',
+    'fi',
+    data ? 'set -- --data' : 'set --',
+    uninstallScript,
+  ].join('\n')
 }
 
 const UNINSTALL_MARK = 'kettu-uninstall'

@@ -3414,7 +3414,11 @@
           "keyPlaceholder": "/path/to/id_ed25519",
           "choose": "Choose…",
           "keyInvalid": "Choose a key file, or type its full path.",
-          "add": "Add"
+          "add": "Add",
+          "serverId": "Stable server ID",
+          "serverIdHint": "Same ID on every controller, e.g. pro6000x2",
+          "serverIdHelp": "Use the same ID on every controller and a different ID for each container sharing home. When empty, use /etc/kettu/server-id or hostname.",
+          "serverIdInvalid": "Use 1–128 letters, digits, dots, underscores or hyphens, starting with a letter or digit."
         }
       },
       "wsl": {

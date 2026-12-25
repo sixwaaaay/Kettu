@@ -222,6 +222,7 @@ export async function packageDaemon({
     await copyFile(path.join(ROOT, 'tools', 'daemon', 'kettu.sh'), path.join(dir, 'bin', 'kettu'))
     await chmod(path.join(dir, 'bin', 'kettu'), 0o755)
     await copyFile(path.join(root, 'LICENSE'), path.join(dir, 'LICENSE'))
+    await copyFile(path.join(root, 'LICENSE-EXCEPTION'), path.join(dir, 'LICENSE-EXCEPTION'))
 
     await mkdir(out, { recursive: true })
     const archive = path.join(out, `${name}.tar.gz`)

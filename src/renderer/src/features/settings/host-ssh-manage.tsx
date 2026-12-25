@@ -361,7 +361,8 @@ function ChangeBody({
     address !== null &&
     address.target === host.ssh.target &&
     address.sshPort === host.ssh.sshPort &&
-    address.identityFile === host.ssh.identityFile
+    address.identityFile === host.ssh.identityFile &&
+    address.serverId === host.ssh.serverId
   const setDraft = (next: SshDraft): void => {
     setDraftState(next)
     setFailed(null)
@@ -393,7 +394,7 @@ function ChangeBody({
         host={host}
         config={config}
         onPick={(alias) => {
-          setDraft(draftOf({ target: alias }))
+          setDraft(draftOf({ target: alias, serverId: draft.serverId.trim() || undefined }))
           setView('form')
         }}
         onBack={() => setView('form')}

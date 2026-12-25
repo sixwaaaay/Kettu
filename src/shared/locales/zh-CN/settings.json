@@ -3377,7 +3377,11 @@
           "keyPlaceholder": "/path/to/id_ed25519",
           "choose": "选择…",
           "keyInvalid": "选择一个密钥文件，或填它的完整路径。",
-          "add": "添加"
+          "add": "添加",
+          "serverId": "固定服务器标识",
+          "serverIdHint": "各控制端保持一致，例如 pro6000x2",
+          "serverIdHelp": "连接同一服务器的所有控制端使用相同标识；共享 home 的不同容器必须使用不同标识。留空时使用 /etc/kettu/server-id 或 hostname。",
+          "serverIdInvalid": "请输入 1–128 个字母、数字、点、下划线或连字符，且以字母或数字开头。"
         }
       },
       "wsl": {

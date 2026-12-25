@@ -70,6 +70,8 @@ import { devicesReport, runningReport, stoppedReport, webAdminReport } from './r
 import { syncInitReport, syncStatusReport } from './sync-cli'
 import { guardStart } from './start-guard'
 import { terminalCommand } from './terminal'
+import { configureServerScope } from './server-scope'
+import { startDetachedDaemon } from './detached'
 import { confirmDaemonRestart, type RestartGuardAction } from './restart-guard'
 import { resolveCliDaemonTarget, resolveServiceInstallTarget } from './runtime'
 import {
@@ -692,19 +694,26 @@ async function sshSetup(socket: string, request: string | null): Promise<number>
     }
   }
   const started = Date.now()
+  let launched = false
   for (;;) {
     try {
       const setup = await callControl(socket, 'ssh.setup', params as { device: null })
-      out(`${JSON.stringify(setup)}\n`)
+      out(`${JSON.stringify({ ...setup, sshOnly: true })}\n`)
       return 0
     } catch (error) {
-      if (error instanceof NotRunning) throw new Failure(error.message, NOT_RUNNING)
+      if (error instanceof NotRunning && !launched) {
+        launched = true
+        await startDetachedDaemon(process.env.KETTU_DAEMON_DATA!)
+      }
       // A daemon the install just started may not take channels yet.
-      const starting = error instanceof ControlError && error.code === 'unavailable'
+      const starting =
+        error instanceof NotRunning ||
+        (error instanceof ControlError && error.code === 'unavailable')
       if (starting && Date.now() - started < START_WAIT_MS) {
         await delay(500)
         continue
       }
+      if (error instanceof NotRunning) throw new Failure(error.message, NOT_RUNNING)
       if (error instanceof ControlError) throw new Failure(error.message)
       throw error
     }
@@ -1178,6 +1187,19 @@ async function run(
   const logDir = target.logDir
 
   switch (command.kind) {
+    case 'stop': {
+      const running = await statusOf(socket)
+      if (!running) return 0
+      if (running.dataPath !== data)
+        throw new Failure('The control socket belongs to another server')
+      process.kill(running.pid, 'SIGTERM')
+      if (
+        !(await until(async () => ((await statusOf(socket)) === null ? true : null), STOP_WAIT_MS))
+      ) {
+        throw new Failure('The daemon did not stop; its files were left in place')
+      }
+      return 0
+    }
     case 'status': {
       const status = target.running !== undefined ? target.running : await statusOf(socket)
       const signedIn = await statusAccount(data)
@@ -1304,11 +1326,27 @@ async function run(
 
     case 'restart': {
       const running = target.running !== undefined ? target.running : await statusOf(socket)
-      if (running && !running.service) {
-        throw new Failure(
-          `A Kettu daemon runs in the foreground on this data folder (pid ${running.pid}); ` +
-            `stop it and start it again with kettu run${command.debug ? ' --debug' : ''}`,
-        )
+      if (!running || !running.service) {
+        if (running && !(await confirmServiceRestart(socket, running, 'restart', command.force)))
+          return 1
+        if (running && running.dataPath !== data)
+          throw new Failure('The control socket belongs to another server')
+        if (running) process.kill(running.pid, 'SIGTERM')
+        if (
+          !(await until(
+            async () => ((await statusOf(socket)) === null ? true : null),
+            STOP_WAIT_MS,
+          ))
+        ) {
+          throw new Failure('The daemon did not stop')
+        }
+        if (command.debug) await markDebugRun(data)
+        await startDetachedDaemon(data)
+        if (!(await until(() => statusOf(socket), START_WAIT_MS))) {
+          throw new Failure('The detached daemon did not start; see its logs')
+        }
+        out('Restarted the detached daemon.\n')
+        return 0
       }
       if (running && !(await confirmServiceRestart(socket, running, 'restart', command.force))) {
         return 1
@@ -1437,6 +1475,7 @@ function mcpBridge(args: string[]): Promise<number> {
 
 /** Commands whose work does not stop half way when nothing reads their output any more. */
 const FINISHES: ReadonlySet<Command['kind']> = new Set([
+  'stop',
   'run',
   'restart',
   'service-install',
@@ -1465,6 +1504,7 @@ async function main(argv: string[]): Promise<number> {
   }
   if (command.kind === 'mcp') return mcpBridge(command.args)
   if (command.kind === 'bridge') return runLoopbackBridge(command.port)
+  if (SUPPORTED.includes(process.platform)) await configureServerScope()
   if (command.kind === 'agents') {
     const stop = new AbortController()
     const onSigint = (): void => stop.abort()

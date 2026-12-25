@@ -1,0 +1,119 @@
+# SSH servers with a shared home
+
+This fork uses the system OpenSSH client to reach a Kettu daemon on each server. The SSH login
+authorizes adding the controller's device key; all subsequent session, terminal and file traffic
+uses SSH forwarding to a loopback listener. No Kettu account, relay, public listener or systemd
+service is needed. TCP forwarding must be allowed by sshd.
+
+## Connect a controller
+
+1. Build and run this fork's desktop application, with a matching fork daemon archive available
+   as described below. An upstream desktop release does not contain these changes.
+2. Open Settings > Computers > Add. Enter an SSH alias or `user@host`, port/key if needed, and a
+   **Stable server ID**, such as `pro6000x2`.
+3. On every other controller, enter the same server ID for this server. An SSH alias may differ
+   between controllers. Use a different server ID for every container sharing the home.
+4. Select the server in the desktop. Its existing Kettu sessions are listed automatically; open
+   one to read its history and continue working. External CLI sessions are not imported.
+
+IDs contain 1-128 ASCII letters, digits, dots, underscores or hyphens and start with a letter or
+digit. The ID is a storage namespace, not a secret or an authentication credential. Changing it
+selects another namespace rather than renaming the old server. Two live servers must never use
+the same ID and shared home: their persistent stores would refer to the same files.
+
+When the field is empty, the server uses `KETTU_SERVER_ID`, then `/etc/kettu/server-id`, then its
+hostname. Supply `/etc/kettu/server-id` through a separate bind mount for each container if you
+prefer server-side configuration. Do not put a single ID in a shared home shell profile. An
+explicit ID in the desktop takes precedence over server-side configuration.
+
+## Storage and restarts
+
+Let `scope` be the first 24 hexadecimal characters of SHA-256 of the ID, without a trailing newline.
+
+| Contents                                     | Location                                    | Survives container replacement |
+| -------------------------------------------- | ------------------------------------------- | ------------------------------ |
+| Identity, paired devices, settings, sessions | `$HOME/.local/share/kettu/servers/<scope>/` | Yes, when home is retained     |
+| Fork executable and versions                 | `$HOME/.local/share/kettu/ssh/<scope>/`     | Yes                            |
+| Control socket and startup lock              | `/tmp/kettu-<uid>-<scope>/`                 | No                             |
+| Detached process output                      | `<data>/logs/detached-output.log`           | Yes                            |
+
+The runtime directory is private, owned by the login user, and checked before use. A fresh
+container cannot mistake a PID recorded in the shared home for a local running daemon. Two
+controllers racing to connect use the existing control-socket lock to converge on one daemon;
+initial installation is serialized with `flock` per server ID.
+
+`ssh-setup` starts a missing daemon with Node's POSIX detached spawn (`setsid`), closed stdin,
+and redirected output. Closing SSH or the desktop leaves it running. It starts again lazily on
+the next connection after a container restart; no init system is involved. This does not defeat
+container/process lifetime policies that explicitly kill all processes when an SSH login exits.
+
+Container replacement destroys running agent processes, terminals and in-memory state. Retained
+session history and identity are loaded again; continuing an agent depends on that harness's
+resume support. It cannot restore a destroyed shell process. Keep the same UID, home mount and
+server ID when replacing a container, and preserve project paths used by existing sessions.
+
+For manual administration, always name the same ID used by the controllers:
+
+```sh
+export KETTU_SERVER_ID=pro6000x2
+scope=$(printf %s "$KETTU_SERVER_ID" | sha256sum | cut -c1-24)
+kettu="$HOME/.local/share/kettu/ssh/$scope/bin/kettu"
+"$kettu" status
+"$kettu" stop
+"$kettu" restart
+```
+
+`restart` starts a stopped daemon as well. Restarting a busy daemon requires confirmation or
+`--force`; it interrupts active work. `stop` deliberately stops it, but another controller can
+start it again by connecting. Uninstall affects only the chosen server namespace. Keep history
+unless you explicitly choose to remove data.
+
+## Build and distribute the daemon
+
+Server prerequisites: Linux x64 or arm64 with glibc (not Alpine/musl), a writable home and `/tmp`,
+POSIX `sh`, `tar`, `flock`, and `sha256sum` or `shasum`. OpenSSH must accept noninteractive key or
+agent authentication and TCP forwarding. Verify a first-time SSH host key with your normal SSH
+client before adding the host. Password prompts are not implemented in Kettu's background SSH.
+Preserve the SSH server's host keys across container replacement, or verify the replacement's
+new keys through your normal SSH workflow before reconnecting. Kettu retains OpenSSH's host-key
+checks.
+
+Build on the target OS/architecture with Node and pnpm from `package.json`:
+
+```sh
+pnpm install --frozen-lockfile
+pnpm build:only
+pnpm fetch:device-helpers
+node tools/daemon/package.mjs --out dist/daemon
+```
+
+Linux needs a C++ toolchain, Python and Node headers to compile `node-pty`. Native helpers need
+Rust; the helper fetcher reports optional helpers it could not build. Build native addons on a
+distribution with a glibc baseline no newer than your servers. The existing
+`tools/daemon/build-pty-linux.mjs` can produce the older glibc baseline for distribution.
+
+Copy `dist/daemon/kettu-daemon-<os>-<arch>.tar.gz` to `resources/ssh-packages/` on each controller
+before building its desktop installer, or set `KETTU_SSH_PACKAGES` to an absolute archive directory
+before starting the app. The desktop installer includes archives from that directory. Do not use
+upstream archives: they have a different startup and storage policy. Missing archives produce an
+installation error instead of downloading an upstream release. No SSH server internet access is
+needed for installation; individual coding agents may still need their own providers/network.
+
+An existing fork daemon is reused without automatic upgrades or restarts, preserving active
+sessions. Remote upgrade through the upstream update service is disabled. For an upgrade, stop
+work, stop the daemon for that ID, replace its scoped installation with a newly built fork
+archive using `tools/daemon/install.sh --local-archive <file> --no-service`, and reconnect.
+Export `KETTU_INSTALL_ROOT="$HOME/.local/share/kettu/ssh/$scope"` before running that installer.
+The desktop and daemon package versions must match on initial installation.
+
+## Development boundaries
+
+The SSH profile is enforced when loading/updating settings and at the production remote-host
+process boundary. Production also rejects raw TCP dialing and does not initialize WebRTC/P2P.
+The generic transport/protocol modules remain for compatibility and their existing tests; they
+are not enabled by the desktop or daemon entry points. Port forwarding intentionally requested
+inside an SSH connection remains available.
+
+All GitHub Actions workflows have been removed from this fork, and repository Actions are
+disabled. Checks are run locally; see `CONTRIBUTING.md`. The old release-based Dockerfile and
+upstream install/update scripts are compatibility tooling, not the way to install this fork.

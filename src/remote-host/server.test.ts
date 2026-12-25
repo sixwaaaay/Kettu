@@ -340,6 +340,53 @@ async function setup(
 }
 
 describe('a paired device', () => {
+  it('lets a newly SSH-paired controller discover and continue an existing session', async () => {
+    const t = await setup({ withAgent: true })
+    const first = await t.connect()
+    await first.first
+    const session = await first.port.request('sessions.create', {
+      agentId: 'fake-agent',
+      projectPath: t.agent.project,
+    })
+    await first.port.open(session.id)
+    await first.port.request('sessions.prompt', {
+      sessionId: session.id,
+      content: [{ type: 'text', text: 'first controller' }],
+    })
+    await first.port.untilEntry(session.id, (entry) => entry.kind === 'turn_end')
+    first.close()
+
+    const key = await generateKeyPair()
+    await t.server.addDevice(
+      {
+        publicKey: base64(key.publicKey),
+        name: 'Second controller',
+        kind: 'desktop',
+        platform: 'linux',
+        model: '',
+      },
+      'ssh',
+    )
+    const second = await t.connect(key)
+    await second.first
+    expect(await second.port.request('sessions.list', {})).toEqual(
+      expect.arrayContaining([expect.objectContaining({ id: session.id })]),
+    )
+    await second.port.open(session.id)
+    await second.port.request('sessions.rename', { sessionId: session.id, title: 'Taken over' })
+    await second.port.request('sessions.prompt', {
+      sessionId: session.id,
+      content: [{ type: 'text', text: 'second controller' }],
+    })
+    await second.port.untilEntry(
+      session.id,
+      (entry) =>
+        entry.kind === 'user' &&
+        entry.content.some((part) => part.type === 'text' && part.text === 'second controller'),
+    )
+    expect(second.port.summary(session.id)?.title).toBe('Taken over')
+  })
+
   it('is welcomed and runs a session with the fake agent, its events coming back', async () => {
     const t = await setup({ withAgent: true })
     const device = await t.connect()

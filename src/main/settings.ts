@@ -28,6 +28,7 @@ import {
   type JsonFileFlushOptions,
 } from './json-file'
 import { createLogger } from './log'
+import { applySshProfile } from './ssh-profile'
 import { noteUnread } from './unread-files'
 import {
   directListenFile,
@@ -163,6 +164,7 @@ export class SettingsStore {
     /** What direct-listen.json holds; undefined while there is no such file. */
     private savedListen: DirectListen | undefined,
   ) {
+    applySshProfile(this.current)
     this.listenWriter = writer && new JsonFileWriter(directListenPath(dataPath), log)
     this.saveListen()
   }
@@ -537,6 +539,7 @@ export class SettingsStore {
   }
 
   private replace(next: SettingsFile): SettingsFile {
+    applySshProfile(next)
     const changed = changedSections(this.current, next)
     if (changed.size === 0) return this.current
     this.current = next

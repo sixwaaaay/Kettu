@@ -9,6 +9,7 @@ import type { MainToRemoteHost, RemoteHostToMain } from '@shared/host-control'
 import type { PortDevice } from '@shared/remote/device'
 import { connectPort } from '@shared/socket-port'
 import { startRemoteHost } from './start'
+import { sshProfileMessage } from './ssh-profile-control'
 import { listenTransports } from './stream-transport'
 
 startHostLog('remote-host')
@@ -58,7 +59,8 @@ const host = startRemoteHost(
     send,
     onMessage: (listener) => {
       process.on('message', (data) => {
-        const message = data as MainToRemoteHost
+        const message = sshProfileMessage(data as MainToRemoteHost)
+        if (!message) return
         if (message?.type === 'remote-host:device-socket') {
           const resolve = deviceSockets.get(message.requestId)
           deviceSockets.delete(message.requestId)
@@ -97,6 +99,7 @@ const host = startRemoteHost(
     },
   },
   {
+    sshOnly: true,
     openAgentPort: async (device) => {
       if (!agentHostSocket) return null
       const port = await connectPort(agentHostSocket).catch(() => null)

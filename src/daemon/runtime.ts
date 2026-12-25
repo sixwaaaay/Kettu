@@ -267,7 +267,7 @@ export async function resolveCliDaemonTarget(
     env: input.env,
     cwd: input.cwd,
   })
-  const shellSocket = controlSocketPath(shellData)
+  const shellSocket = controlSocketPath(shellData, input.env)
   const shellLogDir = logFolderPath({
     platform: input.platform,
     home: input.home,

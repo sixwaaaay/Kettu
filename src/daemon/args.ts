@@ -38,6 +38,7 @@ export type Command =
   /** Restarts the service; `debug` makes the next run a debug run, `force` skips busy-work confirmation. */
   | { kind: 'restart'; debug: boolean; force: boolean }
   | { kind: 'status' }
+  | { kind: 'stop' }
   | { kind: 'devices' }
   | { kind: 'devices-remove'; id: string }
   /** 本 daemon 已配对出向主机管理（列出、同账号发现、链接添加、发现配对、SSH 添加与移除）。 */
@@ -148,9 +149,10 @@ Runs Kettu's hosts on this computer, for Kettu's clients to connect to.
 
 Commands:
   run                          Run the daemon in the foreground
-  restart [--force|-y]         Restart the service, confirming if built-in terminals or cgroup
+  restart [--force|-y]         Start or restart the daemon, confirming if built-in terminals or cgroup
                                background processes (nohup/setsid on Linux) are active
   status                       Say whether the daemon is running, with its details
+  stop                         Stop this server's daemon without deleting its history
   devices                      List the devices paired with this computer
   devices remove <id>          Remove a paired device and close its sessions
   hosts                        List the remote hosts this computer connects to
@@ -622,6 +624,8 @@ function parseWords(words: string[], yes: boolean): Command {
       return extra(0) ?? { kind: 'restart', debug: false, force: false }
     case 'status':
       return extra(0) ?? { kind: 'status' }
+    case 'stop':
+      return extra(0) ?? { kind: 'stop' }
     case 'update':
       return extra(0) ?? { kind: 'update', force: false }
     case 'login':

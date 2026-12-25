@@ -131,6 +131,7 @@ import type {
 } from '@shared/remote-desktop'
 import { PairingCodes } from './pairing'
 import { loadPeers } from './peers'
+import { provisionSshPackage } from './ssh-package'
 import {
   attachPluginStreamBus,
   type PluginPermissionChecker,
@@ -188,6 +189,8 @@ async function fetchRelayJson(
 }
 
 export interface RemoteHostDeps {
+  /** Production fork policy; the reusable protocol engine remains transport independent. */
+  sshOnly?: boolean
   /** A port to the agent host for a device's session, or null while the agent host is down. */
   openAgentPort(device: PortDevice): Promise<PortChannel | null>
   /**
@@ -400,7 +403,7 @@ export function startRemoteHost(
   let client: HostClient | null = null
   let clientDeviceId: string | null = null
   let rtcFactory: RtcFactory | null = null
-  const peersReady = loadPeers(log).then((factory) => {
+  const peersReady = (deps.sshOnly ? Promise.resolve(null) : loadPeers(log)).then((factory) => {
     rtcFactory = factory
   })
   const peerSystem = (): PeerSystem | null =>
@@ -1641,6 +1644,14 @@ export function startRemoteHost(
     const started: HostClient = new HostClient({
       key,
       hosts,
+      ...(deps.sshOnly
+        ? {
+            provisionSsh: provisionSshPackage,
+            connect: async () => {
+              throw new Error('This fork connects to servers over SSH only')
+            },
+          }
+        : {}),
       client: { kind: device.kind ?? 'desktop', version: appVersion, platform: device.platform },
       ...(device.browser !== undefined ? { browser: device.browser } : {}),
       name: () => hostName,

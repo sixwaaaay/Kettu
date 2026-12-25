@@ -197,6 +197,7 @@ import {
 } from './dial'
 import { publicKeyBytes } from './devices'
 import { connectTransport } from './direct'
+import type { SshProvision } from './ssh-package'
 import type { HostStore } from './hosts'
 import { LinkRequests, type RequestWire } from './link-requests'
 import {
@@ -480,6 +481,8 @@ export interface HostClientOptions {
   sshTimeoutMs?: number
   /** The ssh to run; the system's by default. */
   ssh?: SshProgram
+  /** Fork-owned provisioning strategy; a normal SSH connection never downloads upstream code. */
+  provisionSsh?: (options: SshProvision) => Promise<SshRun | null>
   /** The wsl.exe to run on Windows; `%SystemRoot%\System32\wsl.exe` by default. */
   wsl?: WslProgram
   /** How long a WSL bridge dial may wait for a finished handshake. */
@@ -2061,8 +2064,10 @@ class HostLink {
     this.trying = null
     const info = setup?.report.host
     const host = this.host
-    if (host?.ssh && info && info.publicKey === host.publicKey && info.port !== host.ssh.port) {
-      this.client.options.hosts.update(this.id, { ssh: { ...host.ssh, port: info.port } })
+    if (host?.ssh && info && info.publicKey === host.publicKey) {
+      if (info.port !== host.ssh.port) {
+        this.client.options.hosts.update(this.id, { ssh: { ...host.ssh, port: info.port } })
+      }
       return this.connect()
     }
     this.failed()
@@ -3555,7 +3560,35 @@ class SshAdding {
       compareVersions(installed, wanted) < 0 ||
       (running !== null && compareVersions(running, wanted) < 0)
     // A daemon running in the foreground cannot be restarted over SSH, so connect to it as it is.
-    if (older && !(setup.report.service === false && setup.report.host !== null)) {
+    if (options.provisionSsh && setup.report.host?.sshOnly !== true) {
+      this.say({ state: 'ssh', step: 'installing', version: wanted })
+      let install: SshRun | null
+      try {
+        install = await options.provisionSsh({
+          address,
+          version: wanted,
+          system: setup.report.system,
+          signal: this.aborting.signal,
+        })
+      } catch (error) {
+        if (this.done) return
+        return this.fail('ssh_install', lastLines((error as Error).message))
+      }
+      if (!install || this.done) return
+      if (install.problem)
+        return this.fail(SSH_FAILURES[install.problem], lastLines(install.stderr))
+      if (install.code !== 0) {
+        return this.fail('ssh_install', lastLines(`${install.stdout}\n${install.stderr}`))
+      }
+      setup = await this.setup(address, device)
+      if (!setup) return
+      if (!setup.report.host?.sshOnly)
+        return this.fail('ssh_install', 'The server is not running the SSH fork daemon.')
+    } else if (
+      older &&
+      !options.provisionSsh &&
+      !(setup.report.service === false && setup.report.host !== null)
+    ) {
       this.say(
         installed === null
           ? { state: 'ssh', step: 'installing', version: wanted }
@@ -3843,6 +3876,12 @@ class SshManaging {
   }
 
   private async update(): Promise<SshManageResult> {
+    if (this.client.options.provisionSsh) {
+      return failure(
+        'update_foreground',
+        'Install a matching fork package and restart the detached daemon explicitly.',
+      )
+    }
     const wanted = this.client.options.client.version
     const setup = await this.setup(this.route)
     if ('failed' in setup) return setup.failed

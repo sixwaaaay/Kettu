@@ -104,6 +104,8 @@ const WSL_PAUSE_REASONS: readonly string[] = ['idle', 'disconnected', 'stopped_e
  */
 export interface SshAddress {
   target: string
+  /** Stable logical server ID shared by every controller, independent of container hostname. */
+  serverId?: string
   /** Passed to ssh as `-p`, over the config's `Port`. */
   sshPort?: number
   /** An absolute path, passed to ssh as `-i` with `IdentitiesOnly=yes`; only ssh reads it. */
@@ -141,7 +143,7 @@ export type SshConfigHosts =
 
 /** Whether two SSH addresses log in to the same place, which reaches one daemon. */
 export const sameSshAddress = (a: SshAddress, b: SshAddress): boolean =>
-  a.target === b.target && a.sshPort === b.sshPort
+  a.target === b.target && a.sshPort === b.sshPort && a.serverId === b.serverId
 
 /**
  * Per-host relay route override:
@@ -914,17 +916,23 @@ export function parseSshAddress(value: unknown): SshAddress | null {
 
 /** An address kept earlier, which stays even when it would not be taken as a new one. */
 function keptSshAddress(value: object): SshAddress | null {
-  const { target, sshPort, identityFile } = value as Record<string, unknown>
+  const { target, sshPort, identityFile, serverId } = value as Record<string, unknown>
   const parsed = sshTargetText(target)
   if (parsed === null) return null
   const port = sshPort === undefined ? undefined : parseSshPort(sshPort)
   const file = identityFile === undefined ? undefined : parseIdentityFile(identityFile)
   if (port === null || file === null) return null
+  if (serverId !== undefined && !isSshServerId(serverId)) return null
   return {
     target: parsed,
+    ...(serverId === undefined ? {} : { serverId }),
     ...(port === undefined ? {} : { sshPort: port }),
     ...(file === undefined ? {} : { identityFile: file }),
   }
+}
+
+export function isSshServerId(value: unknown): value is string {
+  return typeof value === 'string' && /^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,127}$/.test(value)
 }
 
 function parseSshRoute(value: unknown): SshRoute | null {

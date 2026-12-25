@@ -332,6 +332,7 @@ export function SshAddressFields({
   const { t } = useTranslation('settings')
   const addressId = useId()
   const portId = useId()
+  const serverId = useId()
   const keyId = useId()
   const errorId = useId()
   const problems = draftProblems(draft)
@@ -387,6 +388,32 @@ export function SshAddressFields({
           {t('hosts.add.ssh.manual.portInvalid')}
         </p>
       )}
+      <SettingsField label={t('hosts.add.ssh.manual.serverId')} htmlFor={serverId}>
+        <input
+          id={serverId}
+          value={draft.serverId}
+          readOnly={working}
+          aria-invalid={problems.serverId || undefined}
+          aria-describedby={`${serverId}-hint`}
+          placeholder={t('hosts.add.ssh.manual.serverIdHint')}
+          spellCheck={false}
+          autoComplete="off"
+          className={DIALOG_MONO_FIELD}
+          onChange={(event) => set({ serverId: event.target.value })}
+          onKeyDown={submit}
+        />
+      </SettingsField>
+      <p
+        id={`${serverId}-hint`}
+        className={problems.serverId ? 'kettu-sd__error' : 'kettu-sd__hint'}
+        role={problems.serverId ? 'alert' : undefined}
+      >
+        {t(
+          problems.serverId
+            ? 'hosts.add.ssh.manual.serverIdInvalid'
+            : 'hosts.add.ssh.manual.serverIdHelp',
+        )}
+      </p>
       <SettingsField label={t('hosts.add.ssh.manual.signIn')}>
         <RadioGroup
           aria-label={t('hosts.add.ssh.manual.signIn')}

@@ -138,7 +138,6 @@ export function HostPage({ id }: { id: string }) {
           if (!open) setAgain(null)
         }}
         ssh={again?.ssh}
-        initialTab={again?.wsl ? 'wsl' : undefined}
         onAdded={(added) => openSettingsItem('hosts', added.id)}
       />
     </>

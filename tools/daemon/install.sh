@@ -209,6 +209,10 @@ if [ "$os" = linux ] && [ "$service" = 1 ]; then
 fi
 versions=$share/kettu/versions
 bin=$HOME/.local/bin
+if [ -n "${KETTU_INSTALL_ROOT:-}" ]; then
+  versions=$KETTU_INSTALL_ROOT/versions
+  bin=$KETTU_INSTALL_ROOT/bin
+fi
 link=$bin/kettu
 
 # A link of ours, or nothing: another program's kettu stays where it is.

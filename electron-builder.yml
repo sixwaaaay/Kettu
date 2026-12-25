@@ -9,6 +9,10 @@ directories:
   output: dist
 # Outside app.asar, where the system's app for text files can open it.
 extraResources:
+  - from: resources/ssh-packages
+    to: ssh-packages
+    filter:
+      - '*.tar.gz'
   - from: out/third-party-notices.txt
     to: third-party-notices.txt
   # The tray's images, read from the file system by src/main/tray.ts.

@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type RefObject } from 'react'
 import type { TFunction } from 'i18next'
 import {
   parseIdentityFile,
+  isSshServerId,
   parseSshPort,
   parseSshTarget,
   sshTargetProblem,
@@ -69,6 +70,7 @@ function sshStep(state: Extract<HostPairingState, { state: 'ssh' }>): SshStep {
 /** A machine typed by hand, as the form holds it. */
 export interface SshDraft {
   address: string
+  serverId: string
   port: string
   signIn: 'agent' | 'key'
   keyFile: string
@@ -76,6 +78,7 @@ export interface SshDraft {
 
 export const draftOf = (address?: SshAddress): SshDraft => ({
   address: address?.target ?? '',
+  serverId: address?.serverId ?? '',
   port: address?.sshPort === undefined ? '' : String(address.sshPort),
   signIn: address?.identityFile ? 'key' : 'agent',
   keyFile: address?.identityFile ?? '',
@@ -88,12 +91,14 @@ export function draftProblems(draft: SshDraft): {
   addressPort: boolean
   port: boolean
   key: boolean
+  serverId: boolean
 } {
   const address = draft.address.trim() === '' ? null : sshTargetProblem(draft.address)
   const port = draft.port.trim()
   const key = draft.keyFile.trim()
   return {
     address: address !== null,
+    serverId: draft.serverId.trim() !== '' && !isSshServerId(draft.serverId.trim()),
     addressPort: address === 'port',
     port: port !== '' && (!/^\d+$/.test(port) || parseSshPort(Number(port)) === null),
     key: draft.signIn === 'key' && key !== '' && parseIdentityFile(key) === null,
@@ -104,12 +109,13 @@ export function draftProblems(draft: SshDraft): {
 export function draftAddress(draft: SshDraft): SshAddress | null {
   const target = parseSshTarget(draft.address)
   const problems = draftProblems(draft)
-  if (!target || problems.port || problems.key) return null
+  if (!target || problems.port || problems.key || problems.serverId) return null
   const port = draft.port.trim()
   const key = draft.keyFile.trim()
   if (draft.signIn === 'key' && !key) return null
   return {
     target,
+    ...(draft.serverId.trim() ? { serverId: draft.serverId.trim() } : {}),
     ...(port ? { sshPort: Number(port) } : {}),
     ...(draft.signIn === 'key' ? { identityFile: key } : {}),
   }
@@ -170,7 +176,7 @@ export function useSshAdding({
   const [config, setConfig] = useState<SshConfigHosts | null>(null)
   const [checked, setCheckedSet] = useState<ReadonlySet<string>>(new Set())
   const [runs, setRuns] = useState<Readonly<Record<string, SshRun>>>({})
-  const [view, setView] = useState<'list' | 'manual'>(prefill ? 'manual' : 'list')
+  const [view, setView] = useState<'list' | 'manual'>('manual')
   const [draft, setDraftState] = useState(() => draftOf(prefill))
   const [manual, setManual] = useState<SshAddStep>({ kind: 'enter' })
   const [manualAddress, setManualAddress] = useState<SshAddress | null>(null)

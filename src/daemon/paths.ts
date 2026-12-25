@@ -30,8 +30,12 @@ export function dataPath({ platform, home, env, cwd }: DataPathInput): string {
 const MAX_SOCKET_PATH = 103
 
 /** The socket the CLI reaches the running daemon on, or null when the folder's path is too long. */
-export function controlSocketPath(data: string): string | null {
-  const socket = path.join(data, 'control.sock')
+export function controlSocketPath(
+  data: string,
+  env: NodeJS.ProcessEnv = process.env,
+): string | null {
+  const override = env.KETTU_DAEMON_SOCKET?.trim()
+  const socket = override && path.isAbsolute(override) ? override : path.join(data, 'control.sock')
   return Buffer.byteLength(socket) <= MAX_SOCKET_PATH ? socket : null
 }
 
