@@ -62,8 +62,8 @@ See the prerequisites below for the small set of server-side utilities it does n
 
 1. Install and run Mori, or build this fork's desktop application with a matching fork daemon
    archive available as described below. An upstream desktop release does not contain these changes.
-2. Open Settings > Computers > Add. Enter an SSH alias or `user@host`, port/key if needed, and a
-   **Stable server ID**, such as `pro6000x2`.
+2. Open Settings > Computers > Add computer > SSH > Enter manually. Enter an SSH alias or
+   `user@host`, port/key if needed, and a **Stable server ID**, such as `pro6000x2`.
 3. On every other controller, enter the same server ID for this server. An SSH alias may differ
    between controllers. Use a different server ID for every container sharing the home.
 4. Select the server in the desktop. Its existing Mori sessions are listed automatically; open
