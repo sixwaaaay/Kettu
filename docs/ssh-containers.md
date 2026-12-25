@@ -1,9 +1,37 @@
 # SSH servers with a shared home
 
-This fork uses the system OpenSSH client to reach a Kettu daemon on each server. The SSH login
+This fork uses the system OpenSSH client to reach a Mori daemon on each server. The SSH login
 authorizes adding the controller's device key; all subsequent session, terminal and file traffic
 uses SSH forwarding to a loopback listener. No Kettu account, relay, public listener or systemd
 service is needed. TCP forwarding must be allowed by sshd.
+
+## Install beside Kettu
+
+The fork is named **Mori**. Its public identity is separate from upstream:
+
+| Integration                                   | Mori identity                                  |
+| --------------------------------------------- | ---------------------------------------------- |
+| Application / Windows AppUserModelID          | `io.github.sixwaaaay.mori`                     |
+| Installed profile                             | `Mori` under the OS application-data directory |
+| Development profile                           | `Mori Dev`; optional `MORI_USER_DATA` override |
+| Home-managed agents, harnesses and worktrees  | `~/.mori/`                                     |
+| External links                                | `mori://`                                      |
+| Linux launcher and autostart                  | `mori.desktop`                                 |
+| Native browser host                           | `io.github.sixwaaaay.mori`                     |
+| Daemon command / optional legacy service unit | `mori` / `mori.service`                        |
+
+The profile is selected before Electron takes its single-instance lock. A second Mori opens
+the existing Mori; Kettu uses its own profile and lock. Installation, shortcuts, icon updates,
+updater caches and uninstall operations use Mori's identity. No upstream profile is imported
+or moved automatically. Keep explicit `--user-data-dir` overrides separate too.
+
+Project files and third-party agent sign-ins are still shared when you deliberately select the
+same folders. A global keyboard shortcut can belong to only one application at a time; configure
+different shortcuts if you enable them in both. Kettu's store browser connector targets Kettu's
+native host and remains with Kettu. Mori's built-in browser and Chrome direct mode work without
+it; extension mode requires a separately adapted connector targeting Mori's host. Upstream app
+and browser-extension update downloads are disabled. A Mori daemon refuses self-update; deploy a
+new package built by the controller when upgrading it.
 
 ## Connect a controller
 
@@ -13,7 +41,7 @@ service is needed. TCP forwarding must be allowed by sshd.
    **Stable server ID**, such as `pro6000x2`.
 3. On every other controller, enter the same server ID for this server. An SSH alias may differ
    between controllers. Use a different server ID for every container sharing the home.
-4. Select the server in the desktop. Its existing Kettu sessions are listed automatically; open
+4. Select the server in the desktop. Its existing Mori sessions are listed automatically; open
    one to read its history and continue working. External CLI sessions are not imported.
 
 IDs contain 1-128 ASCII letters, digits, dots, underscores or hyphens and start with a letter or
@@ -21,8 +49,8 @@ digit. The ID is a storage namespace, not a secret or an authentication credenti
 selects another namespace rather than renaming the old server. Two live servers must never use
 the same ID and shared home: their persistent stores would refer to the same files.
 
-When the field is empty, the server uses `KETTU_SERVER_ID`, then `/etc/kettu/server-id`, then its
-hostname. Supply `/etc/kettu/server-id` through a separate bind mount for each container if you
+When the field is empty, the server uses `MORI_SERVER_ID`, then `/etc/mori/server-id`, then its
+hostname. Supply `/etc/mori/server-id` through a separate bind mount for each container if you
 prefer server-side configuration. Do not put a single ID in a shared home shell profile. An
 explicit ID in the desktop takes precedence over server-side configuration.
 
@@ -30,12 +58,12 @@ explicit ID in the desktop takes precedence over server-side configuration.
 
 Let `scope` be the first 24 hexadecimal characters of SHA-256 of the ID, without a trailing newline.
 
-| Contents                                     | Location                                    | Survives container replacement |
-| -------------------------------------------- | ------------------------------------------- | ------------------------------ |
-| Identity, paired devices, settings, sessions | `$HOME/.local/share/kettu/servers/<scope>/` | Yes, when home is retained     |
-| Fork executable and versions                 | `$HOME/.local/share/kettu/ssh/<scope>/`     | Yes                            |
-| Control socket and startup lock              | `/tmp/kettu-<uid>-<scope>/`                 | No                             |
-| Detached process output                      | `<data>/logs/detached-output.log`           | Yes                            |
+| Contents                                     | Location                                   | Survives container replacement |
+| -------------------------------------------- | ------------------------------------------ | ------------------------------ |
+| Identity, paired devices, settings, sessions | `$HOME/.local/share/mori/servers/<scope>/` | Yes, when home is retained     |
+| Fork executable and versions                 | `$HOME/.local/share/mori/ssh/<scope>/`     | Yes                            |
+| Control socket and startup lock              | `/tmp/mori-<uid>-<scope>/`                 | No                             |
+| Detached process output                      | `<data>/logs/detached-output.log`          | Yes                            |
 
 The runtime directory is private, owned by the login user, and checked before use. A fresh
 container cannot mistake a PID recorded in the shared home for a local running daemon. Two
@@ -55,12 +83,12 @@ server ID when replacing a container, and preserve project paths used by existin
 For manual administration, always name the same ID used by the controllers:
 
 ```sh
-export KETTU_SERVER_ID=pro6000x2
-scope=$(printf %s "$KETTU_SERVER_ID" | sha256sum | cut -c1-24)
-kettu="$HOME/.local/share/kettu/ssh/$scope/bin/kettu"
-"$kettu" status
-"$kettu" stop
-"$kettu" restart
+export MORI_SERVER_ID=pro6000x2
+scope=$(printf %s "$MORI_SERVER_ID" | sha256sum | cut -c1-24)
+daemon="$HOME/.local/share/mori/ssh/$scope/bin/mori"
+"$daemon" status
+"$daemon" stop
+"$daemon" restart
 ```
 
 `restart` starts a stopped daemon as well. Restarting a busy daemon requires confirmation or
@@ -73,9 +101,9 @@ unless you explicitly choose to remove data.
 Server prerequisites: Linux x64 or arm64 with glibc (not Alpine/musl), a writable home and `/tmp`,
 POSIX `sh`, `tar`, `flock`, and `sha256sum` or `shasum`. OpenSSH must accept noninteractive key or
 agent authentication and TCP forwarding. Verify a first-time SSH host key with your normal SSH
-client before adding the host. Password prompts are not implemented in Kettu's background SSH.
+client before adding the host. Password prompts are not implemented in Mori's background SSH.
 Preserve the SSH server's host keys across container replacement, or verify the replacement's
-new keys through your normal SSH workflow before reconnecting. Kettu retains OpenSSH's host-key
+new keys through your normal SSH workflow before reconnecting. Mori retains OpenSSH's host-key
 checks.
 
 Build on the target OS/architecture with Node and pnpm from `package.json`:
@@ -92,8 +120,8 @@ Rust; the helper fetcher reports optional helpers it could not build. Build nati
 distribution with a glibc baseline no newer than your servers. The existing
 `tools/daemon/build-pty-linux.mjs` can produce the older glibc baseline for distribution.
 
-Copy `dist/daemon/kettu-daemon-<os>-<arch>.tar.gz` to `resources/ssh-packages/` on each controller
-before building its desktop installer, or set `KETTU_SSH_PACKAGES` to an absolute archive directory
+Copy `dist/daemon/mori-daemon-<os>-<arch>.tar.gz` to `resources/ssh-packages/` on each controller
+before building its desktop installer, or set `MORI_PACKAGES` to an absolute archive directory
 before starting the app. The desktop installer includes archives from that directory. Do not use
 upstream archives: they have a different startup and storage policy. Missing archives produce an
 installation error instead of downloading an upstream release. No SSH server internet access is
@@ -103,7 +131,7 @@ An existing fork daemon is reused without automatic upgrades or restarts, preser
 sessions. Remote upgrade through the upstream update service is disabled. For an upgrade, stop
 work, stop the daemon for that ID, replace its scoped installation with a newly built fork
 archive using `tools/daemon/install.sh --local-archive <file> --no-service`, and reconnect.
-Export `KETTU_INSTALL_ROOT="$HOME/.local/share/kettu/ssh/$scope"` before running that installer.
+Export `MORI_INSTALL_ROOT="$HOME/.local/share/mori/ssh/$scope"` before running that installer.
 The desktop and daemon package versions must match on initial installation.
 
 ## Development boundaries

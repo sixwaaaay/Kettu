@@ -181,7 +181,7 @@ describe('McpTerminal Codex sync previews, URL redaction, and error propagation'
       owners: async () => [owner],
       files: () => [{ path: codexFile, layout: 'codex', agentId: 'codex' }],
       claudeSettings: () => path.join(dir, 'settings.json'),
-      launch: () => ({ command: '/usr/local/bin/kettu', args: ['mcp', 'connect'] }),
+      launch: () => ({ command: '/usr/local/bin/mori', args: ['mcp', 'connect'] }),
       dataArg: () => null,
       key: () => key,
       importOwn: async (_target, items) => {
@@ -209,6 +209,52 @@ describe('McpTerminal Codex sync previews, URL redaction, and error propagation'
 
     return { codexFile, terminal, library, logs, importedUrls }
   }
+
+  it('preserves Kettu bridge entries when Mori takes over, syncs and releases a shared config', async () => {
+    const upstream = {
+      command: '/opt/kettu/bin/kettu',
+      args: ['mcp', 'connect', 'sample', '--agent', 'codex'],
+    }
+    const { codexFile, terminal, library } = await setupCodexTerminal(
+      '[mcp_servers.Kettu]\n' +
+        `command = ${JSON.stringify(upstream.command)}\n` +
+        `args = ${JSON.stringify(upstream.args)}\n`,
+    )
+    library.push({
+      id: 'manual:sample',
+      name: 'sample',
+      title: 'sample',
+      source: 'manual',
+      version: null,
+      spec: {
+        type: 'http',
+        transport: 'streamable-http',
+        url: 'https://example.com/mcp',
+        headers: [],
+      },
+      agents: ['codex'],
+      toolsOff: ['danger'],
+      on: true,
+    })
+    const plan = await terminal.plan('codex')
+    expect(plan.imports).toEqual([])
+    expect(plan.entries).toEqual([{ name: 'Mori sample', replaces: false }])
+    await terminal.turnOn('codex', plan.id)
+    const readServers = async () =>
+      parseTerminalText(await readFile(codexFile, 'utf8'), 'toml').mcp_servers as Record<
+        string,
+        unknown
+      >
+    expect(await readServers()).toMatchObject({
+      Kettu: upstream,
+      'Mori sample': { command: '/usr/local/bin/mori', disabled_tools: ['danger'] },
+    })
+    library[0] = { ...library[0]!, toolsOff: ['danger', 'write'] }
+    await terminal.sync()
+    expect((await readServers()).Kettu).toEqual(upstream)
+    await terminal.turnOff('codex')
+    expect(await readServers()).toEqual({ Kettu: upstream })
+  })
 
   it('redacts URL query and userinfo secrets in plan, diff, offPlan, and drift while keeping real URLs for import and restore', async () => {
     const realUrl = 'https://mcp.example.com/sse?api_key=REAL_API_SECRET&token=REAL_TOK&mode=read'
@@ -269,9 +315,9 @@ describe('McpTerminal Codex sync previews, URL redaction, and error propagation'
         `url = "${driftUrl}"`,
         '',
         '[mcp_servers.proxy]',
-        'command = "/usr/local/bin/kettu"',
+        'command = "/usr/local/bin/mori"',
         'args = ["mcp", "connect", "proxy", "--agent", "codex"]',
-        'env_vars = ["KETTU_MCP_SESSION"]',
+        'env_vars = ["MORI_MCP_SESSION"]',
         '',
       ].join('\n'),
       'utf8',
@@ -374,7 +420,7 @@ describe('McpTerminal Claude config lock serialization', () => {
         return [{ path: claudeFile, layout: 'claude', agentId: 'claude-code' }]
       },
       claudeSettings: () => path.join(dir, 'settings.json'),
-      launch: () => ({ command: '/usr/local/bin/kettu', args: ['mcp', 'connect'] }),
+      launch: () => ({ command: '/usr/local/bin/mori', args: ['mcp', 'connect'] }),
       dataArg: () => null,
       key: () => key,
       importOwn: async () => {},
@@ -433,7 +479,7 @@ describe('McpTerminal Claude config lock serialization', () => {
       mcpServers?: Record<string, unknown>
     }
     expect(afterSync.claudeSaved).toBe('new')
-    expect(afterSync.mcpServers?.sample).toBeDefined()
+    expect(afterSync.mcpServers?.['Mori sample']).toBeDefined()
 
     // Verify the sealed pre-write backup recorded by sync also captured the post-lock file.
     const updateBackup = (await terminal.backups('claude-code')).find(
@@ -446,7 +492,7 @@ describe('McpTerminal Claude config lock serialization', () => {
       mcpServers?: Record<string, unknown>
     }
     expect(afterRestore.claudeSaved).toBe('new')
-    expect(afterRestore.mcpServers?.sample).toBeUndefined()
+    expect(afterRestore.mcpServers?.['Mori sample']).toBeUndefined()
   })
 
   it('acquires the Claude lock before reading during turnOff so concurrent Claude saves are preserved', async () => {
@@ -467,7 +513,7 @@ describe('McpTerminal Claude config lock serialization', () => {
     const plan = await terminal.plan('claude-code')
     await terminal.turnOn('claude-code', plan.id)
     const installed = JSON.parse(await readFile(claudeFile, 'utf8')) as Record<string, unknown>
-    expect((installed.mcpServers as Record<string, unknown>)?.sample).toBeDefined()
+    expect((installed.mcpServers as Record<string, unknown>)?.['Mori sample']).toBeDefined()
 
     const lockDir = `${claudeFile}.lock`
     await mkdir(lockDir)
@@ -524,7 +570,7 @@ describe('McpTerminal restore removes files that did not exist before takeover',
       owners: async () => [owner],
       files: () => [{ path: codexFile, layout: 'codex', agentId: 'codex' }],
       claudeSettings: () => path.join(dir, 'settings.json'),
-      launch: () => ({ command: '/usr/local/bin/kettu', args: ['mcp', 'connect'] }),
+      launch: () => ({ command: '/usr/local/bin/mori', args: ['mcp', 'connect'] }),
       dataArg: () => null,
       key: () => key,
       importOwn: async () => {},
@@ -537,7 +583,7 @@ describe('McpTerminal restore removes files that did not exist before takeover',
     await terminal.turnOn('codex', plan.id)
     expect(await fileExists(codexFile)).toBe(true)
     const takenOverContent = await readFile(codexFile, 'utf8')
-    expect(takenOverContent).toContain('[mcp_servers.sample]')
+    expect(takenOverContent).toContain('[mcp_servers."Mori sample"]')
 
     const firstBackup = (await terminal.backups('codex')).find((backup) => backup.first)
     expect(firstBackup).toBeDefined()
@@ -603,7 +649,7 @@ describe('McpTerminal restore removes files that did not exist before takeover',
       owners: async () => [owner],
       files: () => [{ path: claudeFile, layout: 'claude', agentId: 'claude-code' }],
       claudeSettings: () => settingsFile,
-      launch: () => ({ command: '/usr/local/bin/kettu', args: ['mcp', 'connect'] }),
+      launch: () => ({ command: '/usr/local/bin/mori', args: ['mcp', 'connect'] }),
       dataArg: () => null,
       key: () => key,
       importOwn: async () => {},
@@ -673,7 +719,7 @@ describe('McpTerminal restore removes files that did not exist before takeover',
       owners: async () => [owner],
       files: () => [{ path: opencodeFile, layout: 'opencode', agentId: 'opencode' }],
       claudeSettings: () => path.join(dir, 'settings.json'),
-      launch: () => ({ command: '/usr/local/bin/kettu', args: ['mcp', 'connect'] }),
+      launch: () => ({ command: '/usr/local/bin/mori', args: ['mcp', 'connect'] }),
       dataArg: () => null,
       key: () => key,
       importOwn: async () => {},
@@ -698,7 +744,7 @@ describe('McpTerminal restore removes files that did not exist before takeover',
       tools?: Record<string, unknown>
     }
     expect(recreated.mcp).toBeUndefined()
-    expect(recreated.tools).toEqual({ sample_danger: false })
+    expect(recreated.tools).toEqual({ 'Mori sample_danger': false })
 
     // Restoring the sync backup deletes the file instead of writing an empty 0-byte config.
     const updateBackup = (await terminal.backups('opencode')).find(
@@ -728,7 +774,7 @@ describe('McpTerminal turnOn avoids creating empty config files when there are n
       owners: async () => [owner],
       files: () => [{ path: codexFile, layout: 'codex', agentId: 'codex' }],
       claudeSettings: () => path.join(dir, 'settings.json'),
-      launch: () => ({ command: '/usr/local/bin/kettu', args: ['mcp', 'connect'] }),
+      launch: () => ({ command: '/usr/local/bin/mori', args: ['mcp', 'connect'] }),
       dataArg: () => null,
       key: () => key,
       importOwn: async () => {},
@@ -772,7 +818,7 @@ describe('McpTerminal turnOn avoids creating empty config files when there are n
     await terminal.sync()
     expect(await fileExists(codexFile)).toBe(true)
     const content = await readFile(codexFile, 'utf8')
-    expect(content).toContain('[mcp_servers.sample]')
+    expect(content).toContain('[mcp_servers."Mori sample"]')
   })
 
   it('saves takeover without creating absent Claude JSON config or settings files when no servers apply', async () => {
@@ -797,7 +843,7 @@ describe('McpTerminal turnOn avoids creating empty config files when there are n
       owners: async () => [owner],
       files: () => [{ path: claudeFile, layout: 'claude', agentId: 'claude-code' }],
       claudeSettings: () => settingsFile,
-      launch: () => ({ command: '/usr/local/bin/kettu', args: ['mcp', 'connect'] }),
+      launch: () => ({ command: '/usr/local/bin/mori', args: ['mcp', 'connect'] }),
       dataArg: () => null,
       key: () => key,
       importOwn: async () => {},

@@ -629,7 +629,7 @@ export class AgentHost {
       label: 'agent-host',
       channel: 'agent-host',
       modulePath: agentHostPath,
-      serviceName: 'Kettu Agent Host',
+      serviceName: 'Mori Agent Host',
       env: {
         UV_THREADPOOL_SIZE: process.env.UV_THREADPOOL_SIZE || '16',
       },

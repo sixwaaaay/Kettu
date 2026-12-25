@@ -1,4 +1,4 @@
-// `kettu pair` and `kettu requests --watch` against a fake daemon: only a person at a terminal may
+// `mori pair` and `mori requests --watch` against a fake daemon: only a person at a terminal may
 // add a device.
 
 import { describe, expect, it } from 'vitest'
@@ -105,7 +105,7 @@ function fakeTerminal(tty: { stdin: boolean; stdout: boolean }, answers: string[
 
 const settle = (): Promise<void> => new Promise((resolve) => setTimeout(resolve, 20))
 
-describe('kettu pair confirmation', () => {
+describe('mori pair confirmation', () => {
   it.each(NOT_TERMINALS)('stops before pairing starts when %s', async (_name, tty) => {
     const daemon = fakeDaemon()
     const { terminal, errors, asked } = fakeTerminal(tty, ['y', 'Phone'])
@@ -133,7 +133,7 @@ describe('kettu pair confirmation', () => {
   })
 })
 
-describe('kettu requests --watch confirmation', () => {
+describe('mori requests --watch confirmation', () => {
   it.each(NOT_TERMINALS)('shows a request without answering it when %s', async (_name, tty) => {
     const daemon = fakeDaemon()
     const { terminal, written, asked } = fakeTerminal(tty, ['y', 'Phone'])

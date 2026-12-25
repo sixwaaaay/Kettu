@@ -2834,11 +2834,11 @@
     "advanced_web": "{{host}} 的网络代理和诊断。",
     "updates": "管理本机与已配对电脑的 Kettu 及智能体 Harness 更新，以及自动更新偏好。",
     "updates_web": "查看 {{host}} 的 Kettu 版本与更新状态。",
-    "about": "Kettu 的版本、代码仓库和联系方式。",
+    "about": "Mori 的版本、代码仓库和项目信息。",
     "archived": "从侧边栏移走但仍保留。恢复项目、工作流或会话即可放回原处。",
     "artifacts": "页面要读取项目文件或向你的智能体提问时会先问你。只保存自己数据的页面不会问。",
     "sharing": "把产物发布为链接，发布到 Kettu 或你自己的 Cloudflare 账号；发布到 Kettu 的可以选择谁能打开。",
-    "remote": "让手机和其他电脑连到这台电脑：设备、中继、直连、端口隧道和文件收件箱。",
+    "remote": "管理已连接的控制端、SSH 端口隧道和文件收件箱。",
     "remote_web": "让手机和其他电脑连到 {{host}}：设备、中继、直连、端口隧道和文件收件箱。",
     "browser": "内置浏览器、桌面浏览器连接、登录状态、链接怎么打开和网站数据。",
     "browserWeb": "智能体回复中的链接会在新标签页中打开。",
@@ -2847,7 +2847,7 @@
     "providers_web": "{{host}} 上的第三方 API 和本机反代。选好用在哪些智能体里，它的模型就出现在它们的模型菜单里。API key 加密保存在 {{host}} 上。",
     "memory": "智能体记下的关于你和各个项目的事，存在这台电脑上，交给每个智能体。",
     "memory_web": "智能体记下的关于你和各个项目的事，存在 {{host}} 上，交给那里的每个智能体。",
-    "hosts": "这台电脑连接的、运行 Kettu 的其他电脑。它们的会话会显示在侧边栏中。",
+    "hosts": "这台电脑连接的 SSH 服务器，它们的 Mori 会话会显示在侧边栏中。",
     "hostsWeb": "这个页面连着的电脑。会话、项目和智能体都在那台电脑上，这里只管这个浏览器怎么连它。",
     "hostsWebSeveral": "这个网页连接的电脑，会一起显示在侧边栏里。会话、项目和智能体都留在各自的电脑上，这里只管这个浏览器怎么连到它们。",
     "devices": "智能体不用先问就能使用的模拟器和手机。",
@@ -3265,7 +3265,7 @@
         "stopped_externally": "已在外部停止"
       }
     },
-    "note": "要从手机或其他电脑连接这台电脑，请前往<link>远程控制</link>。「添加电脑…」仅用于粘贴配对链接或 SSH 添加。",
+    "note": "添加 SSH 服务器后即可发现和继续它的 Mori 会话。已连接的控制端可在<link>远程控制</link>中管理。",
     "plainTextKey": "这台电脑连别的电脑用的密钥存在只有当前用户能读的文件里，因为系统没有钥匙串。",
     "otherAccount": {
       "title_other": "另一个账号的 {{count}} 台电脑",
@@ -3318,7 +3318,7 @@
       "ssh": {
         "label": "SSH 地址",
         "placeholder": "lin@dev-box",
-        "note": "Kettu 使用你的 ssh 配置，从不读取或保存你的密钥。",
+        "note": "Mori 使用你的 ssh 配置，从不读取或保存你的密钥。",
         "connect": "连接",
         "steps": {
           "label": "进度",
@@ -3380,7 +3380,7 @@
           "add": "添加",
           "serverId": "固定服务器标识",
           "serverIdHint": "各控制端保持一致，例如 pro6000x2",
-          "serverIdHelp": "连接同一服务器的所有控制端使用相同标识；共享 home 的不同容器必须使用不同标识。留空时使用 /etc/kettu/server-id 或 hostname。",
+          "serverIdHelp": "连接同一服务器的所有控制端使用相同标识；共享 home 的不同容器必须使用不同标识。留空时使用 /etc/mori/server-id 或 hostname。",
           "serverIdInvalid": "请输入 1–128 个字母、数字、点、下划线或连字符，且以字母或数字开头。"
         }
       },
@@ -3952,7 +3952,7 @@
       "serviceKey": "这台电脑的密钥存在只有当前用户能读的文件里，因为开机就启动的服务不能指望钥匙串已经解锁。",
       "serviceKey_web": "{{host}} 的密钥存在只有它的用户能读的文件里，因为开机就启动的服务不能指望钥匙串已经解锁。",
       "offLine": "已关闭",
-      "firewall": "内网里的设备会直接连到这台电脑，所以系统可能会问一次是否允许 Kettu 接受传入连接。",
+      "firewall": "已配对的控制端通过各自的 SSH 连接访问这台服务器。",
       "relay": "在哪都连得上",
       "ownRelay": "经 {{host}}",
       "relaysBoth": "经 Kettu 中继与 {{host}}",
@@ -4011,7 +4011,7 @@
     "devices": {
       "group": "设备",
       "emptyTitle": "还没有设备",
-      "emptyHint": "用 iPhone、iPad 或 Android 手机上的 Kettu 扫码，或者在另一台电脑的 Kettu 里打开 设置 › 电脑 › 添加电脑…，粘贴链接。",
+      "emptyHint": "在另一台电脑的「设置 › 电脑」中，通过 SSH 添加这台服务器后，对应控制端会显示在这里。",
       "add": "添加设备…",
       "addOff": "打开远程访问后才能添加设备。",
       "online": "在线",
@@ -5918,7 +5918,7 @@
       "disableOfficialFailed": "{{provider}} 已创建并绑定到 {{agent}}，但关闭 {{agent}} 的官方账号失败：{{error}}。可重试或关闭弹窗。",
       "disableNativeFailed": "{{provider}} 已创建并绑定到 {{agent}}，但关闭 {{agent}} 的 CLI 原生模型失败：{{error}}。可重试或关闭弹窗。",
       "importLink": {
-        "placeholder": "粘贴 kettu://provider/import?... 链接",
+        "placeholder": "粘贴 mori://provider/import?... 链接",
         "action": "导入",
         "bannerTitle": "来自外部链接的预填配置",
         "bannerTitlePartner": "合作伙伴一键导入",

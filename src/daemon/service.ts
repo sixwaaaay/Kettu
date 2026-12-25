@@ -1,5 +1,5 @@
-// `kettu service`: the daemon as a systemd user unit with linger on Linux, so it runs from boot and
-// after the user logs out, or as a LaunchAgent on macOS. Either one runs `kettu run` and starts it
+// `mori service`: the daemon as a systemd user unit with linger on Linux, so it runs from boot and
+// after the user logs out, or as a LaunchAgent on macOS. Either one runs `mori run` and starts it
 // again whenever it exits.
 
 import { execFile } from 'node:child_process'
@@ -8,8 +8,8 @@ import { lstat, mkdir, readFile, rename, rm, stat, writeFile } from 'node:fs/pro
 import path from 'node:path'
 import { DATA_ENV, logPath } from './paths'
 
-export const LAUNCH_AGENT_LABEL = 'sh.kettu.daemon'
-export const SYSTEMD_UNIT = 'kettu.service'
+export const LAUNCH_AGENT_LABEL = 'io.github.sixwaaaay.mori.daemon'
+export const SYSTEMD_UNIT = 'mori.service'
 const DEFAULT_LINGER_DIR = '/var/lib/systemd/linger'
 
 // launchd kills an agent 5 s after SIGTERM unless told otherwise; the daemon may take 6 s for a
@@ -176,7 +176,7 @@ export function systemdUnit(command: ServiceCommand): string {
     .map(([name, value]) => systemdWord(`${name}=${value}`))
     .join(' ')
   return `[Unit]
-Description=Kettu daemon
+Description=Mori daemon
 Documentation=https://github.com/KettuAI/Kettu
 
 [Service]
@@ -634,17 +634,17 @@ interface SystemctlRunner {
 export interface SystemdServiceInspection {
   /** Environment block of the systemd user manager (`show-environment`), or null if unreachable. */
   managerEnv: NodeJS.ProcessEnv | null
-  /** True when a `kettu.service` unit file is loaded or present in the user manager's unit path. */
+  /** True when a `mori.service` unit file is loaded or present in the user manager's unit path. */
   installed: boolean
-  /** `ActiveState` of `kettu.service` (e.g. `active`, `activating`, `inactive`), or null. */
+  /** `ActiveState` of `mori.service` (e.g. `active`, `activating`, `inactive`), or null. */
   activeState: string | null
-  /** `SubState` of `kettu.service` (e.g. `running`, `dead`), or null. */
+  /** `SubState` of `mori.service` (e.g. `running`, `dead`), or null. */
   subState: string | null
-  /** `MainPID` of `kettu.service` when > 0, or null. */
+  /** `MainPID` of `mori.service` when > 0, or null. */
   mainPid: number | null
-  /** `FragmentPath` of `kettu.service` when loaded by systemd, or null. */
+  /** `FragmentPath` of `mori.service` when loaded by systemd, or null. */
   fragmentPath: string | null
-  /** `Environment=` variables declared on `kettu.service`. */
+  /** `Environment=` variables declared on `mori.service`. */
   unitEnv: NodeJS.ProcessEnv
 }
 
@@ -767,14 +767,14 @@ export async function resolveServiceFile(deps: ServiceDeps): Promise<string> {
   return path.join(await resolveSystemdUnitDir(deps, systemctl), SYSTEMD_UNIT)
 }
 
-/** Reports whether the Kettu daemon service file is installed for this user. */
+/** Reports whether the Mori daemon service file is installed for this user. */
 export async function isServiceInstalled(deps: ServiceDeps): Promise<boolean> {
   if (deps.dir || deps.platform === 'darwin') return exists(serviceFile(deps))
   const systemctl = await createSystemctlRunner(deps)
   return (await resolveInstalledSystemdUnitFile(deps, systemctl)) !== null
 }
 
-/** Inspects the Linux systemd user manager environment and `kettu.service` unit state. */
+/** Inspects the Linux systemd user manager environment and `mori.service` unit state. */
 export async function inspectSystemdService(
   deps: ServiceDeps,
 ): Promise<SystemdServiceInspection | null> {

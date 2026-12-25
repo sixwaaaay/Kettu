@@ -58,7 +58,7 @@ function makeState(overrides: Partial<ConfigSyncState> = {}): ConfigSyncState {
   }
 }
 
-describe('kettu sync CLI parsing', () => {
+describe('mori sync CLI parsing', () => {
   it('parses all sync subcommands cleanly', () => {
     expect(parseCommand(['sync'])).toEqual({ kind: 'sync-status' })
     expect(parseCommand(['sync', 'status'])).toEqual({ kind: 'sync-status' })
@@ -129,7 +129,7 @@ describe('kettu sync CLI parsing', () => {
   })
 })
 
-describe('kettu sync CLI report formatting', () => {
+describe('mori sync CLI report formatting', () => {
   it('formats byte sizes and complete sync reports', () => {
     expect(formatSyncBytes(0)).toBe('0 B')
     expect(formatSyncBytes(512)).toBe('512 B')
@@ -146,8 +146,8 @@ describe('kettu sync CLI report formatting', () => {
     expect(report).toContain('Mac Studio (peer-1)')
 
     const uninit = syncStatusReport(makeState({ keyInitialized: false, enabled: false }))
-    expect(uninit).toContain('kettu sync init')
-    expect(uninit).toContain('kettu sync handoff [host-id]')
+    expect(uninit).toContain('mori sync init')
+    expect(uninit).toContain('mori sync handoff [host-id]')
 
     const initText = syncInitReport(makeState(), {
       recoveryCode: 'AAAA-BBBB-CCCC-DDDD',
@@ -184,7 +184,7 @@ describe('kettu sync CLI report formatting', () => {
       }),
     )
     expect(mismatchReport).toContain('Cloud sync: on (generation_mismatch)')
-    expect(mismatchReport).toContain('kettu sync now --accept-reset')
+    expect(mismatchReport).toContain('mori sync now --accept-reset')
 
     const missingPluginReport = syncStatusReport(
       makeState({
@@ -199,6 +199,6 @@ describe('kettu sync CLI report formatting', () => {
     )
     expect(missingPluginReport).toContain('Cloud sync: off (error)')
     expect(missingPluginReport).toContain('Backend:    plugin:p112233445566:webdav (unavailable)')
-    expect(missingPluginReport).toContain('kettu sync backend <id>')
+    expect(missingPluginReport).toContain('mori sync backend <id>')
   })
 })

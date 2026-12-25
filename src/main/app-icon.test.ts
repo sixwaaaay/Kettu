@@ -129,11 +129,11 @@ describe('AppIconController deferred Windows shortcut sync with cached pinnedApp
     const store1 = await AppStateStore.load(dir)
     expect(store1.get().windowsPinnedAppId).toBeNull()
 
-    store1.update({ windowsPinnedAppId: 'sh.kettu.app' })
+    store1.update({ windowsPinnedAppId: 'io.github.sixwaaaay.mori' })
     await store1.flush()
 
     const store2 = await AppStateStore.load(dir)
-    expect(store2.get().windowsPinnedAppId).toBe('sh.kettu.app')
+    expect(store2.get().windowsPinnedAppId).toBe('io.github.sixwaaaay.mori')
 
     store2.update({ windowsPinnedAppId: null })
     await store2.flush()

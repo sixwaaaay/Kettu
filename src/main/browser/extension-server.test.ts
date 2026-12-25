@@ -56,7 +56,7 @@ describe('ExtensionServer stale connect file (#9265)', () => {
   }
 
   function descriptor(port: number, token = STALE_TOKEN): string {
-    return `kettu-browser-host 1\nport=${port}\ntoken=${token}\n`
+    return `mori-browser-host 1\nport=${port}\ntoken=${token}\n`
   }
 
   async function expectOwnsConnectFile(server: ExtensionServer): Promise<void> {
@@ -138,8 +138,8 @@ describe('ExtensionServer stale connect file (#9265)', () => {
   it.each([
     ['empty', ''],
     ['binary', '\u0000\u0001garbage'],
-    ['without a token', 'kettu-browser-host 1\nport=1\n'],
-    ['with an invalid port', `kettu-browser-host 1\nport=99999\ntoken=${STALE_TOKEN}\n`],
+    ['without a token', 'mori-browser-host 1\nport=1\n'],
+    ['with an invalid port', `mori-browser-host 1\nport=99999\ntoken=${STALE_TOKEN}\n`],
   ])('replaces a damaged file: %s', async (_name, content) => {
     await writeFile(connectFilePath, content, { mode: 0o600 })
     const server = kettu()

@@ -1,4 +1,4 @@
-// `kettu proxy` CLI execution and formatting: talks to the running daemon over the control socket
+// `mori proxy` CLI execution and formatting: talks to the running daemon over the control socket
 // so changes apply live, and falls back cleanly to settings.json when the daemon is stopped.
 
 import path from 'node:path'
@@ -141,7 +141,7 @@ export interface RunProxyCommandResult {
 }
 
 /**
- * Executes `kettu proxy status|set|clear|off`.
+ * Executes `mori proxy status|set|clear|off`.
  * Uses the running daemon's control socket when available; when the daemon is stopped, reads or
  * writes `settings.json` directly so users can configure the proxy before starting the daemon.
  */

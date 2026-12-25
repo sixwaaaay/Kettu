@@ -2740,7 +2740,7 @@ export interface HostContract
     result: CommunityDirectory
   }
   'market.communityListing': { params: { id: string }; result: CommunityListing }
-  /** The listing a `kettu://marketplace/...` link names; nothing is installed or counted. */
+  /** The listing a `mori://marketplace/...` link names; nothing is installed or counted. */
   'market.sharedListing': { params: { address: string }; result: MarketSharedListing }
   /** Whether the host's Kettu is too old to install a listing's current version. */
   'market.communityNeeds': { params: { id: string }; result: CommunityNeeds }

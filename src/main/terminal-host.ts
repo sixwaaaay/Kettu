@@ -68,7 +68,7 @@ export class TerminalHost {
       label: 'terminal-host',
       channel: 'terminal-host',
       modulePath: terminalHostPath,
-      serviceName: 'Kettu Terminal Host',
+      serviceName: 'Mori Terminal Host',
       execArgv: TERMINAL_HOST_EXEC_ARGV,
       idleTimeoutMs: TERMINAL_HOST_IDLE_MS,
       isIdle: () => this.canIdleStop(),

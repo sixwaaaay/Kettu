@@ -226,10 +226,10 @@ describe('the links in the artifact tools results', () => {
     })
     expect(error).toBeNull()
     const id = value.id as string
-    expect(value.link).toBe(`kettu://artifact/${id}`)
+    expect(value.link).toBe(`mori://artifact/${id}`)
     expect(value.places).toEqual([
-      { kind: 'frame', name: 'Home · PA', link: `kettu://artifact/${id}/frame/pa` },
-      { kind: 'frame', name: 'Home · PB', link: `kettu://artifact/${id}/frame/pb` },
+      { kind: 'frame', name: 'Home · PA', link: `mori://artifact/${id}/frame/pa` },
+      { kind: 'frame', name: 'Home · PB', link: `mori://artifact/${id}/frame/pb` },
     ])
     expect(value.places_more).toBe(0)
     expect((await call('read_artifact', { id })).value.places).toHaveLength(2)
@@ -239,7 +239,7 @@ describe('the links in the artifact tools results', () => {
       files: [{ path: 'b.html', content: '<p>b2</p>' }],
     })
     expect(updated.value.places).toEqual([
-      { kind: 'frame', name: 'Home · PB', link: `kettu://artifact/${id}/frame/pb` },
+      { kind: 'frame', name: 'Home · PB', link: `mori://artifact/${id}/frame/pb` },
     ])
   })
 
@@ -251,8 +251,8 @@ describe('the links in the artifact tools results', () => {
     })
     const id = value.id as string
     expect(value.places).toEqual([
-      { kind: 'section', name: 'Plan', link: `kettu://artifact/${id}/section/plan` },
-      { kind: 'section', name: 'Risks', link: `kettu://artifact/${id}/section/risks` },
+      { kind: 'section', name: 'Plan', link: `mori://artifact/${id}/section/plan` },
+      { kind: 'section', name: 'Risks', link: `mori://artifact/${id}/section/risks` },
     ])
   })
 })

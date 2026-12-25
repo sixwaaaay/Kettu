@@ -293,7 +293,7 @@ You can inspect and coordinate any existing session on this computer or a paired
 
 ## Naming a session in your reply
 
-Link a session as \`[title](kettu://session/<id>)\`, or \`[title](kettu://session/<host>/<id>)\` on a paired computer: Kettu shows its live status and opens it on a click.
+Link a session as \`[title](mori://session/<id>)\`, or \`[title](mori://session/<host>/<id>)\` on a paired computer: Kettu shows its live status and opens it on a click.
 
 ## Getting the result
 
@@ -965,8 +965,8 @@ export const SKILL_SPECS: readonly SkillSpec[] = [
       '`unarchive_session`, `set_session_visibility`) plus `read_bot_work` for the Bot ledger and ' +
       'offline pending queue. Calling `list_sessions` without `project` returns all sessions in ' +
       'granted projects plus this Bot’s own work sessions (including `bot_private`).\n' +
-      '- Name work in a reply as `[title](kettu://request/<request id>)` or ' +
-      '`[title](kettu://session/<session id>)`, with `<host>/` before the id for a session on a ' +
+      '- Name work in a reply as `[title](mori://request/<request id>)` or ' +
+      '`[title](mori://session/<session id>)`, with `<host>/` before the id for a session on a ' +
       'paired computer: Kettu shows its live status and opens it on a click.\n' +
       '- Work session visibility (`bot_private` ↔ `project`): by default, project work sessions ' +
       'start `bot_private` (hidden from outside project sidebars/overview/search and read-only to ' +

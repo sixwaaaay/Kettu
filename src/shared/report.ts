@@ -265,7 +265,7 @@ export function reportSubmitResult(value: unknown): ReportSubmitResult {
   return { ok: true, id: answer.id, version: answer.version, system: answer.system }
 }
 
-const NEW_ISSUE_URL = 'https://github.com/KettuAI/Kettu/issues/new'
+const NEW_ISSUE_URL = 'https://github.com/sixwaaaay/Kettu/issues/new'
 
 /** The code repository's bug report form, with the version, system and report id filled in. */
 export function reportIssueUrl(report: { id: string; version: string; system: string }): string {

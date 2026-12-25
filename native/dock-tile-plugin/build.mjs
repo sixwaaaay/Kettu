@@ -22,9 +22,9 @@ import { fileURLToPath } from 'node:url'
 
 const PLUGIN_NAME = 'KettuDockTile.docktileplugin'
 const EXECUTABLE_NAME = 'KettuDockTile'
-const MODULE_NAME = 'KettuDockTile'
-const PRINCIPAL_CLASS = 'KettuDockTilePlugIn'
-const BUNDLE_IDENTIFIER = 'sh.kettu.app.dock-tile-plugin'
+const MODULE_NAME = 'MoriDockTile'
+const PRINCIPAL_CLASS = 'MoriDockTilePlugIn'
+const BUNDLE_IDENTIFIER = 'io.github.sixwaaaay.mori.dock-tile-plugin'
 // Electron 44's own minimum.
 const MINIMUM_MACOS = '13.0'
 const ARCHITECTURES = ['arm64', 'x86_64']

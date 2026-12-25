@@ -41,7 +41,7 @@ describe('SshSecretsStore read-only degradation', () => {
   let dir = ''
 
   beforeEach(async () => {
-    dir = await mkdtemp(join(tmpdir(), 'kettu-ssh-secrets-'))
+    dir = await mkdtemp(join(tmpdir(), 'mori-secrets-'))
   })
 
   afterEach(async () => {

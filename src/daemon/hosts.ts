@@ -519,7 +519,7 @@ export class Hosts {
         platform: process.platform,
         isPackaged: true,
         nodeRuntime: { command: process.execPath, env: {} },
-        fakeAgentPath: options.env.KETTU_FAKE_AGENT || null,
+        fakeAgentPath: options.env.MORI_FAKE_AGENT || null,
         threadWorkerPath: bundle('thread-worker.cjs'),
         usageWorkerPath: bundle('usage-worker.cjs'),
         agyWorkerPath: bundle('agy-worker.cjs'),
@@ -533,7 +533,7 @@ export class Hosts {
           'helpers',
           mcpBridgeFile(process.platform),
         ),
-        mcpCommandPath: path.join(options.bundleDir, '..', 'bin', 'kettu'),
+        mcpCommandPath: path.join(options.bundleDir, '..', 'bin', 'mori'),
         settings: this.buildHostSettings(options.settings()),
         socketPath: socketPath ?? undefined,
         userAgent: daemonUserAgent(options.version, process.platform, process.arch),
@@ -921,7 +921,7 @@ export class Hosts {
     }
   }
 
-  /** The relays as Settings and `kettu status` show them. */
+  /** The relays as Settings and `mori status` show them. */
   relayReport(): RelayReport {
     const remote = this.settings().remote
     const keys = this.ownRelayKeys()

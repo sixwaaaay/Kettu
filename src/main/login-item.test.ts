@@ -7,7 +7,7 @@ import type { LoginItemContext } from './login-item'
 
 const appState = vi.hoisted(() => ({
   isPackaged: true,
-  home: '/tmp/kettu-login-item-default',
+  home: '/tmp/mori-login-item-default',
   getLoginItemSettings: vi.fn(),
   setLoginItemSettings: vi.fn(),
 }))
@@ -53,7 +53,7 @@ const { mergeSettings, validateSettingsPatch } = await import('./settings-schema
 const tempDirs: string[] = []
 
 async function makeTempHome(): Promise<string> {
-  const dir = await mkdtemp(join(tmpdir(), 'kettu-login-item-'))
+  const dir = await mkdtemp(join(tmpdir(), 'mori-login-item-'))
   tempDirs.push(dir)
   return dir
 }
@@ -83,7 +83,7 @@ function linuxContext(home: string, overrides: Partial<LoginItemContext> = {}) {
   return {
     platform: 'linux' as const,
     packaged: true,
-    execPath: '/opt/Kettu/kettu',
+    execPath: '/opt/Mori/mori',
     appImage: undefined,
     home,
     ...overrides,
@@ -111,28 +111,28 @@ describe('login-item helpers', () => {
 
     expect(isOpenedAtLogin('darwin', [], true)).toBe(true)
     expect(isOpenedAtLogin('darwin', [OPENED_AT_LOGIN_FLAG], false)).toBe(false)
-    expect(isOpenedAtLogin('linux', ['kettu', OPENED_AT_LOGIN_FLAG], false)).toBe(true)
-    expect(isOpenedAtLogin('win32', ['kettu'], true)).toBe(false)
+    expect(isOpenedAtLogin('linux', ['mori', OPENED_AT_LOGIN_FLAG], false)).toBe(true)
+    expect(isOpenedAtLogin('win32', ['mori'], true)).toBe(false)
   })
 
   it('formats Linux autostart paths, AppImage exec path, and escaped desktop entries', () => {
-    expect(autostartPath('/home/alice')).toBe('/home/alice/.config/autostart/kettu.desktop')
-    expect(linuxExecPath('/usr/bin/kettu', undefined)).toBe('/usr/bin/kettu')
-    expect(linuxExecPath('/usr/bin/kettu', '/home/alice/Kettu.AppImage')).toBe(
-      '/home/alice/Kettu.AppImage',
+    expect(autostartPath('/home/alice')).toBe('/home/alice/.config/autostart/mori.desktop')
+    expect(linuxExecPath('/usr/bin/mori', undefined)).toBe('/usr/bin/mori')
+    expect(linuxExecPath('/usr/bin/mori', '/home/alice/Mori.AppImage')).toBe(
+      '/home/alice/Mori.AppImage',
     )
-    const entry = autostartEntry('/opt/Kettu $100%/kettu')
+    const entry = autostartEntry('/opt/Mori $100%/mori')
     expect(entry).toContain('[Desktop Entry]')
-    expect(entry).toContain(`Exec="/opt/Kettu \\$100%%/kettu" ${OPENED_AT_LOGIN_FLAG}`)
+    expect(entry).toContain(`Exec="/opt/Mori \\$100%%/mori" ${OPENED_AT_LOGIN_FLAG}`)
     expect(entry).toContain('X-GNOME-Autostart-enabled=true')
   })
 
   it('parses XDG desktop entry active flags accurately', () => {
-    expect(isLinuxDesktopEntryEnabled(autostartEntry('/opt/Kettu/kettu'))).toBe(true)
+    expect(isLinuxDesktopEntryEnabled(autostartEntry('/opt/Mori/mori'))).toBe(true)
     expect(isLinuxDesktopEntryEnabled('')).toBe(false)
     expect(isLinuxDesktopEntryEnabled('   \n\t  ')).toBe(false)
     expect(
-      isLinuxDesktopEntryEnabled('[Desktop Entry]\nType=Application\nHidden=true\nExec=kettu\n'),
+      isLinuxDesktopEntryEnabled('[Desktop Entry]\nType=Application\nHidden=true\nExec=mori\n'),
     ).toBe(false)
     expect(
       isLinuxDesktopEntryEnabled(
@@ -141,7 +141,7 @@ describe('login-item helpers', () => {
     ).toBe(false)
     expect(
       isLinuxDesktopEntryEnabled(
-        '[Desktop Entry]\nType=Application\nExec=kettu\n[Desktop Action Quit]\nHidden=true\n',
+        '[Desktop Entry]\nType=Application\nExec=mori\n[Desktop Action Quit]\nHidden=true\n',
       ),
     ).toBe(true)
   })
@@ -150,7 +150,7 @@ describe('login-item helpers', () => {
 describe('Linux autostart toggle and real OS state', () => {
   it('enables and disables autostart on disk and reports actual OS state', async () => {
     const home = await makeTempHome()
-    const ctx = linuxContext(home, { appImage: '/home/user/Kettu.AppImage' })
+    const ctx = linuxContext(home, { appImage: '/home/user/Mori.AppImage' })
     const desktopFile = autostartPath(home)
     const manager = new LoginItemManager(() => ctx)
     const settings = fakeSettingsStore(false)
@@ -171,7 +171,7 @@ describe('Linux autostart toggle and real OS state', () => {
       error: null,
     })
     const written = await readFile(desktopFile, 'utf8')
-    expect(written).toContain('Exec="/home/user/Kettu.AppImage" --opened-at-login')
+    expect(written).toContain('Exec="/home/user/Mori.AppImage" --opened-at-login')
     expect(await manager.status()).toEqual(enabledStatus)
 
     const disabledStatus = await manager.applySettingsChange(false, settings)
@@ -186,7 +186,7 @@ describe('Linux autostart toggle and real OS state', () => {
     expect(await manager.status()).toEqual(disabledStatus)
   })
 
-  it('surfaces enable failure when writing kettu.desktop fails and keeps state off', async () => {
+  it('surfaces enable failure when writing mori.desktop fails and keeps state off', async () => {
     const home = await makeTempHome()
     const ctx = linuxContext(home)
     const settings = fakeSettingsStore(false)
@@ -228,7 +228,7 @@ describe('Linux autostart toggle and real OS state', () => {
     }
   })
 
-  it('treats a directory at kettu.desktop as disabled and fails enable cleanly with EISDIR', async () => {
+  it('treats a directory at mori.desktop as disabled and fails enable cleanly with EISDIR', async () => {
     const home = await makeTempHome()
     const ctx = linuxContext(home)
     const desktopPath = autostartPath(home)
@@ -280,7 +280,7 @@ describe('Linux autostart toggle and real OS state', () => {
     })
   })
 
-  it('keeps enabled state visible and warns when disabling cannot remove existing kettu.desktop', async () => {
+  it('keeps enabled state visible and warns when disabling cannot remove existing mori.desktop', async () => {
     const home = await makeTempHome()
     const ctx = linuxContext(home)
     const desktopPath = autostartPath(home)
@@ -299,7 +299,7 @@ describe('Linux autostart toggle and real OS state', () => {
     const settings = fakeSettingsStore(true)
 
     await expect(manager.applySettingsChange(false, settings)).rejects.toThrow(
-      'Could not turn off Open at login; Kettu is still set to start at login (permission denied).',
+      'Could not turn off Open at login; Mori is still set to start at login (permission denied).',
     )
     expect(settings.get().general.openAtLogin).toBe(true)
     expect((await stat(desktopPath)).isFile()).toBe(true)
@@ -308,7 +308,7 @@ describe('Linux autostart toggle and real OS state', () => {
       enabled: true,
       requiresApproval: false,
       error:
-        'Could not turn off Open at login; Kettu is still set to start at login (permission denied).',
+        'Could not turn off Open at login; Mori is still set to start at login (permission denied).',
     })
 
     setLocale('zh-CN')
@@ -316,7 +316,7 @@ describe('Linux autostart toggle and real OS state', () => {
       available: true,
       enabled: true,
       requiresApproval: false,
-      error: '无法关闭开机自启动，Kettu 仍会在下次登录时启动（权限不足）。',
+      error: '无法关闭开机自启动，Mori 仍会在下次登录时启动（权限不足）。',
     })
 
     // Once permissions are fixed, retrying disable removes the entry and clears the error.
@@ -361,7 +361,7 @@ describe('Linux autostart toggle and real OS state', () => {
     })
   })
 
-  it('does not fail disabling when no kettu.desktop exists even on a read-only filesystem', async () => {
+  it('does not fail disabling when no mori.desktop exists even on a read-only filesystem', async () => {
     const home = await makeTempHome()
     const ctx = linuxContext(home)
     const rmSpy = vi.fn(async () => {
@@ -405,7 +405,7 @@ describe('Linux autostart toggle and real OS state', () => {
     const home2 = await makeTempHome()
     const existingPath = autostartPath(home2)
     await mkdir(dirname(existingPath), { recursive: true })
-    await writeFile(existingPath, autostartEntry('/opt/Kettu/kettu'), 'utf8')
+    await writeFile(existingPath, autostartEntry('/opt/Mori/mori'), 'utf8')
 
     const disableSettings = fakeSettingsStore(false)
     const disableManager = new LoginItemManager(() => linuxContext(home2), {
@@ -421,7 +421,7 @@ describe('Linux autostart toggle and real OS state', () => {
     expect(disableResult.status.enabled).toBe(true)
     expect(disableSettings.get().general.openAtLogin).toBe(true)
     expect(disableResult.error).toBe(
-      'Could not turn off Open at login; Kettu is still set to start at login (read-only file system).',
+      'Could not turn off Open at login; Mori is still set to start at login (read-only file system).',
     )
   })
 
@@ -429,9 +429,9 @@ describe('Linux autostart toggle and real OS state', () => {
     const home = await makeTempHome()
     const existingPath = autostartPath(home)
     await mkdir(dirname(existingPath), { recursive: true })
-    await writeFile(existingPath, autostartEntry('/opt/Kettu/kettu'), 'utf8')
+    await writeFile(existingPath, autostartEntry('/opt/Mori/mori'), 'utf8')
 
-    // Saved preference drifted to false while kettu.desktop still exists on disk.
+    // Saved preference drifted to false while mori.desktop still exists on disk.
     const settings = fakeSettingsStore(false)
     const manager = new LoginItemManager(() => linuxContext(home), {
       fs: {
@@ -503,7 +503,7 @@ describe('macOS, Windows, and unpackaged desktop login items', () => {
     const macCtx = {
       platform: 'darwin' as const,
       packaged: true,
-      execPath: '/Applications/Kettu.app/Contents/MacOS/Kettu',
+      execPath: '/Applications/Mori.app/Contents/MacOS/Mori',
       appImage: undefined,
       home: '/Users/alice',
     }
@@ -542,7 +542,7 @@ describe('macOS, Windows, and unpackaged desktop login items', () => {
     // Silent OS rejection on disable keeps state enabled and surfaces an error.
     ignoreMutation = true
     await expect(manager.applySettingsChange(false, settings)).rejects.toThrow(
-      'Could not turn off Open at login; Kettu is still set to start at login.',
+      'Could not turn off Open at login; Mori is still set to start at login.',
     )
     expect(settings.get().general.openAtLogin).toBe(true)
 
@@ -577,7 +577,7 @@ describe('macOS, Windows, and unpackaged desktop login items', () => {
     const winCtx = {
       platform: 'win32' as const,
       packaged: true,
-      execPath: 'C:\\Program Files\\Kettu\\Kettu.exe',
+      execPath: 'C:\\Program Files\\Mori\\Mori.exe',
       appImage: undefined,
       home: 'C:\\Users\\alice',
     }
@@ -601,7 +601,7 @@ describe('macOS, Windows, and unpackaged desktop login items', () => {
 
     failWrites = true
     await expect(manager.applySettingsChange(false, settings)).rejects.toThrow(
-      'Could not turn off Open at login; Kettu is still set to start at login.',
+      'Could not turn off Open at login; Mori is still set to start at login.',
     )
     expect(settings.get().general.openAtLogin).toBe(true)
   })

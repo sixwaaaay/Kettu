@@ -209,7 +209,7 @@ describe('a plugin and its program', () => {
       ANTHROPIC_API_KEY: 'a',
       GITHUB_TOKEN: 'b',
       KETTU_HOST_TOKEN: 'c',
-      KETTU_MCP_URL: 'http://127.0.0.1:1',
+      MORI_MCP_URL: 'http://127.0.0.1:1',
       ELECTRON_RUN_AS_NODE: '1',
     })
     native.begin()

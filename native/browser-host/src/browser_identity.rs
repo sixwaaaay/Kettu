@@ -1,4 +1,4 @@
-// 跨平台识别拉起 kettu-browser-host 的宿主浏览器进程，仅在本地映射为规范化枚举标识，
+// 跨平台识别拉起 mori-browser-host 的宿主浏览器进程，仅在本地映射为规范化枚举标识，
 // 严禁将本机绝对路径、用户名或完整命令行外传至握手消息、日志或渲染层。
 
 use std::collections::HashSet;
@@ -527,7 +527,7 @@ where
     HostBrowserDetection::Unavailable
 }
 
-/// 探测当前 `kettu-browser-host` 的宿主浏览器品牌枚举（跨平台入口）。
+/// 探测当前 `mori-browser-host` 的宿主浏览器品牌枚举（跨平台入口）。
 pub fn detect_host_browser() -> HostBrowserDetection {
     platform::detect_host_browser()
 }

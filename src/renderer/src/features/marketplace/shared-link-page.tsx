@@ -1,4 +1,4 @@
-// Where a `kettu://marketplace/...` link lands until its listing is known: the question before
+// Where a `mori://marketplace/...` link lands until its listing is known: the question before
 // anything is asked of kettu.sh while the catalog is off, then the listing's page in its place, or
 // why there is none. It only ever opens a page: installing stays with that page's own button.
 

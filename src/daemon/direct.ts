@@ -1,4 +1,4 @@
-// `kettu direct`: the port and the addresses devices connect to directly, as Settings shows them in
+// `mori direct`: the port and the addresses devices connect to directly, as Settings shows them in
 // the app, and a change of the port after the app's warning.
 
 import { setTimeout as delay } from 'node:timers/promises'
@@ -16,7 +16,7 @@ const CANNOT_LISTEN: Record<DirectUnavailable['reason'], string> = {
   other: 'something on this computer kept Kettu from it',
 }
 
-/** The line `kettu status` shows for direct connections. */
+/** The line `mori status` shows for direct connections. */
 export function directLine(status: DirectStatus | null): string {
   if (!status) return 'unknown, remote access is not running'
   switch (status.state) {
@@ -43,17 +43,17 @@ function list(addresses: DirectAddress[], label: (address: DirectAddress) => str
 const LEFT_OUT =
   'Not listed: loopback, link-local, public and 198.18.0.0/15 addresses, container and VM bridges.\n'
 
-/** What `kettu direct` prints: the port and the addresses devices try, or why nothing listens. */
+/** What `mori direct` prints: the port and the addresses devices try, or why nothing listens. */
 export function directReport(report: DirectReport): string {
   const { status, own } = report
   const webLine =
     report.web === true
       ? 'LAN HTTP web client: on (cleartext HTTP without HTTPS; trusted network or VPN only).\n'
-      : 'LAN HTTP web client: off (enable on a trusted network or VPN with kettu direct web on).\n'
+      : 'LAN HTTP web client: off (enable on a trusted network or VPN with mori direct web on).\n'
   const listenLine = report.listen
     ? report.listen.length > 0
       ? `Listens only on: ${report.listen.map(listenText).join(', ')}.\n`
-      : 'Nothing is picked to listen on; pick with kettu direct listen <name>, or all.\n'
+      : 'Nothing is picked to listen on; pick with mori direct listen <name>, or all.\n'
     : ''
   const waiting = (status && 'unavailable' in status ? (status.unavailable ?? []) : [])
     .map(
@@ -80,15 +80,15 @@ export function directReport(report: DirectReport): string {
           `Direct connections do not listen: ${CANNOT_LISTEN.address_missing}.\n` +
           listenLine +
           missing +
-          'They never widen to every address by themselves; kettu direct listen all does.\n' +
+          'They never widen to every address by themselves; mori direct listen all does.\n' +
           webLine +
           yours
         )
       }
       return (
         `Direct connections cannot listen on port ${status.port}: ${CANNOT_LISTEN[status.reason]}.\n` +
-        `Pick another port with kettu direct port <port>, or try this one again with\n` +
-        `kettu direct port ${status.port}.\n` +
+        `Pick another port with mori direct port <port>, or try this one again with\n` +
+        `mori direct port ${status.port}.\n` +
         listenLine +
         missing +
         webLine +
@@ -104,7 +104,7 @@ export function directReport(report: DirectReport): string {
         return (
           head +
           'No private or VPN address found yet; add one of your own with\n' +
-          'kettu direct add <host>:<port>.\n' +
+          'mori direct add <host>:<port>.\n' +
           leftOut
         )
       }
@@ -116,7 +116,7 @@ export function directReport(report: DirectReport): string {
   }
 }
 
-/** How long `kettu direct` waits for remote access that is still starting. */
+/** How long `mori direct` waits for remote access that is still starting. */
 const STARTING_WAIT_MS = 10_000
 const STARTING_POLL_MS = 250
 
@@ -127,7 +127,7 @@ function mayStillStart({ agent, remote }: DaemonStatus['hosts']): boolean {
 }
 
 /**
- * `kettu direct`: prints the port and the addresses, once remote access that is still starting has
+ * `mori direct`: prints the port and the addresses, once remote access that is still starting has
  * said what it listens on. Resolves with the exit code: 0 while it listens, 1 when it does not.
  */
 export async function showDirect(
@@ -175,7 +175,7 @@ export interface PortTerminal {
 }
 
 /**
- * `kettu direct port`: warns what a new port means, asks unless `yes`, then moves the port or tries
+ * `mori direct port`: warns what a new port means, asks unless `yes`, then moves the port or tries
  * the same one again. Resolves with the exit code: 0 once it listens, 1 when it does not.
  */
 export async function changePort(

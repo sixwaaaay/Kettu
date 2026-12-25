@@ -166,6 +166,7 @@ interface Harness {
 }
 
 async function createHarness(options?: {
+  sshOnly?: boolean
   relayInit?: Partial<NonNullable<Extract<MainToRemoteHost, { type: 'remote-host:init' }>['relay']>>
   deferInit?: boolean
   setupRelays?: (relays: FakeRelays) => void
@@ -201,6 +202,7 @@ async function createHarness(options?: {
   }
 
   startRemoteHost(control, {
+    sshOnly: options?.sshOnly,
     openAgentPort: async () => null,
     openTerminalPort: async () => null,
   })
@@ -283,6 +285,30 @@ async function createHarness(options?: {
 }
 
 describe('startRemoteHost relay switch cold start and token transitions', () => {
+  it('never contacts relays under the Mori SSH transport policy', async () => {
+    const { harness } = await createHarness({
+      sshOnly: true,
+      relayInit: {
+        token: 'tok-1',
+        officialEnabled: true,
+        communityEnabled: true,
+        owns: [{ id: 'mine', url: OWN, pin: null, key: 'secret' }],
+      },
+    })
+    harness.send({ type: 'remote-host:token', token: 'tok-2', relay: null })
+    harness.send({
+      type: 'remote-host:relay',
+      enabled: true,
+      officialEnabled: true,
+      communityEnabled: true,
+      owns: [{ id: 'mine', url: OWN, pin: null, key: 'secret' }],
+    })
+    await harness.stop()
+    expect(mockState.infoRequests).toEqual([])
+    expect(harness.relays.relay(MAIN).sockets).toHaveLength(0)
+    expect(harness.relays.relay(OWN).sockets).toHaveLength(0)
+  })
+
   it('waits for credentials on cold start and connects communitySwitch on the first token', async () => {
     const { harness } = await createHarness()
 
@@ -567,7 +593,7 @@ describe('startRemoteHost relay switch cold start and token transitions', () => 
           {
             sessionId: 'stale-sess-1',
             agentId: 'codex',
-            project: 'kettu',
+            project: 'mori',
             title: 'Finished earlier',
             turnStartedAt: Date.now() - 120_000,
           },

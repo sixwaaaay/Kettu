@@ -902,7 +902,7 @@ describe('openSshConfigFile', () => {
     const { tmpdir } = await import('node:os')
     const { join } = await import('node:path')
 
-    const dir = await mkdtemp(join(tmpdir(), 'kettu-ssh-open-cfg-'))
+    const dir = await mkdtemp(join(tmpdir(), 'mori-open-cfg-'))
     try {
       const configFile = join(dir, 'config')
       const execScript = join(dir, 'run.sh')

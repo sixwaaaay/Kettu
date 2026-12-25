@@ -1,4 +1,4 @@
-// `kettu run`: what main does in the desktop app, without windows. It holds the control socket,
+// `mori run`: what main does in the desktop app, without windows. It holds the control socket,
 // the host's key and the settings, starts the hosts and stops them in order. It alone writes the
 // settings, so a change from the CLI comes through the control socket and applies at once.
 
@@ -162,16 +162,16 @@ import { createStorageCleanupService, type StorageCleanupOptions } from '../main
 const log = createLogger('daemon')
 
 /** Set in the service's environment, so the daemon can say it runs as one. */
-export const SERVICE_ENV = 'KETTU_DAEMON_SERVICE'
+export const SERVICE_ENV = 'MORI_DAEMON_SERVICE'
 
 /** Names the direct connections' port at every start, in place of the one picked on the first. */
-export const DIRECT_PORT_ENV = 'KETTU_DIRECT_PORT'
+export const DIRECT_PORT_ENV = 'MORI_DIRECT_PORT'
 
 /** Names where direct connections listen at every start: `all`, or interfaces and addresses. */
-export const DIRECT_LISTEN_ENV = 'KETTU_DIRECT_LISTEN'
+export const DIRECT_LISTEN_ENV = 'MORI_DIRECT_LISTEN'
 
 /**
- * Reads `KETTU_DIRECT_LISTEN`; null when it is not as it should be. Someone meant to restrict it
+ * Reads `MORI_DIRECT_LISTEN`; null when it is not as it should be. Someone meant to restrict it
  * then, so the daemon listens nowhere rather than everywhere.
  */
 export function parseListenEnv(text: string): { listen: DirectListen } | null {
@@ -179,7 +179,7 @@ export function parseListenEnv(text: string): { listen: DirectListen } | null {
 }
 
 /** Opts in to letting paired web clients manage relays, discovery, and device pairing at start. */
-export const WEB_REMOTE_ADMIN_ENV = 'KETTU_WEB_REMOTE_ADMIN'
+export const WEB_REMOTE_ADMIN_ENV = 'MORI_WEB_REMOTE_ADMIN'
 
 /** Parses a boolean daemon environment variable (`1`/`true`/`yes`/`on` or `0`/`false`/`no`/`off`). */
 export function parseWebAdminEnv(raw: string): boolean | null {
@@ -199,7 +199,7 @@ export function parseWebAdminEnv(raw: string): boolean | null {
   }
 }
 
-/** How long `kettu verbose on` keeps the detailed records on, as the app's switch. */
+/** How long `mori verbose on` keeps the detailed records on, as the app's switch. */
 const VERBOSE_MS = 24 * 60 * 60 * 1000
 /** setTimeout holds at most about 24.8 days. */
 const MAX_TIMER_MS = 2 ** 31 - 1
@@ -213,7 +213,7 @@ export interface DaemonOptions {
   version: string
   bundleDir: string
   env: NodeJS.ProcessEnv
-  /** `kettu run --debug`; a marker `kettu restart --debug` left asks for the same. */
+  /** `mori run --debug`; a marker `mori restart --debug` left asks for the same. */
   debug: boolean
   timings?: HostTimings
 }
@@ -414,7 +414,7 @@ export async function startDaemon(options: DaemonOptions): Promise<RunningDaemon
   }
   // Only the connection that opened a code may answer for it.
   const codeOwners = new Map<number, ControlConnection>()
-  // Connections watching live account discovery requests (`kettu pair` and `kettu requests --watch`).
+  // Connections watching live account discovery requests (`mori pair` and `mori requests --watch`).
   const requestWatchers = new Set<ControlConnection>()
   // Only the control connection that initiated outbound host pairing can confirm its code.
   const hostPairOwners = new Map<number, ControlConnection>()
@@ -988,7 +988,7 @@ export async function startDaemon(options: DaemonOptions): Promise<RunningDaemon
       accountProblem = (error as Error).message
       log.error(`The account cannot be used: ${accountProblem}`)
     }
-    // `kettu login` writes the sign-in; the daemon refreshes its tokens for the relay from it.
+    // `mori login` writes the sign-in; the daemon refreshes its tokens for the relay from it.
     const hostName = (): string => settings.get().remote.name?.trim() || os.hostname()
     if (accountBase) {
       const accountLog = createLogger('account')
@@ -1027,7 +1027,7 @@ export async function startDaemon(options: DaemonOptions): Promise<RunningDaemon
         },
         deviceName: hostName,
         locale: currentLocale,
-        openBrowser: () => Promise.reject(new Error('The daemon signs in with kettu login')),
+        openBrowser: () => Promise.reject(new Error('The daemon signs in with mori login')),
         bringToFront: () => {},
         avatar: async () => null,
         failureText: () => '',
@@ -1062,7 +1062,7 @@ export async function startDaemon(options: DaemonOptions): Promise<RunningDaemon
       canClearVerbose: logFolder() !== null,
       canRestartNormally: false,
     })
-    // Taken once the socket is this run's, so a second `kettu run` leaves the service's marker be.
+    // Taken once the socket is this run's, so a second `mori run` leaves the service's marker be.
     const marked = await takeDebugRun(options.dataPath).catch((error: unknown) => {
       log.warn(`Could not read the debug marker: ${(error as Error).message}`)
       return false
@@ -1070,7 +1070,7 @@ export async function startDaemon(options: DaemonOptions): Promise<RunningDaemon
     debugPorts = await startDebugMode(options.debug || marked, (debug) =>
       admin?.diagnosticsChanged(daemonDiagnosticsStatus(debug)),
     )
-    // The marker stays with the daemon, so a `kettu run` in a shell an agent or terminal starts is
+    // The marker stays with the daemon, so a `mori run` in a shell an agent or terminal starts is
     // not taken for the service.
     const hostEnv: NodeJS.ProcessEnv = {
       ...options.env,
@@ -1319,7 +1319,7 @@ export async function startDaemon(options: DaemonOptions): Promise<RunningDaemon
         admin?.discoveryChanged(event)
         for (const watcher of requestWatchers) watcher.notify({ type: 'discovery', event })
         if (event.request.state === 'confirm' && !event.request.deviceConfirmed) {
-          log.info('A device of the account asks to be added; see "kettu requests"')
+          log.info('A device of the account asks to be added; see "mori requests"')
         }
       },
       deviceJoined: (device, via) => {
@@ -1341,7 +1341,7 @@ export async function startDaemon(options: DaemonOptions): Promise<RunningDaemon
         exchange: async () =>
           (await mainRelay.has(RELAY_TOKENS_FEATURE)) ? signed.relayToken() : null,
         signedIn,
-        needed: () => true,
+        needed: () => settings.get().remote.relay || settings.get().remote.ownRelayEnabled,
         send: (token, relay) => running.setToken(token, relay),
       })
     }
@@ -1361,6 +1361,7 @@ export async function startDaemon(options: DaemonOptions): Promise<RunningDaemon
       flush: () => settings.flush(),
       changed: () => running.relayChanged(),
       check: async (opts: Parameters<typeof checkRelayHere>[0]) => {
+        if (options.settingsProfile) throw new Error('Relay routing is not available in Mori.')
         const checked = await checkRelayHere(opts)
         if (checked.ok) running.seedOwnRelayFeatures(checked.url, checked.pin, checked.features)
         return checked
@@ -1386,6 +1387,7 @@ export async function startDaemon(options: DaemonOptions): Promise<RunningDaemon
         apply: (own) => settings.useOwnRelay(own),
         changed: () => running.relayChanged(),
         check: async (opts) => {
+          if (options.settingsProfile) throw new Error('Relay routing is not available in Mori.')
           const checked = await checkRelayHere(opts)
           if (checked.ok) running.seedOwnRelayFeatures(checked.url, checked.pin, checked.features)
           return checked
@@ -1844,8 +1846,8 @@ export async function startDaemon(options: DaemonOptions): Promise<RunningDaemon
     })
     clockJumpRef = clockJump
     // A container names its relay(s) in the environment, checked and applied at every start.
-    const relayLinksRaw = options.env[RELAY_LINKS_ENV]?.trim()
-    const relayLink = options.env[RELAY_LINK_ENV]?.trim()
+    const relayLinksRaw = options.settingsProfile ? undefined : options.env[RELAY_LINKS_ENV]?.trim()
+    const relayLink = options.settingsProfile ? undefined : options.env[RELAY_LINK_ENV]?.trim()
     if (relayLinksRaw) {
       void applyRelayLinks(relayLinksRaw)
     } else if (relayLink) {
@@ -1912,7 +1914,7 @@ export async function startDaemon(options: DaemonOptions): Promise<RunningDaemon
       }
     }
     log.info(
-      `Kettu daemon ${options.version} running (pid ${process.pid}), data in ${options.dataPath}`,
+      `Mori daemon ${options.version} running (pid ${process.pid}), data in ${options.dataPath}`,
     )
 
     const stopWatchingThemes = watchThemeFolder(themesDir, () => themes.refresh({ rescan: true }))

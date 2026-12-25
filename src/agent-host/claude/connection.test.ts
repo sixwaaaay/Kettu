@@ -8741,7 +8741,7 @@ describe('session titles', () => {
     const { sessionId } = await s.connection.newSession('/repo')
     s.connection.register(sessionId, target)
     await s.connection.prompt(sessionId, [
-      { type: 'text', text: 'Investigate KETTU_USER_DATA and debug port isolation' },
+      { type: 'text', text: 'Investigate MORI_USER_DATA and debug port isolation' },
     ])
     await vi.waitFor(() => expect(target.thread.session.title).toBe('Debug port isolation'))
     expect(target.effects).toContainEqual({ kind: 'title', title: 'Debug port isolation' })
@@ -8803,7 +8803,7 @@ describe('session titles', () => {
     const { sessionId } = await s.connection.newSession('/repo', { titled: true })
     s.connection.register(sessionId, target)
     await s.connection.prompt(sessionId, [
-      { type: 'text', text: 'Investigate KETTU_USER_DATA and debug port isolation' },
+      { type: 'text', text: 'Investigate MORI_USER_DATA and debug port isolation' },
     ])
     await settle()
     expect(target.thread.session.title).toBe('Caller-given title')

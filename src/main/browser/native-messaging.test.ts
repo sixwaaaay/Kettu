@@ -56,8 +56,8 @@ async function createWinFixture(): Promise<{
   await mkdir(destDir, { recursive: true })
   const srcV1 = join(root, 'src-v1.exe')
   const srcV2 = join(root, 'src-v2.exe')
-  await writeFile(srcV1, 'kettu-browser-host-v1', 'utf8')
-  await writeFile(srcV2, 'kettu-browser-host-v2', 'utf8')
+  await writeFile(srcV1, 'mori-browser-host-v1', 'utf8')
+  await writeFile(srcV2, 'mori-browser-host-v2', 'utf8')
   return { root, env, destDir, destPath, srcV1, srcV2 }
 }
 
@@ -71,7 +71,7 @@ describe('syncNativeHostBinary and registerNativeMessagingHosts (#7550)', () => 
     await writeFile(`${destPath}.tmp-111-1700000000000`, 'stale-tmp', 'utf8')
     await writeFile(`${destPath}.old`, 'legacy-old', 'utf8')
     const descriptorPath = join(destDir, 'browser-host.txt')
-    await writeFile(descriptorPath, 'kettu-browser-host 1\n', 'utf8')
+    await writeFile(descriptorPath, 'mori-browser-host 1\n', 'utf8')
 
     // Track the path currently mapped by the simulated running browser process.
     let lockedPath: string | null = destPath
@@ -111,20 +111,20 @@ describe('syncNativeHostBinary and registerNativeMessagingHosts (#7550)', () => 
     expect(regCalls[0]?.args).toContain(nativeMessagingTargets(env)[0]!.manifestPath)
 
     // New binary and manifest are in place, unrelated files stay untouched, and no .tmp-* leaks.
-    expect(await readFile(destPath, 'utf8')).toBe('kettu-browser-host-v2')
-    expect(await readFile(descriptorPath, 'utf8')).toBe('kettu-browser-host 1\n')
+    expect(await readFile(destPath, 'utf8')).toBe('mori-browser-host-v2')
+    expect(await readFile(descriptorPath, 'utf8')).toBe('mori-browser-host 1\n')
     const manifestPath = nativeMessagingTargets(env)[0]!.manifestPath
     const manifest = JSON.parse(await readFile(manifestPath, 'utf8')) as { path: string }
     expect(manifest.path).toBe(destPath)
 
     const entriesAfterUpgrade = await readdir(destDir)
     expect(entriesAfterUpgrade.some((name) => name.includes('.tmp-'))).toBe(false)
-    expect(entriesAfterUpgrade).not.toContain('kettu-browser-host.exe.old')
+    expect(entriesAfterUpgrade).not.toContain('mori-browser-host.exe.old')
     const backups = entriesAfterUpgrade.filter((name) =>
-      name.startsWith('kettu-browser-host.exe.old-'),
+      name.startsWith('mori-browser-host.exe.old-'),
     )
     expect(backups).toHaveLength(1)
-    expect(await readFile(join(destDir, backups[0]!), 'utf8')).toBe('kettu-browser-host-v1')
+    expect(await readFile(join(destDir, backups[0]!), 'utf8')).toBe('mori-browser-host-v1')
 
     // After the browser exits, the next sync cleans the remaining .old-* even when hashes match.
     lockedPath = null
@@ -139,7 +139,7 @@ describe('syncNativeHostBinary and registerNativeMessagingHosts (#7550)', () => 
     const { env, destDir, destPath, srcV1, srcV2 } = await createWinFixture()
     await copyFile(srcV1, destPath)
     const previousLockedBackup = `${destPath}.old-99-1700000000000-deadbeef`
-    await writeFile(previousLockedBackup, 'kettu-browser-host-v0', 'utf8')
+    await writeFile(previousLockedBackup, 'mori-browser-host-v0', 'utf8')
 
     let lockedCurrent: string | null = destPath
     const hostPath = await syncNativeHostBinary(srcV2, env, {
@@ -165,10 +165,10 @@ describe('syncNativeHostBinary and registerNativeMessagingHosts (#7550)', () => 
     })
 
     expect(hostPath).toBe(destPath)
-    expect(await readFile(destPath, 'utf8')).toBe('kettu-browser-host-v2')
+    expect(await readFile(destPath, 'utf8')).toBe('mori-browser-host-v2')
     const entries = await readdir(destDir)
     expect(entries.some((name) => name.includes('.tmp-'))).toBe(false)
-    expect(entries.filter((name) => name.startsWith('kettu-browser-host.exe.old-'))).toHaveLength(2)
+    expect(entries.filter((name) => name.startsWith('mori-browser-host.exe.old-'))).toHaveLength(2)
   })
 
   it.each(['EPERM', 'EBUSY'] as const)(
@@ -197,7 +197,7 @@ describe('syncNativeHostBinary and registerNativeMessagingHosts (#7550)', () => 
       expect(res.registeredBrowsers).toEqual(['Google Chrome', 'Microsoft Edge'])
       expect(regCalls).toHaveLength(2)
       // Intact prior binary remains installed and staged .tmp-* is cleaned up.
-      expect(await readFile(destPath, 'utf8')).toBe('kettu-browser-host-v1')
+      expect(await readFile(destPath, 'utf8')).toBe('mori-browser-host-v1')
       const manifest = JSON.parse(
         await readFile(nativeMessagingTargets(env)[0]!.manifestPath, 'utf8'),
       ) as { path: string }
@@ -223,7 +223,7 @@ describe('syncNativeHostBinary and registerNativeMessagingHosts (#7550)', () => 
     })
 
     expect(hostPath).toBe(destPath)
-    expect(await readFile(destPath, 'utf8')).toBe('kettu-browser-host-v1')
+    expect(await readFile(destPath, 'utf8')).toBe('mori-browser-host-v1')
     const entries = await readdir(destDir)
     expect(entries.some((name) => name.includes('.tmp-'))).toBe(false)
     expect(entries.some((name) => name.includes('.old'))).toBe(false)
@@ -271,7 +271,7 @@ describe('syncNativeHostBinary and registerNativeMessagingHosts (#7550)', () => 
     })
     expect(installed).toBe(fixtureA.destPath)
     expect(attempts).toBe(3)
-    expect(await readFile(fixtureA.destPath, 'utf8')).toBe('kettu-browser-host-v1')
+    expect(await readFile(fixtureA.destPath, 'utf8')).toBe('mori-browser-host-v1')
     expect((await readdir(fixtureA.destDir)).some((name) => name.includes('.tmp-'))).toBe(false)
 
     const fixtureB = await createWinFixture()
@@ -298,7 +298,7 @@ describe('syncNativeHostBinary and registerNativeMessagingHosts (#7550)', () => 
     }
     const destDir = stableNativeHostDir(env)
     const destPath = stableNativeHostBinaryPath(env)
-    const src = join(root, 'kettu-browser-host-src')
+    const src = join(root, 'mori-browser-host-src')
     await writeFile(src, '#!/bin/sh\nexit 0\n', 'utf8')
 
     await expect(
@@ -313,7 +313,7 @@ describe('syncNativeHostBinary and registerNativeMessagingHosts (#7550)', () => 
     await writeFile(`${destPath}.tmp-42-1700000000000`, 'leaked', 'utf8')
     const synced = await syncNativeHostBinary(src, env)
     expect(synced).toBe(destPath)
-    expect(await readdir(destDir)).toEqual(['kettu-browser-host'])
+    expect(await readdir(destDir)).toEqual(['mori-browser-host'])
   })
 
   it('serializes concurrent syncNativeHostBinary calls for the same destination without deleting in-flight .tmp-*', async () => {
@@ -354,7 +354,7 @@ describe('syncNativeHostBinary and registerNativeMessagingHosts (#7550)', () => 
     expect(pathB).toBe(destPath)
     // Second call runs after first finishes, observes matching SHA-256, and skips redundant copy.
     expect(copyCount).toBe(1)
-    expect(await readFile(destPath, 'utf8')).toBe('kettu-browser-host-v2')
+    expect(await readFile(destPath, 'utf8')).toBe('mori-browser-host-v2')
     expect((await readdir(destDir)).some((name) => name.includes('.tmp-'))).toBe(false)
   })
 })

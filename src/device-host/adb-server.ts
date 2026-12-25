@@ -1,4 +1,4 @@
-// Keeps adb's background fork-server out of Linux `kettu.service`'s cgroup when `device-host`
+// Keeps adb's background fork-server out of Linux `mori.service`'s cgroup when `device-host`
 // triggers adb for the first time, so systemd service updates do not mistake it for user work.
 
 import { spawn } from 'node:child_process'
@@ -9,7 +9,7 @@ import type { Env } from '../agent-host/find-command'
 const DEFAULT_ADB_PORT = 5037
 const PORT_PROBE_TIMEOUT_MS = 250
 const SYSTEMD_RUN_TIMEOUT_MS = 5_000
-const SERVICE_UNIT = 'kettu.service'
+const SERVICE_UNIT = 'mori.service'
 
 /** Parses whether a Linux `/proc/<pid>/cgroup` file places the process inside `unitName`. */
 export function isProcessInServiceCgroup(cgroupText: string, unitName = SERVICE_UNIT): boolean {
@@ -133,8 +133,8 @@ function defaultStartInUserScope(
 }
 
 /**
- * On Linux inside `kettu.service`, ensures `adb` starts its background server inside an isolated
- * transient systemd user scope rather than inheriting `kettu.service`'s cgroup. Fails open so adb
+ * On Linux inside `mori.service`, ensures `adb` starts its background server inside an isolated
+ * transient systemd user scope rather than inheriting `mori.service`'s cgroup. Fails open so adb
  * callers proceed normally whenever `systemd-run` or the user bus is unavailable.
  */
 export async function prepareAdbServer(

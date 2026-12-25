@@ -277,7 +277,7 @@ export interface SshSetupReport {
   failed: number | null
 }
 
-const MARK = 'kettu-ssh'
+const MARK = 'mori'
 
 /**
  * Says the machine's system and the daemon's version, if one is installed, and runs its
@@ -289,9 +289,8 @@ export function setupScript(device: SshDevice | null): string {
   const request = quotePosix(JSON.stringify(device ? { device } : {}))
   return [
     `printf '${MARK} system %s %s\\n' "$(uname -s 2>/dev/null)" "$(uname -m 2>/dev/null)"`,
-    'kettu=${KETTU_INSTALL_ROOT:-$HOME/.local}/bin/kettu',
-    '[ -x "$kettu" ] || kettu=$HOME/.local/bin/kettu',
-    `[ -x "$kettu" ] || kettu=$(command -v kettu 2>/dev/null) || kettu=''`,
+    'kettu=${MORI_INSTALL_ROOT:-$HOME/.local}/bin/mori',
+    `[ -x "$kettu" ] || kettu=''`,
     'if [ -n "$kettu" ]; then',
     `  printf '${MARK} version %s\\n' "$("$kettu" --version 2>/dev/null | head -n 1)"`,
     `  if host=$("$kettu" ssh-setup ${request}); then`,
@@ -390,7 +389,7 @@ export function unsupportedSystem(system: SshSetupReport['system']): string | nu
  * The release's install script for `version`, which checks the package against `checksums`, the
  * text of the release's checksums as this computer verified it, instead of downloading them. Its
  * output is on one stream so its last lines read in order, and the download place of
- * `KETTU_RELEASES_URL` is passed on when this computer names one.
+ * `MORI_RELEASES_URL` is passed on when this computer names one.
  */
 export function installRun(
   version: string,
@@ -445,23 +444,23 @@ export async function verifiedInstallRun(
 }
 
 const REMOTE_DOWNLOAD_FAILURE_PATTERNS = [
-  /kettu install:\s*Could not download\b/i,
-  /kettu install:\s*Downloading needs curl or wget\b/i,
+  /mori install:\s*Could not download\b/i,
+  /mori install:\s*Downloading needs curl or wget\b/i,
   /\bCould not download\s+(?:https?:\/\/|from\s)/i,
   /\bcurl:\s*\((?:6|7|28|35|52|56|60)\)/i,
   /\b(?:SSL_ERROR_SYSCALL|Could not resolve host|Failed to connect to|Connection timed out|Operation timed out|Connection reset by peer|Network is unreachable|No route to host|Temporary failure in name resolution)\b/i,
 ]
 
 const NON_DOWNLOAD_INSTALL_PATTERNS = [
-  /Installed the Kettu daemon/i,
+  /Installed the Mori daemon/i,
   /Could not set up the service/i,
   /service is not set up/i,
-  /cannot run the Kettu daemon/i,
+  /cannot run the Mori daemon/i,
   /needs glibc/i,
   /systems with musl/i,
   /Apple silicon/i,
-  /is not the Kettu daemon's/i,
-  /links to .+, not to a Kettu daemon/i,
+  /is not the Mori daemon's/i,
+  /links to .+, not to a Mori daemon/i,
 ]
 
 /**
@@ -478,7 +477,7 @@ export function isRemoteDownloadFailure(run: SshRun): boolean {
   return REMOTE_DOWNLOAD_FAILURE_PATTERNS.some((pattern) => pattern.test(combined))
 }
 
-const SAFE_PACKAGE_FILE = /^kettu-daemon-(?:linux|darwin)-(?:x64|arm64)\.tar\.gz$/
+const SAFE_PACKAGE_FILE = /^mori-daemon-(?:linux|darwin)-(?:x64|arm64)\.tar\.gz$/
 const SHA256_HEX = /^[0-9a-f]{64}$/i
 const ARCHIVE_MARK = `${MARK} archive `
 const CLEANUP_TIMEOUT_MS = 10_000
@@ -573,7 +572,7 @@ export function transferArchiveCommand(fileName: string, expectedSha256: string)
     'set -eu',
     'umask 077',
     'base=${TMPDIR:-/tmp}',
-    'd=$(mktemp -d "$base/kettu-ssh-install.XXXXXX")',
+    'd=$(mktemp -d "$base/mori-install.XXXXXX")',
     `f="$d/${fileName}"`,
     'cat > "$f" || { rm -rf "$d"; exit 1; }',
     'if command -v sha256sum >/dev/null 2>&1; then set -- $(sha256sum "$f"); got=$1',
@@ -624,16 +623,16 @@ export function localArchiveInstallRun(
         ]
       : []),
     '(',
-    'if [ -n "${KETTU_INSTALL_ROOT:-}" ]; then',
+    'if [ -n "${MORI_INSTALL_ROOT:-}" ]; then',
     '  umask 077',
-    '  mkdir -p "$KETTU_INSTALL_ROOT" || exit 1',
+    '  mkdir -p "$MORI_INSTALL_ROOT" || exit 1',
     '  command -v flock >/dev/null 2>&1 || { echo "SSH installation needs flock" >&2; exit 1; }',
-    '  exec 9>"$KETTU_INSTALL_ROOT/install.lock"',
+    '  exec 9>"$MORI_INSTALL_ROOT/install.lock"',
     '  flock -w 60 9 || exit 1',
     ...(options?.noService
       ? [
-          '  if [ -x "$KETTU_INSTALL_ROOT/bin/kettu" ] &&',
-          `     [ "$("$KETTU_INSTALL_ROOT/bin/kettu" --version 2>/dev/null)" = ${quotePosix(version)} ]; then`,
+          '  if [ -x "$MORI_INSTALL_ROOT/bin/mori" ] &&',
+          `     [ "$("$MORI_INSTALL_ROOT/bin/mori" --version 2>/dev/null)" = ${quotePosix(version)} ]; then`,
           '    echo "The fork daemon package is already installed"',
           '    exit 0',
           '  fi',
@@ -822,12 +821,12 @@ export async function relayInstallOverSsh(options: RelayInstallOptions): Promise
 export function uninstallRun(data: boolean): string {
   return [
     'exec 2>&1',
-    'if [ -n "${KETTU_INSTALL_ROOT:-}" ]; then',
-    '  kettu="$KETTU_INSTALL_ROOT/bin/kettu"',
+    'if [ -n "${MORI_INSTALL_ROOT:-}" ]; then',
+    '  kettu="$MORI_INSTALL_ROOT/bin/mori"',
     '  if [ -x "$kettu" ]; then "$kettu" stop || exit 1; fi',
-    '  rm -f -- "$KETTU_INSTALL_ROOT/bin/kettu"',
-    '  rm -rf -- "$KETTU_INSTALL_ROOT/versions"',
-    ...(data ? ['  rm -rf -- "$KETTU_DAEMON_DATA"'] : []),
+    '  rm -f -- "$MORI_INSTALL_ROOT/bin/mori"',
+    '  rm -rf -- "$MORI_INSTALL_ROOT/versions"',
+    ...(data ? ['  rm -rf -- "$MORI_DAEMON_DATA"'] : []),
     '  echo "kettu-uninstall done"',
     '  exit 0',
     'fi',

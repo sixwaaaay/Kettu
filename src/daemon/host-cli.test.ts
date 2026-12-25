@@ -1,4 +1,4 @@
-// `kettu hosts pair` against a fake daemon: only a person at a terminal may confirm the code.
+// `mori hosts pair` against a fake daemon: only a person at a terminal may confirm the code.
 
 import { describe, expect, it } from 'vitest'
 import type { HostPairingState } from '@shared/remote/hosts'
@@ -56,7 +56,7 @@ async function pair(tty: { stdin: boolean; stdout: boolean }, answer: string) {
   return { code, asked, written, errors, calls: daemon.calls, closed: daemon.closed() }
 }
 
-describe('kettu hosts pair confirmation (#8015)', () => {
+describe('mori hosts pair confirmation (#8015)', () => {
   it.each([
     ['stdin is piped or redirected', { stdin: false, stdout: true }],
     ['stdout is piped or redirected', { stdin: true, stdout: false }],

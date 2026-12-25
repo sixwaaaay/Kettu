@@ -215,7 +215,7 @@ describe('the direct port web client SPA routes with cache-busting query params'
 })
 
 describe("the direct port's compressed web client", () => {
-  const SCRIPT = 'console.log("kettu")\n'.repeat(500)
+  const SCRIPT = 'console.log("mori")\n'.repeat(500)
   let root: string
   let client: WebServer
   let port: Server

@@ -151,7 +151,7 @@ describeUnix('Linux runtime daemon pointer', () => {
       service: true,
     }
 
-    // Explicit KETTU_DAEMON_DATA overrides never write to the shared pointer.
+    // Explicit MORI_DAEMON_DATA overrides never write to the shared pointer.
     expect(
       await writeRuntimeDaemonRecord({
         platform: 'linux',
@@ -260,8 +260,8 @@ describeUnix('resolveCliDaemonTarget', () => {
   it('discovers a running daemon via XDG_RUNTIME_DIR/kettu/daemon.json when shell XDG_DATA_HOME differs', async () => {
     const home = path.join(root, 'h')
     const dotfilesData = path.join(root, 'dot-data')
-    const serviceData = path.join(home, '.local', 'share', 'kettu')
-    const serviceLogs = path.join(home, '.local', 'state', 'kettu', 'logs')
+    const serviceData = path.join(home, '.local', 'share', 'mori')
+    const serviceLogs = path.join(home, '.local', 'state', 'mori', 'logs')
     const runRoot = path.join(root, 'ru')
     const userRun = path.join(runRoot, String(currentUid))
     await mkdir(serviceData, { recursive: true, mode: 0o700 })
@@ -311,13 +311,13 @@ describeUnix('resolveCliDaemonTarget', () => {
     expect(target.redirected).toBe(true)
     expect(target.activeSystemdService).toBeNull()
     expect(inspected).toBe(false)
-    expect(probed).toEqual([controlSocketPath(path.join(dotfilesData, 'kettu'))!, serviceSocket])
+    expect(probed).toEqual([controlSocketPath(path.join(dotfilesData, 'mori'))!, serviceSocket])
   })
 
   it('uses logDir from daemon.json when shell XDG_DATA_HOME matches but XDG_STATE_HOME differs', async () => {
     const home = path.join(root, 'h')
-    const serviceData = path.join(home, '.local', 'share', 'kettu')
-    const serviceLogs = path.join(home, '.local', 'state', 'kettu', 'logs')
+    const serviceData = path.join(home, '.local', 'share', 'mori')
+    const serviceLogs = path.join(home, '.local', 'state', 'mori', 'logs')
     const runtimeDir = path.join(root, 'run')
     await mkdir(serviceData, { recursive: true, mode: 0o700 })
     await mkdir(runtimeDir, { recursive: true, mode: 0o700 })
@@ -352,10 +352,10 @@ describeUnix('resolveCliDaemonTarget', () => {
     expect(target.running).toEqual(status)
   })
 
-  it('falls back to ~/.local/share/kettu for older running daemons without daemon.json', async () => {
+  it('falls back to ~/.local/share/mori for older running daemons without daemon.json', async () => {
     const home = path.join(root, 'h')
     const dotfilesData = path.join(root, 'dot-data')
-    const defaultData = path.join(home, '.local', 'share', 'kettu')
+    const defaultData = path.join(home, '.local', 'share', 'mori')
     const defaultSocket = controlSocketPath(defaultData)!
     const status = makeStatus(defaultData, { version: '0.1.82', pid: 7001 })
 
@@ -371,7 +371,7 @@ describeUnix('resolveCliDaemonTarget', () => {
 
     expect(target.dataPath).toBe(defaultData)
     expect(target.controlSocket).toBe(defaultSocket)
-    expect(target.logDir).toBe(path.join(home, '.local', 'state', 'kettu', 'logs'))
+    expect(target.logDir).toBe(path.join(home, '.local', 'state', 'mori', 'logs'))
     expect(target.running).toEqual(status)
     expect(target.redirected).toBe(true)
   })
@@ -379,7 +379,7 @@ describeUnix('resolveCliDaemonTarget', () => {
   it('falls back to systemd manager and unit Environment when daemon runs in a custom manager XDG_DATA_HOME', async () => {
     const home = path.join(root, 'h')
     const mgrXdgData = path.join(root, 'mgr-d')
-    const mgrData = path.join(mgrXdgData, 'kettu')
+    const mgrData = path.join(mgrXdgData, 'mori')
     const mgrSocket = controlSocketPath(mgrData)!
     const status = makeStatus(mgrData, { pid: 8001 })
 
@@ -389,8 +389,8 @@ describeUnix('resolveCliDaemonTarget', () => {
       activeState: 'active',
       subState: 'running',
       mainPid: 8001,
-      fragmentPath: path.join(home, '.config', 'systemd', 'user', 'kettu.service'),
-      unitEnv: { KETTU_DAEMON_SERVICE: '1' },
+      fragmentPath: path.join(home, '.config', 'systemd', 'user', 'mori.service'),
+      unitEnv: { MORI_DAEMON_SERVICE: '1' },
     }
 
     const target = await resolveCliDaemonTarget({
@@ -411,7 +411,7 @@ describeUnix('resolveCliDaemonTarget', () => {
     expect(target.activeSystemdService).toBeNull()
   })
 
-  it('reports activeSystemdService and targets the installed service folder when kettu.service is active but unreachable', async () => {
+  it('reports activeSystemdService and targets the installed service folder when mori.service is active but unreachable', async () => {
     const home = path.join(root, 'h')
     const dotfilesData = path.join(root, 'dot-data')
     const inspection: SystemdServiceInspection = {
@@ -420,8 +420,8 @@ describeUnix('resolveCliDaemonTarget', () => {
       activeState: 'active',
       subState: 'running',
       mainPid: 9123,
-      fragmentPath: path.join(home, '.config', 'systemd', 'user', 'kettu.service'),
-      unitEnv: { KETTU_DAEMON_SERVICE: '1' },
+      fragmentPath: path.join(home, '.config', 'systemd', 'user', 'mori.service'),
+      unitEnv: { MORI_DAEMON_SERVICE: '1' },
     }
 
     const target = await resolveCliDaemonTarget({
@@ -435,8 +435,8 @@ describeUnix('resolveCliDaemonTarget', () => {
       inspectService: async () => inspection,
     })
 
-    expect(target.dataPath).toBe(path.join(home, '.local', 'share', 'kettu'))
-    expect(target.logDir).toBe(path.join(home, '.local', 'state', 'kettu', 'logs'))
+    expect(target.dataPath).toBe(path.join(home, '.local', 'share', 'mori'))
+    expect(target.logDir).toBe(path.join(home, '.local', 'state', 'mori', 'logs'))
     expect(target.running).toBeNull()
     expect(target.redirected).toBe(true)
     expect(target.activeSystemdService).toEqual({
@@ -451,11 +451,11 @@ describeUnix('resolveCliDaemonTarget', () => {
       'not signed in',
       target.activeSystemdService,
     )
-    expect(text).toContain('Systemd service: kettu.service is active (running), pid 9123')
+    expect(text).toContain('Systemd service: mori.service is active (running), pid 9123')
     expect(text).toContain('rather than reinstalling the service')
   })
 
-  it('never redirects when KETTU_DAEMON_DATA is explicitly set or on macOS', async () => {
+  it('never redirects when MORI_DAEMON_DATA is explicitly set or on macOS', async () => {
     const home = path.join(root, 'h')
     const custom = path.join(root, 'isolated')
     let probed = false
@@ -467,7 +467,7 @@ describeUnix('resolveCliDaemonTarget', () => {
       uid: currentUid,
       probeControl: async () => {
         probed = true
-        return makeStatus(path.join(home, '.local', 'share', 'kettu'))
+        return makeStatus(path.join(home, '.local', 'share', 'mori'))
       },
     })
     expect(probed).toBe(false)
@@ -488,7 +488,7 @@ describeUnix('resolveCliDaemonTarget', () => {
     })
     expect(probed).toBe(false)
     expect(macTarget.dataPath).toBe(
-      path.join(home, 'Library', 'Application Support', 'Kettu Daemon'),
+      path.join(home, 'Library', 'Application Support', 'Mori Daemon'),
     )
     expect(macTarget.running).toBeUndefined()
   })
@@ -496,11 +496,11 @@ describeUnix('resolveCliDaemonTarget', () => {
   it('discovers the running daemon even when the shell XDG_DATA_HOME path is too long for a Unix socket', async () => {
     const home = path.join(root, 'h')
     const longXdg = path.join(root, 'a'.repeat(95))
-    const defaultData = path.join(home, '.local', 'share', 'kettu')
+    const defaultData = path.join(home, '.local', 'share', 'mori')
     const defaultSocket = controlSocketPath(defaultData)!
     const status = makeStatus(defaultData, { pid: 9555 })
 
-    expect(controlSocketPath(path.join(longXdg, 'kettu'))).toBeNull()
+    expect(controlSocketPath(path.join(longXdg, 'mori'))).toBeNull()
 
     const target = await resolveCliDaemonTarget({
       platform: 'linux',
@@ -527,11 +527,11 @@ describeUnix('resolveServiceInstallTarget', () => {
     run: async () => ({ code: 0, stdout: '', stderr: '' }),
   })
 
-  it('resolves the systemd user manager data folder on Linux when KETTU_DAEMON_DATA is unset', async () => {
+  it('resolves the systemd user manager data folder on Linux when MORI_DAEMON_DATA is unset', async () => {
     const home = path.join(root, 'h')
     const dotfilesData = path.join(root, 'dot-data')
 
-    // Manager has no XDG_DATA_HOME -> resolves ~/.local/share/kettu despite shell XDG_DATA_HOME.
+    // Manager has no XDG_DATA_HOME -> resolves ~/.local/share/mori despite shell XDG_DATA_HOME.
     const defaultTarget = await resolveServiceInstallTarget({
       platform: 'linux',
       home,
@@ -540,7 +540,7 @@ describeUnix('resolveServiceInstallTarget', () => {
       service: dummyService(home, { XDG_DATA_HOME: dotfilesData }),
       getManagerEnv: async () => ({ HOME: home, PATH: '/usr/bin' }),
     })
-    expect(defaultTarget.dataPath).toBe(path.join(home, '.local', 'share', 'kettu'))
+    expect(defaultTarget.dataPath).toBe(path.join(home, '.local', 'share', 'mori'))
 
     // Manager has its own XDG_DATA_HOME -> uses that path.
     const mgrDataHome = path.join(root, 'mgr-share')
@@ -552,9 +552,9 @@ describeUnix('resolveServiceInstallTarget', () => {
       service: dummyService(home, { XDG_DATA_HOME: dotfilesData }),
       getManagerEnv: async () => ({ HOME: home, XDG_DATA_HOME: mgrDataHome }),
     })
-    expect(customMgrTarget.dataPath).toBe(path.join(mgrDataHome, 'kettu'))
+    expect(customMgrTarget.dataPath).toBe(path.join(mgrDataHome, 'mori'))
 
-    // Explicit KETTU_DAEMON_DATA always wins.
+    // Explicit MORI_DAEMON_DATA always wins.
     const explicitData = path.join(root, 'explicit')
     const explicitTarget = await resolveServiceInstallTarget({
       platform: 'linux',
@@ -568,9 +568,9 @@ describeUnix('resolveServiceInstallTarget', () => {
   })
 
   it('stoppedReport keeps its original output when no active systemd service hint is passed', () => {
-    const report = stoppedReport('0.1.83', '/home/alice/.local/share/kettu', 'not signed in')
+    const report = stoppedReport('0.1.83', '/home/alice/.local/share/mori', 'not signed in')
     expect(report).toBe(
-      'Kettu daemon is not running\n' +
+      'Mori daemon is not running\n' +
         'Version:     0.1.83\n' +
         'Data folder: /home/alice/.local/share/kettu\n' +
         'Account:     not signed in\n',

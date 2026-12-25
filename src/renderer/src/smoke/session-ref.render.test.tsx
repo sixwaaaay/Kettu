@@ -124,12 +124,12 @@ describe('A reference in a reply', () => {
   })
 
   it('keeps the computer in the copied link', async () => {
-    expect(await copiedLink(ref('session', 'running'))).toBe('kettu://session/running')
+    expect(await copiedLink(ref('session', 'running'))).toBe('mori://session/running')
     expect(await copiedLink(ref('session', REMOTE_THREAD))).toBe(
-      `kettu://session/${HOST}/${REMOTE_THREAD}`,
+      `mori://session/${HOST}/${REMOTE_THREAD}`,
     )
     expect(await copiedLink(ref('session', 'running', SELF), REMOTE_THREAD)).toBe(
-      `kettu://session/${SELF}/running`,
+      `mori://session/${SELF}/running`,
     )
   })
 

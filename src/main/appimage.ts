@@ -9,9 +9,9 @@ import { basename, dirname, join } from 'node:path'
 import type { Logger } from './log'
 
 // The runtime names a mount after the first six characters of the AppImage's name and six random ones.
-const MOUNT_NAME = /^\.mount_Kettu-[A-Za-z0-9]{6}$/
-const MOUNT_ENTRY = /\/\.mount_Kettu-[A-Za-z0-9]{6}(?:\/|$)/
-const MOUNT_SOURCE = /^Kettu-.*\.AppImage$/
+const MOUNT_NAME = /^\.mount_Mori-[ax][A-Za-z0-9]{6}$/
+const MOUNT_ENTRY = /\/\.mount_Mori-[ax][A-Za-z0-9]{6}(?:\/|$)/
+const MOUNT_SOURCE = /^Mori-.*\.AppImage$/
 const CRASH_HANDLER = 'chrome_crashpad_handler'
 // What the runtime and AppRun set for the release that runs, which the next one sets for itself.
 const RUNTIME_VARIABLES = ['APPDIR', 'OWD', 'ARGV0']

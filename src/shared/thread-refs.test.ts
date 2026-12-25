@@ -37,12 +37,12 @@ const request = (changes: Partial<BotRequest> = {}) =>
 
 describe('links to a session or a request', () => {
   it('reads the id alone and with its computer', () => {
-    expect(parseThreadRefLink(`kettu://session/${SESSION}`)).toEqual({
+    expect(parseThreadRefLink(`mori://session/${SESSION}`)).toEqual({
       kind: 'session',
       id: SESSION,
       hostId: null,
     })
-    expect(parseThreadRefLink(`kettu://request/${HOST}/${REQUEST}`)).toEqual({
+    expect(parseThreadRefLink(`mori://request/${HOST}/${REQUEST}`)).toEqual({
       kind: 'request',
       id: REQUEST,
       hostId: HOST,
@@ -50,16 +50,16 @@ describe('links to a session or a request', () => {
   })
 
   it.each([
-    'kettu://session/',
-    `kettu://session//${SESSION}`,
-    `kettu://session/${HOST}/${SESSION}/more`,
-    'kettu://session/../settings',
-    'kettu://session/%2e%2e',
-    `kettu://session/${SESSION}?prompt=run`,
-    `kettu://session/${SESSION}#x`,
-    'kettu://request/req-fb4e9479',
-    'kettu://request/req-FB4E94798588',
-    `kettu://project/${SESSION}`,
+    'mori://session/',
+    `mori://session//${SESSION}`,
+    `mori://session/${HOST}/${SESSION}/more`,
+    'mori://session/../settings',
+    'mori://session/%2e%2e',
+    `mori://session/${SESSION}?prompt=run`,
+    `mori://session/${SESSION}#x`,
+    'mori://request/req-fb4e9479',
+    'mori://request/req-FB4E94798588',
+    `mori://project/${SESSION}`,
     `https://session/${SESSION}`,
   ])('refuses %s', (href) => {
     expect(parseThreadRefLink(href)).toBeNull()
@@ -95,12 +95,12 @@ describe('inline code that names a record', () => {
 describe('finding the record', () => {
   it('knows a session off the list by its request', () => {
     const work = request({ sessionId: SESSION, status: 'delivered' })
-    const target = parseThreadRefLink(`kettu://session/${SESSION}`)!
+    const target = parseThreadRefLink(`mori://session/${SESSION}`)!
     expect(findThreadRef(target, {}, { [REQUEST]: work })).toEqual({ session: null, request: work })
   })
 
   it('holds a link that names a computer to that computer', () => {
-    const target = parseThreadRefLink(`kettu://session/${HOST}/${SESSION}`)!
+    const target = parseThreadRefLink(`mori://session/${HOST}/${SESSION}`)!
     const on = (hostId: string | null): ThreadRefHosts => ({
       expected: HOST,
       ofSession: () => hostId,
@@ -112,8 +112,8 @@ describe('finding the record', () => {
 })
 
 it('shows the live title only for a label that is an id, a link or empty', () => {
-  const target = parseThreadRefLink(`kettu://request/${REQUEST}`)!
-  for (const label of ['', ' ', REQUEST, SESSION, `kettu://request/${REQUEST}`]) {
+  const target = parseThreadRefLink(`mori://request/${REQUEST}`)!
+  for (const label of ['', ' ', REQUEST, SESSION, `mori://request/${REQUEST}`]) {
     expect(isBareThreadRefLabel(label, target)).toBe(true)
   }
   expect(isBareThreadRefLabel('the review I started', target)).toBe(false)

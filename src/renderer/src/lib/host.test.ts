@@ -1082,7 +1082,7 @@ describe('remote Bot memory and workspace routing', () => {
 
   it('learns remote Bot workspaces from bots.workspaceList, bot_main sessions, and workspace requests', () => {
     const botFromList = 'bot-ws-list-1'
-    const wsFromList = '/root/.local/share/kettu/bots/bot-ws-list-1/workspace'
+    const wsFromList = '/root/.local/share/mori/bots/bot-ws-list-1/workspace'
 
     // bots.workspaceList keeps displayPath host-native while qualifying botId and learning the route.
     const wsRes = fromHost(HOST_B, 'bots.workspaceList', {
@@ -1157,7 +1157,7 @@ describe('remote Bot memory and workspace routing', () => {
 
     // bot_main sessions qualify projectPath AND learn both the Bot host and raw workspace path.
     const botFromSession = 'bot-ws-session-1'
-    const wsFromSession = '/home/ops/.local/share/kettu/bots/bot-ws-session-1/workspace'
+    const wsFromSession = '/home/ops/.local/share/mori/bots/bot-ws-session-1/workspace'
     const sessions = fromHost(HOST_B, 'sessions.list', [
       {
         id: 'sess-bot-main-1',
@@ -1753,7 +1753,7 @@ describe('synced Bots sharing botId across hosts', () => {
 
     // Local and remote synced Bots with distinct workspace paths route independently.
     const localWs = '/Users/me/Library/Application Support/Kettu/bots/bot-synced-01/workspace'
-    const remoteWsB = '/home/ops/.local/share/kettu/bots/bot-synced-01/workspace'
+    const remoteWsB = '/home/ops/.local/share/mori/bots/bot-synced-01/workspace'
     learnBotWorkspaceHost(sharedId, localWs, null)
     learnBotWorkspaceHost(remoteKeyB, remoteWsB, HOST_B)
     expect(botWorkspaceHost(localWs)).toBeNull()

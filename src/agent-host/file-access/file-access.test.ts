@@ -103,11 +103,17 @@ describe('protected-location and EPERM classifier', () => {
 
     // Kettu's own containers are never flagged as other apps' protected locations.
     expect(
-      classifyProtectedPath(`${HOME}/Library/Containers/sh.kettu.app/Data/a.txt`, HOME),
+      classifyProtectedPath(`${HOME}/Library/Containers/io.github.sixwaaaay.mori/Data/a.txt`, HOME),
     ).toBeNull()
     expect(
-      classifyProtectedPath(`${HOME}/Library/Group Containers/group.sh.kettu.app/Data/a.txt`, HOME),
+      classifyProtectedPath(
+        `${HOME}/Library/Group Containers/group.io.github.sixwaaaay.mori/Data/a.txt`,
+        HOME,
+      ),
     ).toBeNull()
+    expect(
+      classifyProtectedPath(`${HOME}/Library/Containers/sh.kettu.app/Data/a.txt`, HOME)?.category,
+    ).toBe('other_app')
   })
 
   it('classifies Desktop, Documents, Downloads, iCloud Drive, Volumes, Mail, Messages, and Safari', () => {

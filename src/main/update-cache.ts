@@ -12,12 +12,12 @@ import {
 } from './update-range-resume'
 import { compareVersions } from './update-state'
 
-const UPDATER_CACHE_DIR_NAME = 'kettu-updater'
-// Matches versioned desktop installer filenames such as Kettu-0.1.49-x64-setup.exe,
-// Kettu-0.1.49-beta.1-x64-setup.exe, Kettu-0.1.49-arm64-mac.zip, and Kettu-0.1.49-arm64.dmg.
+const UPDATER_CACHE_DIR_NAME = 'mori-updater'
+// Matches versioned desktop installer filenames such as Mori-0.1.49-x64-setup.exe,
+// Mori-0.1.49-beta.1-x64-setup.exe, Mori-0.1.49-arm64-mac.zip, and Mori-0.1.49-arm64.dmg.
 const VERSION_BEFORE_ARTIFACT_SUFFIX =
-  /Kettu-(\d+\.\d+\.\d+(?:-[0-9A-Za-z.]+)*?)-(?:x64|arm64|ia32|universal|amd64|setup|mac)(?=[-.]|$)/
-const VERSION_IN_FILENAME = /Kettu-(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)-/
+  /Mori-(\d+\.\d+\.\d+(?:-[0-9A-Za-z.]+)*?)-(?:x64|arm64|ia32|universal|amd64|setup|mac)(?=[-.]|$)/
+const VERSION_IN_FILENAME = /Mori-(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)-/
 
 /** 返回当前平台下 electron-updater 使用的缓存目录。 */
 export function updaterCacheDir(
@@ -118,7 +118,7 @@ export async function cleanupStaleUpdateCache(options: {
     }
   }
 
-  // 4. Clean expired or already-installed resumable `.part` files in `kettu-updater/resume`.
+  // 4. Clean expired or already-installed resumable `.part` files in `mori-updater/resume`.
   await cleanupStaleParts(join(cacheDir, DESKTOP_RESUME_DIR_NAME), {
     now: Date.now(),
     ttlMs: DEFAULT_PART_TTL_MS,

@@ -636,7 +636,7 @@ export function targetVersionOf(status: UpdateStatus | null): string | null {
  * prompt on behalf of the user's selected fleet strategy.
  *
  * Unsaved desktop files and detached/background terminal processes (e.g. nohup/setsid in Linux
- * kettu.service cgroup) are NEVER auto-confirmed, even when the user chose `now`.
+ * mori.service cgroup) are NEVER auto-confirmed, even when the user chose `now`.
  */
 export function shouldAutoConfirmRemote(
   confirmation: UpdateConfirmationRequest | null | undefined,

@@ -293,11 +293,11 @@ export function createWorktreeGit(deps: WorktreeGitDeps): WorktreeGit {
       const canonicalContainer = await canonical(containerRoot).catch(() => containerRoot)
       if (isInside(canonicalTarget, canonicalContainer, platform)) return true
     }
-    // 2. Inside Kettu's default managed worktree roots (beside the repo root or ~/.kettu/worktrees).
+    // 2. Inside Kettu's default managed worktree roots (beside the repo root or ~/.mori/worktrees).
     const repoName = folderName(canonicalRepoRoot, platform)
     const besideRoot = p.join(p.dirname(canonicalRepoRoot), `${repoName}-worktrees`)
     const canonicalHome = await canonical(homeDir).catch(() => homeDir)
-    const homeRoot = p.join(canonicalHome, '.kettu', 'worktrees')
+    const homeRoot = p.join(canonicalHome, '.mori', 'worktrees')
     if (
       isInside(canonicalTarget, besideRoot, platform) ||
       isInside(canonicalTarget, homeRoot, platform)
@@ -757,7 +757,7 @@ export function createWorktreeGit(deps: WorktreeGitDeps): WorktreeGit {
       .update(pathKey(projectPath, platform))
       .digest('hex')
       .slice(0, 8)
-    const fallback = p.join(homeDir, '.kettu', 'worktrees', `${name}-${hash}`)
+    const fallback = p.join(homeDir, '.mori', 'worktrees', `${name}-${hash}`)
     await mkdir(fallback, { recursive: true })
     return canonical(fallback)
   }

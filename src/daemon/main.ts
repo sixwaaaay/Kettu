@@ -8,7 +8,6 @@ import path from 'node:path'
 import { mcpBridgeFile } from '@shared/mcp-bridge'
 import type { ExternalMcpStatus } from '@shared/external-mcp'
 import { addressText } from '@shared/remote/address'
-import type { OwnRelayProblem } from '@shared/remote/own-relay'
 import {
   createShortPairingCode,
   redeemShortPairingCode,
@@ -102,13 +101,13 @@ class Failure extends Error {
   }
 }
 
-/** The exit code of a command that needs the daemon when none runs, as `kettu status` exits. */
+/** The exit code of a command that needs the daemon when none runs, as `mori status` exits. */
 const NOT_RUNNING = 3
 
 const out = (text: string): void => void process.stdout.write(text)
 /** How the commands that give access tell whether a person is at the terminal. */
 const confirmTerminal = (): ConfirmTerminal => ({
-  error: (message) => void process.stderr.write(`kettu: ${message}\n`),
+  error: (message) => void process.stderr.write(`mori: ${message}\n`),
   stdinIsTTY: process.stdin.isTTY === true,
   stdoutIsTTY: process.stdout.isTTY === true,
 })
@@ -133,7 +132,7 @@ async function statusOf(socket: string): Promise<DaemonStatus | null> {
   }
 }
 
-/** 在 `kettu restart` / `kettu update` 重启服务前检查活跃内置终端与服务 cgroup 后台进程并请求确认。 */
+/** 在 `mori restart` / `mori update` 重启服务前检查活跃内置终端与服务 cgroup 后台进程并请求确认。 */
 async function confirmServiceRestart(
   socket: string,
   running: DaemonStatus,
@@ -151,7 +150,7 @@ async function confirmServiceRestart(
       fetchBusyWork: (excludePids) => callControl(socket, 'busy.get', { excludePids }, 5_000),
       terminal: {
         write: out,
-        error: (message) => void process.stderr.write(`kettu: ${message}\n`),
+        error: (message) => void process.stderr.write(`mori: ${message}\n`),
         interactive: process.stdin.isTTY === true,
         ask: (question) => questions.ask(question),
       },
@@ -191,13 +190,13 @@ function relayPairingWarning(relay: RelayReport): string | null {
     return (
       'Note: this computer is not signed in to a Kettu account and has no relay configured.\n' +
       'This pairing code only works on the same local network or VPN.\n' +
-      'To connect from a phone over the internet, press Ctrl-C and run `kettu login` first.'
+      'To connect from a phone over the internet, press Ctrl-C and run `mori login` first.'
     )
   }
   if (relay.state === 'off') {
     return (
       'Note: relays are turned off, so this pairing code only works on the same local network or VPN.\n' +
-      'Run `kettu relay kettu` or `kettu relay use <link>` to connect from anywhere.'
+      'Add this server over SSH in Mori Settings > Computers.'
     )
   }
   return null
@@ -309,7 +308,7 @@ async function pair(
   }
 }
 
-/** A command of `kettu direct`, which goes through the running daemon's control socket. */
+/** A command of `mori direct`, which goes through the running daemon's control socket. */
 async function direct(
   socket: string,
   command: Extract<
@@ -338,7 +337,7 @@ async function direct(
             client,
             {
               write: out,
-              error: (message) => void process.stderr.write(`kettu: ${message}\n`),
+              error: (message) => void process.stderr.write(`mori: ${message}\n`),
               interactive: process.stdin.isTTY === true,
               ask: (question) => questions.ask(question),
             },
@@ -382,12 +381,12 @@ function externalMcpReport(status: ExternalMcpStatus): string {
   lines.push(`External Kettu MCP: ${status.enabled ? 'on' : 'off'}`)
   lines.push(`Tools exposed: ${status.toolCount} (active connections: ${status.activeConnections})`)
   if (!status.enabled) {
-    lines.push('Run `kettu mcp on` to enable external local agents to connect.')
+    lines.push('Run `mori mcp on` to enable external local agents to connect.')
     return `${lines.join('\n')}\n`
   }
   const bridgeCmd = status.bridgeCommand
     ? [status.bridgeCommand, ...status.bridgeArgs].join(' ')
-    : `kettu ${status.bridgeArgs.join(' ')}`
+    : `mori ${status.bridgeArgs.join(' ')}`
   lines.push(`Stdio bridge: ${bridgeCmd}`)
   const portMode = status.configuredPort === 0 ? 'auto' : String(status.configuredPort)
   if (!status.httpEnabled) {
@@ -405,7 +404,7 @@ function externalMcpReport(status: ExternalMcpStatus): string {
   return `${lines.join('\n')}\n`
 }
 
-/** `kettu mcp [status|on|off|http on|http off|port|rotate-token]` */
+/** `mori mcp [status|on|off|http on|http off|port|rotate-token]` */
 async function externalMcp(
   socket: string,
   command: Extract<Command, { kind: 'mcp-status' | 'mcp-set' | 'mcp-rotate-token' }>,
@@ -426,7 +425,7 @@ async function externalMcp(
   }
 }
 
-/** `kettu web-admin`, with `on` or `off` to change it, through the running daemon. */
+/** `mori web-admin`, with `on` or `off` to change it, through the running daemon. */
 async function webAdmin(
   socket: string,
   command: Extract<Command, { kind: 'web-admin' | 'web-admin-set' }>,
@@ -445,212 +444,13 @@ async function webAdmin(
   }
 }
 
-/** `kettu terminal`, through the running daemon. */
+/** `mori terminal`, through the running daemon. */
 async function terminal(
   socket: string,
   command: Extract<Command, { kind: 'terminal' | 'terminal-set' }>,
 ): Promise<number> {
   try {
     out(await terminalCommand(socket, command))
-    return 0
-  } catch (error) {
-    if (error instanceof NotRunning) throw new Failure(error.message, NOT_RUNNING)
-    if (error instanceof ControlError) throw new Failure(error.message)
-    throw error
-  }
-}
-
-/** What a check of the owner's relay that did not pass says, by its problem. */
-const RELAY_PROBLEMS: Record<OwnRelayProblem, string> = {
-  address: 'That is not a relay address. Paste the link the relay printed.',
-  kettu: 'That is the Kettu relay. Run kettu relay kettu to use it.',
-  http: 'Use https. Only a relay on this computer itself may use http.',
-  key: 'The link has no access key. On the relay, kettu-relay link prints the link with its key.',
-  unreachable: 'Cannot reach the relay. Check that it runs and that its port is open.',
-  certificate: 'The relay showed a certificate that is not valid, or not the pinned one.',
-  not_kettu: 'That address does not answer as a Kettu relay.',
-  protocol: 'That relay speaks another protocol. Update the relay or this computer.',
-  no_access_key: 'That relay takes no access key, so it is not a relay of your own.',
-  key_refused:
-    'The relay refused this key. On the relay, kettu-relay link prints the link with its current key.',
-  duplicate: 'A self-hosted relay with that URL is already configured.',
-  limit_reached: 'Maximum number of saved or enabled self-hosted relays reached.',
-  not_found: 'No self-hosted relay with that ID exists.',
-  invalid_name: 'Relay name must be at most 64 characters without control characters.',
-}
-
-/** Formats one self-hosted relay line for `kettu relay` output. */
-function formatOwnRelayLine(own: NonNullable<RelayReport['own']>): string {
-  const { id, name, url, enabled, rtt, version, pinned, connection } = own
-  const label = name ? `${name} (${id ?? url})` : id ? `${id} (${url})` : url
-  const ownState =
-    enabled === false
-      ? 'disabled'
-      : (connection?.state ?? (rtt !== null ? 'connected' : 'connecting'))
-  const facts = [
-    ownState,
-    ...(enabled === false || rtt === null ? [] : [`${rtt} ms`]),
-    ...(version ? [`relay ${version}`] : []),
-    ...(pinned ? ['certificate pinned'] : []),
-  ]
-  return `Self-hosted relay ${label}: ${facts.join(', ')}.`
-}
-
-/** The relays as `kettu relay` says them. */
-function relayLine(report: RelayReport): string {
-  const lines: string[] = []
-  if (report.state === 'signed_out' && report.accountProblem) {
-    lines.push(`The Kettu relay: off, since no account can be used: ${report.accountProblem}.`)
-  } else if (report.state === 'signed_out') {
-    lines.push('The Kettu relay, once this computer is signed in: run kettu login.')
-  } else if (report.state === 'on') {
-    const state = report.relays[0]?.connection.state ?? 'connecting'
-    const connected = report.relays.some(({ connection }) => connection.state === 'connected')
-    const pools: string[] = []
-    if (report.officialEnabled) pools.push('Quality Pool')
-    if (report.communityEnabled !== false) pools.push('Sponsor Pool')
-    const poolSuffix = pools.length > 0 ? ` (${pools.join(', ')})` : ''
-    lines.push(`The Kettu relay${poolSuffix}: ${connected ? 'connected' : state}.`)
-  }
-  const activeOwn =
-    report.ownRelays && report.ownRelays.length > 0
-      ? report.ownRelays.filter((entry) => entry.enabled !== false)
-      : report.own
-        ? [report.own]
-        : []
-  for (const own of activeOwn) {
-    lines.push(formatOwnRelayLine(own))
-  }
-  if (lines.length === 0) {
-    return 'No relay: devices connect directly, over a VPN or over SSH.\n'
-  }
-  return `${lines.join('\n')}\n`
-}
-
-/** Detailed multi-relay configuration and status for `kettu relay list`. */
-function relayListText(report: RelayReport): string {
-  const lines: string[] = []
-  const mode = report.mode ?? 'priority'
-  lines.push(`Mode: ${mode}`)
-  if (report.order && report.order.length > 0) {
-    lines.push(`Order: ${report.order.join(' > ')}`)
-  }
-  const officialStatus = !report.officialEnabled
-    ? 'off'
-    : report.state === 'signed_out'
-      ? 'signed out'
-      : report.state === 'on'
-        ? report.officialRelays?.some((r) => r.connection.state === 'connected')
-          ? 'connected'
-          : (report.officialRelays?.[0]?.connection.state ?? 'connecting')
-        : 'off'
-  const communityStatus =
-    report.communityEnabled === false
-      ? 'off'
-      : report.state === 'signed_out'
-        ? 'signed out'
-        : report.state === 'on'
-          ? (report.communityRelays ?? report.relays).some(
-              (r) => r.connection.state === 'connected',
-            )
-            ? 'connected'
-            : ((report.communityRelays ?? report.relays)[0]?.connection.state ?? 'connecting')
-          : 'off'
-  lines.push(`Quality Relay Pool (official): ${officialStatus}`)
-  lines.push(`Sponsor Relay Pool (community): ${communityStatus}`)
-  const savedOwn = report.ownRelays ?? (report.own ? [report.own] : [])
-  if (savedOwn.length === 0) {
-    lines.push('Self-hosted relays: none')
-  } else {
-    lines.push('Self-hosted relays:')
-    for (const own of savedOwn) {
-      lines.push(`  - ${formatOwnRelayLine(own)}`)
-    }
-  }
-  return `${lines.join('\n')}\n`
-}
-
-/** `kettu relay`, with `list`, `add`, `remove`, `enable`, `disable`, `order`, `mode`, `use`, `kettu`, `own`, or `off`. */
-async function relay(
-  socket: string,
-  command: Extract<
-    Command,
-    {
-      kind:
-        | 'relay'
-        | 'relay-list'
-        | 'relay-use'
-        | 'relay-add'
-        | 'relay-remove'
-        | 'relay-toggle'
-        | 'relay-order'
-        | 'relay-mode'
-        | 'relay-set'
-    }
-  >,
-): Promise<number> {
-  try {
-    if (command.kind === 'relay-use') {
-      const result = await callControl(socket, 'relay.use', { link: command.link }, 60_000)
-      if (!result.ok) {
-        process.stderr.write(`kettu: ${RELAY_PROBLEMS[result.problem]}\n`)
-        return 1
-      }
-      out(
-        `Using your own relay at ${result.url}. Devices online now moved over with this computer.\n`,
-      )
-      return 0
-    }
-    if (command.kind === 'relay-add') {
-      const result = await callControl(
-        socket,
-        'relay.add',
-        { link: command.link, ...(command.name !== undefined ? { name: command.name } : {}) },
-        60_000,
-      )
-      if (!result.ok) {
-        process.stderr.write(`kettu: ${RELAY_PROBLEMS[result.problem]}\n`)
-        return 1
-      }
-      out(`Added self-hosted relay ${result.id ? `${result.id} (${result.url})` : result.url}.\n`)
-      return 0
-    }
-    if (command.kind === 'relay-list') {
-      const report = await callControl(socket, 'relay.get', undefined)
-      out(relayListText(report))
-      return 0
-    }
-    if (command.kind === 'relay-remove') {
-      const report = await callControl(socket, 'relay.remove', { target: command.target })
-      out(relayListText(report))
-      return 0
-    }
-    if (command.kind === 'relay-toggle') {
-      const report = await callControl(socket, 'relay.toggle', {
-        target: command.target,
-        enabled: command.enabled,
-      })
-      out(relayListText(report))
-      return 0
-    }
-    if (command.kind === 'relay-order') {
-      const report = await callControl(socket, 'relay.order', { targets: command.targets })
-      out(relayListText(report))
-      return 0
-    }
-    if (command.kind === 'relay-mode') {
-      const report = await callControl(socket, 'relay.mode', { mode: command.mode })
-      out(relayListText(report))
-      return 0
-    }
-    const report =
-      command.kind === 'relay'
-        ? await callControl(socket, 'relay.get', undefined)
-        : await callControl(socket, 'relay.set', {
-            ...(command.official !== undefined ? { official: command.official } : {}),
-            ...(command.own !== undefined ? { own: command.own } : {}),
-          })
-    out(relayLine(report))
     return 0
   } catch (error) {
     if (error instanceof NotRunning) throw new Failure(error.message, NOT_RUNNING)
@@ -681,7 +481,7 @@ async function runInstallScript(
 }
 
 /**
- * `kettu ssh-setup`: what the desktop app connects with when it adds this computer over SSH, as
+ * `mori ssh-setup`: what the desktop app connects with when it adds this computer over SSH, as
  * one line of JSON, once the device its request names is added. The login it came over proves the
  * device is the owner's, as pairing would.
  */
@@ -704,7 +504,7 @@ async function sshSetup(socket: string, request: string | null): Promise<number>
     } catch (error) {
       if (error instanceof NotRunning && !launched) {
         launched = true
-        await startDetachedDaemon(process.env.KETTU_DAEMON_DATA!)
+        await startDetachedDaemon(process.env.MORI_DAEMON_DATA!)
       }
       // A daemon the install just started may not take channels yet.
       const starting =
@@ -741,20 +541,20 @@ function stamp(date: Date): string {
   )
 }
 
-/** What `kettu report` says when a report was saved but not submitted. */
+/** What `mori report` says when a report was saved but not submitted. */
 const NOT_SUBMITTED: Record<ReportSubmitFailure, string> = {
   too_large:
     'The report is too large to submit; attach the saved file to an issue, or choose a shorter range or fewer extras',
   rate_limited:
     'Too many reports were submitted today; attach the saved file to an issue, or submit it tomorrow',
-  unauthorized: 'The sign-in has ended; run kettu login, then kettu report again',
-  signed_out: 'Not signed in; run kettu login, then kettu report again',
-  network: 'Could not reach Kettu; check the connection and run kettu report --submit again',
+  unauthorized: 'The sign-in has ended; run mori login, then mori report again',
+  signed_out: 'Not signed in; run mori login, then mori report again',
+  network: 'Could not reach Kettu; check the connection and run mori report --submit again',
   failed: 'The report could not be submitted',
 }
 
 /**
- * `kettu report`: the running daemon builds the bundle with its agents and sessions; without one,
+ * `mori report`: the running daemon builds the bundle with its agents and sessions; without one,
  * it is the logs and settings alone. Either way the zip moves to where the owner said, and its
  * files are listed to look through before it is shared, then it is submitted with the daemon's
  * sign-in when the owner asks.
@@ -798,7 +598,7 @@ async function report(
       if (error instanceof ControlError) throw new Failure(error.message)
       if (!(error instanceof NotRunning)) throw error
       process.stderr.write(
-        'kettu: the daemon is not running, so the report holds the logs and settings alone\n',
+        'mori: the daemon is not running, so the report holds the logs and settings alone\n',
       )
       scratch = await mkdtemp(path.join(os.tmpdir(), 'kettu-report-'))
       from = scratch
@@ -836,7 +636,7 @@ async function report(
     let submit = command.submit
     if (!submit && questions) {
       if (!(await signIn.signedIn())) {
-        out('To submit reports to Kettu and get an id for an issue, sign in with kettu login.\n')
+        out('To submit reports to Kettu and get an id for an issue, sign in with mori login.\n')
         return 0
       }
       const answer = await questions.ask(
@@ -851,7 +651,7 @@ async function report(
       version,
       signIn,
       notifyDaemon: () => callControl(socket, 'account.reload', undefined, 5000),
-      warn: (message) => void process.stderr.write(`kettu: ${message}\n`),
+      warn: (message) => void process.stderr.write(`mori: ${message}\n`),
     })
     if (!submitted.ok) throw new Failure(NOT_SUBMITTED[submitted.reason])
     out(
@@ -866,7 +666,7 @@ async function report(
   }
 }
 
-/** The sign-in `kettu login` keeps, for the CLI's own requests. */
+/** The sign-in `mori login` keeps, for the CLI's own requests. */
 function daemonSignIn(
   data: string,
   proxy: ProxySettings,
@@ -889,14 +689,14 @@ function daemonSignIn(
     ),
     accountFile(data),
     NO_SYSTEM_ENCRYPTION,
-    (message) => void process.stderr.write(`kettu: ${message}\n`),
+    (message) => void process.stderr.write(`mori: ${message}\n`),
   )
 }
 
-/** The lines `kettu logs` writes at once. */
+/** The lines `mori logs` writes at once. */
 const LOG_LINES = 1000
 
-/** `kettu logs`: the records of the log folder, which need no running daemon. */
+/** `mori logs`: the records of the log folder, which need no running daemon. */
 async function logs(dir: string, command: Extract<Command, { kind: 'logs' }>): Promise<number> {
   const now = Date.now()
   const time = (value: string | null, option: string): number | null => {
@@ -922,7 +722,7 @@ async function logs(dir: string, command: Extract<Command, { kind: 'logs' }>): P
   }
   const none = records.length === 0 ? noRecordsText(filter) : null
   // Not on stdout, which holds records alone.
-  if (none) process.stderr.write(`kettu: ${none}\n`)
+  if (none) process.stderr.write(`mori: ${none}\n`)
   if (!command.follow) return 0
   const stop = new AbortController()
   const abort = (): void => stop.abort()
@@ -935,7 +735,7 @@ async function logs(dir: string, command: Extract<Command, { kind: 'logs' }>): P
   return 0
 }
 
-/** `kettu verbose on` or `off`, through the running daemon, which writes the settings. */
+/** `mori verbose on` or `off`, through the running daemon, which writes the settings. */
 async function verbose(socket: string, on: boolean): Promise<number> {
   try {
     const { until } = await callControl(socket, 'verbose.set', { on })
@@ -943,7 +743,7 @@ async function verbose(socket: string, on: boolean): Promise<number> {
       until === null
         ? 'Detailed records are off.\n'
         : `Detailed records are on until ${new Date(until).toLocaleString()}. They hold the full\n` +
-            'messages with agents: prompts, code and tool output. kettu verbose off turns them off.\n',
+            'messages with agents: prompts, code and tool output. mori verbose off turns them off.\n',
     )
     return 0
   } catch (error) {
@@ -953,7 +753,7 @@ async function verbose(socket: string, on: boolean): Promise<number> {
   }
 }
 
-/** `kettu login` or `kettu logout`, which need no running daemon. */
+/** `mori login` or `mori logout`, which need no running daemon. */
 async function account(kind: 'login' | 'logout', data: string, noQr = false): Promise<number> {
   let base: string
   try {
@@ -986,7 +786,7 @@ async function account(kind: 'login' | 'logout', data: string, noQr = false): Pr
           nodeSystemReleaseForRun(),
           loadAccountDeviceId(
             data,
-            (message) => void process.stderr.write(`kettu: ${message}\n`),
+            (message) => void process.stderr.write(`mori: ${message}\n`),
           ).catch(() => undefined),
         ])
         return clientInfo({
@@ -1000,7 +800,7 @@ async function account(kind: 'login' | 'logout', data: string, noQr = false): Pr
         })
       },
       write: out,
-      error: (message: string) => void process.stderr.write(`kettu: ${message}\n`),
+      error: (message: string) => void process.stderr.write(`mori: ${message}\n`),
       signal: stop.signal,
       live: process.stdout.isTTY === true,
       noQr,
@@ -1011,10 +811,10 @@ async function account(kind: 'login' | 'logout', data: string, noQr = false): Pr
   }
 }
 
-/** The account line of `kettu status`. */
+/** The account line of `mori status`. */
 async function statusAccount(data: string): Promise<string> {
   const stored = await readAccount(accountFile(data), (message) =>
-    process.stderr.write(`kettu: ${message}\n`),
+    process.stderr.write(`mori: ${message}\n`),
   )
   return accountLine(stored)
 }
@@ -1124,7 +924,7 @@ async function run(
     const running = await statusOf(installSocket)
     if (running && !running.service) {
       throw new Failure(
-        `A Kettu daemon runs in the foreground on this data folder (pid ${running.pid}); ` +
+        `A Mori daemon runs in the foreground on this data folder (pid ${running.pid}); ` +
           'stop it before installing the service',
       )
     }
@@ -1142,7 +942,7 @@ async function run(
         ? status
         : null
     }, START_WAIT_MS)
-    const logs = installed.log ?? 'journalctl --user -u kettu'
+    const logs = installed.log ?? 'journalctl --user -u mori'
     if (!started) {
       const current = await statusOf(installSocket)
       if (current && !current.stopping) {
@@ -1166,7 +966,7 @@ async function run(
       }
     }
     if (installed.warning) {
-      process.stderr.write(`kettu: ${installed.warning}\n`)
+      process.stderr.write(`mori: ${installed.warning}\n`)
       return 1
     }
     return 0
@@ -1260,7 +1060,7 @@ async function run(
       // A running daemon signs in to the relay, or out of it, with the new sign-in at once.
       await callControl(socket, 'account.reload', undefined, 5000).catch((error: unknown) => {
         if (error instanceof ControlError && error.code === 'unavailable') {
-          process.stderr.write(`kettu: ${error.message}\n`)
+          process.stderr.write(`mori: ${error.message}\n`)
         }
       })
       return code
@@ -1299,17 +1099,6 @@ async function run(
     case 'sync-set-gate':
     case 'sync-reset':
       return configSyncCli(socket, command)
-
-    case 'relay':
-    case 'relay-list':
-    case 'relay-use':
-    case 'relay-add':
-    case 'relay-remove':
-    case 'relay-toggle':
-    case 'relay-order':
-    case 'relay-mode':
-    case 'relay-set':
-      return relay(socket, command)
 
     case 'proxy-status':
     case 'proxy-set':
@@ -1364,7 +1153,7 @@ async function run(
       if (!restarted) {
         if (command.debug) await unmarkDebugRun(data)
         throw new Failure(
-          `No service is installed; run kettu service install, or kettu run${command.debug ? ' --debug' : ''} in the foreground`,
+          `No service is installed; run mori service install, or mori run${command.debug ? ' --debug' : ''} in the foreground`,
         )
       }
       // A debug run says so once its own inspector is open, a moment after the socket listens.
@@ -1377,7 +1166,7 @@ async function run(
       out(
         started.debug
           ? `The daemon runs in debug mode until its next restart (pid ${started.pid}); ` +
-              'kettu status lists its inspectors.\n'
+              'mori status lists its inspectors.\n'
           : `The daemon is running again (pid ${started.pid}).\n`,
       )
       return 0
@@ -1398,6 +1187,11 @@ async function run(
     }
 
     case 'update': {
+      if (process.env.MORI_SERVER_ID) {
+        throw new Failure(
+          'Updates are disabled for the Mori server. Deploy a new Mori daemon package from the controller instead.',
+        )
+      }
       const running = target.running !== undefined ? target.running : await statusOf(socket)
       const serviceInstalled = await isServiceInstalled(service)
       const settings = await readSettings(data)
@@ -1460,7 +1254,7 @@ async function run(
 }
 
 /**
- * `kettu mcp connect`, when it reaches Node.js rather than the bridge `bin/kettu` hands it to:
+ * `mori mcp connect`, when it reaches Node.js rather than the bridge `bin/mori` hands it to:
  * the bridge beside the daemon's own folder, run with the same stdio.
  */
 function mcpBridge(args: string[]): Promise<number> {
@@ -1468,7 +1262,7 @@ function mcpBridge(args: string[]): Promise<number> {
   return new Promise((resolve) => {
     const child = spawn(bridge, args, { stdio: 'inherit' })
     child.on('error', (error) => {
-      process.stderr.write(`kettu: the MCP bridge cannot run: ${error.message}\n`)
+      process.stderr.write(`mori: the MCP bridge cannot run: ${error.message}\n`)
       resolve(1)
     })
     child.on('exit', (code) => resolve(code ?? 1))
@@ -1501,7 +1295,7 @@ async function main(argv: string[]): Promise<number> {
     return 0
   }
   if (command.kind === 'usage') {
-    process.stderr.write(`kettu: ${command.message}. Run kettu --help for usage.\n`)
+    process.stderr.write(`mori: ${command.message}. Run mori --help for usage.\n`)
     return 2
   }
   if (command.kind === 'mcp') return mcpBridge(command.args)
@@ -1553,7 +1347,7 @@ async function main(argv: string[]): Promise<number> {
     }
   }
   if (!SUPPORTED.includes(process.platform)) {
-    process.stderr.write('kettu: the daemon runs on macOS and Linux\n')
+    process.stderr.write('mori: the daemon runs on macOS and Linux\n')
     return 1
   }
   try {
@@ -1568,7 +1362,7 @@ async function main(argv: string[]): Promise<number> {
       error instanceof UpdateError ||
       isDiskRefusal(error)
     process.stderr.write(
-      `kettu: ${known ? (error as Error).message : ((error as Error)?.stack ?? String(error))}\n`,
+      `mori: ${known ? (error as Error).message : ((error as Error)?.stack ?? String(error))}\n`,
     )
     return error instanceof Failure ? error.code : 1
   }
@@ -1581,7 +1375,7 @@ void main(process.argv.slice(2)).then((code) => {
 })
 
 /**
- * `kettu requests`: shows the device of the account that asks to be added, or answers it; the
+ * `mori requests`: shows the device of the account that asks to be added, or answers it; the
  * answer goes to the request shown, so one that came meanwhile is not answered unseen.
  */
 async function requests(
@@ -1737,7 +1531,7 @@ async function configSyncCli(
       case 'sync-reset': {
         if (!command.yes) {
           throw new Failure(
-            'Refusing to wipe the remote encrypted sync vault without --yes. Re-run with `kettu sync reset --yes`.',
+            'Refusing to wipe the remote encrypted sync vault without --yes. Re-run with `mori sync reset --yes`.',
           )
         }
         const state = await callControl(socket, 'sync.reset', undefined, 60_000)
@@ -1753,7 +1547,7 @@ async function configSyncCli(
   }
 }
 
-/** Manage paired outbound remote hosts via `kettu hosts` subcommands. */
+/** Manage paired outbound remote hosts via `mori hosts` subcommands. */
 async function remoteHosts(
   socket: string,
   data: string,
@@ -1843,7 +1637,7 @@ async function remoteHosts(
         const messages = {
           invalid: 'That is not a valid 8-character short pairing code.',
           not_found:
-            'That pairing code is invalid, expired, or has already been used. Run `kettu pair --code` on the host for a new code.',
+            'That pairing code is invalid, expired, or has already been used. Run `mori pair --code` on the host for a new code.',
           rate_limited: 'Too many pairing code attempts; wait a moment and try again.',
           unreachable: 'Could not reach Kettu to look up that pairing code. Check your connection.',
         } as const

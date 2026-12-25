@@ -3,11 +3,11 @@ import Foundation
 
 // Renders Kettu's selected custom app icon in the macOS Dock tile while the app is not running.
 // Loaded out-of-process by com.apple.dock.extra from Contents/PlugIns/KettuDockTile.docktileplugin.
-@objc(KettuDockTilePlugIn)
-final class KettuDockTilePlugin: NSObject, NSDockTilePlugIn {
-    private static let appBundleIdentifier = "sh.kettu.app"
+@objc(MoriDockTilePlugIn)
+final class MoriDockTilePlugin: NSObject, NSDockTilePlugIn {
+    private static let appBundleIdentifier = "io.github.sixwaaaay.mori"
     private static let defaultIconId = "kettu"
-    private static let notificationName = Notification.Name("sh.kettu.app.dock-icon-changed")
+    private static let notificationName = Notification.Name("io.github.sixwaaaay.mori.dock-icon-changed")
     private static let postTerminateRenderDelay: TimeInterval = 0.15
     private static let maxDockIconBytes = 8 * 1024
     private static let maxSettingsBytes = 512 * 1024
@@ -35,11 +35,11 @@ final class KettuDockTilePlugin: NSObject, NSDockTilePlugIn {
     private var renderGeneration: UInt64 = 0
     private let notificationCenter = DistributedNotificationCenter.default()
     private let workspaceNotificationCenter = NSWorkspace.shared.notificationCenter
-    private let pluginBundle = Bundle(for: KettuDockTilePlugin.self)
+    private let pluginBundle = Bundle(for: MoriDockTilePlugin.self)
 
     private lazy var userDataDir: URL = {
         FileManager.default.homeDirectoryForCurrentUser
-            .appendingPathComponent("Library/Application Support/Kettu", isDirectory: true)
+            .appendingPathComponent("Library/Application Support/Mori", isDirectory: true)
             .resolvingSymlinksInPath()
             .standardizedFileURL
     }()
@@ -180,10 +180,10 @@ final class KettuDockTilePlugin: NSObject, NSDockTilePlugIn {
             )
         }
 
-        appendIfUnique(URL(fileURLWithPath: "/Applications/Kettu.app/Contents/Resources/app-icons", isDirectory: true))
+        appendIfUnique(URL(fileURLWithPath: "/Applications/Mori.app/Contents/Resources/app-icons", isDirectory: true))
         appendIfUnique(
             FileManager.default.homeDirectoryForCurrentUser
-                .appendingPathComponent("Applications/Kettu.app/Contents/Resources/app-icons", isDirectory: true)
+                .appendingPathComponent("Applications/Mori.app/Contents/Resources/app-icons", isDirectory: true)
         )
 
         return dirs

@@ -1,29 +1,29 @@
 #!/bin/sh
-# Installs the Kettu daemon for this user, without root:
+# Installs the Mori daemon for this user, without root:
 #
-#   curl -fsSL https://kettu.sh/install | sh
+#   sh tools/daemon/install.sh --version <version> --local-archive <archive> --no-service
 #
-# It downloads the package for this system from Kettu's download service, or from Kettu's GitHub
-# releases when that fails, checks it against the checksums from the same place, unpacks it into
-# ~/.local/share/kettu/versions/<version> (or ~/.local/share/kettu/versions/current on macOS so
-# LaunchAgent permissions stay stable across upgrades), links ~/.local/bin/kettu to it and sets up
-# the daemon's service. `kettu update` runs it again for a newer release. Pass options after `sh -s --`:
+# Mori controllers upload a matching local package and supply MORI_CHECKSUMS. The legacy download
+# path uses this fork's GitHub releases. The installer checks the package, unpacks it into
+# ~/.local/share/mori/versions/<version> (or ~/.local/share/mori/versions/current on macOS so
+# LaunchAgent permissions stay stable across upgrades), links ~/.local/bin/mori to it and sets up
+# the daemon's service. `mori update` runs it again for a newer release. Pass options after `sh -s --`:
 #
 #   --version <version>       Install that release instead of the latest
 #   --channel <stable|beta>   Release channel to install from (default: stable)
 #   --beta                    Shorthand for --channel beta
-#   --no-service              Do not set up the service, as in a container; run `kettu run` instead
-#   --local-archive <path>    Install from a local package archive verified against KETTU_CHECKSUMS
+#   --no-service              Do not set up the service, as in a container; run `mori run` instead
+#   --local-archive <path>    Install from a local package archive verified against MORI_CHECKSUMS
 #
-# KETTU_RELEASES_URL names the one place to download releases from, laid out as GitHub's.
-# KETTU_CHECKSUMS holds the text of kettu-daemon-sha256sums.txt that the caller has already
+# MORI_RELEASES_URL names the one place to download releases from, laid out as GitHub's.
+# MORI_CHECKSUMS holds the text of mori-daemon-sha256sums.txt that the caller has already
 # verified; the checksums are then not downloaded, and the package must match them.
-# KETTU_PACKAGE_FILE names a pre-downloaded package archive to verify against KETTU_CHECKSUMS and
+# MORI_PACKAGE_FILE names a pre-downloaded package archive to verify against MORI_CHECKSUMS and
 # install locally without re-downloading; if missing or invalid, it falls back to remote download.
 set -eu
 
-downloads=https://download.kettu.sh
-github=https://github.com/KettuAI/Kettu/releases
+downloads=https://github.com/sixwaaaay/Kettu/releases
+github=https://github.com/sixwaaaay/Kettu/releases
 wanted=''
 channel='stable'
 service=1
@@ -31,7 +31,7 @@ local_archive=''
 
 say() { printf '%s\n' "$*"; }
 fail() {
-  printf 'kettu install: %s\n' "$*" >&2
+  printf 'mori install: %s\n' "$*" >&2
   exit 1
 }
 
@@ -73,7 +73,7 @@ while [ $# -gt 0 ]; do
       shift
       ;;
     -h | --help)
-      sed -n '2,/^set -eu$/s/^# \{0,1\}//p' "$0" 2>/dev/null || say 'See https://kettu.sh/install'
+      sed -n '2,/^set -eu$/s/^# \{0,1\}//p' "$0" 2>/dev/null || say 'See docs/ssh-containers.md'
       exit 0
       ;;
     *) fail "Unknown option $1" ;;
@@ -93,29 +93,29 @@ esac
 case $(uname -s) in
   Linux) os=linux ;;
   Darwin) os=darwin ;;
-  *) fail 'The Kettu daemon runs on Linux and macOS' ;;
+  *) fail 'The Mori daemon runs on Linux and macOS' ;;
 esac
 case $(uname -m) in
   x86_64 | amd64) arch=x64 ;;
   aarch64 | arm64) arch=arm64 ;;
-  *) fail "The Kettu daemon has no package for $(uname -m) processors" ;;
+  *) fail "The Mori daemon has no package for $(uname -m) processors" ;;
 esac
 if [ "$os" = darwin ] && [ "$arch" = x64 ]; then
   # A shell under Rosetta reports x86_64 on Apple silicon.
   if [ "$(sysctl -n sysctl.proc_translated 2>/dev/null || true)" = 1 ]; then
     arch=arm64
   else
-    fail 'The Kettu daemon runs on Macs with Apple silicon'
+    fail 'The Mori daemon runs on Macs with Apple silicon'
   fi
 fi
 if [ "$os" = linux ]; then
   case $(ldd --version 2>&1 || true) in
-    *musl*) fail 'The Kettu daemon needs glibc; systems with musl, such as Alpine, are not supported' ;;
+    *musl*) fail 'The Mori daemon needs glibc; systems with musl, such as Alpine, are not supported' ;;
   esac
 fi
 
 # 不可达或持续低速的源尽快让位给下一候选源；最后一个源放宽低速门槛但限制重试次数防卡死。
-# 仅在实际发起远端下载时要求存在 curl 或 wget，离线机器经 --local-archive / KETTU_PACKAGE_FILE 安装不依赖二者。
+# 仅在实际发起远端下载时要求存在 curl 或 wget，离线机器经 --local-archive / MORI_PACKAGE_FILE 安装不依赖二者。
 download_tool=''
 if command -v curl > /dev/null 2>&1; then
   download_tool=curl
@@ -207,13 +207,13 @@ if [ "$os" = linux ] && [ "$service" = 1 ]; then
     fi
   fi
 fi
-versions=$share/kettu/versions
+versions=$share/mori/versions
 bin=$HOME/.local/bin
-if [ -n "${KETTU_INSTALL_ROOT:-}" ]; then
-  versions=$KETTU_INSTALL_ROOT/versions
-  bin=$KETTU_INSTALL_ROOT/bin
+if [ -n "${MORI_INSTALL_ROOT:-}" ]; then
+  versions=$MORI_INSTALL_ROOT/versions
+  bin=$MORI_INSTALL_ROOT/bin
 fi
-link=$bin/kettu
+link=$bin/mori
 
 # A link of ours, or nothing: another program's kettu stays where it is.
 previous=''
@@ -221,20 +221,20 @@ if [ -L "$link" ]; then
   previous=$(readlink "$link")
   case $previous in
     */../* | */.. | */./* | */.)
-      fail "$link links to $previous, not to a Kettu daemon; move it and run this again"
+      fail "$link links to $previous, not to a Mori daemon; move it and run this again"
       ;;
-    "$versions"/*/bin/kettu)
-      previous=${previous%/bin/kettu}
+    "$versions"/*/bin/mori)
+      previous=${previous%/bin/mori}
       ;;
-    /*/kettu/versions/[0-9]*.[0-9]*.[0-9]*/bin/kettu | /*/kettu/versions/current/bin/kettu)
+    /*/mori/versions/[0-9]*.[0-9]*.[0-9]*/bin/mori | /*/mori/versions/current/bin/mori)
       # Upgrade in place when an existing Kettu install lives under a different XDG_DATA_HOME.
-      previous=${previous%/bin/kettu}
+      previous=${previous%/bin/mori}
       versions=${previous%/*}
       ;;
-    *) fail "$link links to $previous, not to a Kettu daemon; move it and run this again" ;;
+    *) fail "$link links to $previous, not to a Mori daemon; move it and run this again" ;;
   esac
 elif [ -e "$link" ]; then
-  fail "$link is not the Kettu daemon's; move it and run this again"
+  fail "$link is not the Mori daemon's; move it and run this again"
 fi
 
 mkdir -p "$versions"
@@ -257,18 +257,18 @@ trap cleanup EXIT
 trap 'exit 130' INT
 trap 'exit 143' TERM
 
-file=kettu-daemon-$os-$arch.tar.gz
+file=mori-daemon-$os-$arch.tar.gz
 # Set, even to nothing, the checksums are the caller's, who verified them; an empty list names no
 # package, so the install fails instead of falling back to downloaded ones.
 given=0
-if [ -n "${KETTU_CHECKSUMS+set}" ]; then
+if [ -n "${MORI_CHECKSUMS+set}" ]; then
   given=1
-  printf '%s\n' "$KETTU_CHECKSUMS" > "$work/sums"
+  printf '%s\n' "$MORI_CHECKSUMS" > "$work/sums"
 fi
 expected_checksum() {
   awk -v name="$file" '$2 == name || $2 == "*" name { print $1; exit }' "$work/sums"
 }
-# 若调用方显式指定 --local-archive 或预下载 KETTU_PACKAGE_FILE，且同时提供了已验签的 KETTU_CHECKSUMS，
+# 若调用方显式指定 --local-archive 或预下载 MORI_PACKAGE_FILE，且同时提供了已验签的 MORI_CHECKSUMS，
 # 则优先本地校验并零拷贝解压；显式 --local-archive 绝不回落网络下载，亦绝不跳过 SHA-256 校验。
 archive=''
 use_local_package() {
@@ -277,7 +277,7 @@ use_local_package() {
       */../*) fail "Unsafe local archive path '$local_archive'; nothing was installed" ;;
     esac
     if [ "$given" = 0 ]; then
-      fail '--local-archive requires verified KETTU_CHECKSUMS; nothing was installed'
+      fail '--local-archive requires verified MORI_CHECKSUMS; nothing was installed'
     fi
     expected=$(expected_checksum)
     if [ -z "$expected" ]; then
@@ -293,24 +293,24 @@ use_local_package() {
     say "Using verified local package $file"
     return 0
   fi
-  [ -n "${KETTU_PACKAGE_FILE:-}" ] || return 1
+  [ -n "${MORI_PACKAGE_FILE:-}" ] || return 1
   if [ "$given" = 0 ]; then
-    say 'Ignoring KETTU_PACKAGE_FILE without verified KETTU_CHECKSUMS; falling back to download' >&2
+    say 'Ignoring MORI_PACKAGE_FILE without verified MORI_CHECKSUMS; falling back to download' >&2
     return 1
   fi
   expected=$(expected_checksum)
   if [ -z "$expected" ]; then
     fail "The checksums given list no $file; nothing was installed"
   fi
-  if [ ! -f "$KETTU_PACKAGE_FILE" ] || [ ! -r "$KETTU_PACKAGE_FILE" ]; then
-    say "Local package $KETTU_PACKAGE_FILE is missing; falling back to download" >&2
+  if [ ! -f "$MORI_PACKAGE_FILE" ] || [ ! -r "$MORI_PACKAGE_FILE" ]; then
+    say "Local package $MORI_PACKAGE_FILE is missing; falling back to download" >&2
     return 1
   fi
-  if [ "$(sha256 "$KETTU_PACKAGE_FILE")" != "$expected" ]; then
-    say "Local package $KETTU_PACKAGE_FILE does not match its checksum; falling back to download" >&2
+  if [ "$(sha256 "$MORI_PACKAGE_FILE")" != "$expected" ]; then
+    say "Local package $MORI_PACKAGE_FILE does not match its checksum; falling back to download" >&2
     return 1
   fi
-  archive=$KETTU_PACKAGE_FILE
+  archive=$MORI_PACKAGE_FILE
   say "Using verified local package $file"
 }
 # Downloads the package from one place, and the checksums too unless the caller gave them, and
@@ -331,9 +331,9 @@ fetch() {
     why="Could not download $from/$file"
     return 1
   fi
-  if [ "$given" = 0 ] && ! download "$from/kettu-daemon-sha256sums.txt" "$work/sums" "$has_fallback"; then
+  if [ "$given" = 0 ] && ! download "$from/mori-daemon-sha256sums.txt" "$work/sums" "$has_fallback"; then
     rm -f "$work/$file"
-    why="Could not download $from/kettu-daemon-sha256sums.txt"
+    why="Could not download $from/mori-daemon-sha256sums.txt"
     return 1
   fi
   expected=$(expected_checksum)
@@ -356,8 +356,8 @@ fetch() {
 why=''
 if ! use_local_package; then
   [ -n "$download_tool" ] || fail 'Downloading needs curl or wget'
-  if [ -n "${KETTU_RELEASES_URL:-}" ]; then
-    fetch "$KETTU_RELEASES_URL" 0 || fail "$why; nothing was installed"
+  if [ -n "${MORI_RELEASES_URL:-}" ]; then
+    fetch "$MORI_RELEASES_URL" 0 || fail "$why; nothing was installed"
   elif [ "$channel" = beta ] && [ -z "$wanted" ]; then
     fetch "$downloads" 0 || fail "$why; nothing was installed"
   elif ! fetch "$downloads" 1; then
@@ -370,12 +370,12 @@ fi
 # and BusyBox tar all take it.
 tar -xzof "$archive" -C "$work"
 if [ "$archive" = "$work/$file" ]; then rm -f "$work/$file"; fi
-package=$work/kettu-daemon-$os-$arch
-[ -x "$package/bin/kettu" ] || fail "$file holds no bin/kettu; nothing was installed"
-if ! version=$("$package/bin/kettu" --version 2>&1); then
+package=$work/mori-daemon-$os-$arch
+[ -x "$package/bin/mori" ] || fail "$file holds no bin/mori; nothing was installed"
+if ! version=$("$package/bin/mori" --version 2>&1); then
   printf '%s\n' "$version" >&2
-  if [ "$os" = linux ]; then say 'The Kettu daemon needs glibc 2.28 or later.' >&2; fi
-  fail 'This computer cannot run the Kettu daemon; nothing was installed'
+  if [ "$os" = linux ]; then say 'The Mori daemon needs glibc 2.28 or later.' >&2; fi
+  fail 'This computer cannot run the Mori daemon; nothing was installed'
 fi
 case $version in
   [0-9]*.[0-9]*.[0-9]*) ;;
@@ -387,7 +387,7 @@ fi
 
 activate() {
   mkdir -p "$bin"
-  ln -s "$target/bin/kettu" "$work/link"
+  ln -s "$target/bin/mori" "$work/link"
   mv -f "$work/link" "$link"
   staged=0
   keep_previous=''
@@ -416,7 +416,7 @@ activate() {
 }
 
 say_installed() {
-  say "Installed the Kettu daemon $version in $target"
+  say "Installed the Mori daemon $version in $target"
   case :$PATH: in
     *:"$bin":*) ;;
     *)
@@ -436,8 +436,8 @@ fi
 previous_version=''
 if [ -n "$previous" ]; then
   if [ "$previous" = "$versions/current" ]; then
-    if [ -x "$previous/bin/kettu" ]; then
-      previous_version=$("$previous/bin/kettu" --version 2>/dev/null | sed -n '1p' || true)
+    if [ -x "$previous/bin/mori" ]; then
+      previous_version=$("$previous/bin/mori" --version 2>/dev/null | sed -n '1p' || true)
     fi
     case $previous_version in
       */* | *..* | *' '* | *'	'*) previous_version='' ;;
@@ -457,8 +457,8 @@ mv "$package" "$target"
 staged=1
 
 if [ "$service" = 1 ]; then
-  # Set up the service before switching ~/.local/bin/kettu so a failed upgrade rolls back cleanly.
-  if "$target/bin/kettu" service install; then
+  # Set up the service before switching ~/.local/bin/mori so a failed upgrade rolls back cleanly.
+  if "$target/bin/mori" service install; then
     activate
     say_installed
     say 'Next steps:'
@@ -467,11 +467,11 @@ if [ "$service" = 1 ]; then
   else
     after_status=''
     if [ -n "$previous" ]; then
-      after_status=$("$target/bin/kettu" status 2>/dev/null | sed -n '1p' || true)
+      after_status=$("$target/bin/mori" status 2>/dev/null | sed -n '1p' || true)
     fi
     # service install may exit non-zero after starting the new service, e.g. when enable-linger fails.
     case $after_status in
-      "Kettu daemon $version is running as a service"*)
+      "Mori daemon $version is running as a service"*)
         if [ "$after_status" != "$before_status" ]; then
           activate
           say_installed
@@ -486,8 +486,8 @@ if [ "$service" = 1 ]; then
           case $after_status in
             *' is running as a service'*) ;;
             *)
-              if [ -x "$previous/bin/kettu" ]; then
-                "$previous/bin/kettu" service install >/dev/null 2>&1 || true
+              if [ -x "$previous/bin/mori" ]; then
+                "$previous/bin/mori" service install >/dev/null 2>&1 || true
               fi
               ;;
           esac
@@ -497,10 +497,10 @@ if [ "$service" = 1 ]; then
     fi
     activate
     say_installed
-    fail 'The daemon is installed, but its service is not set up; run kettu service install again, or kettu run in the foreground'
+    fail 'The daemon is installed, but its service is not set up; run mori service install again, or mori run in the foreground'
   fi
 else
   activate
   say_installed
-  say 'Start it with kettu run, or set up its service with kettu service install.'
+  say 'Start it with mori run, or set up its service with mori service install.'
 fi

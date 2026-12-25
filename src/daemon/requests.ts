@@ -1,4 +1,4 @@
-// `kettu requests --watch`: interactive live approval watcher for same-account discovery requests.
+// `mori requests --watch`: interactive live approval watcher for same-account discovery requests.
 
 import { normalizeDeviceName } from '@shared/remote/device'
 import type { DiscoveryEnd, DiscoveryRequestEvent } from '@shared/remote/discovery'
@@ -70,7 +70,7 @@ export function watchRequests(
       )
       if (!answerable) {
         terminal.write(
-          'To answer it, run `kettu requests --watch` yourself in a terminal on this computer.\n',
+          'To answer it, run `mori requests --watch` yourself in a terminal on this computer.\n',
         )
         return
       }
@@ -197,7 +197,7 @@ export type RequestCommand =
   { kind: 'requests' } | { kind: 'requests-add'; name: string | null } | { kind: 'requests-reject' }
 
 /**
- * Runs one-shot `kettu requests`, `kettu requests add [<name>]`, or `kettu requests reject`.
+ * Runs one-shot `mori requests`, `mori requests add [<name>]`, or `mori requests reject`.
  * When the owner already approved the pending request, re-running `requests add <name>` updates
  * the device name before the device confirms the verification code.
  */

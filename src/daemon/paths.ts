@@ -1,7 +1,7 @@
 import path from 'node:path'
 
 /** Names a data folder in place of the default, for tests and development. */
-export const DATA_ENV = 'KETTU_DAEMON_DATA'
+export const DATA_ENV = 'MORI_DAEMON_DATA'
 
 export interface DataPathInput {
   platform: NodeJS.Platform
@@ -19,11 +19,11 @@ export function dataPath({ platform, home, env, cwd }: DataPathInput): string {
   const override = env[DATA_ENV]?.trim()
   if (override) return path.resolve(cwd, override)
   if (platform === 'darwin') {
-    return path.join(home, 'Library', 'Application Support', 'Kettu Daemon')
+    return path.join(home, 'Library', 'Application Support', 'Mori Daemon')
   }
   // The XDG base directory spec ignores a relative path.
   const xdg = env.XDG_DATA_HOME?.trim()
-  return path.join(xdg && path.isAbsolute(xdg) ? xdg : path.join(home, '.local', 'share'), 'kettu')
+  return path.join(xdg && path.isAbsolute(xdg) ? xdg : path.join(home, '.local', 'share'), 'mori')
 }
 
 // sun_path holds 104 bytes on macOS and 108 on Linux, its terminating NUL included.
@@ -34,7 +34,7 @@ export function controlSocketPath(
   data: string,
   env: NodeJS.ProcessEnv = process.env,
 ): string | null {
-  const override = env.KETTU_DAEMON_SOCKET?.trim()
+  const override = env.MORI_DAEMON_SOCKET?.trim()
   const socket = override && path.isAbsolute(override) ? override : path.join(data, 'control.sock')
   return Buffer.byteLength(socket) <= MAX_SOCKET_PATH ? socket : null
 }
@@ -61,11 +61,11 @@ export function logPath(data: string): string {
 export function logFolderPath({ platform, home, env, cwd }: DataPathInput): string {
   const override = env[DATA_ENV]?.trim()
   if (override) return path.join(path.resolve(cwd, override), 'logs')
-  if (platform === 'darwin') return path.join(home, 'Library', 'Logs', 'Kettu Daemon')
+  if (platform === 'darwin') return path.join(home, 'Library', 'Logs', 'Mori Daemon')
   const xdg = env.XDG_STATE_HOME?.trim()
   return path.join(
     xdg && path.isAbsolute(xdg) ? xdg : path.join(home, '.local', 'state'),
-    'kettu',
+    'mori',
     'logs',
   )
 }

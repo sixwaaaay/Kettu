@@ -1,15 +1,17 @@
 // The address of one Marketplace listing: its page on the web, `https://kettu.sh/marketplace/...`,
-// and the app link of that page, `kettu://marketplace/...`, name it with the same two forms,
+// and the app link of that page, `mori://marketplace/...`, name it with the same two forms,
 // `@<handle>/<slug>` and, for a listing only people with the link can see, `s/<code>`.
 // Security invariant: an app link comes from a web page, so it opens a listing's page and nothing
 // else. It carries no version, source or wish to install, and any other form of it is ignored.
+
+import { APP_URL_PREFIX } from './app-identity'
 
 /** `@<handle>/<slug>` or `s/<code>`, as `marketplaceAddress` let it through. */
 export type MarketplaceAddress = string
 
 const NAME = '[a-z0-9](?:[a-z0-9-]{0,30}[a-z0-9])?'
 const ADDRESS = new RegExp(`^(?:@${NAME}/${NAME}|s/[0-9A-Za-z]{10,32})$`)
-const APP_PREFIX = 'kettu://marketplace/'
+const APP_PREFIX = `${APP_URL_PREFIX}marketplace/`
 const WEB_PREFIX = 'https://kettu.sh/marketplace/'
 
 /** The address `value` is, compared as written: nothing is trimmed, decoded or put in lower case. */

@@ -464,7 +464,7 @@ describe('ExtensionServer + ExternalBrowserManager (MV3 Native Messaging)', () =
       onExternalNotice,
       log: vi.fn(),
       registerHost: async () => ({
-        hostPath: '/tmp/kettu-browser-host',
+        hostPath: '/tmp/mori-browser-host',
         registeredBrowsers: ['Google Chrome'],
         error: null,
       }),
@@ -841,7 +841,7 @@ describe('ExtensionServer + ExternalBrowserManager (MV3 Native Messaging)', () =
     unknownBrowser.send({ type: 'hostInfo', hostVersion: '0.1.0', hostBrowserId: 'unknown' })
     unknownBrowser.hello('unknown-prof', 'Personal', { browserName: 'Google Chrome' })
 
-    // 场景 3：向后兼容旧版 kettu-browser-host（不发 hostInfo 帧）。
+    // 场景 3：向后兼容旧版 mori-browser-host（不发 hostInfo 帧）。
     const legacyHost = new MockExtensionClient()
     await legacyHost.connectTcp(server.port!, server.authToken!)
     cleanups.push(() => legacyHost.close())
@@ -1358,7 +1358,7 @@ describe('ExtensionServer + ExternalBrowserManager (MV3 Native Messaging)', () =
     cleanups.push(() => rm(home, { recursive: true, force: true }))
     const diaUserData = join(home, 'Library', 'Application Support', 'Dia', 'User Data')
     await mkdir(diaUserData, { recursive: true })
-    const sourceBin = join(home, 'kettu-browser-host-src')
+    const sourceBin = join(home, 'mori-browser-host-src')
     await writeFile(sourceBin, '#!/bin/sh\nexit 0\n', 'utf8')
 
     const env = {
@@ -1373,7 +1373,7 @@ describe('ExtensionServer + ExternalBrowserManager (MV3 Native Messaging)', () =
       browserId: 'dia',
       browserName: 'Dia',
       probeDir: diaUserData,
-      manifestPath: join(diaUserData, 'NativeMessagingHosts', 'sh.kettu.browser.json'),
+      manifestPath: join(diaUserData, 'NativeMessagingHosts', 'io.github.sixwaaaay.mori.json'),
     })
 
     const res = await registerNativeMessagingHosts({ sourceBinaryPath: sourceBin, env })
@@ -1384,7 +1384,7 @@ describe('ExtensionServer + ExternalBrowserManager (MV3 Native Messaging)', () =
       path: string
       type: string
     }
-    expect(manifest.name).toBe('sh.kettu.browser')
+    expect(manifest.name).toBe('io.github.sixwaaaay.mori')
     expect(manifest.type).toBe('stdio')
     expect(manifest.path).toBe(res.hostPath)
   })
@@ -2856,11 +2856,7 @@ describe('ExtensionServer multi-instance socket protection (#5593)', () => {
     // Once the first server closes, a stale connect file pointing at the closed port does not block.
     const deadPort = first.port!
     await first.close()
-    await writeFile(
-      connectFilePath,
-      `kettu-browser-host 1\nport=${deadPort}\ntoken=stale\n`,
-      'utf8',
-    )
+    await writeFile(connectFilePath, `mori-browser-host 1\nport=${deadPort}\ntoken=stale\n`, 'utf8')
 
     const third = new ExtensionServer({
       appVersion: '1.0.1',
@@ -2917,7 +2913,7 @@ describe('ExtensionServer multi-instance socket protection (#5593)', () => {
       onSessionState: vi.fn(),
       log: vi.fn(),
       registerHost: async () => ({
-        hostPath: '/tmp/kettu-browser-host',
+        hostPath: '/tmp/mori-browser-host',
         registeredBrowsers: ['Microsoft Edge'],
         error: null,
       }),
@@ -3107,7 +3103,7 @@ describe('ExtensionServer multi-instance socket protection (#5593)', () => {
       onSessionState: vi.fn(),
       log: (level, message) => logs.push({ level, message }),
       registerHost: async () => ({
-        hostPath: '/tmp/kettu-browser-host',
+        hostPath: '/tmp/mori-browser-host',
         registeredBrowsers: ['Microsoft Edge'],
         error: null,
       }),
@@ -3195,7 +3191,7 @@ describe('ExtensionServer multi-instance socket protection (#5593)', () => {
       onSessionState: vi.fn(),
       log: (level, message) => logs.push({ level, message }),
       registerHost: async () => ({
-        hostPath: '/tmp/kettu-browser-host',
+        hostPath: '/tmp/mori-browser-host',
         registeredBrowsers: ['Microsoft Edge'],
         error: null,
       }),
@@ -3210,7 +3206,7 @@ describe('ExtensionServer multi-instance socket protection (#5593)', () => {
     cleanups.push(() => external.shutdown())
     const server = external.getExtensionServer()
 
-    // 1. Browser closes Native Messaging stdin -> kettu-browser-host sends hostClosing -> desktop
+    // 1. Browser closes Native Messaging stdin -> mori-browser-host sends hostClosing -> desktop
     // attributes disconnect to browser with exact exitCode/pid and logs reconnectGapMs on return.
     const firstClient = new MockExtensionClient()
     await firstClient.connectTcp(server.port!, server.authToken!)
@@ -3324,7 +3320,7 @@ describe('ExtensionServer multi-instance socket protection (#5593)', () => {
       onSessionState: vi.fn(),
       log: vi.fn(),
       registerHost: async () => ({
-        hostPath: '/tmp/kettu-browser-host',
+        hostPath: '/tmp/mori-browser-host',
         registeredBrowsers: ['Microsoft Edge'],
         error: null,
       }),

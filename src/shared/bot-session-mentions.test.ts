@@ -485,7 +485,7 @@ describe('session mention tokens, serialization, and parsing', () => {
       'Check "Legacy one"',
       '',
       'Referenced project session (use `get_session`, `read_session_history`, or `send_message` with exact `id`):',
-      '- [Legacy one](kettu://session/sess_leg1) (`sessionId`: `sess_leg1`, `project`: `/Users/dev/kettu`)',
+      '- [Legacy one](mori://session/sess_leg1) (`sessionId`: `sess_leg1`, `project`: `/Users/dev/kettu`)',
     ].join('\n')
     expect(splitSessionMentionsPrompt(legacySingle)).toEqual({
       text: 'Check "Legacy one"',
@@ -505,8 +505,8 @@ describe('session mention tokens, serialization, and parsing', () => {
       'Check "Legacy one" and "Legacy two"',
       '',
       'Referenced project sessions (use `get_session`, `read_session_history`, or `send_message` with exact `id`):',
-      '- [Legacy one](kettu://session/sess_leg1) (`sessionId`: `sess_leg1`, `project`: `/Users/dev/kettu`)',
-      '- [Legacy two](kettu://session/sess_leg2) (`sessionId`: `sess_leg2`, `project`: `/srv/app`, `host`: `h1`, `hostName`: `Box`)',
+      '- [Legacy one](mori://session/sess_leg1) (`sessionId`: `sess_leg1`, `project`: `/Users/dev/kettu`)',
+      '- [Legacy two](mori://session/sess_leg2) (`sessionId`: `sess_leg2`, `project`: `/srv/app`, `host`: `h1`, `hostName`: `Box`)',
     ].join('\n')
     expect(splitSessionMentionsPrompt(legacyPlural)?.sessions.map((s) => s.sessionId)).toEqual([
       'sess_leg1',

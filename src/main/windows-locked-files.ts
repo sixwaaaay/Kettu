@@ -200,7 +200,7 @@ export function formatLockingProcessLabel(
 
 function lockPriority(filePath: string, installDir?: string): number {
   const rel = displayLockedFilePath(filePath, installDir).replace(/\//g, '\\').toLowerCase()
-  if (rel === 'kettu.exe') return 0
+  if (rel === 'mori.exe') return 0
   if (rel === 'resources\\app.asar') return 1
   if (rel.endsWith('.exe') && !rel.includes('\\')) return 2
   return 3
@@ -356,7 +356,7 @@ async function scanDirectoryBinaries(
 
 /**
  * Collects key existing files inside `installDir` to probe with Restart Manager, prioritizing
- * `Kettu.exe` and `resources\app.asar` followed by top-level binaries and unpacked native modules.
+ * `mori.exe` and `resources\app.asar` followed by top-level binaries and unpacked native modules.
  */
 export async function collectWindowsUpdateTargetFiles(
   installDir: string,
@@ -383,9 +383,9 @@ export async function collectWindowsUpdateTargetFiles(
   if (execPath && isPathInsideWindowsDir(execPath, normDir)) {
     await addIfExists(execPath)
   }
-  await addIfExists(joinPath(normDir, 'Kettu.exe'))
+  await addIfExists(joinPath(normDir, 'Mori.exe'))
   await addIfExists(joinPath(normDir, 'resources', 'app.asar'))
-  await addIfExists(joinPath(normDir, 'Uninstall Kettu.exe'))
+  await addIfExists(joinPath(normDir, 'Uninstall Mori.exe'))
   await addIfExists(joinPath(normDir, 'resources', 'elevate.exe'))
   await addIfExists(joinPath(normDir, 'resources', 'cua-driver', 'cua-driver.exe'))
   await addIfExists(joinPath(normDir, 'resources', 'remote-desktop', 'kettu-remote-desktop.exe'))

@@ -1,4 +1,4 @@
-// 验证 Kettu 桌面端主动关闭 IPC socket 时，kettu-browser-host 不会阻塞在空闲 stdin 上，
+// 验证 Kettu 桌面端主动关闭 IPC socket 时，mori-browser-host 不会阻塞在空闲 stdin 上，
 // 而是立即发送 host_offline 帧并主动退出进程。
 
 use std::fs;
@@ -37,7 +37,7 @@ fn wait_for_exit(child: &mut Child, timeout: Duration) -> std::process::ExitStat
         if Instant::now() >= deadline {
             let _ = child.kill();
             let _ = child.wait();
-            panic!("kettu-browser-host did not exit within {timeout:?} after server closed socket");
+            panic!("mori-browser-host did not exit within {timeout:?} after server closed socket");
         }
         thread::sleep(Duration::from_millis(20));
     }
@@ -49,7 +49,7 @@ fn unique_temp_path(name: &str) -> std::path::PathBuf {
         .unwrap()
         .as_nanos();
     std::env::temp_dir().join(format!(
-        "kettu-browser-host-test-{}-{nanos}-{name}",
+        "mori-browser-host-test-{}-{nanos}-{name}",
         std::process::id()
     ))
 }
@@ -61,7 +61,7 @@ fn exits_and_emits_offline_when_tcp_server_closes_while_stdin_stays_open() {
     let connect_file = unique_temp_path("connect.txt");
     fs::write(
         &connect_file,
-        format!("kettu-browser-host 1\nport={port}\ntoken=test-token\n"),
+        format!("mori-browser-host 1\nport={port}\ntoken=test-token\n"),
     )
     .expect("write connect file");
     #[cfg(unix)]
@@ -86,14 +86,14 @@ fn exits_and_emits_offline_when_tcp_server_closes_while_stdin_stays_open() {
         drop(conn);
     });
 
-    let mut child = Command::new(env!("CARGO_BIN_EXE_kettu-browser-host"))
-        .env("KETTU_BROWSER_CONNECT_FILE", &connect_file)
-        .env_remove("KETTU_BROWSER_SOCKET")
+    let mut child = Command::new(env!("CARGO_BIN_EXE_mori-browser-host"))
+        .env("MORI_BROWSER_CONNECT_FILE", &connect_file)
+        .env_remove("MORI_BROWSER_SOCKET")
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
         .stderr(Stdio::null())
         .spawn()
-        .expect("spawn kettu-browser-host");
+        .expect("spawn mori-browser-host");
 
     // 刻意保持 stdin 管道打开且不写入任何字节，模拟 Chrome 空闲 Port。
     let _keep_stdin_open = child.stdin.take().expect("take stdin");
@@ -147,14 +147,14 @@ fn exits_and_emits_offline_when_unix_server_closes_while_stdin_stays_open() {
         drop(conn);
     });
 
-    let mut child = Command::new(env!("CARGO_BIN_EXE_kettu-browser-host"))
-        .env("KETTU_BROWSER_SOCKET", &sock_path)
-        .env_remove("KETTU_BROWSER_CONNECT_FILE")
+    let mut child = Command::new(env!("CARGO_BIN_EXE_mori-browser-host"))
+        .env("MORI_BROWSER_SOCKET", &sock_path)
+        .env_remove("MORI_BROWSER_CONNECT_FILE")
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
         .stderr(Stdio::null())
         .spawn()
-        .expect("spawn kettu-browser-host");
+        .expect("spawn mori-browser-host");
 
     let _keep_stdin_open = child.stdin.take().expect("take stdin");
     let mut stdout = child.stdout.take().expect("take stdout");
@@ -179,7 +179,7 @@ fn sends_host_info_before_relaying_hello_and_welcome_frames() {
     let connect_file = unique_temp_path("relay-connect.txt");
     fs::write(
         &connect_file,
-        format!("kettu-browser-host 1\nport={port}\ntoken=relay-token\n"),
+        format!("mori-browser-host 1\nport={port}\ntoken=relay-token\n"),
     )
     .expect("write connect file");
     #[cfg(unix)]
@@ -201,14 +201,14 @@ fn sends_host_info_before_relaying_hello_and_welcome_frames() {
         write_frame(&mut conn, br#"{"type":"welcome","appVersion":"0.1.55"}"#);
     });
 
-    let mut child = Command::new(env!("CARGO_BIN_EXE_kettu-browser-host"))
-        .env("KETTU_BROWSER_CONNECT_FILE", &connect_file)
-        .env_remove("KETTU_BROWSER_SOCKET")
+    let mut child = Command::new(env!("CARGO_BIN_EXE_mori-browser-host"))
+        .env("MORI_BROWSER_CONNECT_FILE", &connect_file)
+        .env_remove("MORI_BROWSER_SOCKET")
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
         .stderr(Stdio::null())
         .spawn()
-        .expect("spawn kettu-browser-host");
+        .expect("spawn mori-browser-host");
 
     let mut stdin = child.stdin.take().expect("take stdin");
     let mut stdout = child.stdout.take().expect("take stdout");
@@ -231,7 +231,7 @@ fn notifies_desktop_with_host_closing_and_logs_stderr_when_browser_closes_stdin(
     let connect_file = unique_temp_path("browser-eof-connect.txt");
     fs::write(
         &connect_file,
-        format!("kettu-browser-host 1\nport={port}\ntoken=eof-token\n"),
+        format!("mori-browser-host 1\nport={port}\ntoken=eof-token\n"),
     )
     .expect("write connect file");
     #[cfg(unix)]
@@ -268,14 +268,14 @@ fn notifies_desktop_with_host_closing_and_logs_stderr_when_browser_closes_stdin(
         );
     });
 
-    let mut child = Command::new(env!("CARGO_BIN_EXE_kettu-browser-host"))
-        .env("KETTU_BROWSER_CONNECT_FILE", &connect_file)
-        .env_remove("KETTU_BROWSER_SOCKET")
+    let mut child = Command::new(env!("CARGO_BIN_EXE_mori-browser-host"))
+        .env("MORI_BROWSER_CONNECT_FILE", &connect_file)
+        .env_remove("MORI_BROWSER_SOCKET")
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
         .spawn()
-        .expect("spawn kettu-browser-host");
+        .expect("spawn mori-browser-host");
 
     let mut stdin = child.stdin.take().expect("take stdin");
     let mut stdout = child.stdout.take().expect("take stdout");

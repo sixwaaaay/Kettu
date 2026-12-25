@@ -1714,7 +1714,7 @@ export class RemoteHost {
     const host = new UtilityHost<MainToRemoteHost, RemoteHostToMain>({
       label: 'remote-host',
       modulePath: remoteHostPath,
-      serviceName: 'Kettu Remote Host',
+      serviceName: 'Mori Remote Host',
       initMessage: () => this.initMessage(),
       startMessages: () => {
         const snapshot = this.deps.pluginPermissions?.()

@@ -36,7 +36,7 @@ async function makeTempDir(): Promise<string> {
 }
 
 describe('parseAgentsCommand & progressive disclosure', () => {
-  it('routes `kettu agents ...` from top-level parseCommand', () => {
+  it('routes `mori agents ...` from top-level parseCommand', () => {
     expect(parseCommand(['agents', 'list', '--json'])).toEqual({
       kind: 'agents',
       args: ['list', '--json'],
@@ -49,7 +49,7 @@ describe('parseAgentsCommand & progressive disclosure', () => {
     expect(parseAgentsCommand(['help'])).toEqual({ kind: 'help' })
     expect(parseAgentsCommand(['run', '--help'])).toEqual({ kind: 'help', subcommand: 'run' })
     expect(parseAgentsCommand(['help', 'wait'])).toEqual({ kind: 'help', subcommand: 'wait' })
-    expect(AGENTS_HELP).toContain('kettu agents <subcommand>')
+    expect(AGENTS_HELP).toContain('mori agents <subcommand>')
     expect(AGENTS_SUBCOMMAND_HELP.wait).toContain('--timeout')
   })
 
@@ -183,31 +183,34 @@ describe('bridge connect-file validation and project resolution', () => {
     expect(parseLoopbackBridgePort('http://127.0.0.1:4321/evil')).toBeNull()
   })
 
-  it('rejects missing, symlinked, and group/world-readable mcp-bridge.txt files', async () => {
-    const dir = await makeTempDir()
-    const missing = await readBridgeConnectFile(dir, 'darwin')
-    expect(missing).toMatchObject({ ok: false, missing: true })
+  it.skipIf(process.platform === 'win32')(
+    'rejects missing, symlinked, and group/world-readable mcp-bridge.txt files',
+    async () => {
+      const dir = await makeTempDir()
+      const missing = await readBridgeConnectFile(dir, 'darwin')
+      expect(missing).toMatchObject({ ok: false, missing: true })
 
-    const file = path.join(dir, 'mcp-bridge.txt')
-    await writeFile(file, 'kettu-mcp-bridge 1\nurl=http://127.0.0.1:4567\nkey=secret-key\n', {
-      mode: 0o644,
-    })
-    await chmod(file, 0o644)
-    const wide = await readBridgeConnectFile(dir, 'darwin')
-    expect(wide.ok).toBe(false)
+      const file = path.join(dir, 'mcp-bridge.txt')
+      await writeFile(file, 'mori-mcp-bridge 1\nurl=http://127.0.0.1:4567\nkey=secret-key\n', {
+        mode: 0o644,
+      })
+      await chmod(file, 0o644)
+      const wide = await readBridgeConnectFile(dir, 'darwin')
+      expect(wide.ok).toBe(false)
 
-    await chmod(file, 0o600)
-    const valid = await readBridgeConnectFile(dir, 'darwin')
-    expect(valid).toEqual({
-      ok: true,
-      target: { port: 4567, key: 'secret-key', dataDir: dir },
-    })
+      await chmod(file, 0o600)
+      const valid = await readBridgeConnectFile(dir, 'darwin')
+      expect(valid).toEqual({
+        ok: true,
+        target: { port: 4567, key: 'secret-key', dataDir: dir },
+      })
 
-    const linkDir = await makeTempDir()
-    await symlink(file, path.join(linkDir, 'mcp-bridge.txt'))
-    const linked = await readBridgeConnectFile(linkDir, 'darwin')
-    expect(linked.ok).toBe(false)
-  })
+      const linkDir = await makeTempDir()
+      await symlink(file, path.join(linkDir, 'mcp-bridge.txt'))
+      const linked = await readBridgeConnectFile(linkDir, 'darwin')
+      expect(linked.ok).toBe(false)
+    },
+  )
 
   it('resolves local relative paths while preserving registered project names and remote paths', () => {
     expect(resolveCliProjectArg('./sub', { cwd: '/work/root', home: '/Users/dev' })).toBe(
@@ -216,7 +219,7 @@ describe('bridge connect-file validation and project resolution', () => {
     expect(resolveCliProjectArg('~/proj', { cwd: '/work/root', home: '/Users/dev' })).toBe(
       path.join('/Users/dev', 'proj'),
     )
-    expect(resolveCliProjectArg('Kettu', { cwd: '/work/root', home: '/Users/dev' })).toBe('Kettu')
+    expect(resolveCliProjectArg('Mori', { cwd: '/work/root', home: '/Users/dev' })).toBe('Mori')
     expect(
       resolveCliProjectArg('./remote-dir', {
         host: 'linux-box',
@@ -390,7 +393,7 @@ describe('runAgentsCli end-to-end against loopback ArtifactService', () => {
     // Help outputs cleanly with exit 0
     const helpRes = await run(['--help'])
     expect(helpRes.code).toBe(0)
-    expect(helpRes.stdout).toContain('kettu agents <subcommand>')
+    expect(helpRes.stdout).toContain('mori agents <subcommand>')
 
     // List JSON
     const listRes = await run(['list', '--json'])
@@ -474,7 +477,7 @@ describe('runAgentsCli end-to-end against loopback ArtifactService', () => {
     })
   })
 
-  it('returns exit code 3 when Kettu is not running and exit code 1 when CLI agents is disabled', async () => {
+  it('returns exit code 3 when Mori is not running and exit code 1 when CLI agents is disabled', async () => {
     const emptyDir = await makeTempDir()
     let stderr = ''
     const missingCode = await runAgentsCli(['list', '--data', emptyDir], {

@@ -57,13 +57,13 @@
     "minutes": "{{m}} m"
   },
   "errors": {
-    "hostRestarted": "A background process of Kettu restarted. Try again.",
+    "hostRestarted": "A background process of Mori restarted. Try again.",
     "hostOffline": "The host is not connected. Try again once it is back.",
-    "hostTimeout": "Kettu got no answer in time. Try again.",
-    "sendUnsure": "Kettu got no answer in time and cannot tell yet whether the message arrived.",
+    "hostTimeout": "Mori got no answer in time. Try again.",
+    "sendUnsure": "Mori got no answer in time and cannot tell yet whether the message arrived.",
     "terminalNotAllowed": "This computer does not allow devices to use its terminal.",
-    "windowRevoked": "This window lost access to Kettu and needs to reload. Background tasks are not affected.",
-    "windowRevokedTitle": "This window lost access to Kettu",
+    "windowRevoked": "This window lost access to Mori and needs to reload. Background tasks are not affected.",
+    "windowRevokedTitle": "This window lost access to Mori",
     "windowRevokedHint": "Reload the window to reconnect. Background tasks are not affected.",
     "viewCrashedTitle": "This view ran into a problem",
     "viewCrashedBody": "Something went wrong while displaying this view. You can retry or switch to another item.",
@@ -129,7 +129,7 @@
     "linux": "the file manager"
   },
   "windowTitle": {
-    "onHost": "{{host}} — Kettu"
+    "onHost": "{{host}} — Mori"
   },
   "toasts": {
     "region": "Notifications"
@@ -161,7 +161,7 @@
   },
   "themeRecovery": {
     "title": "Built-in theme active (Safe Mode).",
-    "flagMessage": "Kettu started with the built-in theme.",
+    "flagMessage": "Mori started with the built-in theme.",
     "shortcutMessage": "Switched to the built-in theme via safe-mode shortcut.",
     "crashMessage": "Switched back to the built-in theme after \"{{name}}\" crashed repeatedly.",
     "hangMessage": "Switched back to the built-in theme after \"{{name}}\" stopped responding repeatedly.",
@@ -169,13 +169,13 @@
     "restoreTheme": "Restore theme"
   },
   "deepLink": {
-    "sessionNotFound": "That session could not be found in Kettu.",
-    "projectNotFound": "That project is not registered in Kettu.",
-    "projectArchived": "That project is archived in Kettu.",
+    "sessionNotFound": "That session could not be found in Mori.",
+    "projectNotFound": "That project is not registered in Mori.",
+    "projectArchived": "That project is archived in Mori.",
     "projectAmbiguous": "Multiple registered projects match that name; use the project path instead.",
     "hostUnavailable": "That paired host is offline or unavailable.",
     "loadFailed": "Could not load data to open that link.",
-    "timedOut": "Timed out waiting for Kettu data to load."
+    "timedOut": "Timed out waiting for Mori data to load."
   },
   "unsaved": {
     "title": "Save changes to “{{name}}”?",

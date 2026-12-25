@@ -34,8 +34,8 @@ export async function provisionSshPackage(options: SshProvision): Promise<SshRun
   })
   const file = remotePackageFile(options.system)
   if (!file) return fail('No fork daemon package supports this SSH server.')
-  const roots = process.env.KETTU_SSH_PACKAGES
-    ? [process.env.KETTU_SSH_PACKAGES]
+  const roots = process.env.MORI_PACKAGES
+    ? [process.env.MORI_PACKAGES]
     : [
         ...(process.resourcesPath ? [path.join(process.resourcesPath, 'ssh-packages')] : []),
         path.resolve(__dirname, '../../resources/ssh-packages'),
@@ -56,7 +56,7 @@ export async function provisionSshPackage(options: SshProvision): Promise<SshRun
   if (!archive) {
     return fail(
       `Missing fork daemon package ${file} in ${roots.join(', ')}. Build it from this checkout with ` +
-        'tools/daemon/package.mjs on the target platform, and place it in KETTU_SSH_PACKAGES.',
+        'tools/daemon/package.mjs on the target platform, and place it in MORI_PACKAGES.',
     )
   }
   if (options.signal.aborted) return null

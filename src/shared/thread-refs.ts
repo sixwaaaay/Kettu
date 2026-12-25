@@ -1,13 +1,13 @@
-// References in a reply to a Kettu session or a Bot's work request: `kettu://session/<id>` and
-// `kettu://request/<id>`, with the computer's id before the id for one on another computer
-// (`kettu://session/<host>/<id>`), or the bare id as inline code. A reference only ever names a
+// References in a reply to a Kettu session or a Bot's work request: `mori://session/<id>` and
+// `mori://request/<id>`, with the computer's id before the id for one on another computer
+// (`mori://session/<host>/<id>`), or the bare id as inline code. A reference only ever names a
 // record this window already lists: nothing here asks a host.
 
 import { hasActiveBackgroundWork, isActivelyRunning, type SessionSummary } from './agent-host'
 import { botDeliveryWaits } from './bot-delivery'
 import { findBotWorkRequest, type BotRequest } from './bots'
 
-const LINK_RE = /^kettu:\/\/(session|request)\/(?:([A-Za-z0-9_-]{1,128})\/)?([A-Za-z0-9_-]{1,200})$/
+const LINK_RE = /^mori:\/\/(session|request)\/(?:([A-Za-z0-9_-]{1,128})\/)?([A-Za-z0-9_-]{1,200})$/
 const REQUEST_ID_RE = /^req-[0-9a-f]{12}$/
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
@@ -18,7 +18,7 @@ export interface ThreadRefTarget {
   hostId: string | null
 }
 
-/** The session or request a `kettu://` link names, else null. */
+/** The session or request a `mori://` link names, else null. */
 export function parseThreadRefLink(href: string): ThreadRefTarget | null {
   const match = LINK_RE.exec(href)
   if (!match) return null

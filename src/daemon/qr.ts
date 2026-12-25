@@ -1,4 +1,4 @@
-// Compact Unicode QR renderer for terminal commands (`kettu pair` and `kettu login`).
+// Compact Unicode QR renderer for terminal commands (`mori pair` and `mori login`).
 
 import { renderUnicodeCompact } from 'uqr'
 

@@ -1,9 +1,9 @@
 #!/bin/sh
-# Uninstalls the Kettu daemon that the install script installed for this user, without root. Kettu
+# Uninstalls the Mori daemon that the install script installed for this user, without root. Kettu
 # runs it over SSH in `sh -s`, so it works whatever version is installed:
 #
 #   1. stops and removes the service with the installed `kettu service uninstall`;
-#   2. deletes ~/.local/bin/kettu, when it links into ~/.local/share/kettu/versions, and that
+#   2. deletes ~/.local/bin/mori, when it links into ~/.local/share/mori/versions, and that
 #      versions folder;
 #   3. with --data, deletes the daemon's data and log folders too, as the daemon names them: its
 #      sessions, settings and identity.
@@ -105,18 +105,18 @@ case $share in
   /*) ;;
   *) share=$HOME/.local/share ;;
 esac
-versions=$share/kettu/versions
-link=$HOME/.local/bin/kettu
+versions=$share/mori/versions
+link=$HOME/.local/bin/mori
 
 kettu=''
 if [ -L "$link" ]; then
   target=$(readlink "$link")
   case $target in
     */../* | */.. | */./* | */.) foreign "$link" ;;
-    "$versions"/*/bin/kettu) kettu=$target ;;
-    /*/kettu/versions/[0-9]*.[0-9]*.[0-9]*/bin/kettu | /*/kettu/versions/current/bin/kettu)
+    "$versions"/*/bin/mori) kettu=$target ;;
+    /*/mori/versions/[0-9]*.[0-9]*.[0-9]*/bin/mori | /*/mori/versions/current/bin/mori)
       kettu=$target
-      versions=${target%/bin/kettu}
+      versions=${target%/bin/mori}
       versions=${versions%/*}
       ;;
     *) foreign "$link" ;;
@@ -124,7 +124,7 @@ if [ -L "$link" ]; then
   [ -x "$kettu" ] || fail "$link links to $kettu, which is missing; nothing was removed"
 elif [ -e "$link" ]; then
   foreign "$link"
-elif other=$(command -v kettu 2> /dev/null) && [ -n "$other" ]; then
+elif other=$(command -v mori 2> /dev/null) && [ -n "$other" ]; then
   foreign "$other"
 fi
 
@@ -139,7 +139,7 @@ if [ -n "$kettu" ]; then
   # A daemon run by hand, as with kettu run, would keep running from the files deleted next.
   if "$kettu" status > /dev/null 2>&1; then
     printf '%s running\n' "$mark"
-    fail 'A Kettu daemon still runs here outside its service, as kettu run does; stop it and try again. Only the service was removed'
+    fail 'A Mori daemon still runs here outside its service, as kettu run does; stop it and try again. Only the service was removed'
   fi
   rm -f "$link"
   say "Deleted $link"
@@ -148,7 +148,7 @@ remove "$versions"
 
 if [ "$data" = 1 ]; then
   # As src/daemon/paths.ts names them.
-  override=$(trimmed "${KETTU_DAEMON_DATA:-}")
+  override=$(trimmed "${MORI_DAEMON_DATA:-}")
   if [ -n "$override" ]; then
     case $override in
       /*) folder=$override ;;
@@ -158,8 +158,8 @@ if [ "$data" = 1 ]; then
     remove "$folder"
     remove "$logs"
   elif [ "$(uname -s)" = Darwin ]; then
-    folder="$HOME/Library/Application Support/Kettu Daemon"
-    logs="$HOME/Library/Logs/Kettu Daemon"
+    folder="$HOME/Library/Application Support/Mori Daemon"
+    logs="$HOME/Library/Logs/Mori Daemon"
     remove "$folder"
     remove "$logs"
   else
@@ -173,13 +173,13 @@ if [ "$data" = 1 ]; then
       /*) ;;
       *) state=$HOME/.local/state ;;
     esac
-    folder=$xdg/kettu
-    logs=$state/kettu/logs
+    folder=$xdg/mori
+    logs=$state/mori/logs
     remove "$folder"
     remove "$logs"
     if [ -n "$running_data" ] && [ "$running_data" != "$folder" ]; then
       case $running_data in
-        /*/kettu) remove "$running_data" ;;
+        /*/mori) remove "$running_data" ;;
       esac
     fi
     if mgr_env=$(read_systemd_user_env); then
@@ -195,8 +195,8 @@ if [ "$data" = 1 ]; then
           /*) ;;
           *) mgr_state=$HOME/.local/state ;;
         esac
-        mgr_folder=$mgr_xdg/kettu
-        mgr_logs=$mgr_state/kettu/logs
+        mgr_folder=$mgr_xdg/mori
+        mgr_logs=$mgr_state/mori/logs
         if [ "$mgr_folder" != "$folder" ] && [ "$mgr_folder" != "$running_data" ]; then
           remove "$mgr_folder"
         fi

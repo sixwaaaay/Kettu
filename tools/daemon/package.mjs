@@ -1,12 +1,12 @@
 // @ts-check
 // Packages the daemon for this computer's system and architecture, after pnpm build, into
-// <out>/kettu-daemon-<os>-<arch>.tar.gz with its checksum beside it, for a release to upload:
+// <out>/mori-daemon-<os>-<arch>.tar.gz with its checksum beside it, for a release to upload:
 //
 //   node tools/daemon/package.mjs --out <folder> [--node <folder>] [--build <folder>]
 //
 // The package holds the Node.js release pinned below, the daemon and the web client it serves,
 // node-pty as this checkout built it, node-datachannel with its prebuilt addon for this platform,
-// and bin/kettu, which runs the CLI on that Node.js. --node takes
+// and bin/mori, which runs the CLI on that Node.js. --node takes
 // an unpacked Node.js release in place of downloading the pinned one; --build reads the builds from a
 // folder other than out/.
 
@@ -38,7 +38,7 @@ export function packageName(platform, arch) {
     (platform === 'linux' && (arch === 'x64' || arch === 'arm64')) ||
     (platform === 'darwin' && arch === 'arm64')
   if (!supported) throw new Error(`The daemon has no package for ${platform}-${arch}`)
-  return `kettu-daemon-${platform}-${arch}`
+  return `mori-daemon-${platform}-${arch}`
 }
 
 /** @param {string} file */
@@ -133,7 +133,7 @@ export async function packageDaemon({
     path.join(build, 'viewers', 'document.js'),
     "The type viewers' build; run pnpm build first. It",
   )
-  const stage = await mkdtemp(path.join(os.tmpdir(), 'kettu-daemon-package-'))
+  const stage = await mkdtemp(path.join(os.tmpdir(), 'mori-daemon-package-'))
   try {
     const dir = path.join(stage, name)
     // The daemon finds the web client beside its own folder, as in out/.
@@ -219,8 +219,8 @@ export async function packageDaemon({
     await copyFile(path.join(nodeDir, 'LICENSE'), path.join(dir, 'node', 'LICENSE'))
 
     await mkdir(path.join(dir, 'bin'))
-    await copyFile(path.join(ROOT, 'tools', 'daemon', 'kettu.sh'), path.join(dir, 'bin', 'kettu'))
-    await chmod(path.join(dir, 'bin', 'kettu'), 0o755)
+    await copyFile(path.join(ROOT, 'tools', 'daemon', 'kettu.sh'), path.join(dir, 'bin', 'mori'))
+    await chmod(path.join(dir, 'bin', 'mori'), 0o755)
     await copyFile(path.join(root, 'LICENSE'), path.join(dir, 'LICENSE'))
     await copyFile(path.join(root, 'LICENSE-EXCEPTION'), path.join(dir, 'LICENSE-EXCEPTION'))
 

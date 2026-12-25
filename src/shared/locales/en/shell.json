@@ -12,7 +12,7 @@
     "reconnecting": "Reconnecting to the host…",
     "reconnectingTo": "Reconnecting to {{name}}…",
     "stopped": "The agent host stopped and could not be restarted.",
-    "windowRevoked": "This window lost access to Kettu. Background tasks are not affected; reload to reconnect.",
+    "windowRevoked": "This window lost access to Mori. Background tasks are not affected; reload to reconnect.",
     "reloadWindow": "Reload window",
     "restart": "Restart",
     "reportProblem": "Report a problem"
@@ -43,16 +43,16 @@
     "show": "Show in folder"
   },
   "unread": {
-    "settings": "Kettu couldn’t read your settings",
-    "settingsKept": "Your settings file hasn’t been changed. For now Kettu uses the default settings and doesn’t save changes to them.",
-    "files": "Kettu couldn’t read some of its files",
-    "filesKept": "They haven’t been changed. For now Kettu works without them and saves nothing to them: {{files}}",
-    "read": "Kettu can read its files again"
+    "settings": "Mori couldn’t read your settings",
+    "settingsKept": "Your settings file hasn’t been changed. For now Mori uses the default settings and doesn’t save changes to them.",
+    "files": "Mori couldn’t read some of its files",
+    "filesKept": "They haven’t been changed. For now Mori works without them and saves nothing to them: {{files}}",
+    "read": "Mori can read its files again"
   },
   "openProjectFailed": "Couldn't open the project: {{error}}",
   "launch": {
     "loadFailed": "Couldn't load your projects",
-    "starting": "Starting Kettu…"
+    "starting": "Starting Mori…"
   },
   "shortcuts": {
     "title": "Keyboard shortcuts",
@@ -67,7 +67,7 @@
     "toggleSidebar": "Toggle sidebar",
     "toggleSidePanel": "Show or hide side panel",
     "toggleAlwaysOnTop": "Toggle always on top",
-    "toggleWindow": "Show or hide Kettu",
+    "toggleWindow": "Show or hide Mori",
     "back": "Back",
     "forward": "Forward",
     "history": "Show all history",
@@ -78,7 +78,7 @@
     "wheel": "Scroll",
     "showShortcuts": "This list",
     "close": "Close tab or leave session",
-    "quit": "Quit Kettu",
+    "quit": "Quit Mori",
     "previousSession": "Previous session",
     "nextSession": "Next session",
     "focusPane": "Go to pane 1–9",
@@ -177,7 +177,7 @@
     "thisComputer": "This computer",
     "unknown": "Another host",
     "away": "{{name}} is not connected: {{state}}",
-    "lastRead": "This is what Kettu last read from it. It updates once the host is back.",
+    "lastRead": "This is what Mori last read from it. It updates once the host is back.",
     "nothingRead": "Nothing has been read from it yet. It shows here once the host is back."
   },
   "surfaces": {

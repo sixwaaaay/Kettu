@@ -492,7 +492,7 @@ describe('createWorktreeGit', () => {
       try {
         const root = await worktrees.rootFor(path.join(locked, 'inner'), null)
         expect(root).toMatch(
-          new RegExp(`^${path.join(dir, 'home', '.kettu', 'worktrees', 'inner-')}[0-9a-f]{8}$`),
+          new RegExp(`^${path.join(dir, 'home', '.mori', 'worktrees', 'inner-')}[0-9a-f]{8}$`),
         )
       } finally {
         await chmod(locked, 0o755)

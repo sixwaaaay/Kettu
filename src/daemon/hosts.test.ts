@@ -1328,7 +1328,7 @@ describe('Daemon Hosts terminal-host and device-host exit cleanup and call timeo
   })
 
   it('rejects pending RPCs immediately when real forked terminal-host and device-host crash, then recovers after automatic restart', async () => {
-    const dir = await mkdtemp(path.join(os.tmpdir(), 'kettu-daemon-hosts-crash-'))
+    const dir = await mkdtemp(path.join(os.tmpdir(), 'mori-daemon-hosts-crash-'))
     cleanups.push(() => rm(dir, { recursive: true, force: true, maxRetries: 4 }))
 
     await writeFile(

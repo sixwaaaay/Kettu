@@ -1,4 +1,4 @@
-// Remote self-updater for a service-managed Kettu daemon installed via install.sh.
+// Remote self-updater for a service-managed Mori daemon installed via install.sh.
 // Implements HostAdmin's AdminUpdates contract so paired desktop and mobile clients can check,
 // verify, stage the package with proxy & slow-source fallback, schedule around busy turns,
 // and trigger signed daemon upgrades remotely without stalling in `restarting`.
@@ -86,7 +86,7 @@ const DEFAULT_CONFIRMATION_TIMEOUT_MS = 10 * 60 * 1000
 /** Grace window after the initiating device disconnects before clearing `awaiting_confirmation`. */
 const DEFAULT_INITIATOR_OFFLINE_GRACE_MS = 60_000
 /** Set by tools/daemon/Dockerfile: only Kettu's own image is updated by replacing the image. */
-export const DOCKER_IMAGE_ENV = 'KETTU_DOCKER_IMAGE'
+export const DOCKER_IMAGE_ENV = 'MORI_DOCKER_IMAGE'
 /**
  * 重启阶段超时兜底时长：略短于桌面端 90s `FLEET_RESTART_TIMEOUT_MS`，
  * 确保远端安装脚本异常卡死时由守护进程主动收敛到可重试的 `failed` 状态，避免状态机死锁。
@@ -94,12 +94,12 @@ export const DOCKER_IMAGE_ENV = 'KETTU_DOCKER_IMAGE'
 const DEFAULT_RESTART_TIMEOUT_MS = 75_000
 /** 安装脚本以 0 退出但旧守护进程仍未被停掉时的额外宽限时间。 */
 const POST_EXIT_RESTART_GRACE_MS = 5_000
-/** 过期临时更新目录（`kettu-daemon-stage-*` / `kettu-daemon-update-*` / `versions/.install.*`）清理门槛。 */
+/** 过期临时更新目录（`mori-daemon-stage-*` / `mori-daemon-update-*` / `versions/.install.*`）清理门槛。 */
 const STALE_TEMP_MAX_AGE_MS = 60 * 60 * 1000
 /** 安装日志文件名（保存在守护进程日志目录下，保留最近一次更新输出便于排查）。 */
 export const DAEMON_UPDATE_LOG_FILE = 'daemon-update.log'
 /** 远程更新临时工作目录前缀（与 `cgroup-processes.ts` 过滤规则保持一致）。 */
-export const UPDATE_WORK_DIR_PREFIX = 'kettu-daemon-update-'
+export const UPDATE_WORK_DIR_PREFIX = 'mori-daemon-update-'
 /** 进度节流最小间隔（毫秒），防止高频推送撑爆 IPC/Relay。 */
 const PROGRESS_EMIT_INTERVAL_MS = 250
 /** 探测 `systemd-run --user` 可用性的超时时间。 */
@@ -158,7 +158,7 @@ export interface InstallExecutionHandle {
 }
 
 export interface SpawnInstallOptions {
-  /** Node 端已完整下载并校验通过的本地安装包路径，移交至更新工作目录后注入 KETTU_PACKAGE_FILE。 */
+  /** Node 端已完整下载并校验通过的本地安装包路径，移交至更新工作目录后注入 MORI_PACKAGE_FILE。 */
   packageFile?: string
   /** 守护进程持久日志目录；提供时保留 `daemon-update.log`，否则使用临时日志并在读取后清理。 */
   logDir?: string | null
@@ -168,9 +168,9 @@ export interface SpawnInstallOptions {
   version?: string
   /** 目标平台覆盖，默认 `process.platform`。 */
   platform?: NodeJS.Platform
-  /** 是否运行在服务模式下（Linux `kettu.service` 下尝试通过 `systemd-run --user` 脱离 cgroup）。 */
+  /** 是否运行在服务模式下（Linux `mori.service` 下尝试通过 `systemd-run --user` 脱离 cgroup）。 */
   service?: boolean
-  /** 是否尝试在 Linux `kettu.service` cgroup 内通过 `systemd-run --user` 启动，默认 true。 */
+  /** 是否尝试在 Linux `mori.service` cgroup 内通过 `systemd-run --user` 启动，默认 true。 */
   detachCgroup?: boolean
 }
 
@@ -278,8 +278,8 @@ function toSharedPlatform(platform: NodeJS.Platform): Platform {
 /**
  * 组合 `install.sh` 所需的环境变量：
  * - 通过 `applyProxy` 注入 `settings.json` 自定义代理（含 HTTP/HTTPS/ALL_PROXY 与回环 NO_PROXY）并清理过期旧代理；
- * - 注入已验签的 `KETTU_CHECKSUMS`、本地预下载包 `KETTU_PACKAGE_FILE`；
- * - 当下载源受限于单一源（如用户选择 GitHub-only、`cloud.enabled=false` 或 `KETTU_RELEASES_URL`）时显式透传 `KETTU_RELEASES_URL` 兜底。
+ * - 注入已验签的 `MORI_CHECKSUMS`、本地预下载包 `MORI_PACKAGE_FILE`；
+ * - 当下载源受限于单一源（如用户选择 GitHub-only、`cloud.enabled=false` 或 `MORI_RELEASES_URL`）时显式透传 `MORI_RELEASES_URL` 兜底。
  */
 export function buildDaemonInstallEnv(input: DaemonInstallEnvInput): DaemonInstallEnvResult {
   const ownUrls = [...(input.ownRelayUrl ? [input.ownRelayUrl] : []), ...(input.ownRelayUrls ?? [])]
@@ -346,7 +346,7 @@ async function resolveSystemdUserEnv(baseEnv: NodeJS.ProcessEnv): Promise<NodeJS
   return env
 }
 
-/** 判断当前进程是否位于 Linux `kettu.service` 的 systemd cgroup 中。 */
+/** 判断当前进程是否位于 Linux `mori.service` 的 systemd cgroup 中。 */
 async function isCurrentProcessInServiceCgroup(): Promise<boolean> {
   try {
     const content = await readFile('/proc/self/cgroup', 'utf8')
@@ -412,7 +412,7 @@ function summarizeLogTail(logTail: string): string {
     .filter(Boolean)
   if (lines.length === 0) return ''
   // 跳过我们自己写入的起始标记行，优先提取 install.sh 最后一条可读报错。
-  const meaningful = lines.filter((line) => !line.startsWith('--- kettu daemon update'))
+  const meaningful = lines.filter((line) => !line.startsWith('--- mori daemon update'))
   return meaningful.at(-1) ?? lines.at(-1) ?? ''
 }
 
@@ -437,7 +437,7 @@ function buildInstallWrapperScript(dir: string, logFile: string, env: NodeJS.Pro
 
 /**
  * 清理超过一定时长（默认 1 小时）的过期更新临时残留目录与临时日志：
- * - `tmpDir` 下的 `kettu-daemon-stage-*`、`kettu-daemon-update-*`（含残留临时 `.log`）；
+ * - `tmpDir` 下的 `mori-daemon-stage-*`、`mori-daemon-update-*`（含残留临时 `.log`）；
  * - `versionsDir` 下的 `.install.*`（如曾因异常中断遗留的解压临时目录）。
  */
 export async function cleanupStaleUpdateTempArtifacts(options: {
@@ -486,7 +486,7 @@ export async function cleanupStaleUpdateTempArtifacts(options: {
 
 /**
  * Spawns the verified install script in its own detached session (or transient systemd user unit
- * when running inside Linux `kettu.service` cgroup), retains its install log, watches its exit
+ * when running inside Linux `mori.service` cgroup), retains its install log, watches its exit
  * status while the daemon remains alive, and cleans up its temporary folder on exit.
  */
 export async function spawnDetachedInstallScript(
@@ -529,7 +529,7 @@ export async function spawnDetachedInstallScript(
       logFile = tempLogFile
     }
 
-    const header = `--- kettu daemon update ${options.version ?? ''} started at ${new Date().toISOString()} ---\n`
+    const header = `--- mori daemon update ${options.version ?? ''} started at ${new Date().toISOString()} ---\n`
     await writeFile(logFile, header, { mode: 0o600 }).catch(() => {})
 
     const platform = options.platform ?? process.platform
@@ -556,7 +556,7 @@ export async function spawnDetachedInstallScript(
             '--wait',
             '--collect',
             '--quiet',
-            `--unit=kettu-daemon-update-${unitSuffix}`,
+            `--unit=mori-daemon-update-${unitSuffix}`,
             '--',
             '/bin/sh',
             runFile,

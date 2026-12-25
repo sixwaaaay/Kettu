@@ -1,5 +1,5 @@
-// `kettu restart` 与 `kettu update` 的重启前安全检测与交互确认护栏：
-// 检测到活跃会话、活跃内置终端或位于 Linux `kettu.service` cgroup 内的后台进程
+// `mori restart` 与 `mori update` 的重启前安全检测与交互确认护栏：
+// 检测到活跃会话、活跃内置终端或位于 Linux `mori.service` cgroup 内的后台进程
 // （如 `nohup` / `setsid`）时，清晰展示受影响摘要并要求确认（支持 `--force` / `-y` 非交互覆盖）。
 
 import path from 'node:path'
@@ -80,7 +80,7 @@ export function formatRestartWarning(
   const hasKnownWork = report.sessions.length > 0 || report.terminals.length > 0
   const lines: string[] = hasKnownWork
     ? [
-        `${verb} the Kettu daemon will stop the following active work:`,
+        `${verb} the Mori daemon will stop the following active work:`,
         ...formatBoundedList(
           report.sessions.map(formatSessionItem),
           `Active sessions (${report.sessions.length})`,
@@ -95,7 +95,7 @@ export function formatRestartWarning(
         ),
       ]
     : [
-        `${verb} the Kettu daemon may stop running work: could not verify active sessions or terminals (busy probe timed out or was unavailable).`,
+        `${verb} the Mori daemon may stop running work: could not verify active sessions or terminals (busy probe timed out or was unavailable).`,
       ]
 
   if (hasKnownWork && incomplete) {
@@ -106,8 +106,8 @@ export function formatRestartWarning(
 
   if (report.systemdCgroupKill) {
     lines.push(
-      'Note: On Linux, kettu.service uses KillMode=mixed. Restarting immediately terminates all ' +
-        'processes remaining in the kettu.service cgroup with SIGKILL (including nohup and setsid background jobs).',
+      'Note: On Linux, mori.service uses KillMode=mixed. Restarting immediately terminates all ' +
+        'processes remaining in the mori.service cgroup with SIGKILL (including nohup and setsid background jobs).',
     )
   }
 
@@ -155,7 +155,7 @@ async function readBusyWorkReport(deps: RestartGuardDeps): Promise<DaemonBusyWor
 }
 
 /**
- * 在执行 `kettu restart` 或 `kettu update` 重启服务前执行安全检查与确认。
+ * 在执行 `mori restart` 或 `mori update` 重启服务前执行安全检查与确认。
  * 返回 `true` 表示允许继续重启；返回 `false` 表示已取消或非交互模式拒绝（调用方应以非零码退出）。
  */
 export async function confirmDaemonRestart(deps: RestartGuardDeps): Promise<boolean> {

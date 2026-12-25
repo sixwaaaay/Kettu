@@ -1,4 +1,4 @@
-// `kettu pair`: unified pairing command in the terminal. Shows a QR code and a copyable link (with
+// `mori pair`: unified pairing command in the terminal. Shows a QR code and a copyable link (with
 // browser links when available), and an 8-character code when asked to, while also listening for live
 // same-account discovery requests so a phone tapping Connect under the account can be approved in
 // the same terminal.
@@ -30,7 +30,7 @@ export interface PairTerminal extends ConfirmTerminal {
 }
 
 const ENDS: Record<PairingEnd, string> = {
-  expired: 'The code expired: no device used it within 5 minutes. Run kettu pair for a new one.',
+  expired: 'The code expired: no device used it within 5 minutes. Run mori pair for a new one.',
   attempts:
     'A device used a wrong code 5 times, so the code is void. Show the next one only to your own device.',
   rejected: 'You rejected the device, so the code is void.',
@@ -63,9 +63,9 @@ export interface PairOptions {
   ownRelayWeb?: string | null
   /** Whether the cleartext LAN HTTP web client is enabled on the direct port. */
   directWeb?: boolean
-  /** Omit the terminal QR code (`kettu pair --link` or `--no-qr`). */
+  /** Omit the terminal QR code (`mori pair --link` or `--no-qr`). */
   noQr?: boolean
-  /** 仅对本次一次性配对生效：跳过终端交互确认与命名询问，使用设备默认名称自动添加（`kettu pair -y` / `--yes`）。 */
+  /** 仅对本次一次性配对生效：跳过终端交互确认与命名询问，使用设备默认名称自动添加（`mori pair -y` / `--yes`）。 */
   yes?: boolean
   /** Warning shown before pairing instructions when no relay is configured or signed in. */
   relayWarning?: string | null
@@ -170,7 +170,7 @@ export function browserText(
   } else if (!hostedLink && !relayLink) {
     text +=
       'Browser pairing over cleartext LAN HTTP is off by default. Enable a relay for HTTPS\n' +
-      'browser access, or run `kettu direct web on` on a trusted private network or VPN.\n\n'
+      'browser access, or run `mori direct web on` on a trusted private network or VPN.\n\n'
   }
   return text
 }
@@ -231,7 +231,7 @@ export function pairDevice(
   if (!yes && !canConfirm(terminal)) {
     client.close()
     terminal.error(
-      'Adding a device needs a person to confirm it. Run `kettu pair` yourself in a terminal on this computer, ' +
+      'Adding a device needs a person to confirm it. Run `mori pair` yourself in a terminal on this computer, ' +
         'or add the device from the Kettu app in Settings > Remote control > Add device.',
     )
     return Promise.resolve(1)
@@ -322,7 +322,7 @@ export function pairDevice(
           : shortCodeAsked
             ? 'No 8-character code could be made; use the link instead.\n\n'
             : shortCodeOffered
-              ? 'For an 8-character code to type instead, run kettu pair --code, which hands the link to\n' +
+              ? 'For an 8-character code to type instead, run mori pair --code, which hands the link to\n' +
                 'the Kettu account service for a while.\n\n'
               : '\n')
       const discoveryBlock =

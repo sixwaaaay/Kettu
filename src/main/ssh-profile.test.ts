@@ -8,7 +8,7 @@ import { SettingsStore } from './settings'
 
 describe('SSH fork settings boundary', () => {
   it('enforces the deployment profile on stored settings and subsequent mutations', async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'kettu-ssh-profile-'))
+    const dir = await mkdtemp(join(tmpdir(), 'mori-profile-'))
     let store: SettingsStore | undefined
     try {
       await writeFile(
@@ -36,12 +36,16 @@ describe('SSH fork settings boundary', () => {
     settings.remote.ownRelays = [
       { id: 'own', name: null, url: 'https://relay.example.com', pin: null, enabled: true },
     ]
+    settings.remote.webhookRelayId = 'own'
+    settings.remote.relayRegions = ['asia']
     applySshProfile(settings)
     expect(settings.cloud.enabled).toBe(false)
     expect(settings.remote.relay).toBe(false)
     expect(settings.remote.officialRelay).toBe(false)
     expect(settings.remote.communityRelay).toBe(false)
     expect(settings.remote.ownRelays).toEqual([])
+    expect(settings.remote.webhookRelayId).toBeNull()
+    expect(settings.remote.relayRegions).toBeNull()
     expect(settings.remote.discoverable).toBe(false)
   })
 })

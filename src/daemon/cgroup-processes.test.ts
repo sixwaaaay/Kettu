@@ -17,11 +17,11 @@ interface FakeProc {
 
 function makeFakeFs(
   procs: FakeProc[],
-  cgroupLine = '0::/user.slice/user-1000.slice/user@1000.service/app.slice/kettu.service',
+  cgroupLine = '0::/user.slice/user-1000.slice/user@1000.service/app.slice/mori.service',
 ): CgroupFs {
   const files = new Map<string, string>()
   const serviceDir =
-    '/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/kettu.service'
+    '/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/mori.service'
   files.set(`${serviceDir}/cgroup.procs`, `${procs.map((p) => p.pid).join('\n')}\n`)
   for (const proc of procs) {
     const state = proc.state ?? 'S'
@@ -100,7 +100,7 @@ describe('isAdbForkServerCommand', () => {
 })
 
 describe('detectServiceCgroupProcesses', () => {
-  it('excludes reparented adb fork-server left inside kettu.service cgroup', async () => {
+  it('excludes reparented adb fork-server left inside mori.service cgroup', async () => {
     const fs = makeFakeFs([
       {
         pid: 1000,
@@ -191,12 +191,12 @@ describe('detectServiceCgroupProcesses', () => {
     expect(parseServiceCgroup('0::/\n')).toBeNull()
     expect(
       parseServiceCgroup(
-        '0::/user.slice/user-1000.slice/user@1000.service/app.slice/kettu.service\n',
+        '0::/user.slice/user-1000.slice/user@1000.service/app.slice/mori.service\n',
       ),
     ).toEqual({
       version: 'v2',
-      processPath: '/user.slice/user-1000.slice/user@1000.service/app.slice/kettu.service',
-      servicePath: '/user.slice/user-1000.slice/user@1000.service/app.slice/kettu.service',
+      processPath: '/user.slice/user-1000.slice/user@1000.service/app.slice/mori.service',
+      servicePath: '/user.slice/user-1000.slice/user@1000.service/app.slice/mori.service',
     })
   })
 })

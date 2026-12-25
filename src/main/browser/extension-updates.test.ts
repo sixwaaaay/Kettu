@@ -62,6 +62,7 @@ function makeInstance(
 }
 
 function makeHarness(options?: {
+  enabled?: boolean
   instances?: ExternalExtensionInstance[]
   source?: SettingsFile['updates']['source']
   cloudEnabled?: boolean
@@ -96,6 +97,7 @@ function makeHarness(options?: {
   const logs: { level: string; message: string }[] = []
 
   const updater = new BrowserExtensionUpdater({
+    enabled: options?.enabled,
     appVersion: '0.1.80',
     platform: 'darwin',
     arch: 'arm64',
@@ -144,6 +146,17 @@ function makeHarness(options?: {
 }
 
 describe('BrowserExtensionUpdater', () => {
+  it('refuses upstream connector checks and downloads when disabled by a fork', async () => {
+    const fetch = vi.fn(async () => new Response('unexpected', { status: 500 }))
+    const { updater } = makeHarness({ enabled: false, fetch })
+    updater.start()
+    const status = await updater.check({ manual: true })
+    await updater.downloadUpdate('chrome')
+    expect(status.error).toContain('upstream extension updates are disabled')
+    expect(fetch).not.toHaveBeenCalled()
+    updater.stop()
+  })
+
   it('makes zero network requests when no offline extension is connected', async () => {
     const requested: string[] = []
     const { updater } = makeHarness({

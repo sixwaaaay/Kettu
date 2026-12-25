@@ -31,7 +31,7 @@ describe('registerKettuProtocolClient', () => {
       },
     })
     expect(ok).toBe(true)
-    expect(calls).toEqual(['kettu'])
+    expect(calls).toEqual(['mori'])
   })
 })
 
@@ -65,7 +65,7 @@ describe('createDeepLinkDispatcher', () => {
     })
 
     const secretKey = 'sk-super-secret-value-123456'
-    const handled = dispatcher.handle(`kettu://provider/import?preset=deepseek#key=${secretKey}`)
+    const handled = dispatcher.handle(`mori://provider/import?preset=deepseek#key=${secretKey}`)
 
     expect(handled).toBe(true)
     expect(secrets).toEqual([secretKey])
@@ -73,7 +73,7 @@ describe('createDeepLinkDispatcher', () => {
     expect(commands).toEqual([])
     expect(JSON.stringify(logs)).not.toContain(secretKey)
     expect(logs[0]?.meta).toEqual({
-      url: 'kettu://provider/import',
+      url: 'mori://provider/import',
       mode: 'preset',
       hasKey: true,
     })
@@ -104,7 +104,7 @@ describe('createDeepLinkDispatcher', () => {
     dispatcher.markReady()
 
     const handled = dispatcher.handle(
-      'kettu://provider/import?baseUrl=javascript:alert(1)#key=sk-bad-link-key',
+      'mori://provider/import?baseUrl=javascript:alert(1)#key=sk-bad-link-key',
     )
     expect(handled).toBe(true)
     expect(secrets).toEqual(['sk-bad-link-key'])
@@ -122,7 +122,7 @@ describe('createDeepLinkDispatcher', () => {
     })
     dispatcher.markReady()
 
-    expect(dispatcher.handle('kettu://artifact/art_01M8YG41KWYR99RSENN8EMKZHW')).toBe(false)
+    expect(dispatcher.handle('mori://artifact/art_01M8YG41KWYR99RSENN8EMKZHW')).toBe(false)
     expect(commands).toEqual([])
   })
 
@@ -140,13 +140,13 @@ describe('createDeepLinkDispatcher', () => {
     })
 
     const secretPath = '/Users/alice/private-customer-project'
-    expect(dispatcher.handle('kettu://session/sess-42?host=0123456789abcdef0123456789abcdef')).toBe(
+    expect(dispatcher.handle('mori://session/sess-42?host=0123456789abcdef0123456789abcdef')).toBe(
       true,
     )
-    expect(dispatcher.handle(`kettu://project?path=${encodeURIComponent(secretPath)}`)).toBe(true)
+    expect(dispatcher.handle(`mori://project?path=${encodeURIComponent(secretPath)}`)).toBe(true)
     expect(commands).toEqual([])
 
-    expect(dispatcher.handle('kettu://session/0123456789abcdef0123456789abcdef/sess-43')).toBe(true)
+    expect(dispatcher.handle('mori://session/0123456789abcdef0123456789abcdef/sess-43')).toBe(true)
 
     dispatcher.markReady()
     expect(commands).toEqual([
@@ -185,9 +185,9 @@ describe('createDeepLinkDispatcher', () => {
     })
     dispatcher.markReady()
 
-    expect(dispatcher.handle('kettu://session/sess-1?prompt=rm+-rf')).toBe(false)
-    expect(dispatcher.handle('kettu://project?path=../../etc/passwd')).toBe(false)
-    expect(dispatcher.handle('kettu://project?path=/repo&run=true')).toBe(false)
+    expect(dispatcher.handle('mori://session/sess-1?prompt=rm+-rf')).toBe(false)
+    expect(dispatcher.handle('mori://project?path=../../etc/passwd')).toBe(false)
+    expect(dispatcher.handle('mori://project?path=/repo&run=true')).toBe(false)
     expect(commands).toEqual([])
     expect(warnings).toHaveLength(3)
   })
@@ -214,8 +214,8 @@ describe('a link to a Marketplace listing', () => {
   it('only opens its page, and a code never reaches the log', () => {
     const { links, commands, logs } = dispatcher()
     links.markReady()
-    expect(links.handle('kettu://marketplace/@alex/weekly-report')).toBe(true)
-    expect(links.handle('kettu://marketplace/s/8hQ2mK7xLpRt')).toBe(true)
+    expect(links.handle('mori://marketplace/@alex/weekly-report')).toBe(true)
+    expect(links.handle('mori://marketplace/s/8hQ2mK7xLpRt')).toBe(true)
     expect(commands).toEqual([
       { kind: 'open-marketplace-listing', address: '@alex/weekly-report' },
       { kind: 'open-marketplace-listing', address: 's/8hQ2mK7xLpRt' },
@@ -225,7 +225,7 @@ describe('a link to a Marketplace listing', () => {
 
   it('waits for the window of an app the link started', () => {
     const { links, commands } = dispatcher()
-    expect(links.handle('kettu://marketplace/@alex/weekly-report')).toBe(true)
+    expect(links.handle('mori://marketplace/@alex/weekly-report')).toBe(true)
     expect(commands).toEqual([])
     links.markReady()
     expect(commands).toEqual([{ kind: 'open-marketplace-listing', address: '@alex/weekly-report' }])
@@ -233,13 +233,13 @@ describe('a link to a Marketplace listing', () => {
 
   it('is found among the arguments Windows and Linux pass to a new or a second instance', () => {
     for (const argv of [
-      ['C:\\Kettu\\Kettu.exe', 'kettu://marketplace/@alex/weekly-report'],
-      ['/opt/Kettu/kettu', '--no-sandbox', 'kettu://marketplace/@alex/weekly-report'],
+      ['C:\\Kettu\\Kettu.exe', 'mori://marketplace/@alex/weekly-report'],
+      ['/opt/Kettu/kettu', '--no-sandbox', 'mori://marketplace/@alex/weekly-report'],
       [
         'Kettu.exe',
         '--allow-file-access-from-files',
         '--original-process-start-time=1',
-        'kettu://marketplace/@alex/weekly-report',
+        'mori://marketplace/@alex/weekly-report',
       ],
     ]) {
       const { links, commands } = dispatcher()
@@ -255,15 +255,15 @@ describe('a link to a Marketplace listing', () => {
     const { links, commands, logs } = dispatcher()
     links.markReady()
     for (const url of [
-      'kettu://marketplace',
-      'kettu://marketplace/',
-      'kettu://marketplace/@alex/weekly-report?install=1',
-      'kettu://marketplace/@alex/weekly-report?version=1.0.0&source=web',
-      'kettu://marketplace/@alex/weekly-report#install',
-      'kettu://marketplace/@alex/weekly-report/install',
-      'kettu://marketplace/@alex%2Fweekly-report',
-      'kettu://marketplace/s/8hQ2mK7xLpRt?x',
-      'kettu://marketplace.evil.com/@alex/weekly-report',
+      'mori://marketplace',
+      'mori://marketplace/',
+      'mori://marketplace/@alex/weekly-report?install=1',
+      'mori://marketplace/@alex/weekly-report?version=1.0.0&source=web',
+      'mori://marketplace/@alex/weekly-report#install',
+      'mori://marketplace/@alex/weekly-report/install',
+      'mori://marketplace/@alex%2Fweekly-report',
+      'mori://marketplace/s/8hQ2mK7xLpRt?x',
+      'mori://marketplace.evil.com/@alex/weekly-report',
     ]) {
       expect(links.handle(url), url).toBe(false)
     }
@@ -276,7 +276,7 @@ describe('registerDeepLinkArgvSecrets', () => {
   it('registers secrets found in argv deep links', () => {
     const secrets: string[] = []
     registerDeepLinkArgvSecrets(
-      ['Kettu.exe', '--flag', 'kettu://provider/import?preset=kimi#key=sk-argv-secret'],
+      ['Kettu.exe', '--flag', 'mori://provider/import?preset=kimi#key=sk-argv-secret'],
       (s) => secrets.push(s),
     )
     expect(secrets).toEqual(['sk-argv-secret'])

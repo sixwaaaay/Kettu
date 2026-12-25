@@ -321,7 +321,7 @@ export type AppCommand =
     }
   /** Put a due reminder off: its notice shows in the window, with the times to pick from. */
   | { kind: 'snooze-reminder'; sessionId: string; reminder: AttentionReminder; title: string }
-  /** Read-only navigation to an already-registered project from a `kettu://project` deep link. */
+  /** Read-only navigation to an already-registered project from a `mori://project` deep link. */
   | { kind: 'open-project-target'; path?: string; id?: string; hostId?: string }
   | { kind: 'open-overview-request'; sessionId: string; entryId: string; enlarge?: boolean }
   | { kind: 'open-task'; taskId: string }
@@ -329,7 +329,7 @@ export type AppCommand =
   | { kind: 'open-usage' }
   | { kind: 'open-artifacts' }
   | { kind: 'open-marketplace' }
-  /** A `kettu://marketplace/...` link: shows that listing's page and installs nothing. */
+  /** A `mori://marketplace/...` link: shows that listing's page and installs nothing. */
   | { kind: 'open-marketplace-listing'; address: string }
   /** What a plugin's line outside the window leads to, by its entry and the line's id. */
   | { kind: 'open-plugin-line'; entry: PluginSlotKey; item?: string }
@@ -354,9 +354,9 @@ export type AppCommand =
   | { kind: 'window-hidden' }
   /** 主窗口恢复可见，重新上报当前前台会话。 */
   | { kind: 'window-shown' }
-  /** External `kettu://provider/import` link opened the app to prefill a model provider. */
+  /** External `mori://provider/import` link opened the app to prefill a model provider. */
   | { kind: 'import-provider'; draft: ProviderImportLink }
-  /** External `kettu://provider/import` link was malformed and could not be imported. */
+  /** External `mori://provider/import` link was malformed and could not be imported. */
   | { kind: 'import-provider-invalid'; reason: ProviderImportLinkErrorReason }
   /** An item of the macOS Git menu bar, sent to the focused window. */
   | gitMenu.GitMenuCommand
@@ -1172,7 +1172,7 @@ export interface IpcInvokeContract
     args: [sessionId: string, targetId: string]
     result: ExternalBrowserSessionState
   }
-  /** Syncs kettu-browser-host and registers Native Messaging manifests across Chromium browsers. */
+  /** Syncs mori-browser-host and registers Native Messaging manifests across Chromium browsers. */
   'browser:external-register-host': { args: []; result: ExternalBrowserStatus }
   /** Sets the default connected extension profile instance for external browser sessions. */
   'browser:external-set-default-instance': {
@@ -2276,7 +2276,7 @@ export interface KettuApi
     externalFocusTab(targetId: string): Promise<void>
     /** Closes a Kettu-created Chrome tab (or revokes a shared tab). */
     externalCloseTab(sessionId: string, targetId: string): Promise<ExternalBrowserSessionState>
-    /** Syncs kettu-browser-host and registers Native Messaging manifests across detected browsers. */
+    /** Syncs mori-browser-host and registers Native Messaging manifests across detected browsers. */
     externalRegisterHost(): Promise<ExternalBrowserStatus>
     /** Selects which connected browser extension profile is the default external target. */
     externalSetDefaultInstance(instanceId: string): Promise<ExternalBrowserStatus>

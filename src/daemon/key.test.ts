@@ -19,7 +19,7 @@ const describeUnix = describe.skipIf(process.platform === 'win32')
 let dir = ''
 
 beforeEach(async () => {
-  dir = await mkdtemp(path.join(os.tmpdir(), 'kettu-daemon-key-'))
+  dir = await mkdtemp(path.join(os.tmpdir(), 'mori-daemon-key-'))
 })
 
 afterEach(() => rm(dir, { recursive: true, force: true }))
@@ -29,13 +29,13 @@ const keyFile = (): string => path.join(dir, 'remote', 'identity.json')
 
 describeUnix('prepareDataFolder', () => {
   it('makes the folder only the user can open', async () => {
-    const data = path.join(dir, 'a', 'kettu')
+    const data = path.join(dir, 'a', 'mori')
     await prepareDataFolder(data)
     expect(await mode(data)).toBe(0o700)
   })
 
   it('narrows a folder others can open', async () => {
-    const data = path.join(dir, 'kettu')
+    const data = path.join(dir, 'mori')
     await mkdir(data, { mode: 0o755 })
     await chmod(data, 0o755)
     await prepareDataFolder(data)

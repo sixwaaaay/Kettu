@@ -9,7 +9,7 @@ const report = (status: DirectStatus | null): DirectReport => ({ port: 4567, own
 
 type Moment = { direct: DirectStatus | null | 'starting'; agent?: HostState; remote?: HostState }
 
-/** Runs `kettu direct` against a daemon that goes through `moments`, one per wait, on fake time. */
+/** Runs `mori direct` against a daemon that goes through `moments`, one per wait, on fake time. */
 async function run(moments: Moment[]) {
   let at = 0
   let now = 0
@@ -37,7 +37,7 @@ async function run(moments: Moment[]) {
   return { code, printed, waited: now }
 }
 
-describe('kettu direct', () => {
+describe('mori direct', () => {
   it('exits with 0 only while direct connections listen', async () => {
     const failed: DirectStatus = { state: 'failed', port: 4567, reason: 'port_in_use' }
     for (const [status, code] of [

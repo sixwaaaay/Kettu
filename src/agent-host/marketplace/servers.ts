@@ -194,7 +194,7 @@ export const GATED_SERVER_BYTES = 6_000
 export const DECLARED_LIBRARY_BYTES = 12_000
 
 /** The environment variables the bridge reads where to connect from. */
-export const BRIDGE_ENV = { url: 'KETTU_MCP_URL', token: 'KETTU_MCP_TOKEN' } as const
+export const BRIDGE_ENV = { url: 'MORI_MCP_URL', token: 'MORI_MCP_TOKEN' } as const
 
 /**
  * Masks what a server's process may print of its keys: the values of its inputs and every fixed

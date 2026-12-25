@@ -41,7 +41,10 @@ async function startProxyControl(
   overrides: Partial<ControlHandlers>,
 ): Promise<{ socketPath: string; dir: string }> {
   const dir = await mkdtemp(path.join(os.tmpdir(), 'kettu-proxy-cli-'))
-  const socketPath = path.join(dir, 'control.sock')
+  const socketPath =
+    process.platform === 'win32'
+      ? String.raw`\\.\pipe\mori-${path.basename(dir)}`
+      : path.join(dir, 'control.sock')
   const stub = async () => {
     throw new Error('unexpected call')
   }
@@ -110,7 +113,7 @@ async function startProxyControl(
   return { socketPath, dir }
 }
 
-describe('kettu proxy CLI argument parsing (#5159)', () => {
+describe('mori proxy CLI argument parsing (#5159)', () => {
   it('parses status, help, clear, off, and set subcommands', () => {
     expect(parseCommand(['proxy'])).toEqual({ kind: 'proxy-status' })
     expect(parseCommand(['proxy', 'status'])).toEqual({ kind: 'proxy-status' })
@@ -178,12 +181,12 @@ describe('kettu proxy CLI argument parsing (#5159)', () => {
     expect(HELP).toContain('proxy clear')
     expect(HELP).toContain('--no-proxy <list>')
     expect(HELP).toContain('--mode <mode>')
-    expect(PROXY_HELP).toContain('kettu proxy')
+    expect(PROXY_HELP).toContain('mori proxy')
     expect(PROXY_HELP).toContain('ownRelay')
   })
 })
 
-describe('kettu proxy reporting, credential redaction, and ownRelay NO_PROXY (#5159)', () => {
+describe('mori proxy reporting, credential redaction, and ownRelay NO_PROXY (#5159)', () => {
   it('redacts embedded proxy credentials and displays auto-bypassed ownRelay host', () => {
     const report = buildProxyReport(
       {
@@ -259,7 +262,7 @@ describe('kettu proxy reporting, credential redaction, and ownRelay NO_PROXY (#5
       baseEnv: { PATH: '/usr/bin' },
       proxy: { mode: 'custom', url: 'http://127.0.0.1:7897', noProxy: '10.0.0.0/8' },
       platform: 'linux',
-      checksums: 'abc  kettu-daemon-linux-x64.tar.gz\n',
+      checksums: 'abc  mori-daemon-linux-x64.tar.gz\n',
       sources: ['https://download.kettu.sh'],
       ownRelayUrl: 'https://relay.corp.internal:4443',
     })
@@ -269,7 +272,7 @@ describe('kettu proxy reporting, credential redaction, and ownRelay NO_PROXY (#5
   })
 })
 
-describe('kettu proxy live control and offline settings.json execution (#5159)', () => {
+describe('mori proxy live control and offline settings.json execution (#5159)', () => {
   it('calls proxy.get and proxy.set over the control socket when the daemon is running', async () => {
     let current: ProxySettings = { mode: 'environment' }
     const env: NodeJS.ProcessEnv = { HTTPS_PROXY: 'http://127.0.0.1:7890' }

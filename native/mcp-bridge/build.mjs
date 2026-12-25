@@ -1,4 +1,4 @@
-// Builds kettu-mcp-bridge for this computer with Cargo and copies it into the directory given as
+// Builds mori-mcp-bridge for this computer with Cargo and copies it into the directory given as
 // the first argument. It has no dependencies, so it builds wherever Rust is installed.
 
 import { spawnSync } from 'node:child_process'
@@ -8,7 +8,7 @@ import path from 'node:path'
 import process from 'node:process'
 import { fileURLToPath } from 'node:url'
 
-const NAME = process.platform === 'win32' ? 'kettu-mcp-bridge.exe' : 'kettu-mcp-bridge'
+const NAME = process.platform === 'win32' ? 'mori-mcp-bridge.exe' : 'mori-mcp-bridge'
 
 const destination = process.argv[2]
 if (!destination) {

@@ -175,7 +175,7 @@ export function bridgeEntry(
       return {
         command,
         args: [...args],
-        env_vars: ['KETTU_MCP_SESSION'],
+        env_vars: ['MORI_MCP_SESSION'],
         ...(toolsOff.length ? { disabled_tools: [...toolsOff] } : {}),
       }
     case 'vscode':
@@ -194,20 +194,27 @@ export function bridgeEntry(
   }
 }
 
-/** Whether an entry runs Kettu's bridge, whichever copy of it, so discovery never offers it. */
-export function isBridgeEntry(raw: unknown): boolean {
+/** Bridge entries belong to an application, even when both applications share this config. */
+export function bridgeOwner(raw: unknown): 'mori' | 'kettu' | null {
   const entry = object(raw)
-  if (!entry) return false
+  if (!entry) return null
   const words = Array.isArray(entry.command)
     ? entry.command
     : [entry.command, ...(Array.isArray(entry.args) ? entry.args : [])]
   const [command, first, second] = words
-  if (typeof command !== 'string' || first !== 'mcp' || second !== 'connect') return false
+  if (typeof command !== 'string' || first !== 'mcp' || second !== 'connect') return null
   const base = command
     .split(/[\\/]/)
     .pop()
     ?.replace(/\.exe$/i, '')
-  return base === MCP_BRIDGE_NAME || base === 'kettu'
+  if (base === MCP_BRIDGE_NAME || base === 'mori') return 'mori'
+  if (base === 'kettu-mcp-bridge' || base === 'kettu') return 'kettu'
+  return null
+}
+
+/** Neither app's generated entries are external servers to discover or import. */
+export function isBridgeEntry(raw: unknown): boolean {
+  return bridgeOwner(raw) !== null
 }
 
 /** Whether a parsed server runs Kettu's bridge. */

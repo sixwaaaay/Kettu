@@ -53,7 +53,7 @@ export interface ExternalMcpStatus {
   httpToken: string | null
   /** 本地 HTTP 端点启动失败原因（例如固定端口被占用）。 */
   httpError: string | null
-  /** stdio 桥接可执行命令（daemon 优先 `kettu`，桌面端为 `kettu-mcp-bridge` 绝对路径）。 */
+  /** stdio 桥接可执行命令（daemon 优先 `kettu`，桌面端为 `mori-mcp-bridge` 绝对路径）。 */
   bridgeCommand: string | null
   /** stdio 桥接参数列表（通常为 `['mcp', 'connect', 'kettu']`，自定义数据目录时附带 `--data`）。 */
   bridgeArgs: string[]

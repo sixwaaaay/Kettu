@@ -1407,7 +1407,7 @@ export function isGenericChromeBrowserName(name: string | null | undefined): boo
  * 1. 宿主识别的已知 `hostBrowserId`（即使运行旧版扩展也能准确校正 Vivaldi / Arc / Beta 等）；
  * 2. 宿主明确确认非已知品牌（`hostBrowserId === 'unknown'`）时，保留扩展自报的非泛化品牌，
  *    拒绝把泛化回落的 `Google Chrome` 强行标成 Google Chrome；
- * 3. 无 `hostBrowserId`（向后兼容旧版 `kettu-browser-host`）时，优先采信扩展自报的 `reportedBrowserId`，
+ * 3. 无 `hostBrowserId`（向后兼容旧版 `mori-browser-host`）时，优先采信扩展自报的 `reportedBrowserId`，
  *    否则回退至原有的 `reportedBrowserName` 识别逻辑。
  */
 export function resolveExtensionBrowserIdentity(input: {

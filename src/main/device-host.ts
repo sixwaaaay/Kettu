@@ -66,7 +66,7 @@ export class DeviceHost {
       label: 'device-host',
       channel: 'device-host',
       modulePath: deviceHostPath,
-      serviceName: 'Kettu Device Host',
+      serviceName: 'Mori Device Host',
       execArgv: DEVICE_HOST_EXEC_ARGV,
       idleTimeoutMs: DEVICE_HOST_IDLE_MS,
       isIdle: () =>

@@ -345,7 +345,7 @@ describe('CliAgentsService & ArtifactService /cli/agents security and RPC flows'
     // The bridge's own path is inside the mount, which is gone after a restart.
     const image = cliAgentsCommand({
       ...none,
-      bridge: '/tmp/.mount_Kettu/resources/helpers/kettu-mcp-bridge',
+      bridge: '/tmp/.mount_Kettu/resources/helpers/mori-mcp-bridge',
       appImage: '/home/me/Kettu.AppImage',
     })!
     expect(JSON.stringify(image)).not.toContain('.mount_')

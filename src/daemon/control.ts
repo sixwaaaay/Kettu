@@ -84,7 +84,7 @@ export interface DaemonStatus {
   /** It got a signal to stop and is stopping its hosts. */
   stopping: boolean
   dataPath: string
-  /** It runs as the service `kettu service install` set up, not in someone's terminal. */
+  /** It runs as the service `mori service install` set up, not in someone's terminal. */
   service: boolean
   key: {
     storage: 'file'
@@ -134,11 +134,11 @@ export const LISTEN_PROBLEM =
   'Name all, or interfaces and IP addresses to listen on, such as tailscale0, eth0/ipv4 or ' +
   '100.64.0.1; never 0.0.0.0 or ::'
 
-/** 运行中守护进程上报的受重启影响工作快照（供 `kettu restart` / `kettu update` 检测使用）。 */
+/** 运行中守护进程上报的受重启影响工作快照（供 `mori restart` / `mori update` 检测使用）。 */
 export interface DaemonBusyWorkReport {
   sessions: BusySession[]
   terminals: BusyTerminal[]
-  /** Linux systemd `kettu.service`（KillMode=mixed）环境下为 true。 */
+  /** Linux systemd `mori.service`（KillMode=mixed）环境下为 true。 */
   systemdCgroupKill: boolean
   /** agent-host 活跃会话探测是否完整确认（超时或过渡态时为 false）。 */
   sessionsCovered?: boolean
@@ -231,7 +231,7 @@ export interface ControlCalls {
   'report.build': { params: { request: ReportRequest }; result: ReportBuildResult }
   /** Turns the detailed records on for 24 hours, or off; when they end, or null. */
   'verbose.set': { params: { on: boolean }; result: { until: number | null } }
-  /** Reads the account file again, as after `kettu login` or `kettu logout` changed it. */
+  /** Reads the account file again, as after `mori login` or `mori logout` changed it. */
   'account.reload': { params: undefined; result: null }
   /** 列出本 daemon 已配对的所有出向远端主机及其连接状态。 */
   'hosts.list': { params: undefined; result: RemoteHostStatus[] }
@@ -256,9 +256,9 @@ export interface ControlCalls {
   'mcp.external.set': { params: Partial<ExternalMcpSettings>; result: ExternalMcpStatus }
   /** 轮换对外开放 Kettu 内置 MCP 本地 HTTP 端点的 Bearer Token。 */
   'mcp.external.rotateToken': { params: undefined; result: ExternalMcpStatus }
-  /** Read local `kettu agents` CLI opt-in state. */
+  /** Read local `mori agents` CLI opt-in state. */
   'agents.cli.get': { params: undefined; result: CliAgentsSettings }
-  /** Enable or disable local `kettu agents` CLI control on this daemon. */
+  /** Enable or disable local `mori agents` CLI control on this daemon. */
   'agents.cli.set': { params: { enabled: boolean }; result: CliAgentsSettings }
   /** 查询本 daemon 的 E2EE 配置云同步实时状态。 */
   'sync.status': { params: undefined; result: ConfigSyncState }
@@ -315,7 +315,7 @@ export interface ProxyReport {
 /** Why the terminal is not turned off, and what takes a device's access away instead. */
 export const TERMINAL_STAYS_ON =
   'The terminal cannot be turned off for paired devices, so nothing was changed. To take access\n' +
-  'away from a device, find its id with kettu devices and run kettu devices remove <id>.'
+  'away from a device, find its id with mori devices and run mori devices remove <id>.'
 
 export interface TerminalReport {
   allowed: boolean

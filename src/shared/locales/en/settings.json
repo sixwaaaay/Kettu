@@ -2856,11 +2856,11 @@
     "advanced_web": "Network proxy and diagnostics on {{host}}.",
     "updates": "Manage Kettu and agent harness updates across this computer and paired computers, plus update preferences.",
     "updates_web": "View Kettu version and update status on {{host}}.",
-    "about": "Kettu’s version, repository and how to reach us.",
+    "about": "Mori's version, repository and project information.",
     "archived": "Off the sidebar but kept. Restore a project, workflow or session to put it back where it was.",
     "artifacts": "Pages ask before they read project files or ask your agent. Pages that only keep their own data don’t ask.",
     "sharing": "Publish artifacts to links, on Kettu or through your own Cloudflare account; choose who can open a page on Kettu.",
-    "remote": "Let phones and other computers reach this computer: devices, relays, direct connections, port tunnels and the file inbox.",
+    "remote": "Manage connected controllers, SSH port tunnels and the file inbox.",
     "remote_web": "Let phones and other computers reach {{host}}: devices, relays, direct connections, port tunnels and the file inbox.",
     "browser": "The built-in browser, the desktop browser connection, sign-ins, how links open and site data.",
     "browserWeb": "Links in agents’ replies open in a new tab.",
@@ -2869,7 +2869,7 @@
     "providers_web": "Third-party APIs and local proxies on {{host}}. Choose which agents show each one’s models. API keys stay encrypted on {{host}}.",
     "memory": "What agents learn about you and about each project, kept on this computer and handed to every agent.",
     "memory_web": "What agents learn about you and about each project, kept on {{host}} and handed to every agent there.",
-    "hosts": "Other computers running Kettu that this one connects to. Their sessions show up in your sidebar.",
+    "hosts": "SSH servers this computer connects to. Their Mori sessions show up in your sidebar.",
     "hostsWeb": "The computer this page connects to. Its sessions, projects and agents stay on it; here is only how this browser reaches it.",
     "hostsWebSeveral": "The computers this page connects to, shown together in the sidebar. Their sessions, projects and agents stay on them; here is only how this browser reaches them.",
     "devices": "Simulators and phones agents may use without asking.",
@@ -3300,7 +3300,7 @@
         "stopped_externally": "Stopped externally"
       }
     },
-    "note": "To reach this computer from a phone or another computer, open <link>Remote control</link>. “Add computer…” is for pairing links and SSH.",
+    "note": "Add an SSH server to find and continue its Mori sessions. Manage connected controllers under <link>Remote control</link>.",
     "plainTextKey": "The key this computer connects to other hosts with is kept in a file only you can read, because the system has no keyring.",
     "otherAccount": {
       "title_one": "{{count}} computer of another account",
@@ -3355,7 +3355,7 @@
       "ssh": {
         "label": "SSH address",
         "placeholder": "lin@dev-box",
-        "note": "Kettu uses your ssh setup and never reads or stores your keys.",
+        "note": "Mori uses your ssh setup and never reads or stores your keys.",
         "connect": "Connect",
         "steps": {
           "label": "Progress",
@@ -3417,7 +3417,7 @@
           "add": "Add",
           "serverId": "Stable server ID",
           "serverIdHint": "Same ID on every controller, e.g. pro6000x2",
-          "serverIdHelp": "Use the same ID on every controller and a different ID for each container sharing home. When empty, use /etc/kettu/server-id or hostname.",
+          "serverIdHelp": "Use the same ID on every controller and a different ID for each container sharing home. When empty, use /etc/mori/server-id or hostname.",
           "serverIdInvalid": "Use 1–128 letters, digits, dots, underscores or hyphens, starting with a letter or digit."
         }
       },
@@ -3994,7 +3994,7 @@
       "serviceKey": "This computer’s key is kept in a file only your user can read, because a service that starts with the computer cannot count on an unlocked keyring.",
       "serviceKey_web": "{{host}}’s key is kept in a file only its user can read, because a service that starts with the computer cannot count on an unlocked keyring.",
       "offLine": "Off",
-      "firewall": "Devices on your local network connect to it directly, so the system may ask once whether Kettu can accept incoming connections.",
+      "firewall": "Paired controllers access this server through their SSH connections.",
       "relay": "reachable from anywhere",
       "ownRelay": "through {{host}}",
       "relaysBoth": "via Kettu relay & {{host}}",
@@ -4054,7 +4054,7 @@
     "devices": {
       "group": "Devices",
       "emptyTitle": "No devices yet",
-      "emptyHint": "Scan the code with Kettu on an iPhone, an iPad or an Android phone, or paste the link in Settings › Computers › Add computer… in Kettu on another computer.",
+      "emptyHint": "Connect this server by SSH from Settings › Computers on another computer to register that controller.",
       "add": "Add device…",
       "addOff": "Turn on remote access to add a device.",
       "online": "Online",
@@ -6045,7 +6045,7 @@
       "disableOfficialFailed": "{{provider}} was created and enabled for {{agent}}, but turning off {{agent}}’s official account failed: {{error}}. Retry or close this dialog.",
       "disableNativeFailed": "{{provider}} was created and enabled for {{agent}}, but turning off {{agent}}’s CLI native models failed: {{error}}. Retry or close this dialog.",
       "importLink": {
-        "placeholder": "Paste a kettu://provider/import?... link",
+        "placeholder": "Paste a mori://provider/import?... link",
         "action": "Import",
         "bannerTitle": "Prefilled from an external link",
         "bannerTitlePartner": "Prefilled from partner preset",

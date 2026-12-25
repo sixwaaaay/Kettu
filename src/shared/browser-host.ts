@@ -2,8 +2,8 @@
 
 import type { Platform } from './platform'
 
-export const BROWSER_HOST_NAME = 'kettu-browser-host'
-export const NATIVE_MESSAGING_HOST_NAME = 'sh.kettu.browser'
+export const BROWSER_HOST_NAME = 'mori-browser-host'
+export const NATIVE_MESSAGING_HOST_NAME = 'io.github.sixwaaaay.mori'
 
 // Deterministic unpacked dev extension ID derived from browser-extension's public dev SPKI key.
 export const DEV_BROWSER_EXTENSION_ID = 'icabonnjfbldjdjdlidaagfclkhgakhe'

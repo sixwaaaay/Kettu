@@ -1,4 +1,4 @@
-// Where `kettu report` saves its zip: what is wrong with the place, in one line, before the report
+// Where `mori report` saves its zip: what is wrong with the place, in one line, before the report
 // is built where that can be known, and after it otherwise.
 
 import { constants } from 'node:fs'

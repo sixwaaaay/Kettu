@@ -131,7 +131,7 @@ export async function submitCliBundle(options: {
       .catch(() => false)
     if (!flushed) {
       options.warn(
-        'Could not save the refreshed sign-in token before exiting; if the next command signs out, run kettu login again',
+        'Could not save the refreshed sign-in token before exiting; if the next command signs out, run mori login again',
       )
     }
     // Submitting from the CLI may have rotated or cleared the stored refresh token; notify a

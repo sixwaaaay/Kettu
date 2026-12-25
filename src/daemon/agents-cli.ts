@@ -1,4 +1,4 @@
-// Local `kettu agents` CLI subcommand family: progressive-disclosure help, strict option parsing,
+// Local `mori agents` CLI subcommand family: progressive-disclosure help, strict option parsing,
 // loopback `mcp-bridge.txt` discovery/auth, and human + `--json` formatting.
 
 import { lstat, readFile } from 'node:fs/promises'
@@ -25,7 +25,7 @@ import {
 import { DATA_ENV, dataPath } from './paths'
 
 const CONNECT_FILE = 'mcp-bridge.txt'
-const CONNECT_HEADER = 'kettu-mcp-bridge 1'
+const CONNECT_HEADER = 'mori-mcp-bridge 1'
 const CONNECT_LIMIT_BYTES = 4 * 1024
 const PROMPT_FILE_MAX_BYTES = 1024 * 1024
 const RESPONSE_MAX_BYTES = 16 * 1024 * 1024
@@ -34,8 +34,8 @@ const TIMEOUT_EXIT_CODE = 124
 const CONNECT_TIMEOUT_MS = 5_000
 const DEFAULT_RPC_TIMEOUT_MS = 30_000
 
-/** Optional environment variable overriding the Kettu data folder for `kettu agents`. */
-export const CLI_DATA_ENV = 'KETTU_DATA'
+/** Optional environment variable overriding the Kettu data folder for `mori agents`. */
+export const CLI_DATA_ENV = 'MORI_DATA'
 
 export type AgentsSubcommand =
   'list' | 'run' | 'send' | 'wait' | 'show' | 'history' | 'sessions' | 'status' | 'on' | 'off'
@@ -100,12 +100,12 @@ export type AgentsCliCommand =
       json: boolean
     }
 
-export const AGENTS_HELP = `Usage: kettu agents <subcommand> [options]
+export const AGENTS_HELP = `Usage: mori agents <subcommand> [options]
 
 Control local or paired Kettu agents over the existing local bridge key (no new port).
 Requires explicit opt-in (\`cli.agents.enabled\`, off by default, independent of external MCP).
 CLI sessions are strictly isolated: \`show\`, \`history\`, \`send\`, \`wait\`, and \`sessions\` only
-access sessions created by \`kettu agents run\`.
+access sessions created by \`mori agents run\`.
 
 Subcommands:
   list        List available agents, models, efforts, and startable modes
@@ -122,11 +122,11 @@ Common options:
   --host <H>          Target local or paired host ID/name
   --data <dir>        Override Kettu data directory containing mcp-bridge.txt
   --json              Emit machine-readable JSON output
-  -h, --help          Show help (use \`kettu agents <subcommand> --help\` for details)
+  -h, --help          Show help (use \`mori agents <subcommand> --help\` for details)
 `
 
 export const AGENTS_SUBCOMMAND_HELP: Record<AgentsSubcommand, string> = {
-  list: `Usage: kettu agents list [--agent <id>] [--host <H>] [--data <dir>] [--json]
+  list: `Usage: mori agents list [--agent <id>] [--host <H>] [--data <dir>] [--json]
 
 List available agents on this computer or a paired host, including their models, efforts,
 and startable permission modes (subject to non-escalating CLI permission ceilings).
@@ -138,13 +138,13 @@ Options:
   --json              Output JSON
   -h, --help          Show this help
 `,
-  run: `Usage: kettu agents run --project <dir> --agent <id> [options] (--prompt <text> | --prompt-file <file> | stdin)
+  run: `Usage: mori agents run --project <dir> --agent <id> [options] (--prompt <text> | --prompt-file <file> | stdin)
 
 Create a new CLI-owned session and start turn 1. Returns session ID and turn number.
 
 Options:
   --project <dir>     Project path or registered project name (required)
-  --agent <id>        Agent ID from \`kettu agents list\` (required)
+  --agent <id>        Agent ID from \`mori agents list\` (required)
   --model <id>        Optional model ID
   --effort <level>    Optional reasoning effort level
   --mode <mode>       Optional permission mode (never escalates to Full access)
@@ -156,7 +156,7 @@ Options:
   --json              Output JSON
   -h, --help          Show this help
 `,
-  send: `Usage: kettu agents send <id> [options] (--prompt <text> | --prompt-file <file> | stdin)
+  send: `Usage: mori agents send <id> [options] (--prompt <text> | --prompt-file <file> | stdin)
 
 Send a follow-up prompt to a CLI-owned session. Returns delivery state (sent/queued/steered)
 and the assigned turn number.
@@ -170,7 +170,7 @@ Options:
   --json              Output JSON
   -h, --help          Show this help
 `,
-  wait: `Usage: kettu agents wait <id> [--turn <N>] [--timeout <S>] [--host <H>] [--data <dir>] [--json]
+  wait: `Usage: mori agents wait <id> [--turn <N>] [--timeout <S>] [--host <H>] [--data <dir>] [--json]
 
 Event-driven wait until a CLI-owned session settles without client polling.
 Returns status (\`completed\`, \`awaiting_permission\`, \`held\`, \`error\`, or \`timeout\`) and full reply.
@@ -187,10 +187,10 @@ Exit codes:
   0                   completed, awaiting_permission, or held
   1                   error or refusal
   2                   usage error
-  3                   Kettu is not running
+  3                   Mori is not running
   124                 timeout
 `,
-  show: `Usage: kettu agents show <id> [--host <H>] [--data <dir>] [--json]
+  show: `Usage: mori agents show <id> [--host <H>] [--data <dir>] [--json]
 
 Show current state, metadata, and the full latest reply of a CLI-owned session.
 
@@ -200,7 +200,7 @@ Options:
   --json              Output JSON
   -h, --help          Show this help
 `,
-  history: `Usage: kettu agents history <id> [--before <N>] [--limit <L>] [--host <H>] [--data <dir>] [--json]
+  history: `Usage: mori agents history <id> [--before <N>] [--limit <L>] [--host <H>] [--data <dir>] [--json]
 
 Read turn-based conversation history of a CLI-owned session.
 
@@ -212,7 +212,7 @@ Options:
   --json              Output JSON
   -h, --help          Show this help
 `,
-  sessions: `Usage: kettu agents sessions [--project <dir>] [--query <text>] [--archived] [--limit <L>] [--host <H>] [--data <dir>] [--json]
+  sessions: `Usage: mori agents sessions [--project <dir>] [--query <text>] [--archived] [--limit <L>] [--host <H>] [--data <dir>] [--json]
 
 List sessions created by the local CLI (newest first).
 
@@ -226,15 +226,15 @@ Options:
   --json              Output JSON
   -h, --help          Show this help
 `,
-  status: `Usage: kettu agents status [--data <dir>] [--json]
+  status: `Usage: mori agents status [--data <dir>] [--json]
 
 Show whether local CLI agent control (\`cli.agents.enabled\`) is enabled on the running Kettu host.
 `,
-  on: `Usage: kettu agents on [--json]
+  on: `Usage: mori agents on [--json]
 
 Enable local CLI agent control (\`cli.agents.enabled = true\`) on the running daemon.
 `,
-  off: `Usage: kettu agents off [--json]
+  off: `Usage: mori agents off [--json]
 
 Disable local CLI agent control (\`cli.agents.enabled = false\`) on the running daemon.
 `,
@@ -336,7 +336,7 @@ function parseTimeoutOption(raw: string | undefined): number | string | undefine
 }
 
 /**
- * Parses argv following `kettu agents` (i.e. `argv` is `process.argv.slice(3)`).
+ * Parses argv following `mori agents` (i.e. `argv` is `process.argv.slice(3)`).
  */
 export function parseAgentsCommand(argv: readonly string[]): AgentsCliCommand {
   if (argv.length === 0) return { kind: 'help' }
@@ -396,7 +396,7 @@ export function parseAgentsCommand(argv: readonly string[]): AgentsCliCommand {
     if (!allowed.has(name)) {
       return {
         kind: 'usage',
-        message: `${quote(raw)} is not valid for kettu agents ${subcommand}`,
+        message: `${quote(raw)} is not valid for mori agents ${subcommand}`,
         subcommand,
       }
     }
@@ -437,13 +437,13 @@ export function parseAgentsCommand(argv: readonly string[]): AgentsCliCommand {
       if (!project) {
         return {
           kind: 'usage',
-          message: "'--project' is required for kettu agents run",
+          message: "'--project' is required for mori agents run",
           subcommand,
         }
       }
       const agent = opt('agent')?.trim()
       if (!agent) {
-        return { kind: 'usage', message: "'--agent' is required for kettu agents run", subcommand }
+        return { kind: 'usage', message: "'--agent' is required for mori agents run", subcommand }
       }
       const prompt = opt('prompt')
       const promptFile = opt('prompt-file')
@@ -611,7 +611,7 @@ export function parseBridgeConnectText(text: string): { port: number; key: strin
 
 /**
  * Reads and validates `<dataDir>/mcp-bridge.txt` with the same security invariants as
- * `kettu-mcp-bridge`: must be a non-symlink regular file <= 4 KiB and owner-only (`0600`) on POSIX.
+ * `mori-mcp-bridge`: must be a non-symlink regular file <= 4 KiB and owner-only (`0600`) on POSIX.
  */
 export async function readBridgeConnectFile(
   dataDir: string,
@@ -626,7 +626,7 @@ export async function readBridgeConnectFile(
   } catch (error) {
     const code = (error as NodeJS.ErrnoException).code
     if (code === 'ENOENT') {
-      return { ok: false, missing: true, message: 'Kettu is not running.' }
+      return { ok: false, missing: true, message: 'Mori is not running.' }
     }
     return {
       ok: false,
@@ -661,22 +661,22 @@ export async function readBridgeConnectFile(
   return { ok: true, target: { ...parsed, dataDir } }
 }
 
-/** Desktop app default data directory, matching Electron `app.getPath('userData')` and `kettu-mcp-bridge`. */
+/** Desktop app default data directory, matching Electron `app.getPath('userData')` and `mori-mcp-bridge`. */
 export function desktopDataPath(input: {
   platform: NodeJS.Platform
   home: string
   env: NodeJS.ProcessEnv
 }): string | null {
   if (input.platform === 'darwin') {
-    return path.join(input.home, 'Library', 'Application Support', 'Kettu')
+    return path.join(input.home, 'Library', 'Application Support', 'Mori')
   }
   if (input.platform === 'win32') {
     const appData = input.env.APPDATA?.trim()
-    return appData ? path.join(appData, 'Kettu') : null
+    return appData ? path.join(appData, 'Mori') : null
   }
   const xdg = input.env.XDG_CONFIG_HOME?.trim()
   const base = xdg && path.isAbsolute(xdg) ? xdg : path.join(input.home, '.config')
-  return path.join(base, 'Kettu')
+  return path.join(base, 'Mori')
 }
 
 /** Candidate data directories checked to discover a running Desktop or Daemon Kettu instance. */
@@ -711,7 +711,7 @@ export function candidateBridgeDataDirs(input: {
 }
 
 export class CliRpcNotRunningError extends Error {
-  constructor(message = 'Kettu is not running. Open Kettu or start the daemon, then try again.') {
+  constructor(message = 'Mori is not running. Open Mori or start the daemon, then try again.') {
     super(message)
     this.name = 'CliRpcNotRunningError'
   }
@@ -1078,7 +1078,7 @@ export interface RunAgentsCliDeps {
   platform?: NodeJS.Platform
   env?: NodeJS.ProcessEnv
   signal?: AbortSignal
-  /** Daemon control toggle callback for `kettu agents on|off`. */
+  /** Daemon control toggle callback for `mori agents on|off`. */
   toggleDaemonCliAgents?: (enabled: boolean) => Promise<{ enabled: boolean }>
   /** Injectable RPC transport for tests. */
   callRpc?: <T = CliAgentsRpcResult>(
@@ -1089,7 +1089,7 @@ export interface RunAgentsCliDeps {
 }
 
 /**
- * Executes a parsed `kettu agents` CLI command, returning its Unix exit code.
+ * Executes a parsed `mori agents` CLI command, returning its Unix exit code.
  */
 export async function runAgentsCli(
   argv: readonly string[],
@@ -1112,16 +1112,16 @@ export async function runAgentsCli(
   }
   if (command.kind === 'usage') {
     const hint = command.subcommand
-      ? `kettu agents ${command.subcommand} --help`
-      : 'kettu agents --help'
-    writeErr(`kettu agents: ${command.message}. Run ${hint} for usage.\n`)
+      ? `mori agents ${command.subcommand} --help`
+      : 'mori agents --help'
+    writeErr(`mori agents: ${command.message}. Run ${hint} for usage.\n`)
     return 2
   }
 
   if (command.kind === 'toggle') {
     if (!deps.toggleDaemonCliAgents) {
       writeErr(
-        'kettu agents: this can only be turned on or off in the Kettu app: "Command line" under Marketplace > Installed > Built into Kettu.\n',
+        'mori agents: this can only be turned on or off in the Kettu app: "Command line" under Marketplace > Installed > Built into Kettu.\n',
       )
       return 1
     }
@@ -1135,7 +1135,7 @@ export async function runAgentsCli(
       return 0
     } catch (error) {
       const err = error as Error & { code?: number }
-      writeErr(`kettu agents: ${err.message}\n`)
+      writeErr(`mori agents: ${err.message}\n`)
       return typeof err.code === 'number' ? err.code : 1
     }
   }
@@ -1158,7 +1158,7 @@ export async function runAgentsCli(
       { stdin, stdinIsTTY, cwd },
     )
     if (!prompt.ok) {
-      writeErr(`kettu agents run: ${prompt.message}\n`)
+      writeErr(`mori agents run: ${prompt.message}\n`)
       return prompt.code
     }
     payload = {
@@ -1181,7 +1181,7 @@ export async function runAgentsCli(
       { stdin, stdinIsTTY, cwd },
     )
     if (!prompt.ok) {
-      writeErr(`kettu agents send: ${prompt.message}\n`)
+      writeErr(`mori agents send: ${prompt.message}\n`)
       return prompt.code
     }
     payload = {
@@ -1245,12 +1245,10 @@ export async function runAgentsCli(
   }
   if (targets.length === 0) {
     if (fileError) {
-      writeErr(`kettu agents: ${fileError}\n`)
+      writeErr(`mori agents: ${fileError}\n`)
       return 1
     }
-    writeErr(
-      'kettu agents: Kettu is not running. Open Kettu or start the daemon, then try again.\n',
-    )
+    writeErr('mori agents: Mori is not running. Open Mori or start the daemon, then try again.\n')
     return NOT_RUNNING_CODE
   }
 
@@ -1268,20 +1266,20 @@ export async function runAgentsCli(
       if (error instanceof CliRpcError && error.code === 'aborted') {
         return 130
       }
-      writeErr(`kettu agents: ${(error as Error).message}\n`)
+      writeErr(`mori agents: ${(error as Error).message}\n`)
       return 1
     }
   }
 
   if (response === null) {
     writeErr(
-      `kettu agents: ${lastNotRunning?.message ?? 'Kettu is not running. Open Kettu or start the daemon, then try again.'}\n`,
+      `mori agents: ${lastNotRunning?.message ?? 'Mori is not running. Open Mori or start the daemon, then try again.'}\n`,
     )
     return NOT_RUNNING_CODE
   }
 
   if (!response.ok) {
-    writeErr(`kettu agents: ${response.message}\n`)
+    writeErr(`mori agents: ${response.message}\n`)
     return 1
   }
 

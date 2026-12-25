@@ -1,5 +1,5 @@
 // Linux desktop launcher icon synchronization for packaged builds.
-// Persists the chosen built-in or theme app icon PNG under $XDG_DATA_HOME/icons/kettu/
+// Persists the chosen built-in or theme app icon PNG under $XDG_DATA_HOME/icons/mori/
 // (avoiding ephemeral AppImage /tmp/.mount_* paths and path-keyed compositor texture caches)
 // and atomically rewrites matching user .desktop launcher Icon= entries.
 
@@ -14,8 +14,8 @@ const DESKTOP_FILE_MAX_BYTES = 256 * 1024
 const MANAGED_ICON_FILE_RE = /^app-icon-[a-z0-9-]+\.png$/
 const ICON_ID_RE = /^[a-z0-9-]+$/
 const DEFAULT_SYSTEM_DATA_DIRS = ['/usr/local/share', '/usr/share']
-const KETTU_DESKTOP_FILENAME = 'kettu.desktop'
-const KETTU_WM_CLASSES = new Set(['kettu', 'sh.kettu.app'])
+const KETTU_DESKTOP_FILENAME = 'mori.desktop'
+const KETTU_WM_CLASSES = new Set(['mori', 'io.github.sixwaaaay.mori'])
 const STATE_FILE_NAME = 'desktop-state.json'
 const FORBIDDEN_RECORD_KEYS = new Set(['__proto__', 'constructor', 'prototype'])
 
@@ -119,7 +119,7 @@ export function resolveLinuxDesktopPaths(input: LinuxDesktopPathsInput): LinuxDe
   }
   if (!xdgDataHome) return null
 
-  const iconsDir = join(xdgDataHome, 'icons', 'kettu')
+  const iconsDir = join(xdgDataHome, 'icons', 'mori')
   const userApplicationsDir = join(xdgDataHome, 'applications')
 
   let systemApplicationDirs: string[]
@@ -300,8 +300,8 @@ function execMatchesCurrent(execValue: string | null, currentExecPath: string | 
 
 /**
  * Determines whether a `.desktop` file represents a Kettu application launcher.
- * Matches `StartupWMClass=kettu` (or `sh.kettu.app`) strictly when present, and falls back to
- * `kettu.desktop` or an exact `Exec=` match only when `StartupWMClass` is absent.
+ * Matches `StartupWMClass=kettu` (or `io.github.sixwaaaay.mori`) strictly when present, and falls back to
+ * `mori.desktop` or an exact `Exec=` match only when `StartupWMClass` is absent.
  */
 export function isKettuDesktopEntry(
   content: string,
@@ -321,8 +321,8 @@ export function isKettuDesktopEntry(
   if (execMatch) return true
 
   if (fileName.toLowerCase() === KETTU_DESKTOP_FILENAME) {
-    if (parsed.name?.toLowerCase() === 'kettu') return true
-    if (parsed.icon?.toLowerCase() === 'kettu') return true
+    if (parsed.name?.toLowerCase() === 'mori') return true
+    if (parsed.icon?.toLowerCase() === 'mori') return true
   }
 
   return false
@@ -676,9 +676,9 @@ async function persistState(
 }
 
 /**
- * Synchronizes the selected app/theme icon to `$XDG_DATA_HOME/icons/kettu/app-icon-<id>.png` and
+ * Synchronizes the selected app/theme icon to `$XDG_DATA_HOME/icons/mori/app-icon-<id>.png` and
  * updates matching user `.desktop` launchers (or creates a Freedesktop user override when only a
- * read-only system `kettu.desktop` exists). Resets cleanly when returning to the default icon.
+ * read-only system `mori.desktop` exists). Resets cleanly when returning to the default icon.
  */
 export async function syncLinuxDesktopIconOnce(
   request: LinuxDesktopIconSyncRequest,
@@ -837,7 +837,7 @@ export async function syncLinuxDesktopIconOnce(
     return result
   }
 
-  // Non-default built-in icon or theme icon: persist a stable PNG under $XDG_DATA_HOME/icons/kettu/.
+  // Non-default built-in icon or theme icon: persist a stable PNG under $XDG_DATA_HOME/icons/mori/.
   if (!request.sourcePath) return result
 
   let pngBytes: Buffer | null
@@ -904,7 +904,7 @@ export async function syncLinuxDesktopIconOnce(
     }
   } else {
     // Only when no user Kettu .desktop launcher exists, create a Freedesktop user override if a
-    // read-only system kettu.desktop is present (never invent a launcher for bare AppImages).
+    // read-only system mori.desktop is present (never invent a launcher for bare AppImages).
     const userOverridePath = join(paths.userApplicationsDir, KETTU_DESKTOP_FILENAME)
     if (!(await pathExistsLstat(userOverridePath))) {
       const systemFile = await findSystemKettuDesktopFile(

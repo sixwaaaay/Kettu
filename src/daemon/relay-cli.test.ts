@@ -8,83 +8,21 @@ import { ownRelayBypassUrls } from './proxy'
 import { buildProxyReport, formatProxyReport } from './proxy-cli'
 
 describe('daemon multi-relay CLI argument parsing (#5930)', () => {
-  it('parses legacy and new relay subcommands cleanly', () => {
-    expect(parseCommand(['relay'])).toEqual({ kind: 'relay' })
-    expect(parseCommand(['relay', 'status'])).toEqual({ kind: 'relay' })
-    expect(parseCommand(['relay', 'list'])).toEqual({ kind: 'relay-list' })
-    expect(
-      parseCommand(['relay', 'use', 'https://a.example.com#key=krk_1234567890123456']),
-    ).toEqual({
-      kind: 'relay-use',
-      link: 'https://a.example.com#key=krk_1234567890123456',
-    })
-    expect(
-      parseCommand(['relay', 'add', 'https://a.example.com#key=krk_1234567890123456']),
-    ).toEqual({
-      kind: 'relay-add',
-      link: 'https://a.example.com#key=krk_1234567890123456',
-    })
-    expect(
-      parseCommand([
-        'relay',
-        'add',
-        'https://a.example.com#key=krk_1234567890123456',
-        '--name',
-        'Home Lab',
-      ]),
-    ).toEqual({
-      kind: 'relay-add',
-      link: 'https://a.example.com#key=krk_1234567890123456',
-      name: 'Home Lab',
-    })
-    expect(
-      parseCommand([
-        'relay',
-        'add',
-        '--name=Office',
-        'https://b.example.com#key=krk_1234567890123456',
-      ]),
-    ).toEqual({
-      kind: 'relay-add',
-      link: 'https://b.example.com#key=krk_1234567890123456',
-      name: 'Office',
-    })
-    expect(parseCommand(['relay', 'remove', 'home'])).toEqual({
-      kind: 'relay-remove',
-      target: 'home',
-    })
-    expect(parseCommand(['relay', 'enable', 'official'])).toEqual({
-      kind: 'relay-toggle',
-      target: 'official',
-      enabled: true,
-    })
-    expect(parseCommand(['relay', 'disable', 'community'])).toEqual({
-      kind: 'relay-toggle',
-      target: 'community',
-      enabled: false,
-    })
-    expect(parseCommand(['relay', 'order', 'own:home', 'official', 'community'])).toEqual({
-      kind: 'relay-order',
-      targets: ['own:home', 'official', 'community'],
-    })
-    expect(parseCommand(['relay', 'mode', 'priority'])).toEqual({
-      kind: 'relay-mode',
-      mode: 'priority',
-    })
-    expect(parseCommand(['relay', 'mode', 'auto'])).toEqual({
-      kind: 'relay-mode',
-      mode: 'auto',
-    })
-    expect(parseCommand(['relay', 'kettu'])).toEqual({ kind: 'relay-set', official: true })
-    expect(parseCommand(['relay', 'own', 'off'])).toEqual({ kind: 'relay-set', own: false })
-    expect(parseCommand(['relay', 'off'])).toEqual({
-      kind: 'relay-set',
-      official: false,
-      own: false,
-    })
+  it('rejects retired relay commands', () => {
+    for (const args of [
+      ['relay'],
+      ['relay', 'list'],
+      ['relay', 'use', 'https://relay.example#key=secret'],
+      ['relay', 'add', 'https://relay.example#key=secret'],
+      ['relay', 'mode', 'auto'],
+      ['relay', 'mori'],
+      ['relay', 'own', 'on'],
+    ]) {
+      expect(parseCommand(args).kind).toBe('usage')
+    }
   })
 
-  it('rejects missing or invalid relay arguments and documents new commands and env vars in HELP', () => {
+  it('rejects missing or invalid relay arguments and keeps retired relay commands out of HELP', () => {
     expect(parseCommand(['relay', 'add']).kind).toBe('usage')
     expect(parseCommand(['relay', 'add', '--name']).kind).toBe('usage')
     expect(parseCommand(['relay', 'remove']).kind).toBe('usage')
@@ -94,13 +32,13 @@ describe('daemon multi-relay CLI argument parsing (#5930)', () => {
     expect(parseCommand(['relay', 'mode', 'fastest']).kind).toBe('usage')
     expect(parseCommand(['relay', 'list', 'extra']).kind).toBe('usage')
 
-    expect(HELP).toContain('relay list')
-    expect(HELP).toContain('relay add <link>')
-    expect(HELP).toContain('relay remove <id|url>')
-    expect(HELP).toContain('relay order <targets...>')
-    expect(HELP).toContain('relay mode <priority|auto>')
-    expect(HELP).toContain(RELAY_LINKS_ENV)
-    expect(HELP).toContain(RELAY_MODE_ENV)
+    expect(HELP).not.toContain('relay list')
+    expect(HELP).not.toContain('relay add <link>')
+    expect(HELP).not.toContain('relay remove <id|url>')
+    expect(HELP).not.toContain('relay order <targets...>')
+    expect(HELP).not.toContain('relay mode <priority|auto>')
+    expect(HELP).not.toContain(RELAY_LINKS_ENV)
+    expect(HELP).not.toContain(RELAY_MODE_ENV)
   })
 })
 

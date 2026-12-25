@@ -1,4 +1,4 @@
-// The lines written to a log from now on, for `kettu logs --follow`. The file stays open, so what
+// The lines written to a log from now on, for `mori logs --follow`. The file stays open, so what
 // is written to it before a rotation (src/shared/log/rotating-file.ts) is still read after it was
 // renamed or removed; the files that came after it are read whole.
 

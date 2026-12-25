@@ -926,9 +926,10 @@ export function startRemoteHost(
       clearUploads(uploads),
     ])
     const publicKey = Buffer.from(staticKey.publicKey).toString('base64')
-    const relayKey = options.relayKey
-      ? await importRelayKey(Buffer.from(options.relayKey, 'base64'))
-      : null
+    const relayKey =
+      !deps.sshOnly && options.relayKey
+        ? await importRelayKey(Buffer.from(options.relayKey, 'base64'))
+        : null
     const relayId = relayKey ? await relayHostId(relayKey.publicKey) : null
     hostRelayId = relayId
     const activeOwnEndpoints = (): OwnRelayEndpoint[] => {
@@ -1134,7 +1135,7 @@ export function startRemoteHost(
               ownRelayOnly: ownRelays.length > 0 && !anyCloudEnabled(),
               clientInfo: {
                 kind: 'daemon' as const,
-                name: (hostName || systemName || 'Kettu Daemon').slice(0, 100),
+                name: (hostName || systemName || 'Mori Daemon').slice(0, 100),
                 os: daemonInfo!.os,
                 arch: daemonInfo!.arch,
                 version: appVersion,
@@ -1662,7 +1663,7 @@ export function startRemoteHost(
       dispatchToMain: (hostId, message, toMain) => windowEvents.dispatch(hostId, message, toMain),
       hostPortClosed: (hostId) => windowEvents.hostClosed(hostId),
       relayPreference,
-      ...(relayUrl
+      ...(!deps.sshOnly && relayUrl
         ? {
             relay: {
               main: relayUrl,
@@ -1782,7 +1783,7 @@ export function startRemoteHost(
           : {}),
       }
     }
-    if (message.relay && typeof message.relay.url === 'string') {
+    if (!deps.sshOnly && message.relay && typeof message.relay.url === 'string') {
       relayUrl = message.relay.url
       ownRelays = parseOwnRelayList(message.relay.owns, message.relay.own)
       const hasExplicitPools =
@@ -1998,6 +1999,7 @@ export function startRemoteHost(
         withServing(({ direct }) => direct.apply(message.direct))
         break
       case 'remote-host:relay': {
+        if (deps.sshOnly) break
         const prevOwnTargets = ownTargets()
         if (message.owns !== undefined || message.own !== undefined) {
           ownRelays = parseOwnRelayList(message.owns, message.own)
@@ -2081,6 +2083,7 @@ export function startRemoteHost(
         break
       }
       case 'remote-host:token': {
+        if (deps.sshOnly) break
         const had = relayCredential()
         const hadOfficial = officialPoolActive()
         const hadCommunity = communityPoolActive()
@@ -2136,6 +2139,7 @@ export function startRemoteHost(
         break
       }
       case 'remote-host:relay-retry':
+        if (deps.sshOnly) break
         withServing(({ officialSwitch, communitySwitch, ownSwitches }) => {
           officialSwitch.current?.retry()
           communitySwitch.current?.retry()
@@ -2143,6 +2147,12 @@ export function startRemoteHost(
         })
         break
       case 'remote-host:relay-measure': {
+        if (deps.sshOnly) {
+          if (Number.isSafeInteger(message.requestId)) {
+            send({ type: 'remote-host:relay-measured', requestId: message.requestId })
+          }
+          break
+        }
         const { requestId } = message
         if (!Number.isSafeInteger(requestId)) break
         const done = (): void => send({ type: 'remote-host:relay-measured', requestId })
@@ -2160,6 +2170,7 @@ export function startRemoteHost(
         break
       }
       case 'remote-host:relay-preference': {
+        if (deps.sshOnly) break
         const next = serializeRelayPreference(parseRelayPreference(message.preference))
         relayPreference = next
         withRunning(() => {
@@ -2169,6 +2180,12 @@ export function startRemoteHost(
         break
       }
       case 'remote-host:hosts-measure-relays': {
+        if (deps.sshOnly) {
+          if (Number.isSafeInteger(message.requestId)) {
+            send({ type: 'remote-host:relay-measured', requestId: message.requestId })
+          }
+          break
+        }
         const { requestId } = message
         if (!Number.isSafeInteger(requestId)) break
         const done = (): void => send({ type: 'remote-host:relay-measured', requestId })

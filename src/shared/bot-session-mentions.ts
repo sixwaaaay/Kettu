@@ -46,7 +46,7 @@ export const SESSION_MENTION_HEADERS: readonly string[] = [
 const KNOWN_HEADERS = new Set(SESSION_MENTION_HEADERS)
 
 const SESSION_LINE_RE =
-  /^- \[(.+)\]\(kettu:\/\/session\/([^)\s]+)\) \(`sessionId`: `([^`\r\n]+)`, `project`: `([^`\r\n]+)`(?:, `host`: `([^`\r\n]+)`)?(?:, `hostName`: `([^`\r\n]+)`)?(?:, `status`: `([^`\r\n]+)`)?\)$/
+  /^- \[(.+)\]\(mori:\/\/session\/([^)\s]+)\) \(`sessionId`: `([^`\r\n]+)`, `project`: `([^`\r\n]+)`(?:, `host`: `([^`\r\n]+)`)?(?:, `hostName`: `([^`\r\n]+)`)?(?:, `status`: `([^`\r\n]+)`)?\)$/
 
 /** A session bound to an inline Session Chip inside a composer draft. */
 export interface SessionMentionRef {
@@ -289,7 +289,7 @@ function formatSessionMentionLine(ref: SessionMentionRef): string {
       ? `, \`hostName\`: \`${sanitizeCodeValue(ref.hostName)}\``
       : ''
   const statusPart = ref.status ? `, \`status\`: \`${sanitizeCodeValue(ref.status)}\`` : ''
-  return `- [${title}](kettu://session/${encodedId}) (\`sessionId\`: \`${sessionId}\`, \`project\`: \`${project}\`${hostPart}${hostNamePart}${statusPart})`
+  return `- [${title}](mori://session/${encodedId}) (\`sessionId\`: \`${sessionId}\`, \`project\`: \`${project}\`${hostPart}${hostNamePart}${statusPart})`
 }
 
 /**

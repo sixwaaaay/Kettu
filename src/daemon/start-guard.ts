@@ -1,4 +1,4 @@
-// A `kettu run` that ends before the daemon started must not look like a success: a service manager
+// A `mori run` that ends before the daemon started must not look like a success: a service manager
 // takes exit code 0 for a daemon that was stopped, and does not start it again.
 
 import { writeLog } from '@shared/log/process-log'

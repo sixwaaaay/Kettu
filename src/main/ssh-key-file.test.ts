@@ -28,7 +28,7 @@ describe('SSH local key file header inspection and picker defaults', () => {
   let dir = ''
 
   beforeEach(async () => {
-    dir = await mkdtemp(path.join(tmpdir(), 'kettu-ssh-keyfile-'))
+    dir = await mkdtemp(path.join(tmpdir(), 'mori-keyfile-'))
   })
 
   afterEach(async () => {

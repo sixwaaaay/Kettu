@@ -8,7 +8,7 @@ import {
   type SelfApp,
 } from './policy'
 
-const self: SelfApp = { pids: [100, 101], ids: ['sh.kettu.app', 'kettu.exe'] }
+const self: SelfApp = { pids: [100, 101], ids: ['io.github.sixwaaaay.mori', 'kettu.exe'] }
 
 describe('appIdentity', () => {
   it('names an app by its bundle id on macOS and its executable elsewhere', () => {
@@ -46,7 +46,7 @@ describe('blockedApp', () => {
 
   it('blocks Kettu by its process and its identity', () => {
     expect(blockedApp(app('com.github.electron', 'Electron'), 100, self)).toBe('kettu')
-    expect(blockedApp(app('sh.kettu.app', 'Kettu'), 5, self)).toBe('kettu')
+    expect(blockedApp(app('io.github.sixwaaaay.mori', 'Kettu'), 5, self)).toBe('kettu')
     expect(blockedApp(app('kettu.exe', 'Kettu'), 5, self)).toBe('kettu')
   })
 

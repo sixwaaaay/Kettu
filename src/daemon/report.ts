@@ -1,4 +1,4 @@
-// What `kettu status`, `kettu devices` and `kettu terminal` print.
+// What `mori status`, `mori devices` and `mori terminal` print.
 
 import { platformName } from '@shared/platform'
 import type { DiscoveryRequestEvent } from '@shared/remote/discovery'
@@ -34,13 +34,13 @@ function relayLine({ connection }: RelayStatus): string {
   }
 }
 
-/** The rows `kettu status` shows for the relay: one per region while it is used. */
+/** The rows `mori status` shows for the relay: one per region while it is used. */
 function relayRows(relay: RelayReport | undefined): [string, string][] {
   if (!relay) return []
   if (relay.state === 'off') return [['Kettu relay', 'off, devices connect directly']]
   if (relay.state === 'signed_out') {
     if (relay.accountProblem) return [['Kettu relay', 'off, it needs an account']]
-    return [['Kettu relay', 'not signed in; kettu login reaches this computer from anywhere']]
+    return [['Kettu relay', 'not signed in; mori login reaches this computer from anywhere']]
   }
   if (relay.relays.length === 0) return [['Kettu relay', 'starting']]
   return relay.relays.map((entry) => [`Relay ${entry.id}`, relayLine(entry)])
@@ -94,7 +94,7 @@ export function runningReport(status: DaemonStatus, account: string): string {
       : status.remoteHosts.total === 0
         ? '0'
         : `${status.remoteHosts.online} online / ${status.remoteHosts.total} total`
-  return `Kettu daemon ${status.version} ${state} (pid ${status.pid})
+  return `Mori daemon ${status.version} ${state} (pid ${status.pid})
 ${rows([
   ['Data folder', status.dataPath],
   ['Private key', key],
@@ -151,16 +151,16 @@ export function stoppedReport(
     ['Version', version],
     ['Data folder', dataPath],
     ...(stateDetail
-      ? ([['Systemd service', `kettu.service is ${stateDetail}${pidDetail}`]] as [string, string][])
+      ? ([['Systemd service', `mori.service is ${stateDetail}${pidDetail}`]] as [string, string][])
       : []),
     ['Account', account],
   ]
   const note = stateDetail
-    ? '\nNote: kettu.service is active in systemd, but no daemon answered on the control socket\n' +
-      'in this data folder. Check `journalctl --user -u kettu` or set KETTU_DAEMON_DATA to\n' +
+    ? '\nNote: mori.service is active in systemd, but no daemon answered on the control socket\n' +
+      'in this data folder. Check `journalctl --user -u kettu` or set MORI_DAEMON_DATA to\n' +
       "the running service's data folder rather than reinstalling the service.\n"
     : ''
-  return `Kettu daemon is not running
+  return `Mori daemon is not running
 ${rows(entries)}
 ${note}`
 }
@@ -194,7 +194,7 @@ export function devicesReport(devices: DeviceSummary[], now: number): string {
 }
 
 /**
- * What `kettu requests` shows of the device of the account that asks to be added; `added` once the
+ * What `mori requests` shows of the device of the account that asks to be added; `added` once the
  * owner said add and only the device's confirmation is left.
  */
 export function requestReport(
@@ -205,7 +205,7 @@ export function requestReport(
   if (!pending || request?.state !== 'confirm') {
     return (
       'No device of your Kettu account asks to be added.\n' +
-      'Run `kettu requests --watch` (or `kettu pair`) to wait for incoming requests.\n'
+      'Run `mori requests --watch` (or `mori pair`) to wait for incoming requests.\n'
     )
   }
   const { device, code, expiresAt, deviceConfirmed } = request
@@ -224,8 +224,8 @@ export function requestReport(
         ? 'Its user confirmed the code.'
         : 'Its user has not confirmed the code yet.',
     pending.added
-      ? 'You can still rename it before confirmation: kettu requests add <name>.'
-      : `Answer within ${left}: kettu requests add [<name>], or kettu requests reject.`,
+      ? 'You can still rename it before confirmation: mori requests add <name>.'
+      : `Answer within ${left}: mori requests add [<name>], or mori requests reject.`,
     device.known ? 'This device was added before.' : '',
   ]
     .filter((line) => line !== '')
@@ -247,16 +247,16 @@ function since(at: number | null, now: number): string {
 export function terminalReport(allowed: boolean): string {
   return allowed
     ? 'Paired devices may use the terminal: they can run any command on this computer, beyond what\n' +
-        'an agent asks to run. To take access away from a device, find its id with kettu devices and\n' +
-        'run kettu devices remove <id>.\n'
-    : 'Devices may not use the terminal. kettu terminal on lets them.\n'
+        'an agent asks to run. To take access away from a device, find its id with mori devices and\n' +
+        'run mori devices remove <id>.\n'
+    : 'Devices may not use the terminal. mori terminal on lets them.\n'
 }
 
 /** Whether paired web clients may manage this daemon's relays, discovery, and device pairing. */
 export function webAdminReport(enabled: boolean): string {
   return enabled
     ? "Web remote admin is on: paired web clients can manage this host's relays, discovery,\n" +
-        'and device pairing in Settings > Remote access. Run `kettu web-admin off` to disable.\n'
+        'and device pairing in Settings > Remote access. Run `mori web-admin off` to disable.\n'
     : 'Web remote admin is off: paired web clients see remote access settings as read-only.\n' +
-        'Run `kettu web-admin on` to allow web management of relays, discovery, and pairing.\n'
+        'Run `mori web-admin on` to allow web management of relays, discovery, and pairing.\n'
 }

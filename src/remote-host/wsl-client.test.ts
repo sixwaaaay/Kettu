@@ -33,7 +33,7 @@ function tempDir(prefix: string): string {
 /**
  * Creates a fake `wsl.exe` Node script supporting:
  * - `--exec /bin/sleep infinity`: stays alive until killed (keepalive handle)
- * - `--exec sh -s` setup probe: prints kettu-wsl systemd + kettu-ssh system/version/host JSON
+ * - `--exec sh -s` setup probe: prints kettu-wsl systemd + mori system/version/host JSON
  * - `--exec sh -c "... bridge <port>"`: bridges stdio to 127.0.0.1:<port>
  */
 function makeFakeWslProgram(
@@ -76,11 +76,11 @@ if (args.includes('sh') && args.includes('-s')) {
   process.stdin.setEncoding('utf8');
   process.stdin.on('data', (c) => { stdin += c; });
   process.stdin.on('end', () => {
-    if (stdin.includes('kettu-ssh system')) {
+    if (stdin.includes('mori system')) {
       process.stdout.write('kettu-wsl systemd 1\\n');
-      process.stdout.write('kettu-ssh system Linux x86_64\\n');
-      process.stdout.write('kettu-ssh version ' + info.version + '\\n');
-      process.stdout.write('kettu-ssh host ' + JSON.stringify({
+      process.stdout.write('mori system Linux x86_64\\n');
+      process.stdout.write('mori version ' + info.version + '\\n');
+      process.stdout.write('mori host ' + JSON.stringify({
         publicKey: info.publicKey,
         name: 'ubuntu-wsl',
         platform: 'linux',
@@ -507,7 +507,7 @@ async function createManagedWslHarness(options: ManagedWslHarnessOptions) {
         if (uninstallResult === 'foreign') {
           json(200, {
             code: 1,
-            stdout: 'kettu-uninstall foreign /usr/local/bin/kettu\n',
+            stdout: 'kettu-uninstall foreign /usr/local/bin/mori\n',
             stderr: 'not installed by Kettu\n',
           })
           return
@@ -625,18 +625,18 @@ if (args.includes('sh') && args.includes('-s')) {
   process.stdin.setEncoding('utf8');
   process.stdin.on('data', (c) => { stdin += c; });
   process.stdin.on('end', () => {
-    if (stdin.includes('kettu-ssh system')) {
+    if (stdin.includes('mori system')) {
       post('/setup', {})
         .then(({ installedVersion, host }) => {
           process.stdout.write('kettu-wsl systemd 0\\n');
-          process.stdout.write('kettu-ssh system Linux x86_64\\n');
+          process.stdout.write('mori system Linux x86_64\\n');
           if (installedVersion) {
-            process.stdout.write('kettu-ssh version ' + installedVersion + '\\n');
+            process.stdout.write('mori version ' + installedVersion + '\\n');
           }
           if (host) {
-            process.stdout.write('kettu-ssh host ' + JSON.stringify(host) + '\\n');
+            process.stdout.write('mori host ' + JSON.stringify(host) + '\\n');
           } else {
-            process.stdout.write('kettu-ssh failed 3\\n');
+            process.stdout.write('mori failed 3\\n');
           }
           process.exit(0);
         })

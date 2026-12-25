@@ -239,14 +239,13 @@ import {
 import { watchPresence } from './presence'
 import { watchClockJump, type ClockJumpWatcher } from './clock-jump'
 import { RelayFeatures, RelayToken, readRelayFeatures } from './relay-token'
-import { addOwnRelay, removeOwnRelay, updateOwnRelay, useOwnRelay } from './own-relay'
 import {
   OWN_RELAY_ON_DEMAND_PROBE_WAIT_MS,
   OwnRelayCapabilities,
   resolveBotWebhookRoute,
   sameRelayFeatureList,
 } from './webhook-route'
-import { checkRelayHere, createPinnedRelayFetch } from '../remote-host/relay-net'
+import { createPinnedRelayFetch } from '../remote-host/relay-net'
 import { accessKeyEnd, relayComboInit } from '@shared/remote/own-relay'
 import { relayReport } from '@shared/remote/status'
 import { withSessions } from '@shared/remote/sessions'
@@ -318,7 +317,7 @@ import { openTrayTarget, TrayPanel } from './tray-panel'
 import { TRAY_HOST_EVENTS } from '@shared/tray'
 import { Updater } from './updater'
 import { clearUpdateResume, saveUpdateResume } from './update-resume'
-import { devUserDataPath } from './user-data'
+import { configureAppIdentity } from './user-data'
 import {
   applyVerbose,
   cancelPendingSessionEnd,
@@ -388,18 +387,7 @@ app.commandLine.appendSwitch('enable-features', chromiumFeatures.join(','))
 
 // Set before anything reads the data folder and before the single-instance lock, which Electron
 // keys on it.
-const userDataSwitch = app.commandLine.getSwitchValue('user-data-dir')
-const devUserData = devUserDataPath({
-  isPackaged: app.isPackaged,
-  switchValue: userDataSwitch,
-  appData: app.getPath('appData'),
-  override: process.env['KETTU_USER_DATA'],
-  cwd: process.cwd(),
-})
-if (devUserData) {
-  app.setPath('userData', devUserData)
-  log.info(`Development run: data in ${devUserData}`)
-}
+const { userDataSwitch, appUserData } = configureAppIdentity(app)
 startGraphics()
 
 /**
@@ -1069,6 +1057,7 @@ async function start(): Promise<void> {
   })
   let lastNotifiedExtensionLatestVersion: string | null = null
   browserExtensionUpdater = new BrowserExtensionUpdater({
+    enabled: false,
     appVersion: app.getVersion(),
     platform: process.platform,
     arch: process.arch,
@@ -1991,10 +1980,7 @@ async function start(): Promise<void> {
     exchange: async () =>
       (await mainRelay.has(RELAY_TOKENS_FEATURE)) ? account.relayToken() : null,
     signedIn: accountInUse,
-    needed: () =>
-      settings.get().remote.enabled ||
-      remoteHost.pairingHosts ||
-      (remoteHost.hosts?.length ?? 0) > 0,
+    needed: () => false,
     send: (token, relay) => remoteHost.setToken(token, relay),
   })
   // Asks once per other client of the account whether to let it use this computer.
@@ -2389,27 +2375,9 @@ async function start(): Promise<void> {
     agentHost.pushSettings(buildHostSettings())
     void configSyncRef?.onAccountChanged()
   }
-  const ownRelayDeps = () => ({
-    keyOf: (id: string) => ownRelayKeyStore.current()[id] ?? null,
-    saveKeyFor: async (id: string, key: string) => {
-      await ownRelayKeyStore.set(id, key)
-    },
-    deleteKeyFor: async (id: string) => {
-      await ownRelayKeyStore.delete(id)
-    },
-    list: () => settings.get().remote.ownRelays,
-    add: (entry: Parameters<typeof settings.addOwnRelay>[0]) => settings.addOwnRelay(entry),
-    update: (patch: Parameters<typeof settings.updateOwnRelay>[0]) =>
-      settings.updateOwnRelay(patch),
-    remove: (id: string) => settings.removeOwnRelay(id),
-    flush: () => settings.flush(),
-    changed: notifyOwnRelaysChanged,
-    check: async (opts: Parameters<typeof checkRelayHere>[0]) => {
-      const checked = await checkRelayHere(opts)
-      if (checked.ok) ownRelayCaps.seed(checked.url, checked.pin, checked.features)
-      return checked
-    },
-  })
+  const unavailableRelay = async (): Promise<never> => {
+    throw new Error('Relay routing is not available in Mori.')
+  }
   const remoteHost: RemoteHost = new RemoteHost({
     userDataPath,
     appVersion: app.getVersion(),
@@ -2428,46 +2396,12 @@ async function start(): Promise<void> {
       }
     },
     relayPreference: () => settings.get().remote.relayPreference,
-    useOwnRelay: (input) => {
-      const resolveTargetId = (): string => {
-        const list = settings.get().remote.ownRelays
-        const normalizedUrl = input.url.trim().replace(/\/+$/, '')
-        const byUrl = list.find((entry) => entry.url === normalizedUrl)
-        if (byUrl) return byUrl.id
-        const fallback =
-          list.find((entry) => entry.id === 'default') ?? (list.length === 1 ? list[0] : undefined)
-        return fallback?.id ?? 'default'
-      }
-      return useOwnRelay(input, {
-        key: () =>
-          ownRelayKeyStore.current()[resolveTargetId()] ?? primaryOwnRelayKeyOf(settings.get()),
-        saveKey: async (key) => {
-          const targetId = resolveTargetId()
-          await ownRelayKeyStore.set(targetId, key)
-        },
-        current: () => settings.get().remote.ownRelay,
-        apply: (own) => settings.useOwnRelay(own),
-        changed: notifyOwnRelaysChanged,
-        check: async (opts) => {
-          const checked = await checkRelayHere(opts)
-          if (checked.ok) ownRelayCaps.seed(checked.url, checked.pin, checked.features)
-          return checked
-        },
-      })
-    },
-    addOwnRelay: (input) => addOwnRelay(input, ownRelayDeps()),
-    updateOwnRelay: (input) => updateOwnRelay(input, ownRelayDeps()),
-    removeOwnRelay: async (id) => {
-      await removeOwnRelay(id, ownRelayDeps())
-    },
-    reorderRelays: async (order) => {
-      settings.reorderRelays(order)
-      notifyOwnRelaysChanged()
-    },
-    setRelayMode: async (mode) => {
-      settings.setRelayMode(mode)
-      notifyOwnRelaysChanged()
-    },
+    useOwnRelay: unavailableRelay,
+    addOwnRelay: unavailableRelay,
+    updateOwnRelay: unavailableRelay,
+    removeOwnRelay: unavailableRelay,
+    reorderRelays: unavailableRelay,
+    setRelayMode: unavailableRelay,
     discoverable: () => settings.get().remote.discoverable,
     account: () => {
       const status = account.status()
@@ -2954,6 +2888,7 @@ async function start(): Promise<void> {
   sharingArtifactsChanged = () => sharing.artifactsChanged()
   let quit: QuitFlow | null = null
   const updater = new Updater({
+    enabled: false,
     appState,
     settings: () => settings.get(),
     requestRestart: (confirmed, resumeAfterUpdate = true, options) =>
@@ -3251,10 +3186,10 @@ async function start(): Promise<void> {
         remotePair: false,
         webRemoteAdmin: false,
         remoteReset: true,
-        ownRelay: true,
-        dualRelay: true,
-        multiRelay: true,
-        relayMeasure: true,
+        ownRelay: false,
+        dualRelay: false,
+        multiRelay: false,
+        relayMeasure: false,
         thumbnails: true,
         partThumbnails: true,
         pinnedModels: true,
@@ -3982,7 +3917,7 @@ if (!app.requestSingleInstanceLock(lockData())) {
   registerDeepLinkArgvSecrets(process.argv, addLogSecret)
   // Open logs only after acquiring the single-instance lock so secondary launches do not write
   // misleading startup headers or race on log file rotation and pruning with the primary process.
-  openAppLog(devUserData ?? (userDataSwitch.trim() ? app.getPath('userData') : null), isDebugRun())
+  openAppLog(appUserData ?? (userDataSwitch.trim() ? app.getPath('userData') : null), isDebugRun())
   // Before the app is ready, and only once.
   protocol.registerSchemesAsPrivileged([
     appScheme,

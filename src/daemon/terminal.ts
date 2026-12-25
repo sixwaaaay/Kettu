@@ -1,4 +1,4 @@
-// `kettu terminal`: says that paired devices may use this computer's terminal.
+// `mori terminal`: says that paired devices may use this computer's terminal.
 
 import type { Command } from './args'
 import { callControl, ControlError, TERMINAL_STAYS_ON } from './control'

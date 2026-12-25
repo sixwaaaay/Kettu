@@ -88,7 +88,7 @@ describe('threadHolder', () => {
   it.each([
     HELPER.replace('/Applications/', '/Users/someone/Applications/'),
     '/x/Electron Helper --type=utility --user-data-dir=/Users/someone/Library/Kettu Dev --lang=en',
-    '/home/someone/.local/share/kettu/node/bin/node /home/someone/kettu/daemon/agent-host.cjs',
+    '/home/someone/.local/share/mori/node/bin/node /home/someone/kettu/daemon/agent-host.cjs',
   ])('names another Kettu: %s', async (host) => {
     const { find } = await setUp([...BASE, row(300, 1, host), row(301, 300, APP_SERVER)])
     expect(await find([301])).toBe('other-kettu')

@@ -38,6 +38,7 @@ const MAX_MANIFEST_BYTES = 512 * 1024
 const MAX_ZIP_BYTES = 20 * 1024 * 1024
 
 export interface BrowserExtensionUpdaterDeps {
+  enabled?: boolean
   appVersion: string
   platform: NodeJS.Platform
   arch: string
@@ -154,6 +155,7 @@ export class BrowserExtensionUpdater {
 
   /** Starts the restrained background check schedule (aligned with app updater cadence). */
   start(): void {
+    if (this.deps.enabled === false) return
     if (this.stopped || this.startupTimer || this.intervalTimer) return
     this.startupTimer = setTimeout(() => {
       this.startupTimer = null
@@ -252,6 +254,11 @@ export class BrowserExtensionUpdater {
    * - `github` or Local Mode: GitHub Releases API only (never contacts the download mirror).
    */
   check(options: { manual?: boolean } = {}): Promise<BrowserExtensionUpdateStatus> {
+    if (this.deps.enabled === false) {
+      this.error =
+        'Mori requires its own browser connector; upstream extension updates are disabled.'
+      return Promise.resolve(this.getStatus())
+    }
     const manual = options.manual === true
     if (!manual && !this.hasOfflineExtension()) {
       return Promise.resolve(this.getStatus())
@@ -283,6 +290,7 @@ export class BrowserExtensionUpdater {
   downloadUpdate(
     requestedTarget?: BrowserExtensionDownloadTarget,
   ): Promise<BrowserExtensionUpdateStatus> {
+    if (this.deps.enabled === false) return this.check({ manual: true })
     if (requestedTarget !== undefined && !isBrowserExtensionDownloadTarget(requestedTarget)) {
       return Promise.reject(new Error('Invalid browser extension download target'))
     }

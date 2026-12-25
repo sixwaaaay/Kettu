@@ -1,4 +1,4 @@
-// `kettu login`, `kettu logout` and the account line of `kettu status`. A daemon has no browser of
+// `mori login`, `mori logout` and the account line of `mori status`. A daemon has no browser of
 // its own, so it signs in with a device code (RFC 8628) that the user confirms on another device.
 // The refresh token is kept like the host's private key: in a file only the user can read.
 
@@ -38,13 +38,13 @@ export interface AccountCommandDeps {
   signal: AbortSignal
   /** Whether stdout is an interactive terminal where a QR code should be rendered. */
   live?: boolean
-  /** Omit the terminal QR code even when `live` is true (`kettu login --no-qr`). */
+  /** Omit the terminal QR code even when `live` is true (`mori login --no-qr`). */
   noQr?: boolean
   wait?: (ms: number, signal: AbortSignal) => Promise<unknown>
   now?: () => number
 }
 
-/** How `kettu status` names the subscription's status. */
+/** How `mori status` names the subscription's status. */
 function subscriptionText(status: string): string {
   if (status === 'none') return 'not subscribed'
   if (status === 'active') return 'subscribed'
@@ -52,7 +52,7 @@ function subscriptionText(status: string): string {
 }
 
 export function accountLine(stored: StoredAccount | null): string {
-  if (!stored) return 'not signed in; kettu login signs in'
+  if (!stored) return 'not signed in; mori login signs in'
   return `signed in as ${stored.profile.email}, ${subscriptionText(stored.subscription)}`
 }
 
@@ -66,7 +66,7 @@ export async function login(deps: AccountCommandDeps): Promise<number> {
   const existing = await readAccount(deps.file, deps.error)
   if (existing) {
     write(
-      `Already signed in as ${existing.profile.email}. To use another account, run kettu logout first.\n`,
+      `Already signed in as ${existing.profile.email}. To use another account, run mori logout first.\n`,
     )
     return 0
   }
@@ -99,7 +99,7 @@ export async function login(deps: AccountCommandDeps): Promise<number> {
       return 130
     }
     if (now() >= deadline) {
-      deps.error('The code expired before the sign-in was confirmed. Run kettu login again.')
+      deps.error('The code expired before the sign-in was confirmed. Run mori login again.')
       return 1
     }
     let tokens: TokenSet
@@ -124,11 +124,11 @@ export async function login(deps: AccountCommandDeps): Promise<number> {
           deps.error('The sign-in was denied in the browser.')
           return 1
         case 'expired_token':
-          deps.error('The code expired before the sign-in was confirmed. Run kettu login again.')
+          deps.error('The code expired before the sign-in was confirmed. Run mori login again.')
           return 1
         case 'device_limit':
           deps.error(
-            `This account's devices are full. Sign one out at ${api.base}/account/devices/, then run kettu login again.`,
+            `This account's devices are full. Sign one out at ${api.base}/account/devices/, then run mori login again.`,
           )
           return 1
         default:
@@ -152,7 +152,7 @@ export async function login(deps: AccountCommandDeps): Promise<number> {
     }
     write(
       `Signed in as ${me.account.email}.\n` +
-        'Next: run `kettu pair` to connect your phone or another computer.\n',
+        'Next: run `mori pair` to connect your phone or another computer.\n',
     )
     return 0
   }
@@ -183,7 +183,7 @@ export async function logout(deps: AccountCommandDeps): Promise<number> {
 
 /**
  * 构造单飞串行的 daemon 账号挂载处理器：
- * 并发调用或与 `kettu login` 竞态时严格串行检查磁盘与内存，避免覆盖已有登录态或重复入账。
+ * 并发调用或与 `mori login` 竞态时严格串行检查磁盘与内存，避免覆盖已有登录态或重复入账。
  */
 export function createDaemonAccountAttacher(deps: {
   file: string

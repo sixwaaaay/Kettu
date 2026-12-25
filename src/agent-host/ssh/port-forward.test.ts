@@ -239,7 +239,7 @@ async function startMockForwardSshd(options: {
 }
 
 function testCaller(sessionId: string): { sessionId: string; project: string } {
-  return { sessionId, project: '/tmp/kettu-ssh-test' }
+  return { sessionId, project: '/tmp/mori-test' }
 }
 
 describe('parseRemoteListeningPortsOutput', () => {

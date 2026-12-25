@@ -1,32 +1,32 @@
 {
-  "label": "Getting started with Kettu",
+  "label": "Getting started with Mori",
   "steps": "{{at}} of {{count}}",
   "back": "Back",
   "continue": "Continue",
   "welcome": {
-    "title": "Welcome to Kettu",
+    "title": "Welcome to Mori",
     "lead": "A beautiful home for the coding agents you already use: Claude Code, Codex, OpenCode and Pi, side by side.",
     "start": "Get started",
     "fine": "Free and open source. Your work stays on this computer.",
-    "hello": "Hi, I'm Kettu",
+    "hello": "Hi, I'm Mori",
     "language": "Language"
   },
   "choose": {
-    "title": "How will you use Kettu?",
+    "title": "How will you use Mori?",
     "lead": "Everything on this computer works either way. You can change this later in Settings.",
     "account": {
-      "name": "With a Kettu account",
+      "name": "With a Mori account",
       "badge": "Free",
       "desc": "Reach this computer from anywhere.",
       "network": "From any network",
       "notifications": "iPhone notifications",
-      "web": "Kettu on the web",
+      "web": "Mori on the web",
       "share": "Share pages by link",
-      "note": "End-to-end encrypted, even from Kettu."
+      "note": "End-to-end encrypted, even from Mori."
     },
     "selfHosted": {
       "name": "Local",
-      "desc": "Nothing goes through Kettu's servers.",
+      "desc": "Nothing goes through Mori's servers.",
       "network": "Same Wi-Fi or Tailscale",
       "ssh": "Connect over SSH",
       "cloudflare": "Your own Cloudflare for pages",
@@ -35,7 +35,7 @@
     }
   },
   "signIn": {
-    "title": "Sign in to Kettu",
+    "title": "Sign in to Mori",
     "lead": "Use email, GitHub, Google or Apple. It's free.",
     "browser": "Continue in browser",
     "later": "Sign in later",
@@ -47,7 +47,7 @@
     "failed": "Sign-in didn't finish",
     "retry": "Try again",
     "doneTitle": "You're signed in",
-    "doneLead": "Kettu cloud is on for this computer. Pair your phone or open the web app whenever you like.",
+    "doneLead": "Mori cloud is on for this computer. Pair your phone or open the web app whenever you like.",
     "devices": "Devices",
     "devicesUsed": "{{used}} of {{max}}",
     "manage": "Manage your account at kettu.sh",
@@ -58,13 +58,13 @@
     "foundTitle": "Found your agents",
     "unstartedTitle": "{{agent}} couldn't start",
     "unstartedTitleAll": "Your agents couldn't start",
-    "unstartedLead": "Kettu found it on this computer, but it didn't start. Try again, or skip for now and check Settings › Agents later.",
-    "unstartedLeadAll": "Kettu found these on this computer, but none of them started. Try again, or skip for now and check Settings › Agents later.",
+    "unstartedLead": "Mori found it on this computer, but it didn't start. Try again, or skip for now and check Settings › Agents later.",
+    "unstartedLeadAll": "Mori found these on this computer, but none of them started. Try again, or skip for now and check Settings › Agents later.",
     "unstartedHint": "It gave no reason.",
-    "lead": "Kettu found these on this computer and uses the sign-ins you already have in the terminal.",
+    "lead": "Mori found these on this computer and uses the sign-ins you already have in the terminal.",
     "ready": "Ready",
     "note": "Add or remove agents any time in Settings › Agents.",
-    "start": "Start using Kettu",
+    "start": "Start using Mori",
     "noneTitle": "Add your first agent",
     "noneLead": "Install one here, or install it in your terminal and come back to re-detect.",
     "failedTitle": "Couldn't read your agents",
@@ -76,20 +76,20 @@
     "loading": "Looking for agents on this computer…"
   },
   "stage": {
-    "noModels": "Kettu doesn't run models itself",
+    "noModels": "Mori doesn't run models itself",
     "noModelsHint": "It drives the coding agents you install, signed in with your own accounts.",
     "phone": "iPhone",
     "phoneHint": "Sessions, notifications",
     "browser": "Any browser",
     "page": "Shared page",
     "pageHint": "Private by default",
-    "cloud": "Kettu cloud",
+    "cloud": "Mori cloud",
     "cloudHint": "Relay, notifications, sharing",
     "connected": "Connected",
     "encrypted": "End-to-end encrypted",
     "thisComputer": "This computer",
     "thisComputerHint": "This computer · your agents run here",
-    "caption": "Kettu passes your sessions along without being able to read them."
+    "caption": "Mori passes your sessions along without being able to read them."
   },
   "migrationStrip": {
     "conjunction": " and ",

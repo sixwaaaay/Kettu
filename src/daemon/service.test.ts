@@ -50,9 +50,9 @@ const BUS_ERR: CommandResult = {
 }
 
 const COMMAND: ServiceCommand = {
-  program: '/home/alice/.local/share/kettu/versions/0.1.47/bin/node',
-  args: ['/home/alice/.local/share/kettu/versions/0.1.47/daemon/main.cjs', 'run'],
-  env: { KETTU_DAEMON_SERVICE: '1' },
+  program: '/home/alice/.local/share/mori/versions/0.1.47/bin/node',
+  args: ['/home/alice/.local/share/mori/versions/0.1.47/daemon/main.cjs', 'run'],
+  env: { MORI_DAEMON_SERVICE: '1' },
 }
 
 let root = ''
@@ -255,7 +255,7 @@ describeUnix('Linux systemd service operations', () => {
       return OK
     })
     const unit = serviceFile(deps)
-    const oldContent = '[Unit]\nDescription=Old Kettu daemon\n'
+    const oldContent = '[Unit]\nDescription=Old Mori daemon\n'
     await mkdir(path.dirname(unit), { recursive: true })
     await writeFile(unit, oldContent)
 
@@ -274,12 +274,12 @@ describeUnix('Linux systemd service operations', () => {
   it('installService restores and reloads the previous unit when restart fails after daemon-reload', async () => {
     const { deps, calls } = makeDeps({}, ({ command, args }) => {
       if (command === 'systemctl' && args.includes('restart')) {
-        return { code: 1, stdout: '', stderr: 'Job for kettu.service failed.\n' }
+        return { code: 1, stdout: '', stderr: 'Job for mori.service failed.\n' }
       }
       return OK
     })
     const unit = serviceFile(deps)
-    const oldContent = '[Unit]\nDescription=Previous Kettu daemon\n'
+    const oldContent = '[Unit]\nDescription=Previous Mori daemon\n'
     await mkdir(path.dirname(unit), { recursive: true })
     await writeFile(unit, oldContent)
 
@@ -383,25 +383,25 @@ describeUnix('Linux systemd service operations', () => {
     expect(SERVICE_STOP_TIMEOUT_MS).toBeGreaterThan(90_000)
   })
 
-  it('installService rewrites legacy kettu.service units with OOMPolicy=continue before daemon-reload and restart', async () => {
+  it('installService rewrites legacy mori.service units with OOMPolicy=continue before daemon-reload and restart', async () => {
     const legacyCommand: ServiceCommand = {
-      program: '/home/alice/.local/share/kettu/versions/0.1.84/bin/node',
-      args: ['/home/alice/.local/share/kettu/versions/0.1.84/daemon/main.cjs', 'run'],
-      env: { KETTU_DAEMON_SERVICE: '1', KETTU_DAEMON_DATA: '/srv/kettu data' },
+      program: '/home/alice/.local/share/mori/versions/0.1.84/bin/node',
+      args: ['/home/alice/.local/share/mori/versions/0.1.84/daemon/main.cjs', 'run'],
+      env: { MORI_DAEMON_SERVICE: '1', MORI_DAEMON_DATA: '/srv/mori data' },
     }
     const upgradedCommand: ServiceCommand = {
-      program: '/home/alice/.local/share/kettu/versions/0.1.86/bin/node',
-      args: ['/home/alice/.local/share/kettu/versions/0.1.86/daemon/main.cjs', 'run'],
-      env: { KETTU_DAEMON_SERVICE: '1', KETTU_DAEMON_DATA: '/srv/kettu data' },
+      program: '/home/alice/.local/share/mori/versions/0.1.86/bin/node',
+      args: ['/home/alice/.local/share/mori/versions/0.1.86/daemon/main.cjs', 'run'],
+      env: { MORI_DAEMON_SERVICE: '1', MORI_DAEMON_DATA: '/srv/mori data' },
     }
     const legacyUnit = `[Unit]
-Description=Kettu daemon
+Description=Mori daemon
 Documentation=https://github.com/KettuAI/Kettu
 
 [Service]
 Type=simple
 ExecStart="${legacyCommand.program}" "${legacyCommand.args[0]}" "run"
-Environment="KETTU_DAEMON_SERVICE=1" "KETTU_DAEMON_DATA=/srv/kettu data"
+Environment="MORI_DAEMON_SERVICE=1" "MORI_DAEMON_DATA=/srv/mori data"
 Restart=always
 RestartSec=2
 KillMode=mixed
@@ -432,7 +432,7 @@ WantedBy=default.target
     expect(await readFile(unitFile, 'utf8')).toBe(expectedUnit)
     expect(expectedUnit).toContain('OOMPolicy=continue')
     expect(expectedUnit).toContain(upgradedCommand.program)
-    expect(expectedUnit).toContain('KETTU_DAEMON_DATA=/srv/kettu data')
+    expect(expectedUnit).toContain('MORI_DAEMON_DATA=/srv/mori data')
     expect(calls.filter((call) => call.command === 'systemctl').map((call) => call.args)).toEqual([
       ['--user', 'daemon-reload'],
       ['--user', 'enable', SYSTEMD_UNIT],
@@ -703,7 +703,7 @@ WantedBy=default.target
 
     const installed = await installService(deps, COMMAND, path.join(root, 'data'))
     expect(installed.file).toBe(expectedUnitFile)
-    expect(await readFile(expectedUnitFile, 'utf8')).toContain('Description=Kettu daemon')
+    expect(await readFile(expectedUnitFile, 'utf8')).toContain('Description=Mori daemon')
     await expect(
       readFile(path.join(dotfilesCfg, 'systemd', 'user', SYSTEMD_UNIT), 'utf8'),
     ).rejects.toMatchObject({ code: 'ENOENT' })
@@ -747,7 +747,7 @@ WantedBy=default.target
         return {
           code: 1,
           stdout: '',
-          stderr: 'Failed to enable unit: Unit kettu.service does not exist\n',
+          stderr: 'Failed to enable unit: Unit mori.service does not exist\n',
         }
       }
       return OK
@@ -757,7 +757,7 @@ WantedBy=default.target
       (err: unknown) => err,
     )
     expect(error).toBeInstanceOf(ServiceError)
-    expect((error as Error).message).toContain('Unit kettu.service does not exist')
+    expect((error as Error).message).toContain('Unit mori.service does not exist')
     expect((error as Error).message).toContain(`(unit file: ${unit})`)
   })
 
@@ -766,7 +766,7 @@ WantedBy=default.target
     const dotfilesCfg = path.join(root, 'dotfiles', 'etc')
     const loadedUnit = path.join(root, 'alt-cfg', 'systemd', 'user', SYSTEMD_UNIT)
     await mkdir(path.dirname(loadedUnit), { recursive: true })
-    await writeFile(loadedUnit, '[Unit]\nDescription=Kettu daemon\n')
+    await writeFile(loadedUnit, '[Unit]\nDescription=Mori daemon\n')
 
     const { deps } = makeDeps(
       {
@@ -815,7 +815,7 @@ WantedBy=default.target
               'ActiveState=active',
               'SubState=running',
               `FragmentPath=${unitFile}`,
-              'Environment=KETTU_DAEMON_SERVICE=1 "KETTU_DAEMON_DATA=/srv/kettu data"',
+              'Environment=MORI_DAEMON_SERVICE=1 "MORI_DAEMON_DATA=/srv/mori data"',
               '',
             ].join('\n'),
             stderr: '',
@@ -833,7 +833,7 @@ WantedBy=default.target
       subState: 'running',
       mainPid: 2468,
       fragmentPath: unitFile,
-      unitEnv: { KETTU_DAEMON_SERVICE: '1', KETTU_DAEMON_DATA: '/srv/kettu data' },
+      unitEnv: { MORI_DAEMON_SERVICE: '1', MORI_DAEMON_DATA: '/srv/mori data' },
     })
   })
 })
@@ -851,9 +851,9 @@ describeUnix('macOS LaunchAgent service operations', () => {
   }
   const OLD_PLIST = launchAgent(
     {
-      program: '/Users/alice/.local/share/kettu/versions/0.1.82/bin/node',
-      args: ['/Users/alice/.local/share/kettu/versions/0.1.82/daemon/main.cjs', 'run'],
-      env: { KETTU_DAEMON_SERVICE: '1' },
+      program: '/Users/alice/.local/share/mori/versions/0.1.82/bin/node',
+      args: ['/Users/alice/.local/share/mori/versions/0.1.82/daemon/main.cjs', 'run'],
+      env: { MORI_DAEMON_SERVICE: '1' },
     },
     '/Users/alice/Library/Logs/Kettu/daemon.log',
   )
@@ -1169,9 +1169,9 @@ describeUnix('macOS LaunchAgent service operations', () => {
 
   it('migrates a legacy versioned plist to the stable versions/current path and preserves plist inode on subsequent upgrades (#7469)', async () => {
     const stableCommand: ServiceCommand = {
-      program: '/Users/alice/.local/share/kettu/versions/current/node/bin/node',
-      args: ['/Users/alice/.local/share/kettu/versions/current/daemon/main.cjs', 'run'],
-      env: { KETTU_DAEMON_SERVICE: '1' },
+      program: '/Users/alice/.local/share/mori/versions/current/node/bin/node',
+      args: ['/Users/alice/.local/share/mori/versions/current/daemon/main.cjs', 'run'],
+      env: { MORI_DAEMON_SERVICE: '1' },
     }
     const dataPath = path.join(root, 'data')
 
@@ -1207,9 +1207,9 @@ describeUnix('macOS LaunchAgent service operations', () => {
 
   it('handles unchanged-plist bootstrap failure without redundant rollback retries, while still rolling back on bootout timeout (#7469)', async () => {
     const stableCommand: ServiceCommand = {
-      program: '/Users/alice/.local/share/kettu/versions/current/node/bin/node',
-      args: ['/Users/alice/.local/share/kettu/versions/current/daemon/main.cjs', 'run'],
-      env: { KETTU_DAEMON_SERVICE: '1' },
+      program: '/Users/alice/.local/share/mori/versions/current/node/bin/node',
+      args: ['/Users/alice/.local/share/mori/versions/current/daemon/main.cjs', 'run'],
+      env: { MORI_DAEMON_SERVICE: '1' },
     }
     const dataPath = path.join(root, 'data')
     const stablePlist = launchAgent(stableCommand, logPath(dataPath))
@@ -1315,11 +1315,11 @@ describe('systemd output parsers', () => {
 
     expect(
       parseSystemdUnitEnvironment(
-        'KETTU_DAEMON_SERVICE=1 "KETTU_DAEMON_DATA=/srv/with space/kettu" XDG_DATA_HOME=\'/opt/data\'',
+        'MORI_DAEMON_SERVICE=1 "MORI_DAEMON_DATA=/srv/with space/kettu" XDG_DATA_HOME=\'/opt/data\'',
       ),
     ).toEqual({
-      KETTU_DAEMON_SERVICE: '1',
-      KETTU_DAEMON_DATA: '/srv/with space/kettu',
+      MORI_DAEMON_SERVICE: '1',
+      MORI_DAEMON_DATA: '/srv/with space/kettu',
       XDG_DATA_HOME: '/opt/data',
     })
   })

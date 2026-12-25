@@ -3321,10 +3321,10 @@ describe('agent-given session titles', () => {
           patches: [
             {
               op: 'session.update',
-              changes: { title: 'KETTU_USER_DATA and debug port isolation', updatedAt: 999_999 },
+              changes: { title: 'MORI_USER_DATA and debug port isolation', updatedAt: 999_999 },
             },
           ],
-          effects: [{ kind: 'title', title: 'KETTU_USER_DATA and debug port isolation' }],
+          effects: [{ kind: 'title', title: 'MORI_USER_DATA and debug port isolation' }],
         })
         target.apply({
           patches: [{ op: 'session.update', changes: { title: null } }],
@@ -3337,7 +3337,7 @@ describe('agent-given session titles', () => {
 
     const caller = await sessions.create({ agentId: 'claude-code', projectPath: '/repo' })
     const startedId = await sessions.startFromTool(caller.id, {
-      prompt: 'Check KETTU_USER_DATA and debug port isolation across windows',
+      prompt: 'Check MORI_USER_DATA and debug port isolation across windows',
       title: 'Keep this title',
       options: {},
       report: false,
@@ -5474,7 +5474,7 @@ describe('agent-given session titles', () => {
     try {
       const caller = await sessions.create({ agentId: 'claude-code', projectPath: '/repo' })
       const titledId = await sessions.startFromTool(caller.id, {
-        prompt: 'Check KETTU_USER_DATA and debug port isolation',
+        prompt: 'Check MORI_USER_DATA and debug port isolation',
         title: 'Given Claude title',
         options: {},
         report: false,
@@ -5488,7 +5488,7 @@ describe('agent-given session titles', () => {
       expect(titledQuery.calls.some((call) => call.method === 'renameSession')).toBe(false)
 
       const untitledId = await sessions.startFromTool(caller.id, {
-        prompt: 'Check KETTU_USER_DATA and debug port isolation',
+        prompt: 'Check MORI_USER_DATA and debug port isolation',
         options: {},
         report: false,
       })

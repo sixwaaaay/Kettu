@@ -4,7 +4,7 @@ import { LOG_PROCESSES, noRecordsText } from './logs'
 
 const ssh = (target: string) => parseCommand(['hosts', 'ssh', target])
 
-describe('kettu hosts ssh', () => {
+describe('mori hosts ssh', () => {
   it('refuses an empty user or host before anything starts', () => {
     for (const target of ['@host', 'user@', '@', ':22', 'user@:22', '@host:22', 'user@:x']) {
       expect(ssh(target), target).toEqual({
@@ -68,7 +68,7 @@ describe('kettu hosts ssh', () => {
   })
 })
 
-describe('kettu logs --process', () => {
+describe('mori logs --process', () => {
   const logs = (...options: string[]) => parseCommand(['logs', ...options])
 
   it('refuses an unknown name and lists the known ones, as --level does', () => {

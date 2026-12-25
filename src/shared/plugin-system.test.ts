@@ -22,7 +22,7 @@ describe('what a plugin may open', () => {
       'file:///etc/passwd',
       'javascript:alert(1)',
       'data:text/html,hi',
-      'kettu://install?id=1',
+      'mori://install?id=1',
       'vscode://file/tmp',
       'ms-msdt:/id',
       'smb://server/share',

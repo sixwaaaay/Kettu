@@ -198,7 +198,7 @@ export class SystemSshTransport implements SshTransport {
       options.knownHostsFile ??
       (options.dataPath
         ? sshKnownHostsFile(options.dataPath)
-        : path.join(this.home, '.kettu', 'ssh-known-hosts'))
+        : path.join(this.home, '.mori', 'ssh-known-hosts'))
     this.signIns = new SystemSignIns({
       program: this.program,
       home: this.home,

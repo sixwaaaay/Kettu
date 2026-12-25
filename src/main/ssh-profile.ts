@@ -9,6 +9,11 @@ export function applySshProfile(settings: SettingsFile): void {
   settings.remote.ownRelayEnabled = false
   settings.remote.ownRelay = null
   settings.remote.ownRelays = []
+  settings.remote.relayOrder = []
+  settings.remote.webhookRelayId = null
+  settings.remote.relayRegions = null
+  settings.remote.relayMode = 'priority'
+  settings.remote.relayPreference = 'auto'
   settings.remote.discoverable = false
   settings.remote.direct.enabled = false
   settings.remote.direct.web = false

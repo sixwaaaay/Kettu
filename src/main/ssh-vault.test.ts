@@ -49,7 +49,7 @@ describe('SshVault, SshSecretsStore and SshAuditLog', () => {
   let dir = ''
 
   beforeEach(async () => {
-    dir = await mkdtemp(join(tmpdir(), 'kettu-ssh-vault-'))
+    dir = await mkdtemp(join(tmpdir(), 'mori-vault-'))
   })
 
   afterEach(async () => {

@@ -840,7 +840,7 @@ describe('RemoteHost change queue failure isolation (#6938)', () => {
       },
     })
 
-    const pairId = await host.pairHost('kettu://pair', 'Mac', () => {})
+    const pairId = await host.pairHost('mori://pair', 'Mac', () => {})
     expect(pairId).not.toBeNull()
     expect(fakeHosts.instances).toHaveLength(1)
 

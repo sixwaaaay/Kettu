@@ -1,6 +1,6 @@
 // The files of a release that decide what a daemon runs, the install script and its packages'
 // checksums, taken from a download place only with the release key's signature on each, which is
-// checked against the same keys and with the same function as the update files'. `kettu update`
+// checked against the same keys and with the same function as the update files'. `mori update`
 // and the desktop app's install over SSH both start from here, so no place can have a computer
 // run a script of its own or take a package of its own.
 
@@ -8,7 +8,7 @@ import { failureWords } from '../agent-host/download-failure'
 import { RELEASE_KEYS, verifyUpdateFile } from '../main/update-sources'
 
 export const INSTALL_SCRIPT = 'install.sh'
-export const CHECKSUMS = 'kettu-daemon-sha256sums.txt'
+export const CHECKSUMS = 'mori-daemon-sha256sums.txt'
 
 /** A release's install script and its packages' checksums, both with a signature that held. */
 export interface SignedRelease {
@@ -126,6 +126,6 @@ export async function signedChecksums(
     }
   }
   throw new SignedReleaseError(
-    `No place served signed checksums for the Kettu daemon ${version}: ${reasons.join('; ')}`,
+    `No place served signed checksums for the Mori daemon ${version}: ${reasons.join('; ')}`,
   )
 }

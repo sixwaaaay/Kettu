@@ -81,7 +81,7 @@ describe('configEntries', () => {
 describe('readConfigAliases', () => {
   let home: string
   beforeEach(async () => {
-    home = await mkdtemp(path.join(tmpdir(), 'kettu-ssh-config-'))
+    home = await mkdtemp(path.join(tmpdir(), 'mori-config-'))
     await mkdir(path.join(home, '.ssh', 'conf.d'), { recursive: true })
   })
   afterEach(() => rm(home, { recursive: true, force: true }))
@@ -182,7 +182,7 @@ describe('parseResolved', () => {
 describe('listSshConfigHosts', () => {
   let home: string
   beforeEach(async () => {
-    home = await mkdtemp(path.join(tmpdir(), 'kettu-ssh-list-'))
+    home = await mkdtemp(path.join(tmpdir(), 'mori-list-'))
     await mkdir(path.join(home, '.ssh'))
   })
   afterEach(() => rm(home, { recursive: true, force: true }))

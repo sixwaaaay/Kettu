@@ -11,8 +11,9 @@ import {
   writeFile,
 } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
-import { basename, join } from 'node:path'
+import { basename, join, resolve } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import { DEFAULT_SETTINGS } from '@shared/settings'
 import {
   createLinuxDesktopIconSync,
   isKettuDesktopEntry,
@@ -62,12 +63,12 @@ describe('Linux desktop path resolution and .desktop parsing', () => {
       home: '/home/alice',
     })
     expect(customXdg).toMatchObject({
-      xdgDataHome: join('/custom/data'),
-      iconsDir: join('/custom/data', 'icons', 'kettu'),
-      userApplicationsDir: join('/custom/data', 'applications'),
+      xdgDataHome: resolve('/custom/data'),
+      iconsDir: resolve('/custom/data', 'icons', 'mori'),
+      userApplicationsDir: resolve('/custom/data', 'applications'),
       systemApplicationDirs: [
-        join('/opt/share', 'applications'),
-        join('/usr/share', 'applications'),
+        resolve('/opt/share', 'applications'),
+        resolve('/usr/share', 'applications'),
       ],
     })
 
@@ -75,87 +76,87 @@ describe('Linux desktop path resolution and .desktop parsing', () => {
       env: { XDG_DATA_HOME: 'relative/xdg' },
       home: '/home/alice',
     })
-    expect(relativeIgnored?.xdgDataHome).toBe(join('/home/alice', '.local', 'share'))
+    expect(relativeIgnored?.xdgDataHome).toBe(resolve('/home/alice', '.local', 'share'))
     expect(relativeIgnored?.systemApplicationDirs).toEqual([
-      join('/usr/local/share', 'applications'),
-      join('/usr/share', 'applications'),
+      resolve('/usr/local/share', 'applications'),
+      resolve('/usr/share', 'applications'),
     ])
 
     expect(resolveLinuxDesktopPaths({ env: {}, home: '' })).toBeNull()
   })
 
-  it('matches Kettu .desktop entries accurately and ignores unrelated launchers', () => {
+  it('matches Mori .desktop entries accurately and ignores unrelated launchers', () => {
     const appImageLauncher = [
       '[Desktop Entry]',
-      'Name=Kettu',
-      'Exec=/home/u/Applications/Kettu-x86_64.AppImage %U',
+      'Name=Mori',
+      'Exec=/home/u/Applications/Mori-x86_64.AppImage %U',
       'Terminal=false',
       'Type=Application',
-      'Icon=appimagekit_a1b2c3_kettu',
-      'StartupWMClass=kettu',
+      'Icon=appimagekit_a1b2c3_mori',
+      'StartupWMClass=mori',
       'Categories=Development;',
       '',
     ].join('\n')
-    expect(isKettuDesktopEntry(appImageLauncher, 'appimagekit_a1b2c3-Kettu.desktop')).toBe(true)
+    expect(isKettuDesktopEntry(appImageLauncher, 'appimagekit_a1b2c3-Mori.desktop')).toBe(true)
 
     // Case-insensitive StartupWMClass and appId match.
     expect(
       isKettuDesktopEntry(
-        '[Desktop Entry]\nType=Application\nStartupWMClass=Kettu\nName=My Launcher\n',
+        '[Desktop Entry]\nType=Application\nStartupWMClass=Mori\nName=My Launcher\n',
         'custom.desktop',
       ),
     ).toBe(true)
     expect(
       isKettuDesktopEntry(
-        '[Desktop Entry]\nType=Application\nStartupWMClass=sh.kettu.app\n',
+        '[Desktop Entry]\nType=Application\nStartupWMClass=io.github.sixwaaaay.mori\n',
         'custom.desktop',
       ),
     ).toBe(true)
 
-    // Hand-created kettu.desktop without StartupWMClass.
+    // Hand-created mori.desktop without StartupWMClass.
     expect(
       isKettuDesktopEntry(
-        '[Desktop Entry]\nType=Application\nName=Kettu\nExec=/opt/kettu/kettu\n',
-        'kettu.desktop',
+        '[Desktop Entry]\nType=Application\nName=Mori\nExec=/opt/mori/mori\n',
+        'mori.desktop',
       ),
     ).toBe(true)
 
     // Hand-created custom-named .desktop without StartupWMClass whose Exec matches running AppImage.
     expect(
       isKettuDesktopEntry(
-        '[Desktop Entry]\nType=Application\nName=My Agent IDE\nExec=env WAYLAND_DISPLAY=wayland-0 "/home/u/My Apps/Kettu-x86_64.AppImage" %U\n',
+        '[Desktop Entry]\nType=Application\nName=My Agent IDE\nExec=env WAYLAND_DISPLAY=wayland-0 "/home/u/My Apps/Mori-x86_64.AppImage" %U\n',
         'my-launcher.desktop',
-        '/home/u/My Apps/Kettu-x86_64.AppImage',
+        '/home/u/My Apps/Mori-x86_64.AppImage',
       ),
     ).toBe(true)
-    expect(parseDesktopExecCommand('env FOO=1 "/home/u/My Apps/Kettu.AppImage" --flag')).toBe(
-      '/home/u/My Apps/Kettu.AppImage',
+    expect(parseDesktopExecCommand('env FOO=1 "/home/u/My Apps/Mori.AppImage" --flag')).toBe(
+      '/home/u/My Apps/Mori.AppImage',
     )
 
-    // Rejects unrelated StartupWMClass even when named kettu.desktop.
+    // Rejects unrelated StartupWMClass even when named mori.desktop.
     expect(
       isKettuDesktopEntry(
-        '[Desktop Entry]\nType=Application\nName=Kettu\nStartupWMClass=firefox\n',
-        'kettu.desktop',
+        '[Desktop Entry]\nType=Application\nName=Mori\nStartupWMClass=firefox\n',
+        'mori.desktop',
       ),
     ).toBe(false)
 
-    // Rejects non-Application, Hidden=true, and unrelated launchers mentioning Kettu in comments.
+    // Rejects non-Application, Hidden=true, and unrelated launchers mentioning Mori in comments.
     expect(
       isKettuDesktopEntry(
-        '[Desktop Entry]\nType=Link\nStartupWMClass=kettu\nURL=https://example.com\n',
-        'kettu.desktop',
+        '[Desktop Entry]\nType=Link\nStartupWMClass=mori\nURL=https://example.com\n',
+        'mori.desktop',
       ),
     ).toBe(false)
     expect(
       isKettuDesktopEntry(
-        '[Desktop Entry]\nType=Application\nStartupWMClass=kettu\nHidden=true\n',
-        'kettu.desktop',
+        '[Desktop Entry]\nType=Application\nStartupWMClass=mori\nHidden=true\n',
+        'mori.desktop',
       ),
     ).toBe(false)
     expect(
       isKettuDesktopEntry(
-        '[Desktop Entry]\nType=Application\nName=Firefox\nComment=Like Kettu\nStartupWMClass=firefox\nIcon=firefox\n',
+        '[Desktop Entry]\nType=Application\nName=Firefox\nComment=Like Mori\nStartupWMClass=firefox\nIcon=firefox\n',
         'firefox.desktop',
       ),
     ).toBe(false)
@@ -165,32 +166,32 @@ describe('Linux desktop path resolution and .desktop parsing', () => {
     const original = [
       '# Managed by AppImageLauncher',
       '[Desktop Entry]',
-      'Name=Kettu',
-      'Name[fr]=Kettu Bureau',
-      'Exec="/home/u/Apps/Kettu.AppImage" %U',
-      'Icon=appimagekit_1234_kettu',
-      'StartupWMClass=kettu',
+      'Name=Mori',
+      'Name[fr]=Mori Bureau',
+      'Exec="/home/u/Apps/Mori.AppImage" %U',
+      'Icon=appimagekit_1234_mori',
+      'StartupWMClass=mori',
       'Actions=new-window;',
       '',
       '[Desktop Action new-window]',
       'Name=New Window',
       'Icon=window-new',
-      'Exec="/home/u/Apps/Kettu.AppImage" --new-window',
+      'Exec="/home/u/Apps/Mori.AppImage" --new-window',
       '',
     ].join('\r\n')
 
     const rewritten = rewriteDesktopEntryIcon(
       original,
-      '/home/u/.local/share/icons/kettu/app-icon-ink-sheets.png',
+      '/home/u/.local/share/icons/mori/app-icon-ink-sheets.png',
     )
     expect(rewritten.changed).toBe(true)
-    expect(rewritten.previousIcon).toBe('appimagekit_1234_kettu')
+    expect(rewritten.previousIcon).toBe('appimagekit_1234_mori')
     expect(rewritten.content).toContain(
-      'Icon=/home/u/.local/share/icons/kettu/app-icon-ink-sheets.png\r\n',
+      'Icon=/home/u/.local/share/icons/mori/app-icon-ink-sheets.png\r\n',
     )
     // Action icon, localized name, and comments must stay verbatim.
     expect(rewritten.content).toContain('# Managed by AppImageLauncher\r\n')
-    expect(rewritten.content).toContain('Name[fr]=Kettu Bureau\r\n')
+    expect(rewritten.content).toContain('Name[fr]=Mori Bureau\r\n')
     expect(rewritten.content).toContain(
       '[Desktop Action new-window]\r\nName=New Window\r\nIcon=window-new\r\n',
     )
@@ -198,7 +199,7 @@ describe('Linux desktop path resolution and .desktop parsing', () => {
     // Rewriting with the same value is a no-op.
     const same = rewriteDesktopEntryIcon(
       rewritten.content,
-      '/home/u/.local/share/icons/kettu/app-icon-ink-sheets.png',
+      '/home/u/.local/share/icons/mori/app-icon-ink-sheets.png',
     )
     expect(same.changed).toBe(false)
 
@@ -206,8 +207,8 @@ describe('Linux desktop path resolution and .desktop parsing', () => {
     const withoutIcon = [
       '[Desktop Entry]',
       'Type=Application',
-      'Name=Kettu',
-      'StartupWMClass=kettu',
+      'Name=Mori',
+      'StartupWMClass=mori',
       '',
       '[Desktop Action extra]',
       'Icon=keep-me',
@@ -220,8 +221,8 @@ describe('Linux desktop path resolution and .desktop parsing', () => {
       [
         '[Desktop Entry]',
         'Type=Application',
-        'Name=Kettu',
-        'StartupWMClass=kettu',
+        'Name=Mori',
+        'StartupWMClass=mori',
         'Icon=/icons/app-icon-ink.png',
         '',
         '[Desktop Action extra]',
@@ -242,50 +243,50 @@ describe('Linux desktop path resolution and .desktop parsing', () => {
 
 describe('Linux desktop icon persistence and .desktop launcher synchronization', () => {
   it('persists built-in icons, updates AppImageLauncher .desktop safely, busts cache on switch, and resets cleanly', async () => {
-    const root = await makeTempDir('kettu-linux-icon-')
+    const root = await makeTempDir('mori-linux-icon-')
     const xdgDataHome = join(root, 'xdg-data')
     const userAppsDir = join(xdgDataHome, 'applications')
-    const iconsDir = join(xdgDataHome, 'icons', 'kettu')
+    const iconsDir = join(xdgDataHome, 'icons', 'mori')
     const mountAssetsDir = join(root, 'tmp-mount', 'resources', 'app-icons')
     await mkdir(userAppsDir, { recursive: true })
     await mkdir(mountAssetsDir, { recursive: true })
 
-    const defaultPng = makeFakePng('default-kettu-png')
+    const defaultPng = makeFakePng('default-mori-png')
     const inkSheetsPng = makeFakePng('ink-sheets-png')
     const origamiSagePng = makeFakePng('origami-sage-png')
-    const defaultSrc = join(mountAssetsDir, 'kettu.png')
+    const defaultSrc = join(mountAssetsDir, 'mori.png')
     const inkSheetsSrc = join(mountAssetsDir, 'ink-sheets.png')
     const origamiSageSrc = join(mountAssetsDir, 'origami-sage.png')
     await writeFile(defaultSrc, defaultPng)
     await writeFile(inkSheetsSrc, inkSheetsPng)
     await writeFile(origamiSageSrc, origamiSagePng)
 
-    const kettuDesktopPath = join(userAppsDir, 'appimagekit_9f8e7d-Kettu.desktop')
-    const originalKettuDesktop = [
+    const moriDesktopPath = join(userAppsDir, 'appimagekit_9f8e7d-Mori.desktop')
+    const originalMoriDesktop = [
       '[Desktop Entry]',
-      'Name=Kettu',
+      'Name=Mori',
       'Comment=Desktop workbench',
-      'Exec=/home/u/Applications/Kettu-x86_64.AppImage %U',
+      'Exec=/home/u/Applications/Mori-x86_64.AppImage %U',
       'Terminal=false',
       'Type=Application',
-      'Icon=appimagekit_9f8e7d_kettu',
-      'StartupWMClass=kettu',
+      'Icon=appimagekit_9f8e7d_mori',
+      'StartupWMClass=mori',
       'X-AppImage-Version=0.1.88',
       '',
       '[Desktop Action new-window]',
       'Name=New Window',
       'Icon=window-new',
-      'Exec=/home/u/Applications/Kettu-x86_64.AppImage --new-window',
+      'Exec=/home/u/Applications/Mori-x86_64.AppImage --new-window',
       '',
     ].join('\n')
-    await writeFile(kettuDesktopPath, originalKettuDesktop, 'utf8')
-    if (process.platform !== 'win32') await chmod(kettuDesktopPath, 0o755)
+    await writeFile(moriDesktopPath, originalMoriDesktop, 'utf8')
+    if (process.platform !== 'win32') await chmod(moriDesktopPath, 0o755)
 
     const firefoxDesktopPath = join(userAppsDir, 'firefox.desktop')
     const originalFirefoxDesktop = [
       '[Desktop Entry]',
       'Name=Firefox',
-      'Comment=Browse the web like Kettu',
+      'Comment=Browse the web like Mori',
       'Exec=/usr/bin/firefox %u',
       'Type=Application',
       'Icon=firefox',
@@ -294,7 +295,7 @@ describe('Linux desktop icon persistence and .desktop launcher synchronization',
     ].join('\n')
     await writeFile(firefoxDesktopPath, originalFirefoxDesktop, 'utf8')
 
-    // Keep an unrelated user file in icons/kettu to ensure cleanup only removes app-icon-*.png.
+    // Keep an unrelated user file in icons/mori to ensure cleanup only removes app-icon-*.png.
     await mkdir(iconsDir, { recursive: true })
     const userNotePath = join(iconsDir, 'keep-my-note.txt')
     await writeFile(userNotePath, 'do not delete', 'utf8')
@@ -302,14 +303,14 @@ describe('Linux desktop icon persistence and .desktop launcher synchronization',
     const warn = vi.fn()
     const deps = {
       isPackaged: true,
-      execPath: join(root, 'tmp-mount', 'kettu'),
-      appImage: '/home/u/Applications/Kettu-x86_64.AppImage',
+      execPath: join(root, 'tmp-mount', 'mori'),
+      appImage: '/home/u/Applications/Mori-x86_64.AppImage',
       env: { XDG_DATA_HOME: xdgDataHome },
       systemApplicationDirs: [],
       warn,
     }
 
-    // 1. Switch to ink-sheets: persists app-icon-ink-sheets.png and updates Kettu .desktop only.
+    // 1. Switch to ink-sheets: persists app-icon-ink-sheets.png and updates Mori .desktop only.
     const res1 = await syncLinuxDesktopIconOnce(
       {
         icon: 'ink-sheets',
@@ -321,17 +322,17 @@ describe('Linux desktop icon persistence and .desktop launcher synchronization',
     )
     const expectedInkPath = join(iconsDir, 'app-icon-ink-sheets.png')
     expect(res1.persistedIconPath).toBe(expectedInkPath)
-    expect(res1.updatedDesktopFiles).toEqual([kettuDesktopPath])
+    expect(res1.updatedDesktopFiles).toEqual([moriDesktopPath])
     expect(await readFile(expectedInkPath)).toEqual(inkSheetsPng)
     expect(isManagedLinuxIconPath(expectedInkPath, iconsDir)).toBe(true)
 
-    const afterInk = await readFile(kettuDesktopPath, 'utf8')
+    const afterInk = await readFile(moriDesktopPath, 'utf8')
     expect(afterInk).toContain(`Icon=${expectedInkPath}\n`)
     expect(afterInk).toContain('X-AppImage-Version=0.1.88\n')
     expect(afterInk).toContain('[Desktop Action new-window]\nName=New Window\nIcon=window-new\n')
     expect(await readFile(firefoxDesktopPath, 'utf8')).toBe(originalFirefoxDesktop)
     if (process.platform !== 'win32') {
-      expect((await stat(kettuDesktopPath)).mode & 0o777).toBe(0o755)
+      expect((await stat(moriDesktopPath)).mode & 0o777).toBe(0o755)
     }
 
     // 2. Switch to origami-sage: new filename busts texture cache and removes stale ink-sheets PNG.
@@ -346,11 +347,11 @@ describe('Linux desktop icon persistence and .desktop launcher synchronization',
     )
     const expectedSagePath = join(iconsDir, 'app-icon-origami-sage.png')
     expect(res2.persistedIconPath).toBe(expectedSagePath)
-    expect(res2.updatedDesktopFiles).toEqual([kettuDesktopPath])
+    expect(res2.updatedDesktopFiles).toEqual([moriDesktopPath])
     expect(await readFile(expectedSagePath)).toEqual(origamiSagePng)
     expect(await exists(expectedInkPath)).toBe(false)
     expect(await exists(userNotePath)).toBe(true)
-    expect(await readFile(kettuDesktopPath, 'utf8')).toContain(`Icon=${expectedSagePath}\n`)
+    expect(await readFile(moriDesktopPath, 'utf8')).toContain(`Icon=${expectedSagePath}\n`)
 
     // 3. Re-applying origami-sage is an idempotent no-op.
     const resRepeat = await syncLinuxDesktopIconOnce(
@@ -374,8 +375,8 @@ describe('Linux desktop icon persistence and .desktop launcher synchronization',
       },
       deps,
     )
-    expect(resReset.updatedDesktopFiles).toEqual([kettuDesktopPath])
-    expect(await readFile(kettuDesktopPath, 'utf8')).toBe(originalKettuDesktop)
+    expect(resReset.updatedDesktopFiles).toEqual([moriDesktopPath])
+    expect(await readFile(moriDesktopPath, 'utf8')).toBe(originalMoriDesktop)
     expect(await exists(expectedSagePath)).toBe(false)
     expect(await exists(join(iconsDir, 'desktop-state.json'))).toBe(false)
     expect(await exists(userNotePath)).toBe(true)
@@ -384,21 +385,21 @@ describe('Linux desktop icon persistence and .desktop launcher synchronization',
   })
 
   it('persists theme icons with content-hashed filenames (including non-PNG conversion) and cleans up on clear', async () => {
-    const root = await makeTempDir('kettu-linux-theme-icon-')
+    const root = await makeTempDir('mori-linux-theme-icon-')
     const xdgDataHome = join(root, 'xdg-data')
     const userAppsDir = join(xdgDataHome, 'applications')
     const themeDir = join(root, 'themes', 'aurora')
     await mkdir(userAppsDir, { recursive: true })
     await mkdir(themeDir, { recursive: true })
 
-    const desktopPath = join(userAppsDir, 'kettu.desktop')
+    const desktopPath = join(userAppsDir, 'mori.desktop')
     const originalDesktop = [
       '[Desktop Entry]',
       'Type=Application',
-      'Name=Kettu',
-      'Exec=/opt/Kettu/kettu %U',
-      'Icon=kettu',
-      'StartupWMClass=kettu',
+      'Name=Mori',
+      'Exec=/opt/Mori/mori %U',
+      'Icon=mori',
+      'StartupWMClass=mori',
       '',
     ].join('\n')
     await writeFile(desktopPath, originalDesktop, 'utf8')
@@ -411,7 +412,7 @@ describe('Linux desktop icon persistence and .desktop launcher synchronization',
 
     const deps = {
       isPackaged: true,
-      execPath: '/opt/Kettu/kettu',
+      execPath: '/opt/Mori/mori',
       env: { XDG_DATA_HOME: xdgDataHome },
       systemApplicationDirs: [],
       convertToPng: () => activeConverted,
@@ -438,28 +439,28 @@ describe('Linux desktop icon persistence and .desktop launcher synchronization',
     expect(await exists(r1.persistedIconPath!)).toBe(false)
     expect(await readFile(r2.persistedIconPath!)).toEqual(convertedPngV2)
 
-    // Clearing the theme icon (returning to default kettu) restores Icon=kettu and removes theme PNG.
+    // Clearing the theme icon (returning to default mori) restores Icon=mori and removes theme PNG.
     await syncLinuxDesktopIconOnce({ icon: 'kettu', sourcePath: null, isThemeIcon: false }, deps)
     expect(await readFile(desktopPath, 'utf8')).toBe(originalDesktop)
     expect(await exists(r2.persistedIconPath!)).toBe(false)
   })
 
-  it('creates a Freedesktop user override when only system kettu.desktop exists and removes it on reset unless user-edited', async () => {
-    const root = await makeTempDir('kettu-linux-sys-override-')
+  it('creates a Freedesktop user override when only system mori.desktop exists and removes it on reset unless user-edited', async () => {
+    const root = await makeTempDir('mori-linux-sys-override-')
     const xdgDataHome = join(root, 'xdg-data')
     const systemAppsDir = join(root, 'usr', 'share', 'applications')
     const assetsDir = join(root, 'assets')
     await mkdir(systemAppsDir, { recursive: true })
     await mkdir(assetsDir, { recursive: true })
 
-    const systemDesktopPath = join(systemAppsDir, 'kettu.desktop')
+    const systemDesktopPath = join(systemAppsDir, 'mori.desktop')
     const systemDesktop = [
       '[Desktop Entry]',
       'Type=Application',
-      'Name=Kettu',
-      'Exec=/opt/Kettu/kettu %U',
-      'Icon=kettu',
-      'StartupWMClass=kettu',
+      'Name=Mori',
+      'Exec=/opt/Mori/mori %U',
+      'Icon=mori',
+      'StartupWMClass=mori',
       '',
     ].join('\n')
     await writeFile(systemDesktopPath, systemDesktop, 'utf8')
@@ -469,15 +470,15 @@ describe('Linux desktop icon persistence and .desktop launcher synchronization',
 
     const deps = {
       isPackaged: true,
-      execPath: '/opt/Kettu/kettu',
+      execPath: '/opt/Mori/mori',
       env: { XDG_DATA_HOME: xdgDataHome },
       systemApplicationDirs: [systemAppsDir],
       warn: vi.fn(),
     }
 
-    const userOverridePath = join(xdgDataHome, 'applications', 'kettu.desktop')
+    const userOverridePath = join(xdgDataHome, 'applications', 'mori.desktop')
 
-    // Missing $XDG_DATA_HOME/applications is created and populated from system kettu.desktop.
+    // Missing $XDG_DATA_HOME/applications is created and populated from system mori.desktop.
     const applied = await syncLinuxDesktopIconOnce(
       { icon: 'ink', sourcePath: inkSrc, isThemeIcon: false },
       deps,
@@ -485,7 +486,7 @@ describe('Linux desktop icon persistence and .desktop launcher synchronization',
     expect(applied.updatedDesktopFiles).toEqual([userOverridePath])
     expect(await readFile(systemDesktopPath, 'utf8')).toBe(systemDesktop)
     expect(await readFile(userOverridePath, 'utf8')).toContain(
-      `Icon=${join(xdgDataHome, 'icons', 'kettu', 'app-icon-ink.png')}\n`,
+      `Icon=${join(xdgDataHome, 'icons', 'mori', 'app-icon-ink.png')}\n`,
     )
 
     // Unmodified override is removed cleanly when resetting to default.
@@ -495,17 +496,17 @@ describe('Linux desktop icon persistence and .desktop launcher synchronization',
     )
     expect(reset.removedDesktopFiles).toEqual([userOverridePath])
     expect(await exists(userOverridePath)).toBe(false)
-    expect(await exists(join(xdgDataHome, 'icons', 'kettu', 'app-icon-ink.png'))).toBe(false)
+    expect(await exists(join(xdgDataHome, 'icons', 'mori', 'app-icon-ink.png'))).toBe(false)
 
     // Re-apply, then simulate the user customizing Exec= in the user override.
     await syncLinuxDesktopIconOnce({ icon: 'ink', sourcePath: inkSrc, isThemeIcon: false }, deps)
     const customized = (await readFile(userOverridePath, 'utf8')).replace(
-      'Exec=/opt/Kettu/kettu %U',
-      'Exec=/opt/Kettu/kettu --custom-flag %U',
+      'Exec=/opt/Mori/mori %U',
+      'Exec=/opt/Mori/mori --custom-flag %U',
     )
     await writeFile(userOverridePath, customized, 'utf8')
 
-    // Reset keeps the customized file and restores only Icon=kettu.
+    // Reset keeps the customized file and restores only Icon=mori.
     const resetCustomized = await syncLinuxDesktopIconOnce(
       { icon: 'kettu', sourcePath: null, isThemeIcon: false },
       deps,
@@ -513,12 +514,12 @@ describe('Linux desktop icon persistence and .desktop launcher synchronization',
     expect(resetCustomized.removedDesktopFiles).toEqual([])
     expect(resetCustomized.updatedDesktopFiles).toEqual([userOverridePath])
     expect(await readFile(userOverridePath, 'utf8')).toBe(
-      systemDesktop.replace('Exec=/opt/Kettu/kettu %U', 'Exec=/opt/Kettu/kettu --custom-flag %U'),
+      systemDesktop.replace('Exec=/opt/Mori/mori %U', 'Exec=/opt/Mori/mori --custom-flag %U'),
     )
   })
 
   it('never creates a .desktop file for a bare AppImage, never overwrites Hidden=true masks or symlinks, and stays a no-op in dev builds', async () => {
-    const root = await makeTempDir('kettu-linux-bare-')
+    const root = await makeTempDir('mori-linux-bare-')
     const xdgDataHome = join(root, 'xdg-data')
     const assetsDir = join(root, 'assets')
     await mkdir(assetsDir, { recursive: true })
@@ -548,8 +549,8 @@ describe('Linux desktop icon persistence and .desktop launcher synchronization',
       { icon: 'kettu', sourcePath: null, isThemeIcon: false },
       {
         isPackaged: true,
-        execPath: '/tmp/.mount_Kettu/kettu',
-        appImage: '/home/u/Kettu.AppImage',
+        execPath: '/tmp/.mount_Mori/mori',
+        appImage: '/home/u/Mori.AppImage',
         env: { XDG_DATA_HOME: xdgDataHome },
         systemApplicationDirs: [],
         warn: vi.fn(),
@@ -562,15 +563,15 @@ describe('Linux desktop icon persistence and .desktop launcher synchronization',
       { icon: 'ink', sourcePath: inkSrc, isThemeIcon: false },
       {
         isPackaged: true,
-        execPath: '/tmp/.mount_Kettu/kettu',
-        appImage: '/home/u/Kettu.AppImage',
+        execPath: '/tmp/.mount_Mori/mori',
+        appImage: '/home/u/Mori.AppImage',
         env: { XDG_DATA_HOME: xdgDataHome },
         systemApplicationDirs: [],
         warn: vi.fn(),
       },
     )
     expect(bareResult.persistedIconPath).toBe(
-      join(xdgDataHome, 'icons', 'kettu', 'app-icon-ink.png'),
+      join(xdgDataHome, 'icons', 'mori', 'app-icon-ink.png'),
     )
     expect(bareResult.updatedDesktopFiles).toEqual([])
     expect(await exists(join(xdgDataHome, 'applications'))).toBe(false)
@@ -580,56 +581,56 @@ describe('Linux desktop icon persistence and .desktop launcher synchronization',
       { icon: 'kettu', sourcePath: null, isThemeIcon: false },
       {
         isPackaged: true,
-        execPath: '/tmp/.mount_Kettu/kettu',
-        appImage: '/home/u/Kettu.AppImage',
+        execPath: '/tmp/.mount_Mori/mori',
+        appImage: '/home/u/Mori.AppImage',
         env: { XDG_DATA_HOME: xdgDataHome },
         systemApplicationDirs: [],
         warn: vi.fn(),
       },
     )
-    expect(await readdir(join(xdgDataHome, 'icons', 'kettu'))).toEqual([])
+    expect(await readdir(join(xdgDataHome, 'icons', 'mori'))).toEqual([])
 
-    // 4. Hidden=true user mask blocks system kettu.desktop override.
+    // 4. Hidden=true user mask blocks system mori.desktop override.
     const systemAppsDir = join(root, 'sys-apps')
     const userAppsDir = join(xdgDataHome, 'applications')
     await mkdir(systemAppsDir, { recursive: true })
     await mkdir(userAppsDir, { recursive: true })
     await writeFile(
-      join(systemAppsDir, 'kettu.desktop'),
-      '[Desktop Entry]\nType=Application\nName=Kettu\nStartupWMClass=kettu\nIcon=kettu\n',
+      join(systemAppsDir, 'mori.desktop'),
+      '[Desktop Entry]\nType=Application\nName=Mori\nStartupWMClass=mori\nIcon=mori\n',
       'utf8',
     )
     const hiddenMask =
-      '[Desktop Entry]\nType=Application\nName=Kettu\nStartupWMClass=kettu\nHidden=true\n'
-    await writeFile(join(userAppsDir, 'kettu.desktop'), hiddenMask, 'utf8')
+      '[Desktop Entry]\nType=Application\nName=Mori\nStartupWMClass=mori\nHidden=true\n'
+    await writeFile(join(userAppsDir, 'mori.desktop'), hiddenMask, 'utf8')
 
     const maskedRes = await syncLinuxDesktopIconOnce(
       { icon: 'ink', sourcePath: inkSrc, isThemeIcon: false },
       {
         isPackaged: true,
-        execPath: '/opt/Kettu/kettu',
+        execPath: '/opt/Mori/mori',
         env: { XDG_DATA_HOME: xdgDataHome },
         systemApplicationDirs: [systemAppsDir],
         warn: vi.fn(),
       },
     )
     expect(maskedRes.updatedDesktopFiles).toEqual([])
-    expect(await readFile(join(userAppsDir, 'kettu.desktop'), 'utf8')).toBe(hiddenMask)
+    expect(await readFile(join(userAppsDir, 'mori.desktop'), 'utf8')).toBe(hiddenMask)
 
     // 5. Symlinked .desktop files in user applications are never clobbered.
     if (process.platform !== 'win32') {
-      const targetDesktop = join(root, 'external-kettu.desktop')
+      const targetDesktop = join(root, 'external-mori.desktop')
       const targetContent =
-        '[Desktop Entry]\nType=Application\nName=Kettu\nStartupWMClass=kettu\nIcon=kettu\n'
+        '[Desktop Entry]\nType=Application\nName=Mori\nStartupWMClass=mori\nIcon=mori\n'
       await writeFile(targetDesktop, targetContent, 'utf8')
-      const linkPath = join(userAppsDir, 'linked-kettu.desktop')
+      const linkPath = join(userAppsDir, 'linked-mori.desktop')
       await symlink(targetDesktop, linkPath)
 
       await syncLinuxDesktopIconOnce(
         { icon: 'ink', sourcePath: inkSrc, isThemeIcon: false },
         {
           isPackaged: true,
-          execPath: '/opt/Kettu/kettu',
+          execPath: '/opt/Mori/mori',
           env: { XDG_DATA_HOME: xdgDataHome },
           systemApplicationDirs: [],
           warn: vi.fn(),
@@ -641,35 +642,35 @@ describe('Linux desktop icon persistence and .desktop launcher synchronization',
   })
 
   it('handles missing Icon= lines, manual user Icon= overrides, AppImageLauncher rewrites, stateless reset, and coalescing queue', async () => {
-    const root = await makeTempDir('kettu-linux-edges-')
+    const root = await makeTempDir('mori-linux-edges-')
     const xdgDataHome = join(root, 'xdg-data')
     const userAppsDir = join(xdgDataHome, 'applications')
-    const iconsDir = join(xdgDataHome, 'icons', 'kettu')
+    const iconsDir = join(xdgDataHome, 'icons', 'mori')
     const assetsDir = join(root, 'assets')
     await mkdir(userAppsDir, { recursive: true })
     await mkdir(assetsDir, { recursive: true })
 
-    const defaultSrc = join(assetsDir, 'kettu.png')
+    const defaultSrc = join(assetsDir, 'mori.png')
     const inkSrc = join(assetsDir, 'ink.png')
     const paperSrc = join(assetsDir, 'paper.png')
-    await writeFile(defaultSrc, makeFakePng('default-kettu'))
+    await writeFile(defaultSrc, makeFakePng('default-mori'))
     await writeFile(inkSrc, makeFakePng('ink'))
     await writeFile(paperSrc, makeFakePng('paper'))
 
-    const noIconDesktopPath = join(userAppsDir, 'handcrafted-kettu.desktop')
+    const noIconDesktopPath = join(userAppsDir, 'handcrafted-mori.desktop')
     const noIconDesktop = [
       '[Desktop Entry]',
       'Type=Application',
-      'Name=Kettu',
-      'StartupWMClass=kettu',
-      'Exec=/opt/Kettu/kettu',
+      'Name=Mori',
+      'StartupWMClass=mori',
+      'Exec=/opt/Mori/mori',
       '',
     ].join('\n')
     await writeFile(noIconDesktopPath, noIconDesktop, 'utf8')
 
     const deps = {
       isPackaged: true,
-      execPath: '/opt/Kettu/kettu',
+      execPath: '/opt/Mori/mori',
       env: { XDG_DATA_HOME: xdgDataHome },
       systemApplicationDirs: [],
       warn: vi.fn(),
@@ -705,12 +706,12 @@ describe('Linux desktop icon persistence and .desktop launcher synchronization',
     )
     expect(await readFile(noIconDesktopPath, 'utf8')).toBe(manualDesktop)
 
-    // 3. Stateless reset when desktop-state.json was deleted falls back to persisted app-icon-kettu.png.
+    // Stateless reset uses the built-in icon's resource ID inside Mori's own cache directory.
     const managedWithoutState = [
       '[Desktop Entry]',
       'Type=Application',
-      'Name=Kettu',
-      'StartupWMClass=kettu',
+      'Name=Mori',
+      'StartupWMClass=mori',
       `Icon=${join(iconsDir, 'app-icon-ink.png')}`,
       '',
     ].join('\n')
@@ -721,9 +722,12 @@ describe('Linux desktop icon persistence and .desktop launcher synchronization',
       { icon: 'kettu', sourcePath: defaultSrc, isThemeIcon: false, defaultSourcePath: defaultSrc },
       deps,
     )
-    const fallbackDefaultPath = join(iconsDir, 'app-icon-kettu.png')
+    const fallbackDefaultPath = join(
+      iconsDir,
+      `app-icon-${DEFAULT_SETTINGS.appearance.appIcon}.png`,
+    )
     expect(await readFile(noIconDesktopPath, 'utf8')).toContain(`Icon=${fallbackDefaultPath}\n`)
-    expect(await readFile(fallbackDefaultPath)).toEqual(makeFakePng('default-kettu'))
+    expect(await readFile(fallbackDefaultPath)).toEqual(makeFakePng('default-mori'))
 
     // 4. Coalescing async queue finishes with the latest requested icon.
     const handle = createLinuxDesktopIconSync(deps)

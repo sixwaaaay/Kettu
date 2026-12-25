@@ -43,8 +43,8 @@ const currentSystem = (() => {
     supported,
     unameOs: os === 'linux' ? 'Linux' : 'Darwin',
     unameArch: arch === 'arm64' ? (os === 'linux' ? 'aarch64' : 'arm64') : 'x86_64',
-    name: os && arch ? `kettu-daemon-${os}-${arch}` : '',
-    file: os && arch ? `kettu-daemon-${os}-${arch}.tar.gz` : '',
+    name: os && arch ? `mori-daemon-${os}-${arch}` : '',
+    file: os && arch ? `mori-daemon-${os}-${arch}.tar.gz` : '',
   }
 })()
 
@@ -63,7 +63,7 @@ function makeTempDir(prefix: string): string {
 }
 
 function makeArchiveFixture(version = '0.2.0', kettuScript?: string) {
-  const root = makeTempDir('kettu-ssh-relay-')
+  const root = makeTempDir('mori-relay-')
   const home = path.join(root, 'home')
   const remoteTmp = path.join(root, 'remote-tmp')
   const localTmp = path.join(root, 'local-tmp')
@@ -85,7 +85,7 @@ function makeArchiveFixture(version = '0.2.0', kettuScript?: string) {
       'esac',
       '',
     ].join('\n')
-  writeFileSync(path.join(binDir, 'kettu'), script, { mode: 0o755 })
+  writeFileSync(path.join(binDir, 'mori'), script, { mode: 0o755 })
 
   const archivePath = path.join(root, currentSystem.file)
   const tar = spawnSync('tar', ['-czf', archivePath, '-C', pkgRoot, currentSystem.name])
@@ -168,7 +168,7 @@ describe('SSH local-relay install fallback detection and helpers (#5158)', () =>
       isRemoteDownloadFailure(
         run({
           stdout:
-            'curl: (35) OpenSSL SSL_connect: SSL_ERROR_SYSCALL in connection to github.com:443\nkettu install: Could not download https://download.kettu.sh/download/v0.2.0/kettu-daemon-linux-x64.tar.gz\n',
+            'curl: (35) OpenSSL SSL_connect: SSL_ERROR_SYSCALL in connection to github.com:443\nmori install: Could not download https://download.kettu.sh/download/v0.2.0/mori-daemon-linux-x64.tar.gz\n',
         }),
       ),
     ).toBe(true)
@@ -183,7 +183,7 @@ describe('SSH local-relay install fallback detection and helpers (#5158)', () =>
       ),
     ).toBe(true)
     expect(
-      isRemoteDownloadFailure(run({ stderr: 'kettu install: Downloading needs curl or wget' })),
+      isRemoteDownloadFailure(run({ stderr: 'mori install: Downloading needs curl or wget' })),
     ).toBe(true)
     expect(
       isRemoteDownloadFailure(run({ stdout: 'Failed to connect to download.kettu.sh port 443' })),
@@ -192,7 +192,7 @@ describe('SSH local-relay install fallback detection and helpers (#5158)', () =>
 
   it('does NOT trigger fallback on success, SSH failures, or non-download install errors', () => {
     expect(
-      isRemoteDownloadFailure(run({ code: 0, stdout: 'kettu install: Could not download' })),
+      isRemoteDownloadFailure(run({ code: 0, stdout: 'mori install: Could not download' })),
     ).toBe(false)
     expect(isRemoteDownloadFailure(run({ code: 255, stderr: 'Connection timed out' }))).toBe(false)
     expect(
@@ -200,45 +200,45 @@ describe('SSH local-relay install fallback detection and helpers (#5158)', () =>
     ).toBe(false)
     expect(
       isRemoteDownloadFailure(
-        run({ stdout: 'kettu install: The Kettu daemon does not support systems with musl' }),
+        run({ stdout: 'mori install: The Mori daemon does not support systems with musl' }),
       ),
     ).toBe(false)
     expect(
       isRemoteDownloadFailure(
         run({
           stdout:
-            'Installed the Kettu daemon 0.2.0\nkettu install: The daemon is installed, but its service is not set up',
+            'Installed the Mori daemon 0.2.0\nmori install: The daemon is installed, but its service is not set up',
         }),
       ),
     ).toBe(false)
     expect(
       isRemoteDownloadFailure(
-        run({ stdout: "kettu install: /home/u/.local/bin/kettu is not the Kettu daemon's" }),
+        run({ stdout: "mori install: /home/u/.local/bin/mori is not the Mori daemon's" }),
       ),
     ).toBe(false)
   })
 
   it('maps probed remote OS/arch (including macOS Rosetta) to package filenames', () => {
-    expect(remotePackageFile({ os: 'Linux', arch: 'x86_64' })).toBe('kettu-daemon-linux-x64.tar.gz')
+    expect(remotePackageFile({ os: 'Linux', arch: 'x86_64' })).toBe('mori-daemon-linux-x64.tar.gz')
     expect(remotePackageFile({ os: 'Linux', arch: 'aarch64' })).toBe(
-      'kettu-daemon-linux-arm64.tar.gz',
+      'mori-daemon-linux-arm64.tar.gz',
     )
     expect(remotePackageFile({ os: 'Darwin', arch: 'arm64' })).toBe(
-      'kettu-daemon-darwin-arm64.tar.gz',
+      'mori-daemon-darwin-arm64.tar.gz',
     )
     expect(remotePackageFile({ os: 'Darwin', arch: 'x86_64' }, true)).toBe(
-      'kettu-daemon-darwin-arm64.tar.gz',
+      'mori-daemon-darwin-arm64.tar.gz',
     )
     expect(remotePackageFile({ os: 'Darwin', arch: 'x86_64' }, false)).toBeNull()
     expect(remotePackageFile({ os: 'FreeBSD', arch: 'x86_64' })).toBeNull()
     expect(remotePackageFile(null)).toBeNull()
 
-    expect(parseProbedSystem('noise\nkettu-ssh probe Linux x86_64 0\n')).toEqual({
+    expect(parseProbedSystem('noise\nmori probe Linux x86_64 0\n')).toEqual({
       os: 'Linux',
       arch: 'x86_64',
       rosetta: false,
     })
-    expect(parseProbedSystem('kettu-ssh probe Darwin x86_64 1\n')).toEqual({
+    expect(parseProbedSystem('mori probe Darwin x86_64 1\n')).toEqual({
       os: 'Darwin',
       arch: 'x86_64',
       rosetta: true,
@@ -250,7 +250,7 @@ describe('SSH local-relay install fallback detection and helpers (#5158)', () =>
 
   it('builds a shell-portable transferArchiveCommand and validates archive names and digests', () => {
     const hash = 'a'.repeat(64)
-    const cmd = transferArchiveCommand('kettu-daemon-linux-x64.tar.gz', hash)
+    const cmd = transferArchiveCommand('mori-daemon-linux-x64.tar.gz', hash)
     expect(cmd.startsWith("sh -c '")).toBe(true)
     expect(cmd.endsWith("'")).toBe(true)
     const inner = cmd.slice("sh -c '".length, -1)
@@ -263,34 +263,32 @@ describe('SSH local-relay install fallback detection and helpers (#5158)', () =>
     expect(inner).toContain(hash)
 
     expect(() => transferArchiveCommand('../evil.tar.gz', hash)).toThrow()
-    expect(() => transferArchiveCommand('kettu-daemon-linux-x64.tar.gz', 'short')).toThrow()
+    expect(() => transferArchiveCommand('mori-daemon-linux-x64.tar.gz', 'short')).toThrow()
 
     expect(
       parseTransferredArchive(
-        'banner\nkettu-ssh archive /tmp/kettu-ssh-install.abc123/kettu-daemon-linux-x64.tar.gz\n',
+        'banner\nmori archive /tmp/mori-install.abc123/mori-daemon-linux-x64.tar.gz\n',
       ),
-    ).toBe('/tmp/kettu-ssh-install.abc123/kettu-daemon-linux-x64.tar.gz')
+    ).toBe('/tmp/mori-install.abc123/mori-daemon-linux-x64.tar.gz')
     expect(
-      parseTransferredArchive('kettu-ssh archive relative/kettu-daemon-linux-x64.tar.gz\n'),
+      parseTransferredArchive('mori archive relative/mori-daemon-linux-x64.tar.gz\n'),
     ).toBeNull()
     expect(
-      parseTransferredArchive('kettu-ssh archive /tmp/../etc/kettu-daemon-linux-x64.tar.gz\n'),
+      parseTransferredArchive('mori archive /tmp/../etc/mori-daemon-linux-x64.tar.gz\n'),
     ).toBeNull()
-    expect(
-      parseTransferredArchive('kettu-ssh archive /tmp/kettu-ssh-install.abc/other.tar.gz\n'),
-    ).toBeNull()
+    expect(parseTransferredArchive('mori archive /tmp/mori-install.abc/other.tar.gz\n')).toBeNull()
   })
 
   it('constructs localArchiveInstallRun with subshell isolation and cleanup trap', () => {
     const script = localArchiveInstallRun(
       '0.2.0',
-      `${'b'.repeat(64)}  kettu-daemon-linux-x64.tar.gz\n`,
-      '/tmp/kettu-ssh-install.123/kettu-daemon-linux-x64.tar.gz',
-      '/tmp/kettu-ssh-install.123',
+      `${'b'.repeat(64)}  mori-daemon-linux-x64.tar.gz\n`,
+      '/tmp/mori-install.123/mori-daemon-linux-x64.tar.gz',
+      '/tmp/mori-install.123',
     )
     expect(script).toContain('trap cleanup_relay_dir EXIT INT TERM')
     expect(script).toContain('--local-archive')
-    expect(script).toContain('KETTU_CHECKSUMS=')
+    expect(script).toContain('MORI_CHECKSUMS=')
   })
 })
 
@@ -355,10 +353,10 @@ describe.skipIf(!currentSystem.supported)(
       )
       expect(ok.status).toBe(0)
       expect(ok.stdout).toContain(`Using verified local package ${currentSystem.file}`)
-      expect(ok.stdout).toContain('Installed the Kettu daemon 0.2.0')
-      expect(existsSync(path.join(fixture.home, '.local', 'bin', 'kettu'))).toBe(true)
+      expect(ok.stdout).toContain('Installed the Mori daemon 0.2.0')
+      expect(existsSync(path.join(fixture.home, '.local', 'bin', 'mori'))).toBe(true)
 
-      // Missing KETTU_CHECKSUMS must fail cleanly.
+      // Missing MORI_CHECKSUMS must fail cleanly.
       const noChecksums = spawnSync(
         '/bin/sh',
         [INSTALL, '--no-service', '--version', '0.2.0', '--local-archive', fixture.archivePath],
@@ -369,7 +367,7 @@ describe.skipIf(!currentSystem.supported)(
         },
       )
       expect(noChecksums.status).toBe(1)
-      expect(noChecksums.stderr).toContain('--local-archive requires verified KETTU_CHECKSUMS')
+      expect(noChecksums.stderr).toContain('--local-archive requires verified MORI_CHECKSUMS')
 
       // Path traversal must be rejected.
       const traversal = spawnSync(
@@ -463,11 +461,11 @@ describe.skipIf(!currentSystem.supported)(
 
       expect(result).not.toBeNull()
       expect(result!.code).toBe(0)
-      expect(result!.stdout).toContain('Installed the Kettu daemon 0.2.0')
+      expect(result!.stdout).toContain('Installed the Mori daemon 0.2.0')
       const scope = createHash('sha256').update('relay-install-test').digest('hex').slice(0, 24)
-      expect(
-        existsSync(path.join(fixture.home, '.local/share/kettu/ssh', scope, 'bin/kettu')),
-      ).toBe(true)
+      expect(existsSync(path.join(fixture.home, '.local/share/mori/ssh', scope, 'bin/mori'))).toBe(
+        true,
+      )
 
       // Both remote temp dir and local staging dir must be completely cleaned up.
       expect(readdirSync(fixture.remoteTmp)).toEqual([])
@@ -536,7 +534,7 @@ describe.skipIf(!currentSystem.supported)(
       // 3. SSH transfer failure propagates cleanly and leaves no temp files behind.
       const failingSsh = createFakeSsh(
         { HOME: fixture.home, TMPDIR: fixture.remoteTmp, PATH: '/usr/bin:/bin' },
-        'kettu-ssh-install',
+        'mori-install',
       )
       const okFetch = makeBinaryReleasesFetch(
         '0.2.0',

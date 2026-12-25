@@ -152,7 +152,7 @@ describe('rewound draft metadata round-trip', () => {
 
   it('filters tokens against tokenSourceText so tokens inside appended blocks are not accidentally captured', () => {
     const rawComposerText = `[[quote:${QUOTE_1.id}]] check spec`
-    const withArtifactBlock = `${rawComposerText}\n\nAttached artifact (use \`read_artifact\` to inspect):\n- [Spec [[quote:${QUOTE_2.id}]]](kettu://artifact/art_01J9Z3K4V5W6X7Y8Z9A0B1C2D3) (\`art_01J9Z3K4V5W6X7Y8Z9A0B1C2D3\`, document)`
+    const withArtifactBlock = `${rawComposerText}\n\nAttached artifact (use \`read_artifact\` to inspect):\n- [Spec [[quote:${QUOTE_2.id}]]](mori://artifact/art_01J9Z3K4V5W6X7Y8Z9A0B1C2D3) (\`art_01J9Z3K4V5W6X7Y8Z9A0B1C2D3\`, document)`
     const encoded = formatRewoundDraftMetadata(
       withArtifactBlock,
       { quotes: [QUOTE_1, QUOTE_2] },

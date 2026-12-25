@@ -45,9 +45,9 @@ describe('remote-host/wsl', () => {
   it('parses systemd flag alongside standard setup report fields', () => {
     const stdout = [
       'kettu-wsl systemd 1',
-      'kettu-ssh system Linux x86_64',
-      'kettu-ssh version 0.1.70',
-      'kettu-ssh host {"publicKey":"AAA=","name":"ubuntu","platform":"linux","version":"0.1.70","port":42222,"service":true}',
+      'mori system Linux x86_64',
+      'mori version 0.1.70',
+      'mori host {"publicKey":"AAA=","name":"ubuntu","platform":"linux","version":"0.1.70","port":42222,"service":true}',
     ].join('\n')
     const report = parseWslSetupReport(stdout)
     expect(report.systemd).toBe(true)
@@ -56,7 +56,7 @@ describe('remote-host/wsl', () => {
     expect(report.host?.port).toBe(42222)
     expect(report.service).toBe(true)
 
-    const noSystemd = parseWslSetupReport('kettu-wsl systemd 0\nkettu-ssh system Linux x86_64\n')
+    const noSystemd = parseWslSetupReport('kettu-wsl systemd 0\nmori system Linux x86_64\n')
     expect(noSystemd.systemd).toBe(false)
     expect(noSystemd.version).toBeNull()
   })
@@ -615,10 +615,10 @@ if (args.includes('/bin/sleep')) {
 }
 if (execIdx !== -1 && args[execIdx + 1] === 'sh' && args[execIdx + 2] === '-c') {
   const cmd = args[execIdx + 3] || '';
-  if (cmd.includes('kettu-ssh-install')) {
+  if (cmd.includes('mori-install')) {
     process.stdin.resume();
     process.stdin.on('end', () => {
-      process.stdout.write('kettu-ssh archive /tmp/kettu-ssh-install.test/' + ${JSON.stringify(fileName)} + '\\n');
+      process.stdout.write('mori archive /tmp/mori-install.test/' + ${JSON.stringify(fileName)} + '\\n');
       process.exit(0);
     });
     return;
@@ -699,7 +699,7 @@ process.stdin.on('end', () => process.exit(0));
     }
     expect(calls[0]!.slice(5)).toEqual(['sh', '-s'])
     expect(calls[1]!.slice(5, 7)).toEqual(['sh', '-c'])
-    expect(calls[1]![7]).toContain('kettu-ssh-install')
+    expect(calls[1]![7]).toContain('mori-install')
     expect(calls[2]!.slice(5)).toEqual(['sh', '-s'])
     expect(calls[3]!.slice(5, 7)).toEqual(['sh', '-c'])
     expect(calls[3]![7]).toContain('exec "$k" bridge 43210')
@@ -707,13 +707,13 @@ process.stdin.on('end', () => process.exit(0));
     expect(calls[5]!.slice(5, 7)).toEqual(['sh', '-c'])
     expect(calls[5]![7]).toContain('exec "$k" run')
 
-    // On POSIX hosts, verify the actual `sh -c` bridge/run command resolves `$HOME/.local/bin/kettu`
+    // On POSIX hosts, verify the actual `sh -c` bridge/run command resolves `$HOME/.local/bin/mori`
     // and reports a clear error (exit 127) when kettu is absent instead of `exec: : Permission denied`.
     if (process.platform !== 'win32') {
       const fakeHome = path.join(dir, 'home')
       const localBin = path.join(fakeHome, '.local', 'bin')
       mkdirSync(localBin, { recursive: true })
-      const fakeKettu = path.join(localBin, 'kettu')
+      const fakeKettu = path.join(localBin, 'mori')
       writeFileSync(fakeKettu, '#!/bin/sh\nprintf "ok:%s:%s\\n" "$1" "$2"\n', 'utf8')
       chmodSync(fakeKettu, 0o755)
 

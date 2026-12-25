@@ -611,7 +611,7 @@ describe('ExternalBrowserManager + BrowserTools (Chrome AutoConnect)', () => {
       ...(dir
         ? {
             registerHost: async () => ({
-              hostPath: '/tmp/kettu-browser-host',
+              hostPath: '/tmp/mori-browser-host',
               registeredBrowsers: ['Vivaldi'],
               error: null,
             }),

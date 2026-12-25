@@ -3,7 +3,7 @@
 
 import type { Platform } from './platform'
 
-export const MCP_BRIDGE_NAME = 'kettu-mcp-bridge'
+export const MCP_BRIDGE_NAME = 'mori-mcp-bridge'
 
 export function mcpBridgeFile(platform: Platform): string {
   return platform === 'win32' ? `${MCP_BRIDGE_NAME}.exe` : MCP_BRIDGE_NAME

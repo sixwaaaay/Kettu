@@ -141,7 +141,7 @@ Kettu drives agents that run shell commands, so these are not negotiable:
 | `pnpm package`          | Build an unpacked app into `dist/`                        |
 | `pnpm shadcn add x`     | Add a shadcn/ui component                                 |
 
-`pnpm dev` keeps its data in a folder of its own, `Kettu Dev`, so it never touches the installed app's sessions and can run beside it. To run several worktrees at once, give each its own folder and debugging port, such as `KETTU_USER_DATA=/tmp/kettu-feature-x REMOTE_DEBUGGING_PORT=9223 pnpm dev` (set the variables as your shell does on Windows). Electron's `--user-data-dir` is not needed.
+`pnpm dev` keeps its data in a folder of its own, `Mori Dev`, so it never touches the installed app's sessions and can run beside it. To run several worktrees at once, give each its own folder and debugging port, such as `MORI_USER_DATA=/tmp/kettu-feature-x REMOTE_DEBUGGING_PORT=9223 pnpm dev` (set the variables as your shell does on Windows). Electron's `--user-data-dir` is not needed.
 
 ## Definition of done
 

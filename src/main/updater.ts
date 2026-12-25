@@ -400,6 +400,7 @@ type BaseUpdateStatus = Pick<
 >
 
 export interface UpdaterDeps {
+  enabled?: boolean
   appState: AppStateStore
   settings(): SettingsFile
   /**
@@ -637,7 +638,7 @@ export class Updater {
     this.mode = updateMode(this.platform, import.meta.env.MAIN_VITE_UPDATE_MODE)
     this.lastCheckedAt = this.stableUpToDateToday()?.at ?? null
     this.status = this.compose({
-      state: offReason(app.isPackaged, this.platform, process.env) ?? {
+      state: offReason(app.isPackaged, this.platform, process.env, deps.enabled) ?? {
         kind: 'idle',
         checkedAt: this.lastCheckedAt,
       },

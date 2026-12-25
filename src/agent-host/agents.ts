@@ -1528,12 +1528,12 @@ export class AgentManager {
       return {
         ...withPluginEnv(env, slot.def.launchEnv ?? {}, this.deps.platform),
         ...this.pluginTrees?.marker(slot.id),
-        KETTU_MCP_SESSION: '1',
+        MORI_MCP_SESSION: '1',
       }
     }
     // Tells the bridge of an entry Kettu wrote into the agent's own file that this is one of
     // Kettu's sessions, which hands the server itself.
-    const base = { ...this.deps.env.agentEnv(slot.id), KETTU_MCP_SESSION: '1' }
+    const base = { ...this.deps.env.agentEnv(slot.id), MORI_MCP_SESSION: '1' }
     const launchEnv = this.deps.launchEnv?.(slot.id, base) ?? base
     if (slot.def.id === 'antigravity') {
       if (slot.added) {

@@ -1,4 +1,4 @@
-// Handles `kettu://` custom protocol registration and sanitized deep-link dispatch in main.
+// Handles `mori://` custom protocol registration and sanitized deep-link dispatch in main.
 
 import type { AppCommand } from '@shared/ipc'
 import { parseNavigationDeepLink } from '@shared/deep-links'
@@ -38,7 +38,7 @@ export interface DeepLinkDispatcher {
 const MAX_PENDING_COMMANDS = 4
 
 /**
- * Registers Kettu as the OS handler for `kettu://` in packaged builds.
+ * Registers Kettu as the OS handler for `mori://` in packaged builds.
  * Development runs intentionally skip registration so `pnpm dev` does not hijack the installed app.
  */
 export function registerKettuProtocolClient(app: ProtocolClientApp, log?: DeepLinkLogger): boolean {
@@ -74,7 +74,7 @@ export function registerDeepLinkArgvSecrets(
 /**
  * Creates the main-process deep-link dispatcher.
  * Security invariant: secrets are registered with the redactor first, and only the redacted
- * `kettu://<host><path>` summary is ever logged.
+ * `mori://<host><path>` summary is ever logged.
  */
 export function createDeepLinkDispatcher(options: DeepLinkDispatcherOptions): DeepLinkDispatcher {
   let ready = false

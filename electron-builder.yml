@@ -1,9 +1,9 @@
-appId: sh.kettu.app
-productName: Kettu
+appId: io.github.sixwaaaay.mori
+productName: Mori
 protocols:
-  - name: Kettu
+  - name: Mori
     schemes:
-      - kettu
+      - mori
 directories:
   buildResources: build
   output: dist
@@ -12,7 +12,7 @@ extraResources:
   - from: resources/ssh-packages
     to: ssh-packages
     filter:
-      - '*.tar.gz'
+      - 'mori-daemon-*.tar.gz'
   - from: out/third-party-notices.txt
     to: third-party-notices.txt
   # The tray's images, read from the file system by src/main/tray.ts.
@@ -63,7 +63,7 @@ electronFuses:
   enableNodeCliInspectArguments: false
 publish:
   provider: github
-  owner: KettuAI
+  owner: sixwaaaay
   repo: Kettu
   releaseType: draft
 
@@ -139,7 +139,7 @@ mac:
     - '!out/process-control{,/**/*}'
     - '!node_modules/node-pty/prebuilds/win32-*{,/**/*}'
 dmg:
-  artifactName: ${productName}-${version}-${arch}.${ext}
+  artifactName: Mori-${version}-${arch}.${ext}
   # The volume and its window carry the name alone; the file name has the version and architecture.
   title: ${productName}
   # electron-builder sizes the window from the background and ignores dmg.window, so the background
@@ -175,7 +175,7 @@ win:
     - '!out/dock-tile{,/**/*}'
     - '!node_modules/node-pty/prebuilds/darwin-*{,/**/*}'
 nsis:
-  artifactName: ${productName}-${version}-${arch}-setup.${ext}
+  artifactName: Mori-${version}-${arch}-setup.${ext}
   # The assisted installer, so people can pick the folder; updates skip its pages and install in
   # place. The install mode page stays, defaulting to the current user.
   oneClick: false
@@ -185,15 +185,16 @@ nsis:
   uninstallDisplayName: ${productName}
 
 linux:
+  executableName: mori
   target: AppImage
   category: Development
   # Standard Freedesktop hicolor icon sizes (16..512 px); a lone 1024 px PNG is ignored by desktop
   # loaders whose hicolor index.theme stops at 512x512.
   icon: build/icons
-  # Match Electron's lowercase app_id / WM_CLASS (from desktopName: kettu.desktop) and autostart entry.
+  # Match Electron's lowercase app_id / WM_CLASS (from desktopName: mori.desktop) and autostart entry.
   desktop:
     entry:
-      StartupWMClass: kettu
+      StartupWMClass: mori
   files:
     - out/**/*
     - package.json
@@ -213,4 +214,4 @@ linux:
     - '!node_modules/node-pty/prebuilds{,/**/*}'
 appImage:
   # No version in the name: an update replaces the file a launcher already points at.
-  artifactName: ${productName}-${arch}.${ext}
+  artifactName: Mori-${arch}.${ext}

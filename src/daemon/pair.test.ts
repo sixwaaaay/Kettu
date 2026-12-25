@@ -1,4 +1,4 @@
-// Daemon `kettu pair` 非交互 `-y`/`--yes` 确认、二维码/链接输出及参数解析单元测试。
+// Daemon `mori pair` 非交互 `-y`/`--yes` 确认、二维码/链接输出及参数解析单元测试。
 
 import { mkdtemp, rm } from 'node:fs/promises'
 import os from 'node:os'
@@ -59,7 +59,10 @@ function sampleDevice(overrides: Partial<PairingDevice> = {}): PairingDevice {
 
 async function startControl(overrides: Partial<ControlHandlers>): Promise<string> {
   const dir = await mkdtemp(path.join(os.tmpdir(), 'kettu-pair-yes-'))
-  const socketPath = path.join(dir, 'control.sock')
+  const socketPath =
+    process.platform === 'win32'
+      ? String.raw`\\.\pipe\mori-${path.basename(dir)}`
+      : path.join(dir, 'control.sock')
   const stub = async () => {
     throw new Error('unexpected call')
   }
@@ -131,7 +134,7 @@ async function startControl(overrides: Partial<ControlHandlers>): Promise<string
   return socketPath
 }
 
-describe('kettu pair 与 direct port 的 -y/--yes 参数解析', () => {
+describe('mori pair 与 direct port 的 -y/--yes 参数解析', () => {
   it('正确解析 pair 默认、-y/--yes 及与 --link/--no-qr 的组合', () => {
     expect(parseCommand(['pair'])).toEqual({ kind: 'pair', noQr: false, code: false, yes: false })
     expect(parseCommand(['pair', '-y'])).toEqual({
@@ -182,17 +185,17 @@ describe('kettu pair 与 direct port 的 -y/--yes 参数解析', () => {
     expect(parseCommand(['status', '-y'])).toEqual({
       kind: 'usage',
       message:
-        "'-y' is only for kettu pair, kettu direct port, kettu restart, kettu update and kettu sync reset",
+        "'-y' is only for mori pair, mori direct port, mori restart, mori update and mori sync reset",
     })
     expect(parseCommand(['direct', '--yes'])).toEqual({
       kind: 'usage',
       message:
-        "'--yes' is only for kettu pair, kettu direct port, kettu restart, kettu update and kettu sync reset",
+        "'--yes' is only for mori pair, mori direct port, mori restart, mori update and mori sync reset",
     })
     expect(parseCommand(['requests', '--watch', '--yes'])).toEqual({
       kind: 'usage',
       message:
-        "'--yes' is only for kettu pair, kettu direct port, kettu restart, kettu update and kettu sync reset",
+        "'--yes' is only for mori pair, mori direct port, mori restart, mori update and mori sync reset",
     })
     expect(parseCommand(['pair', '--code'])).toEqual({
       kind: 'pair',
@@ -205,8 +208,8 @@ describe('kettu pair 与 direct port 的 -y/--yes 参数解析', () => {
     expect(parseCommand(['pair', '-y', '--yes']).kind).toBe('usage')
 
     expect(HELP).toContain('pair [--link] [--code] [--yes]')
-    expect(HELP).toContain('kettu pair:')
-    expect(HELP).toContain('kettu direct port:')
+    expect(HELP).toContain('mori pair:')
+    expect(HELP).toContain('mori direct port:')
   })
 })
 
@@ -734,9 +737,9 @@ describe('runRequestCommand (#4978)', () => {
       ),
     ).toBe(0)
     expect(reportOut.join('')).toContain('Added as WrongName, waiting for MacBook Air')
-    expect(reportOut.join('')).toContain('kettu requests add <name>')
+    expect(reportOut.join('')).toContain('mori requests add <name>')
 
-    // Re-running `kettu requests add` without a name keeps the report and exits 1.
+    // Re-running `mori requests add` without a name keeps the report and exits 1.
     const noNameOut: string[] = []
     expect(
       await runRequestCommand(
@@ -747,7 +750,7 @@ describe('runRequestCommand (#4978)', () => {
       ),
     ).toBe(1)
 
-    // Re-running `kettu requests add <corrected>` updates the pending name.
+    // Re-running `mori requests add <corrected>` updates the pending name.
     const out2: string[] = []
     expect(
       await runRequestCommand(socketPath, { kind: 'requests-add', name: '  CorrectName  ' }, (t) =>
@@ -764,7 +767,7 @@ describe('runRequestCommand (#4978)', () => {
   })
 })
 
-describe('kettu pair and the 8-character code', () => {
+describe('mori pair and the 8-character code', () => {
   const running = async (options: Parameters<typeof pairDevice>[3]) => {
     const link = samplePairingLink()
     const socketPath = await startControl({
@@ -798,7 +801,7 @@ describe('kettu pair and the 8-character code', () => {
   it('makes none without --code, and says how to get one', async () => {
     const { link, output } = await running({ shortCodeOffered: true })
     expect(output).toContain(link)
-    expect(output).toContain('kettu pair --code')
+    expect(output).toContain('mori pair --code')
     expect(output).toContain('never sent to the website')
     expect(output).not.toContain('Short pairing code')
   })
@@ -813,7 +816,7 @@ describe('kettu pair and the 8-character code', () => {
 })
 
 describe('where direct connections listen, on the command line', () => {
-  it('reads kettu direct listen', () => {
+  it('reads mori direct listen', () => {
     expect(parseCommand(['direct', 'listen', 'all'])).toEqual({
       kind: 'direct-listen',
       listen: null,
@@ -886,14 +889,14 @@ describe('where direct connections listen, on the command line', () => {
   })
 })
 
-describe('kettu terminal', () => {
+describe('mori terminal', () => {
   it('refuses off without calling the daemon, and says how to remove a device', async () => {
     // As a daemon from before the refusal answers.
     const set = vi.fn(async () => ({ allowed: true }))
     const socket = await startControl({ 'terminal.set': set })
     const command = parseCommand(['terminal', 'off'])
     if (command.kind !== 'terminal-set') throw new Error(`read as ${command.kind}`)
-    await expect(terminalCommand(socket, command)).rejects.toThrow('kettu devices remove <id>')
+    await expect(terminalCommand(socket, command)).rejects.toThrow('mori devices remove <id>')
     expect(set).not.toHaveBeenCalled()
   })
 
@@ -917,7 +920,7 @@ describe('kettu terminal', () => {
     const socket = await startControl({ 'terminal.get': async () => ({ allowed: true }) })
     const text = await terminalCommand(socket, { kind: 'terminal' })
     expect(text).toContain('Paired devices may use the terminal')
-    expect(text).toContain('kettu devices remove <id>')
+    expect(text).toContain('mori devices remove <id>')
     expect(text + HELP).not.toContain('terminal off')
   })
 })

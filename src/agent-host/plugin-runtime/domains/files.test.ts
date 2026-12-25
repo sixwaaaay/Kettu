@@ -347,7 +347,7 @@ describe('what stays closed', () => {
     } else if (testPlatform === 'linux') {
       await put('.local/share/keyrings/login.keyring')
       await put('.config/Kettu/state/x.json')
-      await put('.local/share/kettu/remote/identity.json')
+      await put('.local/share/mori/remote/identity.json')
     }
     return user
   }
@@ -376,7 +376,7 @@ describe('what stays closed', () => {
         ? [
             '.local/share/keyrings/login.keyring',
             '.config/Kettu/state/x.json',
-            '.local/share/kettu/remote/identity.json',
+            '.local/share/mori/remote/identity.json',
           ]
         : []),
   ]

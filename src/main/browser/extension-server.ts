@@ -1,4 +1,4 @@
-// Local IPC server receiving Native Messaging connections relayed by `kettu-browser-host`.
+// Local IPC server receiving Native Messaging connections relayed by `mori-browser-host`.
 // Supports multi-profile connections, Unix Domain Socket (0600) on macOS/Linux, authenticated
 // loopback TCP on Windows (and tests), and 768 KiB chunked request/event multiplexing.
 
@@ -542,7 +542,7 @@ function confirmTcpEndpoint(endpoint: TcpEndpoint, timeoutMs: number): Promise<b
 
 function parseConnectTcpEndpoint(content: string): TcpEndpoint | null {
   const lines = content.split(/\r?\n/)
-  if (lines[0]?.trim() !== 'kettu-browser-host 1') return null
+  if (lines[0]?.trim() !== 'mori-browser-host 1') return null
   let port = 0
   let token = ''
   for (const line of lines.slice(1)) {
@@ -749,7 +749,7 @@ export class ExtensionServer {
       const ownedSocket =
         boundStat && boundStat.isSocket() ? { dev: boundStat.dev, ino: boundStat.ino } : null
       try {
-        await this.writeConnectFile(`kettu-browser-host 1\nsocket=${socketPath}\n`)
+        await this.writeConnectFile(`mori-browser-host 1\nsocket=${socketPath}\n`)
       } catch (err) {
         if (await this.matchesOwnedSocket(socketPath, ownedSocket)) {
           await new Promise<void>((resolve) => server.close(() => resolve()))
@@ -900,7 +900,7 @@ export class ExtensionServer {
    */
   private async claimConnectFile(own: TcpEndpoint): Promise<void> {
     const filePath = this.customConnectPath ?? connectDescriptorPath(this.env)
-    const content = `kettu-browser-host 1\nport=${own.port}\ntoken=${own.token}\n`
+    const content = `mori-browser-host 1\nport=${own.port}\ntoken=${own.token}\n`
     const read = () => readFile(filePath, 'utf8').catch(() => null)
     for (let attempt = 0; attempt < CONNECT_FILE_CLAIM_ATTEMPTS; attempt++) {
       const existing = await read()
@@ -1170,7 +1170,7 @@ export class ExtensionServer {
         }
 
         if (!conn) {
-          // Capture normalized host browser identity and PID emitted by kettu-browser-host before hello.
+          // Capture normalized host browser identity and PID emitted by mori-browser-host before hello.
           if (rec.type === 'hostInfo') {
             if (!hostInfoReceived) {
               hostInfoReceived = true

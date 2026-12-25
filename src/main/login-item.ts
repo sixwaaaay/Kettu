@@ -47,7 +47,7 @@ export function loginStart(settings: SettingsFile, wasOpenedAtLogin: boolean): S
 
 /** The autostart file's path, always in Linux's own form, whichever platform writes it. */
 export function autostartPath(home: string): string {
-  return posix.join(home.replaceAll('\\', '/'), '.config', 'autostart', 'kettu.desktop')
+  return posix.join(home.replaceAll('\\', '/'), '.config', 'autostart', 'mori.desktop')
 }
 
 /** The AppImage's own path when running from one: the desktop entry must start that file. */
@@ -65,7 +65,7 @@ export function autostartEntry(execPath: string): string {
   return [
     '[Desktop Entry]',
     'Type=Application',
-    'Name=Kettu',
+    'Name=Mori',
     `Exec=${execArgument(execPath)} ${OPENED_AT_LOGIN_FLAG}`,
     'Terminal=false',
     'X-GNOME-Autostart-enabled=true',

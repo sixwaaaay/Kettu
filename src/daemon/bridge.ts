@@ -1,4 +1,4 @@
-// `kettu bridge <port>`: bridges standard input and output to the daemon's loopback listener on
+// `mori bridge <port>`: bridges standard input and output to the daemon's loopback listener on
 // 127.0.0.1:<port> alone, as `ssh -W` does over SSH, for Windows local WSL 2 connections.
 
 import net, { type Socket } from 'node:net'
@@ -22,7 +22,7 @@ export function runLoopbackBridge(
   io: BridgeIo = { stdin: process.stdin, stdout: process.stdout, stderr: process.stderr },
 ): Promise<number> {
   if (!isPort(port)) {
-    io.stderr.write(`kettu bridge: invalid port ${String(port)}\n`)
+    io.stderr.write(`mori bridge: invalid port ${String(port)}\n`)
     return Promise.resolve(2)
   }
 
@@ -76,9 +76,7 @@ export function runLoopbackBridge(
     socket.once('error', (error: NodeJS.ErrnoException) => {
       const code = error.code ? `${error.code}: ` : ''
       if (!connected) {
-        io.stderr.write(
-          `kettu bridge: cannot reach ${LOOPBACK}:${port} (${code}${error.message})\n`,
-        )
+        io.stderr.write(`mori bridge: cannot reach ${LOOPBACK}:${port} (${code}${error.message})\n`)
         finish(1)
         return
       }

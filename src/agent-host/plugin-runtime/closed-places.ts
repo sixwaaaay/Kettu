@@ -10,7 +10,16 @@ import { getEnv, type Env } from '../find-command'
 import { isAbsolutePath } from '../paths'
 
 /** The app's data folder, a development build's, and the one of Kettu without its app. */
-const APP_FOLDERS = ['Kettu', 'Kettu Dev', 'Kettu Daemon', 'kettu'] as const
+const APP_FOLDERS = [
+  'Kettu',
+  'Kettu Dev',
+  'Kettu Daemon',
+  'kettu',
+  'Mori',
+  'Mori Dev',
+  'Mori Daemon',
+  'mori',
+] as const
 
 /** The files agents and developers' tools keep a sign-in in, below the home folder. */
 const HOME_SIGN_INS: readonly string[] = [
@@ -246,7 +255,8 @@ export function closedPlaces(of: PlacesOf): string[] {
   // names the tools use.
   return [
     ...appData.flatMap((base) => APP_FOLDERS.map((name) => below(base, name))),
-    ...shared.map((base) => below(base, 'kettu')),
+    ...shared.flatMap((base) => ['kettu', 'mori'].map((name) => below(base, name))),
+    below(home, '.kettu'),
     below(home, KETTU_HOME_FOLDER),
     ...[...BLOCKED_SECRET_SEGMENTS].filter((n) => n !== '.git').map((name) => below(home, name)),
     ...chains.map((chain) => below(home, chain)),

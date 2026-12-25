@@ -172,7 +172,7 @@ export function SessionRef({
   const remote = hostId !== threadHost
   const mark = refMark(record)
   const linkHost = target.hostId ?? hostId
-  const link = `kettu://${target.kind}/${linkHost === null ? '' : `${linkHost}/`}${target.id}`
+  const link = `mori://${target.kind}/${linkHost === null ? '' : `${linkHost}/`}${target.id}`
   const dim = archived || offline
   return (
     <ContextMenu

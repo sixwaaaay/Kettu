@@ -458,7 +458,7 @@ describe('a plugin that reaches the network, listens and adds models and agents'
         vi.waitFor(() => expect(alive(pid)).toBe(false), { timeout: 10_000 })
 
       const first = await run()
-      expect(environments[0]).toMatchObject({ HELPER_TOKEN: 'my-own', KETTU_MCP_SESSION: '1' })
+      expect(environments[0]).toMatchObject({ HELPER_TOKEN: 'my-own', MORI_MCP_SESSION: '1' })
       expect(JSON.stringify(environments[0])).not.toContain(KEY)
       expect(alive(first)).toBe(true)
       await window.request('plugins.setEnabled', { pluginId: id, enabled: false })

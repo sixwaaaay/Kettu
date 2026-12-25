@@ -36,7 +36,7 @@ async function makeTempDir(prefix: string): Promise<string> {
 }
 
 async function makeInstalledBundle(version: string): Promise<string> {
-  const root = await makeTempDir('kettu-daemon-updater-bundle-')
+  const root = await makeTempDir('mori-daemon-updater-bundle-')
   const bundleDir = path.join(root, 'versions', version, 'daemon')
   await mkdir(bundleDir, { recursive: true })
   return bundleDir
@@ -54,7 +54,7 @@ async function waitFor(predicate: () => boolean, timeoutMs = 10_000): Promise<vo
 describe('DaemonUpdater channel switching and staged artifact cleanup (#6411)', () => {
   it('broadcasts updates.changed and checks immediately on stable -> beta, and broadcasts without downgrading on beta -> stable', async () => {
     const bundleDir = await makeInstalledBundle('0.1.77')
-    const tmpDir = await makeTempDir('kettu-daemon-updater-tmp-')
+    const tmpDir = await makeTempDir('mori-daemon-updater-tmp-')
     let channel: UpdateChannel = 'stable'
     const changes: UpdateStatus[] = []
     const { fetch, requests } = releasesFetch({
@@ -122,7 +122,7 @@ describe('DaemonUpdater channel switching and staged artifact cleanup (#6411)', 
 
   it('queues a beta re-check when switching stable -> beta while a stable check is already in flight', async () => {
     const bundleDir = await makeInstalledBundle('0.1.77')
-    const tmpDir = await makeTempDir('kettu-daemon-updater-tmp-')
+    const tmpDir = await makeTempDir('mori-daemon-updater-tmp-')
     let channel: UpdateChannel = 'stable'
     const changes: UpdateStatus[] = []
     const requests: string[] = []
@@ -184,7 +184,7 @@ describe('DaemonUpdater channel switching and staged artifact cleanup (#6411)', 
 
   it('transitions cleanly from ready to idle when a re-check finds no newer version and discards the staged package', async () => {
     const bundleDir = await makeInstalledBundle('0.1.77')
-    const tmpDir = await makeTempDir('kettu-daemon-updater-tmp-')
+    const tmpDir = await makeTempDir('mori-daemon-updater-tmp-')
     const key = keyPair()
     const pkgName = daemonPackageFile('linux', 'x64')
     const pkgBytes = Buffer.from('verified-beta-daemon-archive-payload')
@@ -203,7 +203,7 @@ describe('DaemonUpdater channel switching and staged artifact cleanup (#6411)', 
             betaVersion,
             {
               'install.sh': '#!/bin/sh\nexit 0\n',
-              'kettu-daemon-sha256sums.txt': checksums,
+              'mori-daemon-sha256sums.txt': checksums,
             },
             key.privateKey,
           ),
@@ -253,9 +253,7 @@ describe('DaemonUpdater channel switching and staged artifact cleanup (#6411)', 
     })
 
     // Confirm a staged package directory actually exists under tmpDir before switching back.
-    const stagedBefore = readdirSync(tmpDir).filter((name) =>
-      name.startsWith('kettu-daemon-stage-'),
-    )
+    const stagedBefore = readdirSync(tmpDir).filter((name) => name.startsWith('mori-daemon-stage-'))
     expect(stagedBefore).toHaveLength(1)
     const stagedDirPath = path.join(tmpDir, stagedBefore[0]!)
     expect(existsSync(stagedDirPath)).toBe(true)
@@ -327,7 +325,7 @@ describe('DaemonUpdater channel switching and staged artifact cleanup (#6411)', 
 
   it('drops stale in-flight beta check results when switching beta -> stable mid-check (#7384)', async () => {
     const bundleDir = await makeInstalledBundle('0.1.85')
-    const tmpDir = await makeTempDir('kettu-daemon-updater-inflight-beta-')
+    const tmpDir = await makeTempDir('mori-daemon-updater-inflight-beta-')
     let channel: UpdateChannel = 'beta'
     let releaseBetaCheck!: () => void
     const betaGate = new Promise<void>((resolve) => {
@@ -446,7 +444,7 @@ describe('DaemonUpdater stable -> beta in-flight cancellation and rapid channel 
     const stableVersion = options.stableVersion ?? '0.1.86'
     const betaVersion = options.betaVersion ?? '0.1.87'
     const bundleDir = await makeInstalledBundle('0.1.85')
-    const tmpDir = await makeTempDir('kettu-daemon-updater-8089-')
+    const tmpDir = await makeTempDir('mori-daemon-updater-8089-')
     const key = keyPair()
     const pkgName = daemonPackageFile('linux', 'x64')
     const stableBytes = Buffer.from('verified-stable-0.1.86-daemon-archive-payload')
@@ -468,7 +466,7 @@ describe('DaemonUpdater stable -> beta in-flight cancellation and rapid channel 
             stableVersion,
             {
               'install.sh': `#!/bin/sh\necho ${stableVersion}\n`,
-              'kettu-daemon-sha256sums.txt': stableChecksums,
+              'mori-daemon-sha256sums.txt': stableChecksums,
             },
             key.privateKey,
           ),
@@ -477,7 +475,7 @@ describe('DaemonUpdater stable -> beta in-flight cancellation and rapid channel 
             betaVersion,
             {
               'install.sh': `#!/bin/sh\necho ${betaVersion}\n`,
-              'kettu-daemon-sha256sums.txt': betaChecksums,
+              'mori-daemon-sha256sums.txt': betaChecksums,
             },
             key.privateKey,
           ),
@@ -622,7 +620,7 @@ describe('DaemonUpdater stable -> beta in-flight cancellation and rapid channel 
       state: { kind: 'available', version: fixture.betaVersion, mode: 'install' },
     })
     expect(
-      readdirSync(fixture.tmpDir).filter((name) => name.startsWith('kettu-daemon-stage-')),
+      readdirSync(fixture.tmpDir).filter((name) => name.startsWith('mori-daemon-stage-')),
     ).toHaveLength(0)
 
     // Subsequent check() and restart() are no longer blocked by a stale accepted phase.
@@ -699,7 +697,7 @@ describe('DaemonUpdater stable -> beta in-flight cancellation and rapid channel 
       progress: null,
     })
     expect(
-      readdirSync(fixture.tmpDir).filter((name) => name.startsWith('kettu-daemon-stage-')),
+      readdirSync(fixture.tmpDir).filter((name) => name.startsWith('mori-daemon-stage-')),
     ).toHaveLength(0)
     expect(fixture.runInstall).not.toHaveBeenCalled()
 
@@ -750,7 +748,7 @@ describe('DaemonUpdater stable -> beta in-flight cancellation and rapid channel 
       state: { kind: 'available', version: fixture.betaVersion, mode: 'install' },
     })
     expect(
-      readdirSync(fixture.tmpDir).filter((name) => name.startsWith('kettu-daemon-stage-')),
+      readdirSync(fixture.tmpDir).filter((name) => name.startsWith('mori-daemon-stage-')),
     ).toHaveLength(0)
     expect(fixture.runInstall).not.toHaveBeenCalled()
   })
@@ -911,7 +909,7 @@ describe('DaemonUpdater stable -> beta in-flight cancellation and rapid channel 
         fixture.updater.getStatus().progress === 100,
     )
     expect(
-      readdirSync(fixture.tmpDir).filter((name) => name.startsWith('kettu-daemon-stage-')),
+      readdirSync(fixture.tmpDir).filter((name) => name.startsWith('mori-daemon-stage-')),
     ).toHaveLength(1)
 
     fixture.setChannel('beta')
@@ -920,7 +918,7 @@ describe('DaemonUpdater stable -> beta in-flight cancellation and rapid channel 
     // Staged stable directory must be removed and beta check must start immediately.
     await waitFor(
       () =>
-        readdirSync(fixture.tmpDir).filter((name) => name.startsWith('kettu-daemon-stage-'))
+        readdirSync(fixture.tmpDir).filter((name) => name.startsWith('mori-daemon-stage-'))
           .length === 0 && fixture.updater.getStatus().phase === 'available',
     )
 
@@ -939,7 +937,7 @@ describe('DaemonUpdater stable -> beta in-flight cancellation and rapid channel 
 describe('DaemonUpdater Linux systemd cgroup background-process confirmation (#6719)', () => {
   it('enters awaiting_confirmation with now/cancel choices, rejects disallowed actions, and launches install on confirm(now)', async () => {
     const bundleDir = await makeInstalledBundle('0.1.77')
-    const tmpDir = await makeTempDir('kettu-daemon-updater-cgroup-tmp-')
+    const tmpDir = await makeTempDir('mori-daemon-updater-cgroup-tmp-')
     const key = keyPair()
     const pkgName = daemonPackageFile('linux', 'x64')
     const pkgBytes = Buffer.from('verified-linux-daemon-0.1.80-payload')
@@ -958,7 +956,7 @@ describe('DaemonUpdater Linux systemd cgroup background-process confirmation (#6
             targetVersion,
             {
               'install.sh': '#!/bin/sh\nexit 0\n',
-              'kettu-daemon-sha256sums.txt': checksums,
+              'mori-daemon-sha256sums.txt': checksums,
             },
             key.privateKey,
           ),
@@ -1031,8 +1029,8 @@ describe('DaemonUpdater Linux systemd cgroup background-process confirmation (#6
       '#!/bin/sh\nexit 0\n',
       ['--version', targetVersion],
       expect.objectContaining({
-        KETTU_CHECKSUMS: checksums,
-        KETTU_PACKAGE_FILE: expect.stringContaining(pkgName),
+        MORI_CHECKSUMS: checksums,
+        MORI_PACKAGE_FILE: expect.stringContaining(pkgName),
       }),
     )
   })
@@ -1165,7 +1163,7 @@ describe('DaemonUpdater awaiting_confirmation live re-evaluation and expiry (#68
     runInstall?: ReturnType<typeof vi.fn>
   }) {
     const bundleDir = await makeInstalledBundle('0.1.80')
-    const tmpDir = await makeTempDir('kettu-daemon-updater-6830-')
+    const tmpDir = await makeTempDir('mori-daemon-updater-6830-')
     const key = keyPair()
     const pkgName = daemonPackageFile('linux', 'x64')
     const pkgBytes = Buffer.from('verified-linux-daemon-0.1.83-payload')
@@ -1182,7 +1180,7 @@ describe('DaemonUpdater awaiting_confirmation live re-evaluation and expiry (#68
             targetVersion,
             {
               'install.sh': '#!/bin/sh\nexit 0\n',
-              'kettu-daemon-sha256sums.txt': checksums,
+              'mori-daemon-sha256sums.txt': checksums,
             },
             key.privateKey,
           ),
@@ -1393,7 +1391,7 @@ describe('DaemonUpdater incomplete busy-probe protection (#7472)', () => {
     runInstall?: ReturnType<typeof vi.fn>
   }) {
     const bundleDir = await makeInstalledBundle('0.1.84')
-    const tmpDir = await makeTempDir('kettu-daemon-updater-7472-')
+    const tmpDir = await makeTempDir('mori-daemon-updater-7472-')
     const key = keyPair()
     const pkgName = daemonPackageFile('darwin', 'arm64')
     const pkgBytes = Buffer.from('verified-darwin-arm64-daemon-0.1.86-payload')
@@ -1410,7 +1408,7 @@ describe('DaemonUpdater incomplete busy-probe protection (#7472)', () => {
             targetVersion,
             {
               'install.sh': '#!/bin/sh\nexit 0\n',
-              'kettu-daemon-sha256sums.txt': checksums,
+              'mori-daemon-sha256sums.txt': checksums,
             },
             key.privateKey,
           ),
@@ -1501,7 +1499,7 @@ describe('DaemonUpdater incomplete busy-probe protection (#7472)', () => {
       },
     })
     expect(
-      readdirSync(tmpDir).filter((name) => name.startsWith('kettu-daemon-stage-')),
+      readdirSync(tmpDir).filter((name) => name.startsWith('mori-daemon-stage-')),
     ).toHaveLength(1)
 
     // Disallowed whenIdle must be rejected while probe is incomplete.

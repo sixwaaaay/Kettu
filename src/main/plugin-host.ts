@@ -40,7 +40,7 @@ export class PluginHost {
     const host: Host = new UtilityHost<MainToPluginHost, PluginHostToMain>({
       label: 'plugin-host',
       modulePath: pluginHostPath,
-      serviceName: 'Kettu Plugin Host',
+      serviceName: 'Mori Plugin Host',
       execArgv: ['--max-old-space-size=256'],
       initMessage: () => ({ type: 'plugin-host:init', wasmPath }),
       shutdownMessage: { type: 'plugin-host:shutdown' },

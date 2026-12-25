@@ -137,7 +137,7 @@ export function supportsAgyIsolation(version: string | null): boolean {
 }
 
 /** 独立账号运行 `agy usage --json` 时使用的轻量隔离目录名，不含 conversations 以规避上游 antigravity-cli#1884。 */
-export const AGY_USAGE_PROBE_DIR = '.kettu-usage-probe'
+export const AGY_USAGE_PROBE_DIR = '.mori-usage-probe'
 
 /** 返回独立账号配额探针专用的隔离 HOME 目录路径。 */
 export function antigravityUsageProbeHome(

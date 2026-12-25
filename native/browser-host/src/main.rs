@@ -1,4 +1,4 @@
-// Native Messaging stdio bridge for the Kettu Browser Connector extension (sh.kettu.browser).
+// Native Messaging stdio bridge for the Kettu Browser Connector extension (io.github.sixwaaaay.mori).
 // Speaks Chrome's 4-byte little-endian length-prefixed framing on stdin/stdout and relays frames
 // verbatim over Kettu desktop's local IPC endpoint. Standard library only.
 
@@ -19,10 +19,10 @@ use std::thread;
 use std::time::{Duration, Instant};
 
 const HOST_VERSION: &str = env!("CARGO_PKG_VERSION");
-const CONNECT_FILE_ENV: &str = "KETTU_BROWSER_CONNECT_FILE";
-const SOCKET_ENV: &str = "KETTU_BROWSER_SOCKET";
+const CONNECT_FILE_ENV: &str = "MORI_BROWSER_CONNECT_FILE";
+const SOCKET_ENV: &str = "MORI_BROWSER_SOCKET";
 const CONNECT_FILE_NAME: &str = "browser-host.txt";
-const CONNECT_HEADER: &str = "kettu-browser-host 1";
+const CONNECT_HEADER: &str = "mori-browser-host 1";
 const CONNECT_LIMIT: u64 = 4 * 1024;
 // Chrome Native Messaging caps host -> extension frames at 1 MiB; reject larger payloads.
 const MAX_FRAME_BYTES: usize = 1024 * 1024;
@@ -57,7 +57,7 @@ fn default_host_dir() -> Option<PathBuf> {
         return Some(
             home.join("Library")
                 .join("Application Support")
-                .join("Kettu")
+                .join("Mori")
                 .join("native-host"),
         );
     }
@@ -65,7 +65,7 @@ fn default_host_dir() -> Option<PathBuf> {
         let local = env::var_os("LOCALAPPDATA")
             .or_else(|| env::var_os("APPDATA"))
             .map(PathBuf::from)?;
-        return Some(local.join("Kettu").join("native-host"));
+        return Some(local.join("Mori").join("native-host"));
     }
     let data = env::var_os("XDG_DATA_HOME")
         .map(PathBuf::from)
@@ -75,14 +75,14 @@ fn default_host_dir() -> Option<PathBuf> {
                 .map(PathBuf::from)
                 .map(|home| home.join(".local").join("share"))
         })?;
-    Some(data.join("kettu").join("native-host"))
+    Some(data.join("mori").join("native-host"))
 }
 
 #[cfg(unix)]
 fn default_unix_socket() -> Option<PathBuf> {
     env::var_os("HOME")
         .map(PathBuf::from)
-        .map(|home| home.join(".kettu").join("browser.sock"))
+        .map(|home| home.join(".mori").join("browser.sock"))
 }
 
 #[cfg(unix)]
@@ -344,12 +344,12 @@ fn log_disconnect_stderr(
     let _ = match io_kind {
         Some(kind) => writeln!(
             stderr,
-            "[kettu-browser-host] disconnect pid={} uptime_ms={} initiator={} reason={} io_kind={:?} exit_code={}",
+            "[mori-browser-host] disconnect pid={} uptime_ms={} initiator={} reason={} io_kind={:?} exit_code={}",
             ctx.pid, uptime_ms, initiator, reason, kind, exit_code
         ),
         None => writeln!(
             stderr,
-            "[kettu-browser-host] disconnect pid={} uptime_ms={} initiator={} reason={} exit_code={}",
+            "[mori-browser-host] disconnect pid={} uptime_ms={} initiator={} reason={} exit_code={}",
             ctx.pid, uptime_ms, initiator, reason, exit_code
         ),
     };
@@ -650,7 +650,7 @@ mod tests {
     fn parses_unix_and_tcp_connect_files() {
         #[cfg(unix)]
         {
-            let ep = parse_connect("kettu-browser-host 1\nsocket=/tmp/kettu.sock\n");
+            let ep = parse_connect("mori-browser-host 1\nsocket=/tmp/kettu.sock\n");
             assert_eq!(
                 ep,
                 Some(Endpoint::Unix {
@@ -658,7 +658,7 @@ mod tests {
                 })
             );
         }
-        let tcp = parse_connect("kettu-browser-host 1\nport=41234\ntoken=abc123\n");
+        let tcp = parse_connect("mori-browser-host 1\nport=41234\ntoken=abc123\n");
         assert_eq!(
             tcp,
             Some(Endpoint::Tcp {

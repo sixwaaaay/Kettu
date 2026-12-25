@@ -53,7 +53,7 @@ const APPS = [
   },
   { pid: 11, name: 'Terminal', bundle_id: 'com.apple.Terminal', running: true, active: false },
   { pid: 12, name: 'Notes', bundle_id: 'com.apple.Notes', running: true, active: false },
-  { pid: 13, name: 'Kettu', bundle_id: 'sh.kettu.app', running: true, active: true },
+  { pid: 13, name: 'Kettu', bundle_id: 'io.github.sixwaaaay.mori', running: true, active: true },
   { pid: 0, name: 'Pages', bundle_id: 'com.apple.iWork.Pages', running: false, active: false },
 ]
 
@@ -144,7 +144,7 @@ function harness(overrides?: Partial<Pick<ComputerUseDeps, 'platform' | 'osRelea
     platform: overrides?.platform ?? 'darwin',
     ...(overrides?.osRelease !== undefined ? { osRelease: overrides.osRelease } : {}),
     driver,
-    self: { pids: [13], ids: ['sh.kettu.app'] },
+    self: { pids: [13], ids: ['io.github.sixwaaaay.mori'] },
     settings: () => h.settings,
     turnRefusal: () => null,
     sessionTitle: (sessionId) => `Title of ${sessionId}`,
@@ -586,7 +586,7 @@ describe('timeout recovery and call isolation', () => {
     const service = new ComputerUse({
       platform: 'darwin',
       driver,
-      self: { pids: [1], ids: ['sh.kettu.app'] },
+      self: { pids: [1], ids: ['io.github.sixwaaaay.mori'] },
       settings: () => ({
         enabled: true,
         pauseOnUse: true,
@@ -679,7 +679,7 @@ describe('cross-host computer use (#5903)', () => {
     const service = new ComputerUse({
       platform: 'darwin',
       driver,
-      self: { pids: [13], ids: ['sh.kettu.app'] },
+      self: { pids: [13], ids: ['io.github.sixwaaaay.mori'] },
       settings: () => settings,
       hostName: () => 'Studio Mac',
       strictPermissions: () => strict,
@@ -1253,7 +1253,7 @@ describe('strict computerUse.enabled enforcement (#6145)', () => {
     const service = new ComputerUse({
       platform: 'darwin',
       driver,
-      self: { pids: [13], ids: ['sh.kettu.app'] },
+      self: { pids: [13], ids: ['io.github.sixwaaaay.mori'] },
       settings: () => ({
         enabled,
         allowedApps: [{ id: 'com.apple.textedit', name: 'TextEdit' }],
@@ -1298,7 +1298,7 @@ describe('strict computerUse.enabled enforcement (#6145)', () => {
     const service2 = new ComputerUse({
       platform: 'darwin',
       driver,
-      self: { pids: [13], ids: ['sh.kettu.app'] },
+      self: { pids: [13], ids: ['io.github.sixwaaaay.mori'] },
       settings: () => ({
         enabled,
         allowedApps: [],

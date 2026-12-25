@@ -66,7 +66,9 @@ export function offReason(
   isPackaged: boolean,
   platform: Platform,
   env: Record<string, string | undefined>,
+  enabled = true,
 ): Extract<UpdateState, { kind: 'off' }> | null {
+  if (!enabled) return { kind: 'off', reason: 'unsupported' }
   if (!isPackaged) return { kind: 'off', reason: 'development' }
   // Outside an AppImage the package manager owns the installation.
   if (platform === 'linux' && !env.APPIMAGE) return { kind: 'off', reason: 'unsupported' }

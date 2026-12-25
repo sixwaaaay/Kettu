@@ -91,8 +91,8 @@ const EXTERNAL_UNAVAILABLE =
   'chrome://inspect/#remote-debugging, or switch this session back to Kettu built-in browser.'
 
 const EXTENSION_UNAVAILABLE =
-  'Kettu browser extension is not connected. Install Kettu Browser Connector in Chrome or Edge ' +
-  '(or open your browser profile), or switch this session to Chrome direct / Kettu built-in browser.'
+  'Mori browser connector is not connected. It must use the io.github.sixwaaaay.mori native host ' +
+  'in Chrome or Edge. Switch this session to Chrome direct / built-in browser.'
 
 interface ExternalSession {
   readonly sessionId: string
@@ -2621,7 +2621,7 @@ export class ExternalBrowserManager {
     } else if (res.registeredBrowsers.length > 0) {
       this.deps.log(
         'info',
-        `Registered sh.kettu.browser Native Messaging host for: ${res.registeredBrowsers.join(', ')}`,
+        `Registered io.github.sixwaaaay.mori Native Messaging host for: ${res.registeredBrowsers.join(', ')}`,
       )
     }
   }

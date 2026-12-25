@@ -140,7 +140,7 @@ const KNOWN_APP_CONTAINERS: ReadonlyArray<readonly [RegExp, string]> = [
   [/^com\.microsoft\.Outlook$/i, 'Microsoft Outlook'],
 ]
 
-const SELF_BUNDLE_RE = /(?:^|\.)sh\.kettu\./i
+const SELF_BUNDLE_RE = /(?:^|\.)io\.github\.sixwaaaay\.mori(?:\.|$)/i
 
 /**
  * Container subpath segments that carry no useful context for the user (macOS sandbox scaffolding

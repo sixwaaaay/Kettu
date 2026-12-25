@@ -4053,7 +4053,7 @@ export function checkBotExtraFolderSafety(
       }
     }
     const lowerSegs = normSegments.map((s) => normalizeSegmentKey(s, platform))
-    if (lowerSegs.includes('.kettu')) {
+    if (lowerSegs.some((segment) => segment === '.kettu' || segment === '.mori')) {
       return {
         ok: false,
         code: 'kettu_data_directory',
@@ -4143,7 +4143,7 @@ export function checkBotExtraFolderSafety(
   const lowerSegments = segments.map((s) => normalizeSegmentKey(s, platform))
 
   // Check Kettu internal data directory first.
-  if (lowerSegments.includes('.kettu')) {
+  if (lowerSegments.some((segment) => segment === '.kettu' || segment === '.mori')) {
     return {
       ok: false,
       code: 'kettu_data_directory',

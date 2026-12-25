@@ -1159,7 +1159,7 @@ describe('Managed SSH engine, policy gate and MCP tools (in-memory SSHD)', () =>
   })
 
   it('classifies .ppk key format, passphrase errors, missing key files, and connection refused accurately during probes', async () => {
-    const tmpDir = await mkdtemp(join(tmpdir(), 'kettu-ssh-probe-err-'))
+    const tmpDir = await mkdtemp(join(tmpdir(), 'mori-probe-err-'))
     closers.push(() => rm(tmpDir, { recursive: true, force: true }))
 
     const hostKey = generateRsaPem()

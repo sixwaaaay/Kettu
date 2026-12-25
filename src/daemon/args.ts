@@ -23,7 +23,7 @@ import {
 import { normalizeShortPairingCode, parsePairingLink } from '@shared/remote/pairing'
 import { parseListenWords, type DirectListen } from '@shared/remote/listen'
 import type { DirectAddress } from '@shared/remote/protocol'
-import { isRelayHostId, isRelayRoutingMode, type RelayRoutingMode } from '@shared/remote/relay'
+import { isRelayHostId } from '@shared/remote/relay'
 import type { ReportExtra, ReportRangeName } from '@shared/report'
 import { checkCustomProxyUrl, type ProxySettings } from '@shared/settings'
 import type { UpdateChannel } from '@shared/updates'
@@ -70,15 +70,6 @@ export type Command =
   | { kind: 'web-admin-set'; enabled: boolean }
   | { kind: 'terminal' }
   | { kind: 'terminal-set'; allowed: boolean }
-  | { kind: 'relay' }
-  | { kind: 'relay-list' }
-  | { kind: 'relay-use'; link: string }
-  | { kind: 'relay-add'; link: string; name?: string }
-  | { kind: 'relay-remove'; target: string }
-  | { kind: 'relay-toggle'; target: string; enabled: boolean }
-  | { kind: 'relay-order'; targets: string[] }
-  | { kind: 'relay-mode'; mode: RelayRoutingMode }
-  | { kind: 'relay-set'; official?: boolean; own?: boolean }
   | { kind: 'proxy-help' }
   | { kind: 'proxy-status' }
   | { kind: 'proxy-set'; proxy: ProxySettings }
@@ -118,7 +109,7 @@ export type Command =
       follow: boolean
     }
   | { kind: 'verbose'; on: boolean }
-  /** `mcp connect`: the bridge's own command line, which `bin/kettu` hands it without Node.js. */
+  /** `mcp connect`: the bridge's own command line, which `bin/mori` hands it without Node.js. */
   | { kind: 'mcp'; args: string[] }
   /** `mcp` / `mcp status`: 查看对外开放的 Kettu 内置 MCP 状态与接入信息。 */
   | { kind: 'mcp-status' }
@@ -143,9 +134,9 @@ export type Command =
   /** What was wrong with the command line, in a short sentence. */
   | { kind: 'usage'; message: string }
 
-export const HELP = `Usage: kettu <command>
+export const HELP = `Usage: mori <command>
 
-Runs Kettu's hosts on this computer, for Kettu's clients to connect to.
+Runs Mori's hosts on this computer, for Mori's clients to connect over SSH.
 
 Commands:
   run                          Run the daemon in the foreground
@@ -181,18 +172,6 @@ Commands:
                                relays, discovery and device pairing (off by default)
   terminal                     Say that paired devices may use this computer's terminal, which runs
                                any command; devices remove takes a device's access away
-  relay status                 Say which relays devices reach this computer through
-  relay list                   List routing mode, slot order, cloud pools and saved self-hosted relays
-  relay add <link> [--name <n>] Check and add a self-hosted relay (up to 8 saved, 5 enabled)
-  relay remove <id|url>        Remove a saved self-hosted relay and purge its access key
-  relay enable <target>        Enable official (Quality Pool), community (Sponsor Pool), or a saved self-hosted relay (by id or url)
-  relay disable <target>       Disable official (Quality Pool), community (Sponsor Pool), or a saved self-hosted relay (by id or url)
-  relay order <targets...>     Set relay priority slot order (e.g. own:home official community)
-  relay mode <priority|auto>   Set host relay routing mode (priority failover or auto latency)
-  relay use <link>             Check your own relay from the link it printed, then enable it
-  relay kettu [on|off]         Enable or disable the Kettu relay
-  relay own [on|off]           Enable or disable your own saved relay
-  relay off                    Turn off all cloud and self-hosted relays
   proxy [status]               Show the daemon's proxy mode, redacted URL and effective NO_PROXY
   proxy set <url>              Configure a custom proxy URL (supports --no-proxy and --mode)
   proxy clear                  Reset proxy mode to environment and clear any custom proxy URL
@@ -210,14 +189,14 @@ Commands:
   verbose off                  Turn detailed records off
   ssh-setup [<request>]        Run by Kettu's desktop app when it adds this computer over SSH
   mcp connect <server>         Connect an MCP client that speaks stdio to a server Kettu runs
-                               (pass "kettu" to connect to Kettu's own built-in MCP server)
+                               (pass "mori" to connect to Kettu's own built-in MCP server)
   mcp [status]                 Show external Kettu MCP status, stdio command, HTTP URL and token
   mcp on|off                   Enable or disable Kettu's built-in MCP for external local agents
   mcp http on|off              Enable or disable the local Streamable HTTP MCP endpoint
   mcp port <port|auto>         Set the local HTTP MCP port (1024-65535, or auto for random)
   mcp rotate-token             Rotate the bearer token for the local HTTP MCP endpoint
   agents <subcommand>          Control local or paired agents (list, run, send, wait, show, history, sessions;
-                               run \`kettu agents --help\` for full usage)
+                               run \`mori agents --help\` for full usage)
   sync [status]                Show E2EE cloud sync status, backend, quota and domains
   sync init                    Create a new 256-bit E2EE master key and run initial sync
   sync restore <code>          Restore an existing E2EE master key from a recovery code
@@ -234,65 +213,61 @@ Options:
   --debug                      With run or restart: open the daemon's and its hosts' Node.js
                                inspectors on 127.0.0.1 for that run only. They have no password,
                                so any program on this computer can run code in the daemon
-  -y, --yes                    kettu pair: approve the device for this one-time code without asking;
-                               kettu direct port: change the port without asking;
-                               kettu restart / update: skip active terminal and background process confirmation;
-                               kettu sync reset: confirm wiping the remote encrypted sync vault
-  --force                      kettu restart / update: restart without prompting even when built-in
-                               terminals or Linux kettu.service cgroup background processes run
-  --beta                       kettu update: update from the beta channel (shorthand for --channel beta)
-  --channel <stable|beta>      kettu update: release channel to check (stable or beta)
-  --link                       kettu pair: omit the terminal QR code (print the link only)
-  --code                       kettu pair: also make an 8-character code to type on the device,
+  -y, --yes                    mori pair: approve the device for this one-time code without asking;
+                               mori direct port: change the port without asking;
+                               mori restart / update: skip active terminal and background process confirmation;
+                               mori sync reset: confirm wiping the remote encrypted sync vault
+  --force                      mori restart / update: restart without prompting even when built-in
+                               terminals or Linux mori.service cgroup background processes run
+  --beta                       mori update: update from the beta channel (shorthand for --channel beta)
+  --channel <stable|beta>      mori update: release channel to check (stable or beta)
+  --link                       mori pair: omit the terminal QR code (print the link only)
+  --code                       mori pair: also make an 8-character code to type on the device,
                                which hands the link to the Kettu account service for a while
-  --no-qr                      kettu pair / kettu login: omit the terminal QR code
-  -w, --watch                  kettu requests: stay open and approve incoming requests interactively
-  --reverse                    kettu hosts pair: also let the remote host connect back here
-  -p, --port <port>            kettu hosts ssh: SSH server port
-  -i, --identity <file>        kettu hosts ssh: absolute path to an SSH private key file
-  -m, --message <text>         kettu report: what happened; asked for when left out
-  --range <range>              kettu report: the time the logs cover: hour (the default),
+  --no-qr                      mori pair / mori login: omit the terminal QR code
+  -w, --watch                  mori requests: stay open and approve incoming requests interactively
+  --reverse                    mori hosts pair: also let the remote host connect back here
+  -p, --port <port>            mori hosts ssh: SSH server port
+  -i, --identity <file>        mori hosts ssh: absolute path to an SSH private key file
+  -m, --message <text>         mori report: what happened; asked for when left out
+  --range <range>              mori report: the time the logs cover: hour (the default),
                                today or 2d
-  --with <items>               kettu report: also add any of titles, messages, verbose and
+  --with <items>               mori report: also add any of titles, messages, verbose and
                                dumps, comma-separated; messages, verbose and dumps may hold
                                prompts, code and keys
-  -o, --output <file>          kettu report: where to save the zip
-  --submit                     kettu report: submit it to Kettu too, without asking
-  --process <name>             kettu logs: one process's records, such as daemon or agent-host
-  --level <level>              kettu logs: this level and above: debug, info, warn or error
-  --op <id>                    kettu logs: one action's records
-  --since <time>               kettu logs: from a time, or a span ago such as 30m, 2h or 1d
-  --until <time>               kettu logs: up to a time, or a span ago
-  -f, --follow                 kettu logs: keep showing new records
-  --name <name>                kettu relay add: optional label for the self-hosted relay
-  --no-proxy <list>            kettu proxy set: comma-separated hosts/CIDRs that bypass the proxy
-  --mode <mode>                kettu proxy set: proxy mode (custom, environment or off)
-  --accept-reset               kettu sync now: accept a newer remote vault generation after a vault reset
+  -o, --output <file>          mori report: where to save the zip
+  --submit                     mori report: submit it to Kettu too, without asking
+  --process <name>             mori logs: one process's records, such as daemon or agent-host
+  --level <level>              mori logs: this level and above: debug, info, warn or error
+  --op <id>                    mori logs: one action's records
+  --since <time>               mori logs: from a time, or a span ago such as 30m, 2h or 1d
+  --until <time>               mori logs: up to a time, or a span ago
+  -f, --follow                 mori logs: keep showing new records
+  --no-proxy <list>            mori proxy set: comma-separated hosts/CIDRs that bypass the proxy
+  --mode <mode>                mori proxy set: proxy mode (custom, environment or off)
+  --accept-reset               mori sync now: accept a newer remote vault generation after a vault reset
   -h, --help                   Show this help
   --version                    Show the version
 
 Environment:
-  KETTU_DAEMON_DATA            The data folder to use instead of the default
-  KETTU_ACCOUNT_URL            The account service to sign in to instead of https://www.kettu.sh
-  KETTU_DIRECT_PORT            The port for direct connections, applied at every start; without
+  MORI_DAEMON_DATA            The data folder to use instead of the default
+  MORI_ACCOUNT_URL            The account service to sign in to instead of https://www.kettu.sh
+  MORI_DIRECT_PORT            The port for direct connections, applied at every start; without
                                it the first start picks one at random and keeps it
-  KETTU_DIRECT_LISTEN          Where direct connections listen, applied at every start: all, or
+  MORI_DIRECT_LISTEN          Where direct connections listen, applied at every start: all, or
                                interfaces and IP addresses separated by commas
-  KETTU_RELAY_LINK             The link your own relay printed, checked and used at every start
-  KETTU_RELAY_LINKS            Comma- or newline-separated self-hosted relay links applied at start
-  KETTU_RELAY_MODE             Host relay routing mode (priority or auto), applied at start
-  KETTU_WEB_REMOTE_ADMIN       Allow paired web clients to manage relays, discovery and device
+  MORI_WEB_REMOTE_ADMIN       Allow paired web clients to manage relays, discovery and device
                                pairing (on/off or 1/0, applied at every start)
 
 Write an IPv6 address in brackets, as [fd00::1]:4567.
-kettu status and the devices, hosts, requests, pair, direct, web-admin, terminal, relay and verbose commands exit
-with 3 when the daemon is not running. kettu direct exits with 1 when direct connections cannot
-listen. kettu report without a running daemon saves the logs and settings alone. On Linux,
-kettu.service keeps KillMode=mixed to prevent orphan leaks, so restarting terminates active built-in
+mori status and the devices, hosts, requests, pair, direct, web-admin, terminal and verbose commands exit
+with 3 when the daemon is not running. mori direct exits with 1 when direct connections cannot
+listen. mori report without a running daemon saves the logs and settings alone. On Linux,
+mori.service keeps KillMode=mixed to prevent orphan leaks, so restarting terminates active built-in
 terminals and any background processes left in its cgroup (including nohup/setsid jobs).
 `
 
-export const PROXY_HELP = `Usage: kettu proxy <subcommand> [options]
+export const PROXY_HELP = `Usage: mori proxy <subcommand> [options]
 
 Manage the daemon's outbound proxy settings (stored in settings.json).
 When a self-hosted relay (ownRelay) is enabled, its host/IP is automatically
@@ -305,15 +280,15 @@ Subcommands:
   clear                        Reset proxy mode to environment and clear any custom proxy URL
   off                          Disable proxy completely (ignore environment proxy variables)
 
-Options for \`kettu proxy set\`:
+Options for \`mori proxy set\`:
   --no-proxy <list>            Comma-separated bypass list (loopback and ownRelay are merged automatically)
   --mode <mode>                One of: custom, environment, off
 
 Examples:
-  kettu proxy status
-  kettu proxy set http://127.0.0.1:7897 --no-proxy "10.0.0.0/8,.corp.local"
-  kettu proxy set --mode off
-  kettu proxy clear
+  mori proxy status
+  mori proxy set http://127.0.0.1:7897 --no-proxy "10.0.0.0/8,.corp.local"
+  mori proxy set --mode off
+  mori proxy clear
 `
 
 const MAX_PROXY_URL_LENGTH = 2048
@@ -347,7 +322,6 @@ const OPTIONS = {
   follow: { type: 'boolean', short: 'f' },
   'no-proxy': { type: 'string' },
   mode: { type: 'string' },
-  name: { type: 'string' },
   'accept-reset': { type: 'boolean' },
 } as const
 
@@ -376,7 +350,6 @@ const OPTION_COMMAND: Partial<Record<OptionName, Command['kind']>> = {
   follow: 'logs',
   'no-proxy': 'proxy-set',
   mode: 'proxy-set',
-  name: 'relay-add',
   'accept-reset': 'sync-now',
 }
 
@@ -388,7 +361,7 @@ const quote = (value: string): string => `'${value}'`
 type Given = Map<OptionName, { raw: string; value: string | undefined }>
 
 export function parseCommand(argv: readonly string[]): Command {
-  // 仅 `kettu mcp connect ...` 原样透传给轻量原生桥接二进制，其余 `kettu mcp ...` 子命令交由守护进程管理。
+  // 仅 `mori mcp connect ...` 原样透传给轻量原生桥接二进制，其余 `mori mcp ...` 子命令交由守护进程管理。
   if (argv[0] === 'mcp' && argv[1] === 'connect') return { kind: 'mcp', args: [...argv] }
   if (argv[0] === 'agents') return { kind: 'agents', args: argv.slice(1) }
   const { tokens } = parseArgs({
@@ -432,7 +405,7 @@ export function parseCommand(argv: readonly string[]): Command {
   for (const [name, { raw }] of given) {
     const kind = OPTION_COMMAND[name]
     if (kind && kind !== command.kind) {
-      return { kind: 'usage', message: `${quote(raw)} is only for kettu ${commandName(kind)}` }
+      return { kind: 'usage', message: `${quote(raw)} is only for mori ${commandName(kind)}` }
     }
   }
   if (
@@ -445,19 +418,19 @@ export function parseCommand(argv: readonly string[]): Command {
   ) {
     return {
       kind: 'usage',
-      message: `${quote(yesOption.raw)} is only for kettu pair, kettu direct port, kettu restart, kettu update and kettu sync reset`,
+      message: `${quote(yesOption.raw)} is only for mori pair, mori direct port, mori restart, mori update and mori sync reset`,
     }
   }
   if (force && command.kind !== 'restart' && command.kind !== 'update') {
     return {
       kind: 'usage',
-      message: `${quote(forceOption.raw)} is only for kettu restart and kettu update`,
+      message: `${quote(forceOption.raw)} is only for mori restart and mori update`,
     }
   }
   const debug = given.has('debug')
   if (command.kind === 'run') return { ...command, debug }
   if (command.kind === 'restart') return { ...command, debug, force: force || yes }
-  if (debug) return { kind: 'usage', message: "'--debug' is only for kettu run and kettu restart" }
+  if (debug) return { kind: 'usage', message: "'--debug' is only for mori run and mori restart" }
   if (command.kind === 'update') {
     const channelOpt = given.get('channel')?.value
     const beta = given.has('beta')
@@ -487,17 +460,13 @@ export function parseCommand(argv: readonly string[]): Command {
     return { ...command, noQr: noQr || given.has('link'), code: given.has('code'), yes }
   }
   if (command.kind === 'login') return { ...command, noQr }
-  if (noQr) return { kind: 'usage', message: "'--no-qr' is only for kettu pair and kettu login" }
+  if (noQr) return { kind: 'usage', message: "'--no-qr' is only for mori pair and mori login" }
   if (command.kind === 'requests') return { ...command, watch: given.has('watch') }
   if (command.kind === 'hosts-pair') return { ...command, reverse: given.has('reverse') }
   if (command.kind === 'hosts-ssh') return hostsSshCommand(command.address, given)
   if (command.kind === 'report') return reportCommand(given)
   if (command.kind === 'logs') return logsCommand(given)
   if (command.kind === 'proxy-set') return proxySetCommand(words[2] ?? null, given)
-  if (command.kind === 'relay-add') {
-    const label = given.get('name')?.value
-    return label !== undefined ? { ...command, name: label } : command
-  }
   if (command.kind === 'sync-now') {
     return { ...command, acceptReset: given.has('accept-reset') }
   }
@@ -509,12 +478,11 @@ function commandName(kind: Command['kind']): string {
   if (kind === 'hosts-pair') return 'hosts pair'
   if (kind === 'hosts-ssh') return 'hosts ssh'
   if (kind === 'proxy-set') return 'proxy set'
-  if (kind === 'relay-add') return 'relay add'
   if (kind === 'sync-now') return 'sync now'
   return kind
 }
 
-/** 合并 `kettu hosts ssh` 的可选 --port 与 --identity 参数并校验合法性。 */
+/** 合并 `mori hosts ssh` 的可选 --port 与 --identity 参数并校验合法性。 */
 function hostsSshCommand(base: SshAddress, given: Given): Command {
   const portText = given.get('port')?.value
   let sshPort = base.sshPort
@@ -709,75 +677,6 @@ function parseWords(words: string[], yes: boolean): Command {
         return { kind: 'usage', message: `Unknown terminal command ${quote(rest[0])}` }
       }
       return extra(1) ?? { kind: 'terminal-set', allowed: rest[0] === 'on' }
-    case 'relay':
-      if (rest[0] === undefined) return { kind: 'relay' }
-      if (rest[0] === 'status') return extra(1) ?? { kind: 'relay' }
-      if (rest[0] === 'list') return extra(1) ?? { kind: 'relay-list' }
-      if (rest[0] === 'use') {
-        if (rest[1] === undefined)
-          return { kind: 'usage', message: 'Name the link the relay printed' }
-        return extra(2) ?? { kind: 'relay-use', link: rest[1] }
-      }
-      if (rest[0] === 'add') {
-        if (rest[1] === undefined)
-          return { kind: 'usage', message: 'Name the link the relay printed' }
-        return extra(2) ?? { kind: 'relay-add', link: rest[1] }
-      }
-      if (rest[0] === 'remove') {
-        if (rest[1] === undefined)
-          return { kind: 'usage', message: 'Name the relay id or URL to remove' }
-        return extra(2) ?? { kind: 'relay-remove', target: rest[1] }
-      }
-      if (rest[0] === 'enable' || rest[0] === 'disable') {
-        if (rest[1] === undefined) {
-          return {
-            kind: 'usage',
-            message: `Name the relay to ${rest[0]} (official, community, or a self-hosted id/URL)`,
-          }
-        }
-        return extra(2) ?? { kind: 'relay-toggle', target: rest[1], enabled: rest[0] === 'enable' }
-      }
-      if (rest[0] === 'order') {
-        const targets = rest.slice(1)
-        if (targets.length === 0) {
-          return {
-            kind: 'usage',
-            message:
-              'Name one or more relay slots in priority order (e.g. own:home official community)',
-          }
-        }
-        return { kind: 'relay-order', targets }
-      }
-      if (rest[0] === 'mode') {
-        if (rest[1] === undefined) {
-          return { kind: 'usage', message: 'Name the routing mode: priority or auto' }
-        }
-        if (!isRelayRoutingMode(rest[1])) {
-          return {
-            kind: 'usage',
-            message: `The relay mode is priority or auto, not ${quote(rest[1])}`,
-          }
-        }
-        return extra(2) ?? { kind: 'relay-mode', mode: rest[1] }
-      }
-      if (rest[0] === 'kettu') {
-        if (rest[1] === undefined || rest[1] === 'on') {
-          return extra(rest[1] ? 2 : 1) ?? { kind: 'relay-set', official: true }
-        }
-        if (rest[1] === 'off') return extra(2) ?? { kind: 'relay-set', official: false }
-        return { kind: 'usage', message: `Unknown relay command ${quote(rest[1])}` }
-      }
-      if (rest[0] === 'own') {
-        if (rest[1] === undefined || rest[1] === 'on') {
-          return extra(rest[1] ? 2 : 1) ?? { kind: 'relay-set', own: true }
-        }
-        if (rest[1] === 'off') return extra(2) ?? { kind: 'relay-set', own: false }
-        return { kind: 'usage', message: `Unknown relay command ${quote(rest[1])}` }
-      }
-      if (rest[0] === 'off') {
-        return extra(1) ?? { kind: 'relay-set', official: false, own: false }
-      }
-      return { kind: 'usage', message: `Unknown relay command ${quote(rest[0])}` }
     case 'service':
       if (rest[0] === 'install') return extra(1) ?? { kind: 'service-install' }
       if (rest[0] === 'uninstall') return extra(1) ?? { kind: 'service-uninstall' }
@@ -1071,7 +970,7 @@ function parseDirect(rest: string[], yes: boolean): Command {
   return { kind: action === 'add' ? 'direct-add' : 'direct-remove', address }
 }
 
-/** 解析 `kettu hosts` 子命令：`discover`、`add`、`pair`、`ssh`、`remove`。 */
+/** 解析 `mori hosts` 子命令：`discover`、`add`、`pair`、`ssh`、`remove`。 */
 function parseHosts(rest: string[]): Command {
   const [action, value, extra] = rest
   if (action === undefined) return { kind: 'hosts' }

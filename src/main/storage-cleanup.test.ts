@@ -59,7 +59,7 @@ describe('storage-cleanup', () => {
     const root = makeTempDir()
     const userDataPath = path.join(root, 'userData')
     const logsDir = path.join(root, 'logs')
-    const updaterCache = path.join(root, 'kettu-updater')
+    const updaterCache = path.join(root, 'mori-updater')
     const dmgFolder = path.join(userDataPath, 'updates')
 
     // Active and rotated logs
@@ -90,22 +90,19 @@ describe('storage-cleanup', () => {
     // Stale vs newer update packages
     const pendingInfo = writeSized(
       path.join(updaterCache, 'pending', 'update-info.json'),
-      JSON.stringify({ fileName: 'Kettu-0.1.50-arm64-mac.zip' }),
+      JSON.stringify({ fileName: 'Mori-0.1.50-arm64-mac.zip' }),
     )
     const pendingZip = writeSized(
-      path.join(updaterCache, 'pending', 'Kettu-0.1.50-arm64-mac.zip'),
+      path.join(updaterCache, 'pending', 'Mori-0.1.50-arm64-mac.zip'),
       'z'.repeat(500),
     )
     // Differential baseline files must remain untouched
     writeSized(path.join(updaterCache, 'update.zip'), 'keep-diff-zip')
     writeSized(path.join(updaterCache, 'current.blockmap'), 'keep-blockmap')
-    const staleDmg = writeSized(path.join(dmgFolder, 'Kettu-0.1.50-arm64.dmg'), 'd'.repeat(400))
-    const stalePart = writeSized(
-      path.join(dmgFolder, 'Kettu-0.1.60-arm64.dmg.part'),
-      'p'.repeat(90),
-    )
+    const staleDmg = writeSized(path.join(dmgFolder, 'Mori-0.1.50-arm64.dmg'), 'd'.repeat(400))
+    const stalePart = writeSized(path.join(dmgFolder, 'Mori-0.1.60-arm64.dmg.part'), 'p'.repeat(90))
     // Newer completed DMG must NOT be counted as stale
-    writeSized(path.join(dmgFolder, 'Kettu-0.2.0-arm64.dmg'), 'keep-newer-dmg')
+    writeSized(path.join(dmgFolder, 'Mori-0.2.0-arm64.dmg'), 'keep-newer-dmg')
 
     // Search index (active + obsolete) and protected threads.db
     const searchActive = writeSized(path.join(userDataPath, 'state', INDEX_FILE), 's'.repeat(600))
@@ -185,7 +182,7 @@ describe('storage-cleanup', () => {
     const root = makeTempDir()
     const userDataPath = path.join(root, 'userData')
     const logsDir = path.join(root, 'logs')
-    const updaterCache = path.join(root, 'kettu-updater')
+    const updaterCache = path.join(root, 'mori-updater')
     const dmgFolder = path.join(userDataPath, 'updates')
     const threadsFile = path.join(userDataPath, 'state', 'threads.db')
 
@@ -254,9 +251,9 @@ describe('storage-cleanup', () => {
     writeSized(cookiesFile, 'cookies-must-survive')
     const staleWinInstaller = path.join(updaterCache, 'installer.exe')
     writeSized(staleWinInstaller, 'I'.repeat(4096))
-    const staleDmg = path.join(dmgFolder, 'Kettu-0.1.50-arm64.dmg')
+    const staleDmg = path.join(dmgFolder, 'Mori-0.1.50-arm64.dmg')
     writeSized(staleDmg, 'D'.repeat(4096))
-    const newerDmg = path.join(dmgFolder, 'Kettu-0.2.0-arm64.dmg')
+    const newerDmg = path.join(dmgFolder, 'Mori-0.2.0-arm64.dmg')
     writeSized(newerDmg, 'N'.repeat(2048))
 
     // Snapshot threads.db bytes & hash before cleanup (close nothing -- runs live online)
@@ -346,7 +343,7 @@ describe('storage-cleanup', () => {
 
     const userDataPath = path.join(root, 'userData')
     const logsDir = path.join(root, 'logs')
-    const updaterCache = path.join(root, 'kettu-updater')
+    const updaterCache = path.join(root, 'mori-updater')
     const dmgFolder = path.join(userDataPath, 'updates')
     const stateDir = path.join(userDataPath, 'state')
 
@@ -362,11 +359,11 @@ describe('storage-cleanup', () => {
     symlinkSync(outsideDir, path.join(userDataPath, 'Cache', 'escape-dir'))
     symlinkSync(outsideDir, path.join(userDataPath, 'GPUCache'))
     symlinkSync(outsideDir, path.join(userDataPath, 'Partitions', 'kettu-browser', 'Code Cache'))
-    symlinkSync(outsideFile, path.join(dmgFolder, 'Kettu-0.0.1-arm64.dmg'))
+    symlinkSync(outsideFile, path.join(dmgFolder, 'Mori-0.0.1-arm64.dmg'))
     symlinkSync(outsideDir, path.join(updaterCache, 'pending', 'escape-pending'))
     writeSized(
       path.join(updaterCache, 'pending', 'update-info.json'),
-      JSON.stringify({ fileName: 'Kettu-0.0.1-arm64-mac.zip' }),
+      JSON.stringify({ fileName: 'Mori-0.0.1-arm64-mac.zip' }),
     )
     symlinkSync(outsideFile, path.join(stateDir, 'search-2.db'))
 
@@ -412,7 +409,7 @@ describe('storage-cleanup', () => {
   it('preserves pending newer updates and active downloads, and cleans only aged daemon staging dirs', async () => {
     const root = makeTempDir()
     const userDataPath = path.join(root, 'userData')
-    const updaterCache = path.join(root, 'kettu-updater')
+    const updaterCache = path.join(root, 'mori-updater')
     const daemonTmp = path.join(root, 'tmp')
     const daemonVersions = path.join(root, 'versions')
     const fakeNow = 1_700_000_000_000
@@ -420,16 +417,16 @@ describe('storage-cleanup', () => {
     mkdirSync(userDataPath, { recursive: true })
 
     // Pending update for a NEWER version (0.2.0 > 0.1.58) must be preserved
-    const newerPendingFile = path.join(updaterCache, 'pending', 'Kettu-0.2.0-arm64-mac.zip')
+    const newerPendingFile = path.join(updaterCache, 'pending', 'Mori-0.2.0-arm64-mac.zip')
     writeSized(
       path.join(updaterCache, 'pending', 'update-info.json'),
-      JSON.stringify({ fileName: 'Kettu-0.2.0-arm64-mac.zip' }),
+      JSON.stringify({ fileName: 'Mori-0.2.0-arm64-mac.zip' }),
     )
     writeSized(newerPendingFile, 'ready-to-install')
 
     // Daemon staging dirs: one old (2h ago -> stale), one fresh (5m ago -> preserved)
-    const oldStage = path.join(daemonTmp, 'kettu-daemon-stage-old')
-    const freshStage = path.join(daemonTmp, 'kettu-daemon-stage-fresh')
+    const oldStage = path.join(daemonTmp, 'mori-daemon-stage-old')
+    const freshStage = path.join(daemonTmp, 'mori-daemon-stage-fresh')
     const oldInstall = path.join(daemonVersions, '.install.old')
     writeSized(path.join(oldStage, 'bundle.tgz'), 'old-stage-bytes')
     writeSized(path.join(freshStage, 'bundle.tgz'), 'fresh-stage-bytes')
@@ -473,7 +470,7 @@ describe('storage-cleanup', () => {
     const root = makeTempDir()
     const userDataPath = path.join(root, 'userData')
     const logsDir = path.join(root, 'logs')
-    const updaterCache = path.join(root, 'kettu-updater')
+    const updaterCache = path.join(root, 'mori-updater')
     const dmgFolder = path.join(userDataPath, 'updates')
 
     const removableLog = path.join(logsDir, 'main.1.log')
@@ -489,12 +486,12 @@ describe('storage-cleanup', () => {
     const lockedReleaseNotesBytes = writeSized(lockedReleaseNotes, 'n'.repeat(200))
 
     const pendingInfo = path.join(updaterCache, 'pending', 'update-info.json')
-    const lockedPendingZip = path.join(updaterCache, 'pending', 'Kettu-0.1.50-arm64-mac.zip')
-    const removableDmg = path.join(dmgFolder, 'Kettu-0.1.50-arm64.dmg')
-    const lockedDmg = path.join(dmgFolder, 'Kettu-0.1.49-arm64.dmg')
+    const lockedPendingZip = path.join(updaterCache, 'pending', 'Mori-0.1.50-arm64-mac.zip')
+    const removableDmg = path.join(dmgFolder, 'Mori-0.1.50-arm64.dmg')
+    const lockedDmg = path.join(dmgFolder, 'Mori-0.1.49-arm64.dmg')
     const pendingInfoBytes = writeSized(
       pendingInfo,
-      JSON.stringify({ fileName: 'Kettu-0.1.50-arm64-mac.zip' }),
+      JSON.stringify({ fileName: 'Mori-0.1.50-arm64-mac.zip' }),
     )
     const lockedPendingZipBytes = writeSized(lockedPendingZip, 'z'.repeat(700))
     const removableDmgBytes = writeSized(removableDmg, 'd'.repeat(250))
@@ -602,7 +599,7 @@ describe('storage-cleanup', () => {
     const cacheSub = path.join(userDataPath, 'Cache', 'busy-sub')
     mkdirSync(cacheSub, { recursive: true })
 
-    const staleStage = path.join(daemonTmp, 'kettu-daemon-stage-old')
+    const staleStage = path.join(daemonTmp, 'mori-daemon-stage-old')
     const stageBytes = writeSized(path.join(staleStage, 'bundle.tgz'), 'b'.repeat(256))
     utimesSync(staleStage, twoHoursAgo, twoHoursAgo)
 
@@ -623,7 +620,7 @@ describe('storage-cleanup', () => {
             err.code = 'EBUSY'
             throw err
           }
-          if (base === 'kettu-daemon-stage-old') {
+          if (base === 'mori-daemon-stage-old') {
             const err = new Error('ENOTEMPTY: directory not empty') as NodeJS.ErrnoException
             err.code = 'ENOTEMPTY'
             throw err
@@ -652,12 +649,12 @@ describe('storage-cleanup', () => {
     const root = makeTempDir()
     const userDataPath = path.join(root, 'userData')
     const logsDir = path.join(root, 'logs')
-    const updaterCache = path.join(root, 'kettu-updater')
+    const updaterCache = path.join(root, 'mori-updater')
     const dmgFolder = path.join(userDataPath, 'updates')
 
     writeSized(path.join(logsDir, 'main.1.log'), 'r'.repeat(120))
     writeSized(path.join(userDataPath, 'Cache', 'vanishing-sub', 'blob'), 'c'.repeat(200))
-    writeSized(path.join(dmgFolder, 'Kettu-0.1.50-arm64.dmg'), 'd'.repeat(300))
+    writeSized(path.join(dmgFolder, 'Mori-0.1.50-arm64.dmg'), 'd'.repeat(300))
     writeSized(path.join(userDataPath, 'state', 'search-2.db'), 'o'.repeat(400))
 
     const service = createStorageCleanupService({
@@ -760,7 +757,7 @@ describe('storage-cleanup', () => {
 
       const logPath = path.join(logsDir, 'main.1.log')
       const cachePath = path.join(cacheSub, 'blob')
-      const dmgPath = path.join(dmgFolder, 'Kettu-0.1.50-arm64.dmg')
+      const dmgPath = path.join(dmgFolder, 'Mori-0.1.50-arm64.dmg')
       const obsoleteSearchPath = path.join(stateDir, 'search-2.db')
 
       const logBytes = writeSized(logPath, 'r'.repeat(200))

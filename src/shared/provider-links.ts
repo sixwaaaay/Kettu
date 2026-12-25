@@ -1,6 +1,7 @@
-// External deep-link protocol (`kettu://provider/import`) for one-click model provider setup.
+// External deep-link protocol (`mori://provider/import`) for one-click model provider setup.
 // Shared across main, preload, and renderer without Node.js or DOM globals.
 
+import { APP_URL_PREFIX, APP_URL_SCHEME } from './app-identity'
 import {
   PROVIDER_ID_RE,
   PROVIDER_MAX_BALANCE_SCALE,
@@ -23,8 +24,8 @@ import {
   type ProviderProtocol,
 } from './providers'
 
-export const KETTU_URL_SCHEME = 'kettu'
-export const KETTU_URL_PREFIX = `${KETTU_URL_SCHEME}://`
+export const KETTU_URL_SCHEME = APP_URL_SCHEME
+export const KETTU_URL_PREFIX = APP_URL_PREFIX
 export const PROVIDER_IMPORT_LINK_PREFIX = `${KETTU_URL_PREFIX}provider/import`
 
 /** Hard cap on incoming deep-link length to prevent oversized URLs or payloads. */
@@ -124,12 +125,12 @@ export type ResolvedProviderImport =
       presetId: string
     }
 
-/** True when `raw` starts with the `kettu://` custom URL scheme (case-insensitive). */
+/** True when `raw` starts with the `mori://` custom URL scheme (case-insensitive). */
 export function isKettuDeepLink(raw: string): boolean {
   return raw.trim().toLowerCase().startsWith(KETTU_URL_PREFIX)
 }
 
-/** Finds the first `kettu://` argument in a process `argv` array, or null when none is present. */
+/** Finds the first `mori://` argument in a process `argv` array, or null when none is present. */
 export function findKettuDeepLinkInArgv(argv: readonly string[]): string | null {
   for (const arg of argv) {
     if (typeof arg === 'string' && isKettuDeepLink(arg)) {
@@ -139,13 +140,13 @@ export function findKettuDeepLinkInArgv(argv: readonly string[]): string | null 
   return null
 }
 
-/** Strips `kettu://` deep-link arguments before relaunching the app. */
+/** Strips `mori://` deep-link arguments before relaunching the app. */
 export function stripKettuDeepLinksFromArgv(argv: readonly string[]): string[] {
   return argv.filter((arg) => !isKettuDeepLink(arg))
 }
 
 /**
- * Returns a log-safe summary of a `kettu://` URL containing only scheme, host, and path.
+ * Returns a log-safe summary of a `mori://` URL containing only scheme, host, and path.
  * Never includes query parameters, fragments, or embedded secrets.
  */
 export function redactKettuDeepLink(raw: string): string {
@@ -369,7 +370,7 @@ function isProviderImportUrl(parsed: URL): boolean {
   return host === 'provider' && path === '/import'
 }
 
-/** Parses and validates a `kettu://provider/import` deep link. */
+/** Parses and validates a `mori://provider/import` deep link. */
 export function parseProviderImportLink(raw: string): ProviderImportLinkParseResult {
   const trimmed = raw.trim()
   if (!isKettuDeepLink(trimmed)) {
@@ -894,7 +895,7 @@ export function summarizeImportTargetHosts(
   return [...hosts]
 }
 
-/** Builds a canonical `kettu://provider/import` link, placing any API key in `#key=...`. */
+/** Builds a canonical `mori://provider/import` link, placing any API key in `#key=...`. */
 export function buildProviderImportLink(
   draft: ProviderImportLink,
   options?: { useDataPayload?: boolean },

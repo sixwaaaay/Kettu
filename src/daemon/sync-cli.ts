@@ -1,4 +1,4 @@
-// Daemon CLI formatting helpers for `kettu sync` subcommands.
+// Daemon CLI formatting helpers for `mori sync` subcommands.
 
 import {
   CONFIG_SYNC_CORE_DOMAINS,
@@ -17,7 +17,7 @@ export function formatSyncBytes(bytes: number): string {
   return `${(bytes / (1024 * 1024 * 1024)).toFixed(2)} GB`
 }
 
-/** Formats the full `kettu sync [status]` terminal report. */
+/** Formats the full `mori sync [status]` terminal report. */
 export function syncStatusReport(state: ConfigSyncState): string {
   const lines: string[] = []
   const backend = state.availableBackends.find((item) => item.id === state.backendId)
@@ -92,31 +92,31 @@ export function syncStatusReport(state: ConfigSyncState): string {
   if (!state.keyInitialized) {
     lines.push('')
     lines.push('Next steps:')
-    lines.push('  kettu sync init                Create a new E2EE master key and start syncing')
+    lines.push('  mori sync init                Create a new E2EE master key and start syncing')
     lines.push(
-      '  kettu sync restore <code>      Restore an existing master key from your recovery code',
+      '  mori sync restore <code>      Restore an existing master key from your recovery code',
     )
     if (state.onlinePeers.length > 0) {
       lines.push(
-        '  kettu sync handoff [host-id]   Pull the master key from an online paired computer',
+        '  mori sync handoff [host-id]   Pull the master key from an online paired computer',
       )
     }
   } else if (state.status === 'generation_mismatch') {
     lines.push('')
     lines.push('Next steps:')
-    lines.push('  kettu sync now --accept-reset  Accept the remote vault generation and re-sync')
+    lines.push('  mori sync now --accept-reset  Accept the remote vault generation and re-sync')
   } else if (!isConfiguredSyncBackendAvailable(state)) {
     lines.push('')
     lines.push('Next steps:')
     lines.push(
-      '  kettu sync backend <id>        Switch to an available sync storage backend or re-enable the plugin',
+      '  mori sync backend <id>        Switch to an available sync storage backend or re-enable the plugin',
     )
   }
 
   return `${lines.join('\n')}\n`
 }
 
-/** Formats output for `kettu sync init` including the one-time recovery code. */
+/** Formats output for `mori sync init` including the one-time recovery code. */
 export function syncInitReport(
   state: ConfigSyncState,
   recovery: ConfigSyncRecoveryCodeResult,

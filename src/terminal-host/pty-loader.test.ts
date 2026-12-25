@@ -22,7 +22,7 @@ describe('nativePtyCandidates', () => {
 
 describe('diagnoseNativePtyError', () => {
   it('surfaces the real dlopen glibc error masked by node-pty trailing MODULE_NOT_FOUND', () => {
-    const dir = '/home/user/.local/share/kettu/versions/0.1.63/daemon/node_modules/node-pty'
+    const dir = '/home/user/.local/share/mori/versions/0.1.63/daemon/node_modules/node-pty'
     const releaseBinary = path.join(dir, 'build/Release', 'pty.node')
     const masked = new Error(
       "Failed to load native module: pty.node, checked: build/Release, build/Debug, prebuilds/linux-x64: Error: Cannot find module './prebuilds/linux-x64//pty.node'",

@@ -1,4 +1,4 @@
-// `kettu hosts` 出向主机管理 CLI：负责格式化已配对主机与同账号可发现主机列表，
+// `mori hosts` 出向主机管理 CLI：负责格式化已配对主机与同账号可发现主机列表，
 // 并通过控制套接字驱动配对链接、同账号发现（含 --reverse 双向互加）以及 SSH 添加交互流程。
 
 import { platformName } from '@shared/platform'
@@ -26,7 +26,7 @@ const FAILURES: Record<HostPairingFailure, string> = {
   rejected: 'The host owner turned down this computer.',
   unreachable: 'Could not reach the host.',
   wrong_account: 'This computer is signed in to another Kettu account than the host.',
-  signed_out: 'Sign in with `kettu login` to reach this host through the Kettu relay.',
+  signed_out: 'Sign in with `mori login` to reach this host through the Kettu relay.',
   update_client: 'Update Kettu on this computer to connect to this host.',
   update_host: 'Update Kettu on that host to connect to it.',
   busy: 'The host is answering another pairing request right now; try again shortly.',
@@ -42,15 +42,15 @@ const FAILURES: Record<HostPairingFailure, string> = {
   ssh_host_unknown: 'Unknown SSH host key; run ssh once in a terminal to verify its fingerprint.',
   ssh_host_changed: 'The SSH host key changed; check your known_hosts before retrying.',
   ssh_forwarding: 'The SSH server refused TCP forwarding.',
-  ssh_unsupported: 'That machine platform is not supported by the Kettu daemon.',
-  ssh_install: 'Installing or updating the Kettu daemon over SSH failed.',
+  ssh_unsupported: 'That machine platform is not supported by the Mori daemon.',
+  ssh_install: 'Installing or updating the Mori daemon over SSH failed.',
   ssh_not_running: 'Kettu is installed there, but the daemon is not running.',
   ssh_failed: 'Adding the host over SSH failed.',
   wsl_missing: 'wsl.exe is not available on this computer.',
   wsl_unsupported_version: 'This WSL distribution uses WSL 1; upgrade it to WSL 2 first.',
   wsl_uninitialized: 'This WSL distribution has not finished first-time Linux user setup.',
-  wsl_unsupported: 'This WSL distribution is not supported by the Kettu daemon.',
-  wsl_install: 'Installing or updating the Kettu daemon inside WSL failed.',
+  wsl_unsupported: 'This WSL distribution is not supported by the Mori daemon.',
+  wsl_install: 'Installing or updating the Mori daemon inside WSL failed.',
   wsl_not_running: 'Kettu is installed in this WSL distribution, but its daemon is not running.',
   wsl_failed: 'Adding the local WSL distribution failed.',
 }
@@ -105,12 +105,12 @@ function hostRouteText(host: RemoteHostStatus): string {
   return '-'
 }
 
-/** 格式化 `kettu hosts` 的已配对出向主机表。 */
+/** 格式化 `mori hosts` 的已配对出向主机表。 */
 export function hostsReport(hosts: RemoteHostStatus[]): string {
   if (hosts.length === 0) {
     return (
       'No remote hosts are paired from this computer.\n' +
-      'Run `kettu hosts discover`, `kettu hosts add <link>`, or `kettu hosts ssh <user@host>`.\n'
+      'Run `mori hosts discover`, `mori hosts add <link>`, or `mori hosts ssh <user@host>`.\n'
     )
   }
   return formatTable([
@@ -125,12 +125,12 @@ export function hostsReport(hosts: RemoteHostStatus[]): string {
   ])
 }
 
-/** 格式化 `kettu hosts discover` 的可发现主机表（兼容官方中继与自建中继）。 */
+/** 格式化 `mori hosts discover` 的可发现主机表（兼容官方中继与自建中继）。 */
 export function discoveredHostsReport(result: DiscoveredHosts): string {
   if (result.state === 'signed_out') {
     return (
       'Not signed in to a Kettu account and no self-hosted relay is configured.\n' +
-      'Run `kettu login` or configure your own relay with `kettu relay use <link>` first.\n'
+      'Run `mori login` or configure your own relay with `mori relay use <link>` first.\n'
     )
   }
   if (result.state === 'unavailable') {
@@ -156,7 +156,7 @@ export function discoveredHostsReport(result: DiscoveredHosts): string {
             ]
           : [host.relayId, host.name, platformName(host.platform), host.kind ?? '-'],
       ),
-    ]) + 'Run `kettu hosts pair <relay-id> [--reverse]` to pair.\n'
+    ]) + 'Run `mori hosts pair <relay-id> [--reverse]` to pair.\n'
   )
 }
 
@@ -288,7 +288,7 @@ function runHostPairing(
   })
 }
 
-/** `kettu hosts add <link>`：通过配对链接添加远端主机。 */
+/** `mori hosts add <link>`：通过配对链接添加远端主机。 */
 export function pairHostLink(
   client: ControlClient,
   link: string,
@@ -298,7 +298,7 @@ export function pairHostLink(
   return runHostPairing(client, terminal, signal, () => client.call('hosts.pair', { link }))
 }
 
-/** `kettu hosts pair <relay-id> [--reverse]`：通过同账号发现配对远端主机。 */
+/** `mori hosts pair <relay-id> [--reverse]`：通过同账号发现配对远端主机。 */
 export function pairHostDiscovered(
   client: ControlClient,
   relayId: string,
@@ -310,7 +310,7 @@ export function pairHostDiscovered(
   if (!canConfirm(terminal)) {
     client.close()
     terminal.error(
-      'Pairing needs a person to compare a code. Run `kettu hosts pair` yourself in a terminal on this computer, ' +
+      'Pairing needs a person to compare a code. Run `mori hosts pair` yourself in a terminal on this computer, ' +
         'or add the computer from the Kettu app in Settings > Computers > Add computer.',
     )
     return Promise.resolve(1)
@@ -324,7 +324,7 @@ export function pairHostDiscovered(
   )
 }
 
-/** `kettu hosts ssh <target> [-p <port>] [-i <identity>]`：通过 SSH 添加远端主机。 */
+/** `mori hosts ssh <target> [-p <port>] [-i <identity>]`：通过 SSH 添加远端主机。 */
 export function addHostSsh(
   client: ControlClient,
   address: SshAddress,

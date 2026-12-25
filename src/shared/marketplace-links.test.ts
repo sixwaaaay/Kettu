@@ -53,14 +53,14 @@ describe('the address of a shared listing', () => {
   it('has two forms and no other', () => {
     for (const address of GOOD) {
       expect(marketplaceAddress(address), address).toBe(address)
-      expect(parseMarketplaceLink(`kettu://marketplace/${address}`), address).toBe(address)
+      expect(parseMarketplaceLink(`mori://marketplace/${address}`), address).toBe(address)
       expect(marketplaceShareUrl(marketplaceWebPage(address)), address).toBe(
         `https://kettu.sh/marketplace/${address}`,
       )
     }
     for (const address of BAD) {
       expect(marketplaceAddress(address), JSON.stringify(address)).toBeNull()
-      expect(parseMarketplaceLink(`kettu://marketplace/${address}`), address).toBeNull()
+      expect(parseMarketplaceLink(`mori://marketplace/${address}`), address).toBeNull()
       expect(marketplaceShareUrl(`https://kettu.sh/marketplace/${address}`), address).toBeNull()
     }
     for (const value of [null, undefined, 7, {}, ['@alex/weekly-report']]) {
@@ -70,14 +70,14 @@ describe('the address of a shared listing', () => {
 
   it('is read only from an app link of the marketplace', () => {
     for (const link of [
-      'kettu://market/@alex/weekly-report',
-      'kettu://marketplace.evil.com/@alex/weekly-report',
-      'kettu://user@marketplace/@alex/weekly-report',
-      'kettu://marketplace:80/@alex/weekly-report',
+      'mori://market/@alex/weekly-report',
+      'mori://marketplace.evil.com/@alex/weekly-report',
+      'mori://user@marketplace/@alex/weekly-report',
+      'mori://marketplace:80/@alex/weekly-report',
       'kettu:marketplace/@alex/weekly-report',
-      'kettu:///marketplace/@alex/weekly-report',
+      'mori:///marketplace/@alex/weekly-report',
       'https://kettu.sh/marketplace/@alex/weekly-report',
-      ' kettu://marketplace/@alex/weekly-report',
+      ' mori://marketplace/@alex/weekly-report',
     ]) {
       expect(parseMarketplaceLink(link), link).toBeNull()
     }

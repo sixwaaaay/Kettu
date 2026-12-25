@@ -3,6 +3,7 @@
 // (including AppUserModel relaunch metadata and existing Windows shortcuts).
 
 import { existsSync, readdirSync } from 'node:fs'
+import { APP_ID } from '@shared/app-identity'
 import { mkdir, readFile, rename, unlink, writeFile } from 'node:fs/promises'
 import { dirname, join, win32 } from 'node:path'
 import {
@@ -34,11 +35,11 @@ import {
 const log = createLogger('app-icon')
 
 // Must match appId in electron-builder.yml so Windows groups taskbar entries and notifications.
-export const APP_USER_MODEL_ID = 'sh.kettu.app'
+export const APP_USER_MODEL_ID = APP_ID
 
 // State file and distributed notification shared with Contents/PlugIns/KettuDockTile.docktileplugin.
 export const MAC_DOCK_ICON_FILE = 'dock-icon.json'
-export const MAC_DOCK_ICON_CHANGED_NOTIFICATION = 'sh.kettu.app.dock-icon-changed'
+export const MAC_DOCK_ICON_CHANGED_NOTIFICATION = `${APP_ID}.dock-icon-changed`
 
 export interface MacDockIconState {
   icon: AppIcon

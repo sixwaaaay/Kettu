@@ -23,40 +23,40 @@ const REMOTE_HOST = '0123456789abcdef0123456789abcdef'
 
 describe('parseNavigationDeepLink', () => {
   it('parses valid session navigation links with optional host', () => {
-    expect(parseNavigationDeepLink('kettu://session/sess-123')).toEqual({
+    expect(parseNavigationDeepLink('mori://session/sess-123')).toEqual({
       ok: true,
       target: { kind: 'session', sessionId: 'sess-123' },
     })
-    expect(parseNavigationDeepLink(`KETTU://SESSION/sess_abc-1?host=${REMOTE_HOST}`)).toEqual({
+    expect(parseNavigationDeepLink(`MORI://SESSION/sess_abc-1?host=${REMOTE_HOST}`)).toEqual({
       ok: true,
       target: { kind: 'session', sessionId: 'sess_abc-1', hostId: REMOTE_HOST },
     })
-    expect(parseNavigationDeepLink(`kettu://session/${REMOTE_HOST}/sess_abc-1`)).toEqual({
+    expect(parseNavigationDeepLink(`mori://session/${REMOTE_HOST}/sess_abc-1`)).toEqual({
       ok: true,
       target: { kind: 'session', sessionId: 'sess_abc-1', hostId: REMOTE_HOST },
     })
   })
 
   it('parses valid project navigation links by path, id, name, or path segment', () => {
-    expect(parseNavigationDeepLink('kettu://project?path=%2FUsers%2Fdev%2Fkettu')).toEqual({
+    expect(parseNavigationDeepLink('mori://project?path=%2FUsers%2Fdev%2Fkettu')).toEqual({
       ok: true,
       target: { kind: 'project', path: '/Users/dev/kettu' },
     })
     expect(
-      parseNavigationDeepLink(`kettu://project?path=C%3A%5Ccode%5Capp&host=${REMOTE_HOST}`),
+      parseNavigationDeepLink(`mori://project?path=C%3A%5Ccode%5Capp&host=${REMOTE_HOST}`),
     ).toEqual({
       ok: true,
       target: { kind: 'project', path: 'C:\\code\\app', hostId: REMOTE_HOST },
     })
-    expect(parseNavigationDeepLink('kettu://project?id=my-app')).toEqual({
+    expect(parseNavigationDeepLink('mori://project?id=my-app')).toEqual({
       ok: true,
       target: { kind: 'project', id: 'my-app' },
     })
-    expect(parseNavigationDeepLink('kettu://project?name=Kettu')).toEqual({
+    expect(parseNavigationDeepLink('mori://project?name=Kettu')).toEqual({
       ok: true,
       target: { kind: 'project', id: 'Kettu' },
     })
-    expect(parseNavigationDeepLink('kettu://project/Kettu')).toEqual({
+    expect(parseNavigationDeepLink('mori://project/Kettu')).toEqual({
       ok: true,
       target: { kind: 'project', id: 'Kettu' },
     })
@@ -64,35 +64,35 @@ describe('parseNavigationDeepLink', () => {
 
   it('rejects mutating parameters, prompt injection, traversal paths, credentials, and malformed URLs', () => {
     const rejected: Array<[string, string]> = [
-      ['kettu://session/sess-1?prompt=rm+-rf', 'invalid_params'],
-      ['kettu://session/sess-1?text=evil', 'invalid_params'],
-      ['kettu://session/sess-1#prompt=evil', 'invalid_params'],
-      ['kettu://session/', 'missing_target'],
-      ['kettu://session/a/b/c', 'invalid_target'],
-      ['kettu://session/a//b', 'invalid_target'],
-      ['kettu://session/../b', 'invalid_target'],
-      ['kettu://session/a%2Fb/c', 'invalid_target'],
-      ['kettu://session/a%00/b', 'invalid_target'],
-      [`kettu://session/${'h'.repeat(129)}/b`, 'invalid_target'],
-      ['kettu://session/a/b?host=a', 'invalid_params'],
-      ['kettu://session/a/b?prompt=evil', 'invalid_params'],
-      ['kettu://session/..', 'invalid_target'],
-      ['kettu://session/valid/../other', 'invalid_target'],
-      ['kettu://session/sess%2F1', 'invalid_target'],
-      ['kettu://session/sess-1?host=', 'invalid_params'],
-      ['kettu://session/sess-1?host=../evil', 'invalid_params'],
-      ['kettu://user:pass@session/sess-1', 'invalid_url'],
-      ['kettu://session:8080/sess-1', 'invalid_url'],
-      ['kettu://project', 'missing_target'],
-      ['kettu://project?path=relative/dir', 'invalid_target'],
-      ['kettu://project?path=/Users/dev/../../etc/passwd', 'invalid_target'],
-      ['kettu://project?path=/repo&prompt=run', 'invalid_params'],
-      ['kettu://project?path=/repo&register=true', 'invalid_params'],
-      ['kettu://project?path=/repo&id=dup', 'invalid_params'],
-      ['kettu://project/seg?path=/repo', 'invalid_params'],
-      ['kettu://project/..', 'invalid_target'],
-      ['kettu://project?path=%2Frepo%00evil', 'invalid_target'],
-      [`kettu://session/${'a'.repeat(NAVIGATION_DEEP_LINK_MAX_CHARS)}`, 'too_long'],
+      ['mori://session/sess-1?prompt=rm+-rf', 'invalid_params'],
+      ['mori://session/sess-1?text=evil', 'invalid_params'],
+      ['mori://session/sess-1#prompt=evil', 'invalid_params'],
+      ['mori://session/', 'missing_target'],
+      ['mori://session/a/b/c', 'invalid_target'],
+      ['mori://session/a//b', 'invalid_target'],
+      ['mori://session/../b', 'invalid_target'],
+      ['mori://session/a%2Fb/c', 'invalid_target'],
+      ['mori://session/a%00/b', 'invalid_target'],
+      [`mori://session/${'h'.repeat(129)}/b`, 'invalid_target'],
+      ['mori://session/a/b?host=a', 'invalid_params'],
+      ['mori://session/a/b?prompt=evil', 'invalid_params'],
+      ['mori://session/..', 'invalid_target'],
+      ['mori://session/valid/../other', 'invalid_target'],
+      ['mori://session/sess%2F1', 'invalid_target'],
+      ['mori://session/sess-1?host=', 'invalid_params'],
+      ['mori://session/sess-1?host=../evil', 'invalid_params'],
+      ['mori://user:pass@session/sess-1', 'invalid_url'],
+      ['mori://session:8080/sess-1', 'invalid_url'],
+      ['mori://project', 'missing_target'],
+      ['mori://project?path=relative/dir', 'invalid_target'],
+      ['mori://project?path=/Users/dev/../../etc/passwd', 'invalid_target'],
+      ['mori://project?path=/repo&prompt=run', 'invalid_params'],
+      ['mori://project?path=/repo&register=true', 'invalid_params'],
+      ['mori://project?path=/repo&id=dup', 'invalid_params'],
+      ['mori://project/seg?path=/repo', 'invalid_params'],
+      ['mori://project/..', 'invalid_target'],
+      ['mori://project?path=%2Frepo%00evil', 'invalid_target'],
+      [`mori://session/${'a'.repeat(NAVIGATION_DEEP_LINK_MAX_CHARS)}`, 'too_long'],
     ]
     for (const [url, reason] of rejected) {
       expect(parseNavigationDeepLink(url), url).toEqual({ ok: false, reason })
@@ -100,11 +100,11 @@ describe('parseNavigationDeepLink', () => {
   })
 
   it('returns not_navigation_link for non-navigation schemes or hosts', () => {
-    expect(parseNavigationDeepLink('kettu://provider/import?preset=deepseek')).toEqual({
+    expect(parseNavigationDeepLink('mori://provider/import?preset=deepseek')).toEqual({
       ok: false,
       reason: 'not_navigation_link',
     })
-    expect(parseNavigationDeepLink('kettu://artifact/art_123')).toEqual({
+    expect(parseNavigationDeepLink('mori://artifact/art_123')).toEqual({
       ok: false,
       reason: 'not_navigation_link',
     })

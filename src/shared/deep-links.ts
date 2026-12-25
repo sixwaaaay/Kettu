@@ -1,12 +1,12 @@
-// Read-only `kettu://` navigation deep links (`kettu://session/<id>`, `kettu://session/<host>/<id>`
-// and `kettu://project?...`).
+// Read-only `mori://` navigation deep links (`mori://session/<id>`, `mori://session/<host>/<id>`
+// and `mori://project?...`).
 // Shared across main, preload, and renderer without Node.js or DOM globals.
 // Security invariant: navigation deep links ONLY focus existing sessions or already-registered
 // projects; they NEVER execute prompts, register new projects, or mutate application state.
 
 import type { Project, SessionSummary } from './agent-host'
 import { sessionBelongsToProject } from './project-ownership'
-import { isKettuDeepLink } from './provider-links'
+import { isKettuDeepLink, KETTU_URL_PREFIX } from './provider-links'
 
 /** Hard cap on navigation deep-link length to reject oversized payloads safely. */
 export const NAVIGATION_DEEP_LINK_MAX_CHARS = 4096
@@ -91,7 +91,7 @@ function parseOptionalHost(params: URLSearchParams): { ok: true; hostId?: string
 }
 
 /**
- * Parses a read-only `kettu://session/...` or `kettu://project...` navigation deep link.
+ * Parses a read-only `mori://session/...` or `mori://project...` navigation deep link.
  * Rejects unknown/mutating query parameters, embedded credentials, ports, fragments with payloads,
  * relative or traversal paths, and malformed identifiers.
  */
@@ -128,7 +128,7 @@ export function parseNavigationDeepLink(raw: string): NavigationDeepLinkParseRes
   }
 
   // Reject raw dot-segment traversal before WHATWG URL normalization collapses `/..` to `/`.
-  const afterScheme = trimmed.slice('kettu://'.length)
+  const afterScheme = trimmed.slice(KETTU_URL_PREFIX.length)
   const rawAuthorityAndPath = afterScheme.split(/[?#]/, 1)[0] ?? ''
   const slashIdx = rawAuthorityAndPath.indexOf('/')
   const rawPathname = slashIdx >= 0 ? rawAuthorityAndPath.slice(slashIdx) : ''
@@ -171,7 +171,7 @@ export function parseNavigationDeepLink(raw: string): NavigationDeepLinkParseRes
     }
   }
 
-  // `kettu://project`
+  // `mori://project`
   for (const key of parsed.searchParams.keys()) {
     if (!PROJECT_ALLOWED_PARAMS.has(key)) {
       return { ok: false, reason: 'invalid_params' }
@@ -268,7 +268,7 @@ export type ResolvedProjectNavigation<
 > = { ok: true; project: P } | { ok: false; reason: 'not_found' | 'archived' | 'ambiguous' }
 
 /**
- * Resolves a `kettu://project` navigation target strictly against already-registered projects.
+ * Resolves a `mori://project` navigation target strictly against already-registered projects.
  * Never registers or mutates unknown directories.
  */
 export function resolveRegisteredProjectTarget<

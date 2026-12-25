@@ -116,7 +116,7 @@
     "terminalsRunning_one": "{{count}} terminal is running: {{names}}.",
     "terminalsRunning_other": "{{count}} terminals are running: {{names}}.",
     "stopsForUpdate": "They stop for the restart. Your sessions and drafts come back after it.",
-    "waitsForUpdate": "Kettu can wait for them and restart by itself once they finish, or restart now and stop them. Your sessions and drafts come back after it.",
+    "waitsForUpdate": "Mori can wait for them and restart by itself once they finish, or restart now and stop them. Your sessions and drafts come back after it.",
     "stops": "Quitting stops them.",
     "untitledSession": "Untitled session",
     "listSeparator": ", ",
@@ -133,7 +133,7 @@
     "losesOnClose": "Closing the window loses them.",
     "stopAndQuit": "Stop them and quit",
     "keepRunning": "Keep running",
-    "keepsRunning": "Kettu can keep them running in the background. You’ll see them when you open Kettu again."
+    "keepsRunning": "Mori can keep them running in the background. You’ll see them when you open Mori again."
   },
   "pageGone": {
     "title": "{{name}}’s window could not load",
@@ -144,14 +144,14 @@
   "notifications": {
     "stillRunning_one": "Replied, {{count}} background task still running · {{body}}",
     "stillRunning_other": "Replied, {{count}} background tasks still running · {{body}}",
-    "testTitle": "Kettu",
+    "testTitle": "Mori",
     "testBody": "Notifications are on. This is how an agent that needs you will reach you.",
     "onHost": "{{host}} · {{title}}",
     "fromPlugin": "{{plugin}} · {{title}}",
     "allowOnce": "Allow once",
     "open": "Open",
     "discoveryTitle": "A device asks to be added",
-    "discoveryBody": "{{name}}, signed in to your Kettu account, asks to be added as a device of this computer.",
+    "discoveryBody": "{{name}}, signed in to your Mori account, asks to be added as a device of this computer.",
     "joinedTitle": "{{name}} joined {{host}}",
     "joinedBody": "It can now use this computer. Remove it if you did not add it.",
     "remove": "Remove",
@@ -170,10 +170,10 @@
     "remoteFailed": "Remote access could not start",
     "remoteOn_one": "Remote access on · {{count}} device online",
     "remoteOn_other": "Remote access on · {{count}} devices online",
-    "relayConnected": "Reachable from anywhere through the Kettu relay",
-    "relayConnecting": "Connecting to the Kettu relay",
-    "relayFailed": "Cannot reach the Kettu relay",
-    "relayConflict": "Another copy of Kettu uses this computer’s identity",
+    "relayConnected": "Reachable from anywhere through the Mori relay",
+    "relayConnecting": "Connecting to the Mori relay",
+    "relayFailed": "Cannot reach the Mori relay",
+    "relayConflict": "Another copy of Mori uses this computer’s identity",
     "relaySignedOut": "Sign in to reach this computer from anywhere",
     "open": "Open {{name}}",
     "newSession": "New session",
@@ -184,10 +184,10 @@
     "debugMode": "Debug mode is on"
   },
   "agents": {
-    "folderTaken": "This folder already belongs to {{agent}}. Choose another one, or let Kettu make a new one."
+    "folderTaken": "This folder already belongs to {{agent}}. Choose another one, or let Mori make a new one."
   },
   "account": {
-    "browserFailed": "Kettu couldn’t finish signing in. Go back to Kettu to see why and try again."
+    "browserFailed": "Mori couldn’t finish signing in. Go back to Mori to see why and try again."
   },
   "canvasOverview": {
     "zoomIn": "Zoom in",
@@ -196,7 +196,7 @@
     "empty": "This canvas has no pages yet."
   },
   "market": {
-    "unexpected": "The Kettu Marketplace answered {{what}} in a form not understood",
+    "unexpected": "The Mori Marketplace answered {{what}} in a form not understood",
     "answered": {
       "publisher": "the publisher",
       "listing": "a listing",
@@ -206,15 +206,15 @@
       "directory": "the directory",
       "request": "the request"
     },
-    "answeredStatus": "Kettu answered {{status}}",
-    "unreachable": "Could not reach the Kettu Marketplace: {{reason}}",
-    "signedOut": "Not signed in to a Kettu account, or Kettu’s services are off.",
+    "answeredStatus": "Mori answered {{status}}",
+    "unreachable": "Could not reach the Mori Marketplace: {{reason}}",
+    "signedOut": "Not signed in to a Mori account, or Mori’s services are off.",
     "failure": {
-      "notFound": "It is not in the Kettu Marketplace.",
-      "takenDown": "Kettu took this listing down.",
-      "takenDownNoVersions": "Kettu took this listing down, so it takes no new versions.",
-      "checkFailed": "The version did not pass the Kettu Marketplace’s checks.",
-      "checkFailedWith": "The version did not pass the Kettu Marketplace’s checks:\n{{problems}}",
+      "notFound": "It is not in the Mori Marketplace.",
+      "takenDown": "Mori took this listing down.",
+      "takenDownNoVersions": "Mori took this listing down, so it takes no new versions.",
+      "checkFailed": "The version did not pass the Mori Marketplace’s checks.",
+      "checkFailedWith": "The version did not pass the Mori Marketplace’s checks:\n{{problems}}",
       "moreProblems": "… and {{count}} more",
       "tooLarge": "The version is too large: a version has a limit on its size and on its number of files.",
       "storageFull": "The account has no cloud storage left for this.",
@@ -226,23 +226,23 @@
       "noPublisher": "Set a publisher handle before publishing.",
       "tooManyListings": "An account has a limit on its listings, and this one has reached it.",
       "conflict": "This listing was published at the same time. Try again.",
-      "scriptNotAllowed": "A plugin with a script can only be published by Kettu’s own publisher for now.",
-      "kindClosed": "Claude Code and Codex plugins take no new versions. Convert it to a Kettu plugin instead.",
+      "scriptNotAllowed": "A plugin with a script can only be published by Mori’s own publisher for now.",
+      "kindClosed": "Claude Code and Codex plugins take no new versions. Convert it to a Mori plugin instead.",
       "githubUnavailable": "GitHub didn’t answer. Try again in a moment.",
-      "githubApp": "Kettu’s GitHub App can’t read this repository yet. Install it there first.",
-      "githubNotLinked": "Connect GitHub to your Kettu account to publish a repository to others.",
+      "githubApp": "Mori’s GitHub App can’t read this repository yet. Install it there first.",
+      "githubNotLinked": "Connect GitHub to your Mori account to publish a repository to others.",
       "githubPermission": "Only someone who administers or maintains the repository can publish it to others. You can still publish it for only you.",
-      "githubRevoked": "Kettu’s GitHub App can no longer read this repository. Authorize it again to publish new versions.",
+      "githubRevoked": "Mori’s GitHub App can no longer read this repository. Authorize it again to publish new versions.",
       "githubRef": "GitHub has no such release, branch or commit in this repository.",
       "sourceTaken": "This folder of the repository is already published as another listing.",
       "sourceChanged": "This listing comes from another folder of a repository. Publish from that one, or give this one another name.",
       "slugTaken": "You already have a listing with the same name, so you can’t claim this one.",
       "alreadyYours": "This listing is yours already.",
-      "noPluginReports": "The Kettu Marketplace can’t take a report of a plugin from GitHub or a folder yet. Try again later."
+      "noPluginReports": "The Mori Marketplace can’t take a report of a plugin from GitHub or a folder yet. Try again later."
     }
   },
   "nativePlugins": {
-    "recalled": "Kettu recalled this plugin: {{reason}}"
+    "recalled": "Mori recalled this plugin: {{reason}}"
   },
   "agentHost": {
     "down": "The agent host is down",
@@ -264,8 +264,8 @@
     "ended": "The connection to the host ended"
   },
   "hostAdmin": {
-    "settingsUnread": "Kettu couldn’t read its settings on this computer, so changes can’t be saved. Restart Kettu there to try again.",
-    "starting": "Kettu is starting",
+    "settingsUnread": "Mori couldn’t read its settings on this computer, so changes can’t be saved. Restart Mori there to try again.",
+    "starting": "Mori is starting",
     "deviceNeedsName": "A device needs a name",
     "notProgram": "“{{path}}” is not a program that can be run",
     "desktopAppProgram": "“{{path}}” is a desktop app, not a command-line program",
@@ -300,11 +300,11 @@
     "notOn": "Remote access is not on",
     "resetFailed": "The remote host did not reset",
     "noAdmin": "This host takes no such calls",
-    "messageNeedsUpdate": "Nothing was sent: Kettu on {{name}} is too old to keep who a message comes from and what it may do. Update Kettu on {{name}} to {{version}} or later, then try again.",
-    "resumeUnsure": "Kettu on {{name}} did not answer when it was asked to go on with this work, and it is too old to say whether it does. Look at the work's session first. Then resume the work, or stop it and run it again to start over. From {{version}} on, Kettu finds this out by itself."
+    "messageNeedsUpdate": "Nothing was sent: Mori on {{name}} is too old to keep who a message comes from and what it may do. Update Mori on {{name}} to {{version}} or later, then try again.",
+    "resumeUnsure": "Mori on {{name}} did not answer when it was asked to go on with this work, and it is too old to say whether it does. Look at the work's session first. Then resume the work, or stop it and run it again to start over. From {{version}} on, Mori finds this out by itself."
   },
   "island": {
-    "openToAllow": "Open the request in Kettu to allow it",
+    "openToAllow": "Open the request in Mori to allow it",
     "notWaiting": "Not a request that waits",
     "answerPending": "An answer to it is already on its way",
     "notConnected": "Not connected",
@@ -358,7 +358,7 @@
   "updates": {
     "notYaml": "{{name}} is not YAML: {{reason}}",
     "noVersion": "{{name}} names no release version",
-    "notSigned": "{{name}} is not signed with Kettu’s release key",
+    "notSigned": "{{name}} is not signed with Mori’s release key",
     "versionMismatch": "{{name}} of {{version}} names {{named}}",
     "noFiles": "{{name}} lists no files with their checksums",
     "tooLarge": "{{url}} is too large",
@@ -372,7 +372,7 @@
     "nothingToDownload": "There is no update to download",
     "nothingReady": "No update is ready to install",
     "readOnlyVolume": "The app is in an Applications folder on a read-only volume",
-    "moveByHand": "Kettu is in an Applications folder on another disk. Quit it, move it in Finder to Applications on this Mac’s startup disk, then update.",
+    "moveByHand": "Mori is in an Applications folder on another disk. Quit it, move it in Finder to Applications on this Mac’s startup disk, then update.",
     "stalled": "The download made no progress for {{seconds}} s",
     "noDiskImage": "This update has no installer for this Mac",
     "diskImageMismatch": "The downloaded installer does not match the release’s checksum",
@@ -386,8 +386,8 @@
     "releaseNotesTimeout": "Timed out while loading release notes from GitHub.",
     "releaseNotesFailed": "Could not load release notes: {{reason}}",
     "windowsLockedFilesTitle": "Cannot install update",
-    "windowsLockedFilesSingle": "Cannot update Kettu because {{file}} is in use by {{process}}. Close it and try again.",
-    "windowsLockedFilesMultiple": "Cannot update Kettu because application files are in use by other processes: {{items}}. Close them and try again.",
+    "windowsLockedFilesSingle": "Cannot update Mori because {{file}} is in use by {{process}}. Close it and try again.",
+    "windowsLockedFilesMultiple": "Cannot update Mori because application files are in use by other processes: {{items}}. Close them and try again.",
     "windowsLockedFilesItem": "{{file}} ({{process}})",
     "windowsLockedFilesMore": "… and {{count}} more",
     "windowsLockedFilesDetail": "Locked files:\n{{lines}}\n\nClose these processes and click Retry to continue.",
@@ -399,16 +399,16 @@
     "valueTooLarge": "The value of “{{name}}” is over {{bytes}} bytes",
     "valueNul": "The value of “{{name}}” holds a NUL character",
     "valueLineBreak": "The value of “{{name}}” holds a line break, which a header cannot",
-    "unreadable": "Kettu could not read its keys file",
-    "newer": "The keys were saved by a newer version of Kettu",
+    "unreadable": "Mori could not read its keys file",
+    "newer": "The keys were saved by a newer version of Mori",
     "undecryptable": "This system cannot decrypt the keys now",
     "cannotEncrypt": "This system cannot encrypt keys, so none are kept",
     "noServer": "This server is no longer installed"
   },
   "settings": {
-    "tooManyServers": "Kettu keeps at most {{max}} servers",
-    "ownRelayUnset": "Choose your own relay with Use this relay first, so Kettu can check it.",
-    "tooManySkills": "Kettu keeps at most {{max}} skills",
+    "tooManyServers": "Mori keeps at most {{max}} servers",
+    "ownRelayUnset": "Choose your own relay with Use this relay first, so Mori can check it.",
+    "tooManySkills": "Mori keeps at most {{max}} skills",
     "repeatedServer": "“{{name}}” repeats another server’s name",
     "repeatedSkill": "“{{name}}” repeats another skill’s name",
     "pluginItem": "“{{name}}” came with a plugin and leaves only with it. Remove the plugin instead.",
@@ -430,8 +430,8 @@
       "enableFailed": "Could not turn on Open at login ({{reason}}).",
       "enableRejected": "Could not turn on Open at login. The system did not apply the change.",
       "disableFailed": "Could not turn off Open at login ({{reason}}).",
-      "disableStillActive": "Could not turn off Open at login; Kettu is still set to start at login ({{reason}}).",
-      "disableStillActiveRejected": "Could not turn off Open at login; Kettu is still set to start at login.",
+      "disableStillActive": "Could not turn off Open at login; Mori is still set to start at login ({{reason}}).",
+      "disableStillActiveRejected": "Could not turn off Open at login; Mori is still set to start at login.",
       "reasons": {
         "permissionDenied": "permission denied",
         "readOnly": "read-only file system",
@@ -447,12 +447,12 @@
     "noProfile": "That browser profile is not on this computer"
   },
   "daemon": {
-    "noTrash": "This computer has no trash that Kettu can use.",
+    "noTrash": "This computer has no trash that Mori can use.",
     "noAccount": "The daemon cannot use an account: KETTU_ACCOUNT_URL is not valid.",
-    "notSignedIn": "The daemon is not signed in to a Kettu account."
+    "notSignedIn": "The daemon is not signed in to a Mori account."
   },
   "fileAccess": {
-    "openTitle": "Allow Kettu to read this file",
+    "openTitle": "Allow Mori to read this file",
     "openButton": "Allow"
   }
 }

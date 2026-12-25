@@ -167,11 +167,13 @@ describe('Updater download cancellation and zombie-attempt isolation (#6780)', (
   })
 
   function createUpdater(options?: {
+    enabled?: boolean
     platform?: 'win32' | 'darwin' | 'linux'
     requestRestart?: () => boolean
   }) {
     const requestRestart = vi.fn(options?.requestRestart ?? (() => true))
     const updater = new Updater({
+      enabled: options?.enabled,
       appState: makeAppState(),
       settings: () => makeSettings(),
       platform: options?.platform ?? 'win32',
@@ -181,6 +183,14 @@ describe('Updater download cancellation and zombie-attempt isolation (#6780)', (
     })
     return { updater, requestRestart }
   }
+
+  it('keeps a fork with updates disabled away from upstream release installers', async () => {
+    const { updater } = createUpdater({ enabled: false })
+    updater.start()
+    await updater.check()
+    expect(updater.getStatus().state).toEqual({ kind: 'off', reason: 'unsupported' })
+    expect(mockState.autoUpdater!.checkForUpdates).not.toHaveBeenCalled()
+  })
 
   it('fails over cleanly on stall when cancellation settles with CancellationError without dispatching error', async () => {
     const { updater, requestRestart } = createUpdater()

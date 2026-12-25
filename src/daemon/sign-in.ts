@@ -1,4 +1,4 @@
-// The daemon's own requests to the account service, with the sign-in `kettu login` keeps. Every
+// The daemon's own requests to the account service, with the sign-in `mori login` keeps. Every
 // refresh replaces the refresh token, and a second use of an old one makes the service end the
 // sign-in, so the token is read from the file anew and refreshed one at a time.
 

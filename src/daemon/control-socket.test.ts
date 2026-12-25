@@ -173,7 +173,7 @@ async function createStaleUnixSocket(socketPath: string): Promise<void> {
   expect((await lstat(socketPath)).isSocket()).toBe(true)
 }
 
-describe('claimControlSocket (POSIX)', () => {
+describe.skipIf(process.platform === 'win32')('claimControlSocket (POSIX)', () => {
   it('holds an exclusive 0600 lock until release completes and cleans up idempotently', async () => {
     const dir = await makeTempDir()
     const socketPath = path.join(dir, 'control.sock')
@@ -873,7 +873,7 @@ describe('claimControlSocket (POSIX)', () => {
     expect(await lstat(controlLockPath(socketPath)).catch(() => null)).toBeNull()
 
     let closed = false
-    const pipePath = '\\\\.\\pipe\\kettu-daemon-test'
+    const pipePath = '\\\\.\\pipe\\mori-daemon-test'
     const winClaim = await claimControlSocket(
       pipePath,
       async (bindPath) => {
@@ -900,7 +900,7 @@ describe('claimControlSocket (POSIX)', () => {
 describe('process identity parsers', () => {
   it('parses Linux /proc/<pid>/stat including comm names with spaces and parentheses', () => {
     const sample =
-      '12345 (kettu (daemon) worker) S 1 12345 12345 0 -1 4194304 100 0 0 0 5 2 0 0 20 0 4 0 987654321 123456 500'
+      '12345 (mori (daemon) worker) S 1 12345 12345 0 -1 4194304 100 0 0 0 5 2 0 0 20 0 4 0 987654321 123456 500'
     expect(parseLinuxProcStat(sample)).toEqual({ zombie: false, start: '987654321' })
 
     const zombieSample =

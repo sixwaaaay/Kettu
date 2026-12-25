@@ -27,7 +27,10 @@ afterEach(async () => {
 
 async function startControl(overrides: Partial<ControlHandlers>): Promise<string> {
   const dir = await mkdtemp(path.join(os.tmpdir(), 'kettu-web-admin-'))
-  const socketPath = path.join(dir, 'control.sock')
+  const socketPath =
+    process.platform === 'win32'
+      ? String.raw`\\.\pipe\mori-${path.basename(dir)}`
+      : path.join(dir, 'control.sock')
   const stub = async () => {
     throw new Error('unexpected call')
   }
@@ -117,7 +120,7 @@ describe('daemon web-admin CLI and control protocol (#4426)', () => {
     expect(HELP).toContain(WEB_REMOTE_ADMIN_ENV)
   })
 
-  it('parses KETTU_WEB_REMOTE_ADMIN boolean env values strictly without defaulting invalid values to true', () => {
+  it('parses MORI_WEB_REMOTE_ADMIN boolean env values strictly without defaulting invalid values to true', () => {
     for (const truthy of ['1', 'true', 'TRUE', 'yes', 'on', ' On ']) {
       expect(parseWebAdminEnv(truthy)).toBe(true)
     }
@@ -131,9 +134,9 @@ describe('daemon web-admin CLI and control protocol (#4426)', () => {
 
   it('formats web-admin reports and includes Web remote admin in running status output', () => {
     expect(webAdminReport(true)).toContain('Web remote admin is on')
-    expect(webAdminReport(true)).toContain('kettu web-admin off')
+    expect(webAdminReport(true)).toContain('mori web-admin off')
     expect(webAdminReport(false)).toContain('Web remote admin is off')
-    expect(webAdminReport(false)).toContain('kettu web-admin on')
+    expect(webAdminReport(false)).toContain('mori web-admin on')
 
     const status = runningReport(
       {
@@ -186,7 +189,7 @@ describe('daemon web-admin CLI and control protocol (#4426)', () => {
 })
 
 describe('where direct connections listen, for the daemon', () => {
-  it('reads KETTU_DIRECT_LISTEN and refuses what it does not understand', () => {
+  it('reads MORI_DIRECT_LISTEN and refuses what it does not understand', () => {
     expect(parseListenEnv('all')).toEqual({ listen: null })
     expect(parseListenEnv('tailscale0, 127.0.0.1,')).toEqual({
       listen: [{ interface: 'tailscale0' }, { address: '127.0.0.1' }],
@@ -199,7 +202,10 @@ describe('where direct connections listen, for the daemon', () => {
   it('takes only checked picks over the control socket', async () => {
     const taken: unknown[] = []
     const dir = await mkdtemp(path.join(os.tmpdir(), 'kettu-listen-'))
-    const socketPath = path.join(dir, 'control.sock')
+    const socketPath =
+      process.platform === 'win32'
+        ? String.raw`\\.\pipe\mori-${path.basename(dir)}`
+        : path.join(dir, 'control.sock')
     const server = await serveControl(
       socketPath,
       {

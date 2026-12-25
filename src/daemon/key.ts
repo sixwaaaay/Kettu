@@ -102,7 +102,7 @@ export async function loadDeviceHostKey(
   return identity
 }
 
-/** Whether only the user can read the key file, for `kettu status`; null when it is missing. */
+/** Whether only the user can read the key file, for `mori status`; null when it is missing. */
 export async function keyIsPrivate(file: string): Promise<boolean | null> {
   try {
     return ((await stat(file)).mode & 0o077) === 0

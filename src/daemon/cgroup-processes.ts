@@ -1,7 +1,7 @@
 // Linux systemd 服务 cgroup 残留/后台进程检测：
-// 在保持 `kettu.service` 使用 `KillMode=mixed` 的前提下，检出已脱离内置终端前台
+// 在保持 `mori.service` 使用 `KillMode=mixed` 的前提下，检出已脱离内置终端前台
 // （如 `nohup` / `setsid` / 双 fork，甚至关闭终端标签页后被 `systemd --user` 收养）
-// 但仍位于 `kettu.service` cgroup 内、重启时会被 systemd 立即 SIGKILL 的后台进程。
+// 但仍位于 `mori.service` cgroup 内、重启时会被 systemd 立即 SIGKILL 的后台进程。
 
 import { readdir, readFile } from 'node:fs/promises'
 import path from 'node:path'
@@ -41,7 +41,7 @@ export interface ParsedServiceCgroup {
   version: 'v2' | 'v1'
   /** 进程自身的完整 cgroup 路径（以 `/` 开头，无尾斜杠）。 */
   processPath: string
-  /** 目标服务单元（如 `kettu.service`）的根 cgroup 路径。 */
+  /** 目标服务单元（如 `mori.service`）的根 cgroup 路径。 */
   servicePath: string
 }
 
@@ -61,9 +61,9 @@ export interface DetectServiceCgroupProcessesOptions {
   terminalHostCovered?: boolean
   /** 已经由 `terminal-host.busy()` 汇报出的进程 PID 集合，避免重复列出。 */
   alreadyReportedPids?: ReadonlySet<number>
-  /** 调用方 CLI 自身 PID 列表（例如在内置终端里运行 `kettu restart`），防止自我误报。 */
+  /** 调用方 CLI 自身 PID 列表（例如在内置终端里运行 `mori restart`），防止自我误报。 */
   excludePids?: readonly number[]
-  /** systemd 服务单元名，默认为 `kettu.service`。 */
+  /** systemd 服务单元名，默认为 `mori.service`。 */
   unitName?: string
   /** 可注入文件系统与根路径，仅用于单元测试。 */
   fs?: CgroupFs
@@ -85,7 +85,7 @@ function normalizeCgroupPath(raw: string): string {
 }
 
 /**
- * 从 `/proc/<pid>/cgroup` 内容中解析目标 systemd 服务单元（默认 `kettu.service`）的 cgroup 路径。
+ * 从 `/proc/<pid>/cgroup` 内容中解析目标 systemd 服务单元（默认 `mori.service`）的 cgroup 路径。
  * 严格要求路径段精确包含该单元名，避免在 Docker 容器（`0::/`）或前台登录 session scope 下误扫无关进程。
  */
 export function parseServiceCgroup(
@@ -213,16 +213,16 @@ function isTerminalHostCommand(proc: UnixProcess): boolean {
 
 function isKettuCliCommand(proc: UnixProcess): boolean {
   const joined = proc.argv.join(' ')
-  return /(?:^|[\\/])(?:bin\/kettu|daemon\/main\.cjs)(?:\s|$)/.test(joined)
+  return /(?:^|[\\/])(?:bin\/mori|daemon\/main\.cjs)(?:\s|$)/.test(joined)
 }
 
 function isDaemonUpdateInstallerCommand(proc: UnixProcess): boolean {
-  return proc.argv.some((arg) => arg.includes('kettu-daemon-update-'))
+  return proc.argv.some((arg) => arg.includes('mori-daemon-update-'))
 }
 
 /**
  * Matches adb's stateless background daemon (`adb [-L <spec>|-P <port>|...] fork-server server ...`).
- * Device discovery can spawn it implicitly inside `kettu.service`'s cgroup, where it reparents away
+ * Device discovery can spawn it implicitly inside `mori.service`'s cgroup, where it reparents away
  * from `device-host`. Foreground or user-driven commands such as `adb logcat`, `adb shell`, or
  * `adb nodaemon server` do not match and remain protected by the restart guard.
  */
@@ -250,7 +250,7 @@ export function isAdbForkServerCommand(proc: Pick<UnixProcess, 'argv'>): boolean
 }
 
 /**
- * 检出位于 Linux `kettu.service` cgroup 内、将在 `KillMode=mixed` 重启时被终止的非 Kettu 内部进程。
+ * 检出位于 Linux `mori.service` cgroup 内、将在 `KillMode=mixed` 重启时被终止的非 Kettu 内部进程。
  * 非 Linux、非服务模式、或无法识别到目标服务 cgroup（如 Docker 容器 `0::/`）时安全返回空列表。
  */
 export async function detectServiceCgroupProcesses(
@@ -370,7 +370,7 @@ export async function detectServiceCgroupProcesses(
     }
   }
 
-  // 3. 排除调用方 CLI 自身（例如用户在内置终端中执行 `kettu restart`）及其同进程组包装祖先。
+  // 3. 排除调用方 CLI 自身（例如用户在内置终端中执行 `mori restart`）及其同进程组包装祖先。
   if (options.excludePids) {
     for (const pid of options.excludePids) {
       if (!Number.isInteger(pid) || pid <= 0) continue

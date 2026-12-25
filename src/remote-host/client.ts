@@ -2078,7 +2078,7 @@ class HostLink {
   }
 
   /**
-   * Probes the WSL distro after a refused/missed dial: starts `kettu.service` if systemd is up
+   * Probes the WSL distro after a refused/missed dial: starts `mori.service` if systemd is up
    * and the daemon hasn't booted yet, polls through the cold-start window when Kettu supervises
    * `kettu run` directly, updates the loopback port or `managedRun` mode if changed, and retries.
    */

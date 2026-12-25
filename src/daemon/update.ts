@@ -1,5 +1,5 @@
-// `kettu update`: moves a daemon the install script installed to the latest release by running that
-// release's install script, which checks the package, moves ~/.local/bin/kettu to it and points the
+// `mori update`: moves a daemon the install script installed to the latest release by running that
+// release's install script, which checks the package, moves ~/.local/bin/mori to it and points the
 // service at it. The script and the checksums it checks the package against are taken from a place
 // only with the release key's signature on both.
 
@@ -12,13 +12,13 @@ import { highestGitHubReleaseVersion } from '../main/update-sources'
 import { signedRelease, type SignedRelease } from './signed-release'
 
 /** Names the one place to download releases from, laid out as GitHub's, as for install.sh. */
-export const RELEASES_ENV = 'KETTU_RELEASES_URL'
+export const RELEASES_ENV = 'MORI_RELEASES_URL'
 export const DOWNLOADS = 'https://download.kettu.sh'
 export const RELEASES = 'https://github.com/KettuAI/Kettu/releases'
-/** Holds the checksums `kettu update` verified, which the install script then takes as they are. */
-export const CHECKSUMS_ENV = 'KETTU_CHECKSUMS'
+/** Holds the checksums `mori update` verified, which the install script then takes as they are. */
+export const CHECKSUMS_ENV = 'MORI_CHECKSUMS'
 /** 指向调用方预下载并校验通过的本地安装包路径，供 install.sh 本地解压安装。 */
-export const PACKAGE_FILE_ENV = 'KETTU_PACKAGE_FILE'
+export const PACKAGE_FILE_ENV = 'MORI_PACKAGE_FILE'
 
 const SHA256_HEX_RE = /^[0-9a-f]{64}$/i
 
@@ -46,7 +46,7 @@ export function releaseSources(pinned: string | undefined): string[] {
   return one ? [one] : [DOWNLOADS, RELEASES]
 }
 
-/** 结合环境变量 `KETTU_RELEASES_URL` 与用户设置解析最终允许的下载源顺序。 */
+/** 结合环境变量 `MORI_RELEASES_URL` 与用户设置解析最终允许的下载源顺序。 */
 export function resolveReleaseSources(
   pinned: string | undefined,
   options?: ReleaseSourceOptions,
@@ -63,9 +63,9 @@ export function daemonPackageFile(platform: NodeJS.Platform, arch: string): stri
     (platform === 'linux' && (arch === 'x64' || arch === 'arm64')) ||
     (platform === 'darwin' && arch === 'arm64')
   if (!supported) {
-    throw new UpdateError(`The Kettu daemon has no package for ${platform}-${arch}`)
+    throw new UpdateError(`The Mori daemon has no package for ${platform}-${arch}`)
   }
-  return `kettu-daemon-${platform}-${arch}.tar.gz`
+  return `mori-daemon-${platform}-${arch}.tar.gz`
 }
 
 /** 从已验签的 checksums 文本中提取目标文件对应的 64 位小写 SHA-256 摘要，缺失或格式非法返回 null。 */
@@ -84,7 +84,7 @@ export function checksumForFile(checksums: string, fileName: string): string | n
   return null
 }
 
-/** What `kettu update`'s requests say they are, which tells the service an update from a download. */
+/** What `mori update`'s requests say they are, which tells the service an update from a download. */
 export function daemonUserAgent(version: string, platform: string, arch: string): string {
   return `Kettu-daemon/${version} (${platform}; ${arch})`
 }
@@ -148,7 +148,7 @@ export interface UpdateDeps {
   beforeInstall?(latest: string): Promise<boolean>
   /**
    * Optional pre-downloader that fetches and verifies the daemon package archive with HTTP Range
-   * resume before handing it to `install.sh` via `KETTU_PACKAGE_FILE`.
+   * resume before handing it to `install.sh` via `MORI_PACKAGE_FILE`.
    */
   downloadPackage?(input: {
     version: string
@@ -300,19 +300,19 @@ export async function latestRelease(
 export async function update(deps: UpdateDeps): Promise<number> {
   if (!installedVersions(deps.bundleDir)) {
     throw new UpdateError(
-      'kettu update updates a daemon the install script installed; this one runs from ' +
+      'mori update updates a daemon the install script installed; this one runs from ' +
         path.dirname(deps.bundleDir),
     )
   }
   const { version: latest, release, source } = await latestRelease(deps)
   if (release === null) {
-    deps.write(`The Kettu daemon ${deps.version} is up to date.\n`)
+    deps.write(`The Mori daemon ${deps.version} is up to date.\n`)
     return 0
   }
   if (deps.beforeInstall && !(await deps.beforeInstall(latest))) {
     return 1
   }
-  deps.write(`Updating the Kettu daemon from ${deps.version} to ${latest}\n`)
+  deps.write(`Updating the Mori daemon from ${deps.version} to ${latest}\n`)
   let staged: { stageDir: string; filePath: string } | null = null
   try {
     if (deps.downloadPackage) {
@@ -334,7 +334,7 @@ export async function update(deps: UpdateDeps): Promise<number> {
       }
     }
     // The script tries the same places in the same order for the package alone, or verifies and
-    // installs the pre-downloaded package when KETTU_PACKAGE_FILE is provided.
+    // installs the pre-downloaded package when MORI_PACKAGE_FILE is provided.
     const code = await deps.install(
       release.script,
       ['--version', latest, ...(deps.service ? [] : ['--no-service'])],

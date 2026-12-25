@@ -15,13 +15,13 @@ import {
 } from './appimage'
 
 const UID = process.getuid?.() || 1000
-const CURRENT = '/tmp/.mount_Kettu-CurRnt'
-const OLD = '/tmp/.mount_Kettu-Old001'
-const OLDER = '/tmp/.mount_Kettu-Old002'
-const ENV = { APPIMAGE: '/home/me/Kettu-x86_64.AppImage', APPDIR: CURRENT }
+const CURRENT = '/tmp/.mount_Mori-xCurRnt'
+const OLD = '/tmp/.mount_Mori-xOld001'
+const OLDER = '/tmp/.mount_Mori-xOld002'
+const ENV = { APPIMAGE: '/home/me/Mori-x86_64.AppImage', APPDIR: CURRENT }
 
 function mountLine(id: number, dir: string, changes: { [key: string]: string } = {}): string {
-  const { type = 'fuse.Kettu-x86_64.AppImage', source = 'Kettu-x86_64.AppImage' } = changes
+  const { type = 'fuse.Mori-x86_64.AppImage', source = 'Mori-x86_64.AppImage' } = changes
   const { uid = String(UID) } = changes
   return `${id} 29 0:${id} / ${dir} ro,nosuid,nodev,relatime shared:9 - ${type} ${source} ro,user_id=${uid},group_id=1000`
 }
@@ -101,13 +101,13 @@ describe.skipIf(process.platform === 'win32')('AppImage mounts', () => {
   it('takes only mounts whose name, type, source, owner and folder are all right', () => {
     const table = [
       mountLine(1, OLD),
-      mountLine(2, '/tmp/.mount_Kettu-Plain1', { type: 'fuse' }),
+      mountLine(2, '/tmp/.mount_Mori-xPlain1', { type: 'fuse' }),
       mountLine(3, '/tmp/.mount_Cursor123456'),
-      mountLine(4, '/tmp/.mount_Kettu-toolong'),
-      mountLine(5, '/tmp/.mount_Kettu-Ext401', { type: 'ext4' }),
-      mountLine(6, '/tmp/.mount_Kettu-Other1', { source: 'Other.AppImage' }),
-      mountLine(7, '/tmp/.mount_Kettu-User01', { uid: String(UID + 1) }),
-      mountLine(8, '/srv/.mount_Kettu-Else01'),
+      mountLine(4, '/tmp/.mount_Mori-xtoolong'),
+      mountLine(5, '/tmp/.mount_Mori-xExt401', { type: 'ext4' }),
+      mountLine(6, '/tmp/.mount_Mori-xOther1', { source: 'Other.AppImage' }),
+      mountLine(7, '/tmp/.mount_Mori-xUser01', { uid: String(UID + 1) }),
+      mountLine(8, '/srv/.mount_Mori-xElse01'),
       'garbage',
     ].join('\n')
     expect(kettuMounts(table, UID, ['/tmp']).map(({ id }) => id)).toEqual(['1', '2'])

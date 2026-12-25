@@ -1,4 +1,4 @@
-// Cross-platform Native Messaging host binary sync and manifest registration for sh.kettu.browser.
+// Cross-platform Native Messaging host binary sync and manifest registration for io.github.sixwaaaay.mori.
 // Uses only async fs/child_process APIs so the Electron main process is never blocked.
 
 import { execFile } from 'node:child_process'
@@ -224,20 +224,20 @@ export function currentNativeHostEnv(): NativeHostEnv {
   }
 }
 
-/** Stable user-local directory where Kettu copies kettu-browser-host so updates never break manifests. */
+/** Stable user-local directory where Kettu copies mori-browser-host so updates never break manifests. */
 export function stableNativeHostDir(env: NativeHostEnv): string {
   if (env.platform === 'darwin') {
-    return join(env.home, 'Library', 'Application Support', 'Kettu', 'native-host')
+    return join(env.home, 'Library', 'Application Support', 'Mori', 'native-host')
   }
   if (env.platform === 'win32') {
     const base = env.localAppData ?? join(env.home, 'AppData', 'Local')
-    return join(base, 'Kettu', 'native-host')
+    return join(base, 'Mori', 'native-host')
   }
   const data =
     env.xdgDataHome && env.xdgDataHome.startsWith('/')
       ? env.xdgDataHome
       : join(env.home, '.local', 'share')
-  return join(data, 'kettu', 'native-host')
+  return join(data, 'mori', 'native-host')
 }
 
 export function stableNativeHostBinaryPath(env: NativeHostEnv): string {
@@ -249,7 +249,7 @@ export function connectDescriptorPath(env: NativeHostEnv): string {
 }
 
 export function defaultUnixSocketPath(env: NativeHostEnv): string {
-  return join(env.home, '.kettu', 'browser.sock')
+  return join(env.home, '.mori', 'browser.sock')
 }
 
 export interface BrowserManifestTarget {
@@ -362,7 +362,7 @@ export function buildNativeMessagingManifest(
   const ids = sanitizeExtensionIds(extensionIds)
   const manifest = {
     name: NATIVE_MESSAGING_HOST_NAME,
-    description: 'Kettu desktop browser connector',
+    description: 'Mori desktop browser connector',
     path: hostBinaryPath,
     type: 'stdio',
     allowed_origins: ids.map((id) => `chrome-extension://${id}/`),
@@ -388,7 +388,7 @@ async function dirExists(path: string): Promise<boolean> {
 }
 
 /**
- * Copies the packaged `kettu-browser-host` binary into the stable user directory when missing or
+ * Copies the packaged `mori-browser-host` binary into the stable user directory when missing or
  * changed (verified by SHA-256). Returns the installed binary path, or `null` if source is absent.
  */
 export async function syncNativeHostBinary(
@@ -447,7 +447,7 @@ export interface NativeHostRegistrationResult {
 }
 
 /**
- * Syncs `kettu-browser-host` and registers the `sh.kettu.browser` Native Messaging host manifest
+ * Syncs `mori-browser-host` and registers the `io.github.sixwaaaay.mori` Native Messaging host manifest
  * for installed Chromium browsers (always registering Google Chrome as baseline on macOS/Linux).
  */
 export async function registerNativeMessagingHosts(options: {

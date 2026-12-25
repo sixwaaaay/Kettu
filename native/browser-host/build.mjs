@@ -1,4 +1,4 @@
-// Builds kettu-browser-host for this computer with Cargo and copies it into the directory given as
+// Builds mori-browser-host for this computer with Cargo and copies it into the directory given as
 // the first argument. Standard library only, so it builds wherever Rust is installed.
 
 import { spawnSync } from 'node:child_process'
@@ -8,7 +8,7 @@ import path from 'node:path'
 import process from 'node:process'
 import { fileURLToPath } from 'node:url'
 
-const NAME = process.platform === 'win32' ? 'kettu-browser-host.exe' : 'kettu-browser-host'
+const NAME = process.platform === 'win32' ? 'mori-browser-host.exe' : 'mori-browser-host'
 
 const destination = process.argv[2]
 if (!destination) {

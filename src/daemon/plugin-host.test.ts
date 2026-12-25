@@ -43,7 +43,7 @@ async function tempDir(prefix: string): Promise<string> {
 
 describe('daemon plugin host', () => {
   it('passes wasmPath and socketPath to the forked process, re-announces when ready, and stops cleanly', async () => {
-    const dir = await tempDir('kettu-daemon-plugin-host-')
+    const dir = await tempDir('mori-daemon-plugin-host-')
     const probeModule = path.join(dir, 'probe-plugin-host.mjs')
     const probeOut = path.join(dir, 'init.json')
     const wasmPath = path.join(dir, 'bundle with spaces', 'quickjs.wasm')
@@ -54,7 +54,7 @@ describe('daemon plugin host', () => {
         "process.on('message', (msg) => {",
         "  if (msg?.type === 'plugin-host:init') {",
         '    const init = { wasmPath: msg.wasmPath, socketPath: msg.socketPath, execArgv: process.execArgv }',
-        '    writeFileSync(process.env.KETTU_PROBE_OUT, JSON.stringify(init))',
+        '    writeFileSync(process.env.MORI_PROBE_OUT, JSON.stringify(init))',
         "    process.send?.({ type: 'plugin-host:ready' })",
         "  } else if (msg?.type === 'plugin-host:ping') {",
         "    process.send?.({ type: 'plugin-host:pong', id: msg.id })",
@@ -74,7 +74,7 @@ describe('daemon plugin host', () => {
     const host = new PluginHost({
       modulePath: probeModule,
       wasmPath,
-      env: { ...process.env, KETTU_PROBE_OUT: probeOut },
+      env: { ...process.env, MORI_PROBE_OUT: probeOut },
       ready: (socketPath) => {
         announced.push(socketPath)
         resolveReady(socketPath)
@@ -105,7 +105,7 @@ describe('daemon plugin host', () => {
   })
 
   it('loads quickjs.wasm from a bundle path with spaces and runs a plugin over the daemon socket port', async () => {
-    const dir = await tempDir('kettu-daemon-quickjs-')
+    const dir = await tempDir('mori-daemon-quickjs-')
     const bundleDir = path.join(dir, 'bundle with spaces')
     await mkdir(bundleDir, { recursive: true })
     const sourceWasm = createRequire(import.meta.url).resolve(

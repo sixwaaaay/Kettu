@@ -35,7 +35,7 @@ const failing = (code: string, begun: boolean) => async (_from: unknown, to: unk
   throw Object.assign(new Error(`${code}: copyfile`), { code })
 }
 
-describe('where kettu report saves its zip', () => {
+describe('where mori report saves its zip', () => {
   it('saves to a new file', async () => {
     const output = path.join(folder, 'mine.zip')
     await checkReportOutput(output)

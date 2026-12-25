@@ -210,7 +210,7 @@ export async function probeSshDraft(
       userFiles: defaultUserKnownHostsFiles(home, options.platform),
       kettuFile: options.dataPath
         ? sshKnownHostsFile(options.dataPath)
-        : path.join(home, '.kettu', 'ssh-known-hosts'),
+        : path.join(home, '.mori', 'ssh-known-hosts'),
     }
     const decision = await evaluateKnownHostsTrust({
       hostPattern: formatKnownHostsHostPattern(params.host, params.port),

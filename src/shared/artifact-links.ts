@@ -1,5 +1,5 @@
 // Links to an artifact and to a place in it, which the artifact tools give an agent to write in a
-// reply: `kettu://artifact/<id>`, then `/page/<id>` for a canvas's or a diagram's page, `/frame/<id>` for a canvas
+// reply: `mori://artifact/<id>`, then `/page/<id>` for a canvas's or a diagram's page, `/frame/<id>` for a canvas
 // frame, `/section/<slug>` for a document's section, `/section/<slug>/<number>-<slug>` for a
 // paragraph of it, `/slide/<number>-<slug>` for a slide,
 // `/node/<page>/<id>` for a node of a diagram's page, `/file/<path>` for a web page's file, or `/range/<sheet>/<range>` for a workbook's cells. A
@@ -8,11 +8,12 @@
 // finds its place in a later one. Everything needed to tell where a link goes is in it, so a
 // thread resolves it without asking the host.
 
+import { APP_URL_PREFIX } from './app-identity'
 import { artifactPathProblem, isHtmlPath } from './artifact-files'
 import { isSheetName, parseRange } from './artifact-sheet'
 import { isDiagramId } from './diagram/format'
 
-export const ARTIFACT_LINK_PREFIX = 'kettu://artifact/'
+export const ARTIFACT_LINK_PREFIX = `${APP_URL_PREFIX}artifact/`
 
 export type ArtifactPlace =
   | { kind: 'page'; id: string }

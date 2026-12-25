@@ -1,6 +1,6 @@
 // Debug mode for the daemon: one run with the daemon's and its hosts' Node.js inspectors open on
-// 127.0.0.1. `kettu restart --debug` leaves a marker in the data folder that the service's next
-// `kettu run` takes, so the run after that is a normal one again.
+// 127.0.0.1. `mori restart --debug` leaves a marker in the data folder that the service's next
+// `mori run` takes, so the run after that is a normal one again.
 
 import { rm, unlink, writeFile } from 'node:fs/promises'
 import path from 'node:path'

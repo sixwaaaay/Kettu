@@ -12,16 +12,16 @@ use std::process::{Command, ExitCode};
 use std::thread;
 use std::time::Duration;
 
-const URL_ENV: &str = "KETTU_MCP_URL";
-const TOKEN_ENV: &str = "KETTU_MCP_TOKEN";
+const URL_ENV: &str = "MORI_MCP_URL";
+const TOKEN_ENV: &str = "MORI_MCP_TOKEN";
 /// Set in the processes of Kettu's own sessions, so an entry Kettu wrote into an agent's file is
 /// not run a second time beside the copy the session was handed.
-const SESSION_ENV: &str = "KETTU_MCP_SESSION";
+const SESSION_ENV: &str = "MORI_MCP_SESSION";
 /// What Kettu writes into its data folder each time it starts, for the entries in agents' files.
 const CONNECT_FILE: &str = "mcp-bridge.txt";
-const CONNECT_HEADER: &str = "kettu-mcp-bridge 1";
+const CONNECT_HEADER: &str = "mori-mcp-bridge 1";
 const CONNECT_LIMIT: u64 = 4 * 1024;
-const NOT_RUNNING: &str = "Kettu is not running. Open Kettu, then reconnect this server.";
+const NOT_RUNNING: &str = "Mori is not running. Open Mori, then reconnect this server.";
 const UPGRADE: &str = "kettu-mcp";
 const NOTE_HEADER: &str = "kettu-note";
 const CONNECT_TIMEOUT: Duration = Duration::from_secs(5);
@@ -29,11 +29,11 @@ const HEAD_LIMIT: usize = 16 * 1024;
 const BODY_LIMIT: usize = 4 * 1024;
 
 const USAGE: &str =
-    "Usage: kettu-mcp-bridge mcp connect <server> [--agent <agent>] [--data <folder>]
-       kettu-mcp-bridge agents <subcommand> [options]
+    "Usage: mori-mcp-bridge mcp connect <server> [--agent <agent>] [--data <folder>]
+       mori-mcp-bridge agents <subcommand> [options]
 
 Connects an MCP client that speaks stdio to a server Kettu runs. Kettu writes this command into
-the client's configuration. Its own sessions start it with KETTU_MCP_URL and KETTU_MCP_TOKEN; a
+the client's configuration. Its own sessions start it with MORI_MCP_URL and MORI_MCP_TOKEN; a
 terminal connects to the Kettu that runs, the desktop app before the daemon.
 
 Options of `mcp connect`:
@@ -88,21 +88,21 @@ fn default_data() -> Option<PathBuf> {
         return home.map(|home| {
             home.join("Library")
                 .join("Application Support")
-                .join("Kettu")
+                .join("Mori")
         });
     }
     if cfg!(windows) {
-        return env::var_os("APPDATA").map(|dir| PathBuf::from(dir).join("Kettu"));
+        return env::var_os("APPDATA").map(|dir| PathBuf::from(dir).join("Mori"));
     }
     let config = env::var_os("XDG_CONFIG_HOME")
         .map(PathBuf::from)
         .filter(|dir| dir.is_absolute())
         .or_else(|| home.map(|home| home.join(".config")))?;
-    Some(config.join("Kettu"))
+    Some(config.join("Mori"))
 }
 
 /// Names the daemon's data folder in place of the default.
-const DAEMON_DATA_ENV: &str = "KETTU_DAEMON_DATA";
+const DAEMON_DATA_ENV: &str = "MORI_DAEMON_DATA";
 
 /// Where the daemon keeps its data, by the rules of `dataPath` in src/daemon/paths.ts; it does not
 /// run on Windows.
@@ -121,18 +121,18 @@ fn daemon_data(
         return home.map(|home| {
             home.join("Library")
                 .join("Application Support")
-                .join("Kettu Daemon")
+                .join("Mori Daemon")
         });
     }
     let share = xdg
         .map(PathBuf::from)
         .filter(|dir| dir.is_absolute())
         .or_else(|| home.map(|home| home.join(".local").join("share")))?;
-    Some(share.join("kettu"))
+    Some(share.join("mori"))
 }
 
 /// The folders to look in, in order: the one the user named alone, else the desktop app's and then
-/// the daemon's, as `kettu agents` does.
+/// the daemon's, as `mori agents` does.
 fn data_folders(named: Option<&Path>) -> Vec<PathBuf> {
     if let Some(named) = named {
         return vec![named.to_path_buf()];
@@ -151,9 +151,9 @@ fn not_running(folders: &[PathBuf]) -> String {
         .map(|folder| folder.display().to_string())
         .collect();
     let start = if cfg!(windows) {
-        "Open Kettu"
+        "Open Mori"
     } else {
-        "Open Kettu or start the daemon"
+        "Open Mori or start the daemon"
     };
     format!(
         "No running Kettu was found in {}. {start}, then reconnect this server.",
@@ -420,7 +420,7 @@ fn connect(args: &Args) -> Result<TcpStream, String> {
         Some(101) => {
             // Connected, to a server without tools: Kettu says why.
             if let Some(note) = header_of(&head, NOTE_HEADER) {
-                eprintln!("kettu-mcp-bridge: {}", decode(note));
+                eprintln!("mori-mcp-bridge: {}", decode(note));
             }
             Ok(stream)
         }
@@ -457,7 +457,7 @@ fn pump(mut from: impl Read, mut to: impl Write) -> io::Result<()> {
     }
 }
 
-/// Electron's binary that runs the app's scripts as Node.js, and the script of `kettu agents`.
+/// Electron's binary that runs the app's scripts as Node.js, and the script of `mori agents`.
 struct AgentsCli {
     runtime: PathBuf,
     script: PathBuf,
@@ -472,13 +472,13 @@ fn find_agents_cli(folder: &Path) -> Option<AgentsCli> {
         let names: &[&str] = if cfg!(target_os = "macos") {
             // The helper app first: the main binary would show in the Dock.
             &[
-                "Frameworks/Kettu Helper.app/Contents/MacOS/Kettu Helper",
-                "MacOS/Kettu",
+                "Frameworks/Mori Helper.app/Contents/MacOS/Mori Helper",
+                "MacOS/Mori",
             ]
         } else if cfg!(windows) {
-            &["Kettu.exe"]
+            &["Mori.exe"]
         } else {
-            &["kettu"]
+            &["mori"]
         };
         return Some(AgentsCli {
             runtime: names
@@ -536,11 +536,11 @@ fn run(mut command: Command) -> io::Result<ExitCode> {
     Ok(ExitCode::from(u8::try_from(code).unwrap_or(1)))
 }
 
-/// `kettu agents` as the app ships it, with the user's arguments unchanged.
+/// `mori agents` as the app ships it, with the user's arguments unchanged.
 fn agents(args: impl Iterator<Item = OsString>) -> ExitCode {
     let Some(cli) = own_folder().and_then(|folder| find_agents_cli(&folder)) else {
         eprintln!(
-            "kettu agents: this program is not inside the Kettu app; copy the command again from Kettu."
+            "mori agents: this program is not inside the Kettu app; copy the command again from Kettu."
         );
         return ExitCode::from(1);
     };
@@ -553,7 +553,7 @@ fn agents(args: impl Iterator<Item = OsString>) -> ExitCode {
     match run(command) {
         Ok(code) => code,
         Err(error) => {
-            eprintln!("kettu agents: cannot start: {error}");
+            eprintln!("mori agents: cannot start: {error}");
             ExitCode::from(1)
         }
     }
@@ -572,21 +572,21 @@ fn main() -> ExitCode {
             return ExitCode::SUCCESS;
         }
         Err(message) => {
-            eprintln!("kettu-mcp-bridge: {message}\n\n{USAGE}");
+            eprintln!("mori-mcp-bridge: {message}\n\n{USAGE}");
             return ExitCode::from(2);
         }
     };
     let stream = match connect(&args) {
         Ok(stream) => stream,
         Err(message) => {
-            eprintln!("kettu-mcp-bridge: {message}");
+            eprintln!("mori-mcp-bridge: {message}");
             return ExitCode::from(1);
         }
     };
     let upstream = match stream.try_clone() {
         Ok(clone) => clone,
         Err(error) => {
-            eprintln!("kettu-mcp-bridge: {error}");
+            eprintln!("mori-mcp-bridge: {error}");
             return ExitCode::from(1);
         }
     };
@@ -600,7 +600,7 @@ fn main() -> ExitCode {
         Ok(()) => ExitCode::SUCCESS,
         Err(error) if error.kind() == io::ErrorKind::BrokenPipe => ExitCode::SUCCESS,
         Err(error) => {
-            eprintln!("kettu-mcp-bridge: the connection to Kettu ended: {error}");
+            eprintln!("mori-mcp-bridge: the connection to Kettu ended: {error}");
             ExitCode::from(1)
         }
     }
@@ -643,12 +643,12 @@ mod tests {
 
     #[test]
     fn reads_the_connect_file() {
-        let target = parse_connect("kettu-mcp-bridge 1\nurl=http://127.0.0.1:4100\nkey=abc\n");
+        let target = parse_connect("mori-mcp-bridge 1\nurl=http://127.0.0.1:4100\nkey=abc\n");
         let target = target.unwrap();
         assert_eq!(target.url, "http://127.0.0.1:4100");
         assert_eq!(target.key, "abc");
         assert!(parse_connect("url=http://127.0.0.1:4100\nkey=abc\n").is_none());
-        assert!(parse_connect("kettu-mcp-bridge 1\nurl=http://127.0.0.1:4100\n").is_none());
+        assert!(parse_connect("mori-mcp-bridge 1\nurl=http://127.0.0.1:4100\n").is_none());
     }
 
     fn folder(name: &str) -> PathBuf {
@@ -681,7 +681,7 @@ mod tests {
         for part in [
             app.to_str().unwrap(),
             daemon.to_str().unwrap(),
-            "Open Kettu",
+            "Open Mori",
         ] {
             assert!(error.contains(part), "{error}");
         }
@@ -723,14 +723,14 @@ mod tests {
         };
         assert_eq!(at(Some("/x"), Some("/named")), Path::new("/named"));
         if cfg!(target_os = "macos") {
-            let folder = "/home/lin/Library/Application Support/Kettu Daemon";
+            let folder = "/home/lin/Library/Application Support/Mori Daemon";
             assert_eq!(at(None, None), Path::new(folder));
         } else {
-            assert_eq!(at(None, None), Path::new("/home/lin/.local/share/kettu"));
-            assert_eq!(at(Some("/x"), None), Path::new("/x/kettu"));
+            assert_eq!(at(None, None), Path::new("/home/lin/.local/share/mori"));
+            assert_eq!(at(Some("/x"), None), Path::new("/x/mori"));
             assert_eq!(
                 at(Some("x"), None),
-                Path::new("/home/lin/.local/share/kettu")
+                Path::new("/home/lin/.local/share/mori")
             );
         }
     }
@@ -748,7 +748,7 @@ mod tests {
         let file = dir.join(CONNECT_FILE);
         fs::write(
             &file,
-            "kettu-mcp-bridge 1\nurl=http://127.0.0.1:4100\nkey=abc\n",
+            "mori-mcp-bridge 1\nurl=http://127.0.0.1:4100\nkey=abc\n",
         )
         .unwrap();
         fs::set_permissions(&file, fs::Permissions::from_mode(0o644)).unwrap();
@@ -772,11 +772,11 @@ mod tests {
         fs::write(resources.join("app.asar"), "").unwrap();
         assert!(find_agents_cli(&helpers).is_none());
         let runtime = app.join(if cfg!(target_os = "macos") {
-            "MacOS/Kettu"
+            "MacOS/Mori"
         } else if cfg!(windows) {
-            "Kettu.exe"
+            "Mori.exe"
         } else {
-            "kettu"
+            "mori"
         });
         fs::create_dir_all(runtime.parent().unwrap()).unwrap();
         fs::write(&runtime, "").unwrap();

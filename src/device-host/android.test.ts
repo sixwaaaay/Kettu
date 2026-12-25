@@ -8,15 +8,15 @@ import { DriverError, type DriverEvents } from './driver'
 import { SCRCPY_CODEC_H264 } from './scrcpy'
 
 describe('isProcessInServiceCgroup', () => {
-  it('detects kettu.service in cgroup v2 and v1 systemd hierarchies', () => {
+  it('detects mori.service in cgroup v2 and v1 systemd hierarchies', () => {
     expect(
       isProcessInServiceCgroup(
-        '0::/user.slice/user-1000.slice/user@1000.service/app.slice/kettu.service\n',
+        '0::/user.slice/user-1000.slice/user@1000.service/app.slice/mori.service\n',
       ),
     ).toBe(true)
     expect(
       isProcessInServiceCgroup(
-        '1:name=systemd:/user.slice/user-1000.slice/user@1000.service/kettu.service\n',
+        '1:name=systemd:/user.slice/user-1000.slice/user@1000.service/mori.service\n',
       ),
     ).toBe(true)
     expect(isProcessInServiceCgroup('0::/\n')).toBe(false)
@@ -42,7 +42,7 @@ describe('resolveLocalAdbPort', () => {
 })
 
 describe('prepareAdbServer', () => {
-  it('starts adb inside a user scope on Linux when running in kettu.service and port is closed', async () => {
+  it('starts adb inside a user scope on Linux when running in mori.service and port is closed', async () => {
     const startInUserScope = vi.fn(async () => 'started' as const)
     const isPortListening = vi.fn(async () => false)
 
@@ -80,7 +80,7 @@ describe('prepareAdbServer', () => {
     expect(startInUserScope).not.toHaveBeenCalled()
   })
 
-  it('is a no-op outside Linux or outside kettu.service or for remote sockets', async () => {
+  it('is a no-op outside Linux or outside mori.service or for remote sockets', async () => {
     const startInUserScope = vi.fn(async () => 'started' as const)
 
     await prepareAdbServer(

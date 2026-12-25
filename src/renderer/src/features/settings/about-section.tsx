@@ -63,7 +63,7 @@ import { useApply } from './use-apply'
 import { useCloudOffHere } from './use-cloud-off-here'
 import { useGitHubOnly } from './use-github-only'
 
-const SOURCE_URL = 'https://github.com/KettuAI/Kettu'
+const SOURCE_URL = 'https://github.com/sixwaaaay/Kettu'
 const CONTACT_EMAIL = 'hello@kettu.sh'
 const X_URL = 'https://x.com/KettuAI'
 // The group's QR code expires weekly, so it lives on the website, replaced there without a release.
@@ -85,7 +85,7 @@ export function AboutHero({ info }: { info: AppInfo | null }) {
       <div className="k-about">
         <BrandIcon size={48} />
         <span className="ui-sg-label">
-          <b>Kettu</b>
+          <b>Mori</b>
           <small>{t('about.version.description')}</small>
           {isWeb && webVersion && webMode && (
             <small data-selectable="" className="k-num">

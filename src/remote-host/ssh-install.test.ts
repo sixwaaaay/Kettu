@@ -27,7 +27,7 @@ const stranger = keyPair()
 const DOWNLOADS = 'https://download.kettu.sh'
 const GITHUB = 'https://github.com/KettuAI/Kettu/releases'
 
-const SUMS = `${'c'.repeat(64)}  kettu-daemon-linux-x64.tar.gz\n`
+const SUMS = `${'c'.repeat(64)}  mori-daemon-linux-x64.tar.gz\n`
 const signed = (key = release.privateKey) =>
   signedFiles('0.2.0', { [INSTALL_SCRIPT]: '#!/bin/sh\n', [CHECKSUMS]: SUMS }, key)
 const place = (files: Record<string, string>): TestPlace => ({ latest: '0.2.0', files })
@@ -39,14 +39,14 @@ function requests(places: Record<string, TestPlace>) {
 
 /** The line that sets the checksums in the script the app sends, which the script then reads. */
 const checksumsLine = (script: string) =>
-  script.split('\n').find((l) => l.startsWith('KETTU_CHECKSUMS='))
+  script.split('\n').find((l) => l.startsWith('MORI_CHECKSUMS='))
 
 describe('the script the desktop app runs to install the daemon over SSH', () => {
   it('carries the checksums it verified, quoted for sh, and the release place it was told', async () => {
     const { deps, requests: asked } = requests({ [DOWNLOADS]: place(signed()) })
     const script = await verifiedInstallRun('0.2.0', deps, {})
-    expect(script).toContain(`KETTU_CHECKSUMS='${SUMS.trimEnd()}\n'`)
-    expect(script).toContain('export KETTU_CHECKSUMS')
+    expect(script).toContain(`MORI_CHECKSUMS='${SUMS.trimEnd()}\n'`)
+    expect(script).toContain('export MORI_CHECKSUMS')
     expect(script).not.toContain(`${RELEASES_ENV}=`)
     expect(asked).toEqual([
       `${DOWNLOADS}/download/v0.2.0/${CHECKSUMS}`,
@@ -63,7 +63,7 @@ describe('the script the desktop app runs to install the daemon over SSH', () =>
     expect(checksumsLine(script)).toBeDefined()
   })
 
-  it('takes only the place KETTU_RELEASES_URL names, and passes it on', async () => {
+  it('takes only the place MORI_RELEASES_URL names, and passes it on', async () => {
     const mirror = 'https://mirror.example/releases'
     const { deps, requests: asked } = requests({
       [DOWNLOADS]: place(signed()),
@@ -85,7 +85,7 @@ describe('the script the desktop app runs to install the daemon over SSH', () =>
     expect((failure as Error).message).toMatch(/it answered 404/)
   })
 
-  it('fails when the one place KETTU_RELEASES_URL names signs nothing, not trying others', async () => {
+  it('fails when the one place MORI_RELEASES_URL names signs nothing, not trying others', async () => {
     const mirror = 'https://mirror.example/releases'
     const { deps, requests: asked } = requests({
       [DOWNLOADS]: place(signed()),
@@ -104,7 +104,7 @@ const system = (() => {
     arch !== null &&
     // The script refuses Intel Macs.
     !(os === 'darwin' && arch === 'x64')
-  return { supported, name: `kettu-daemon-${os}-${arch}` }
+  return { supported, name: `mori-daemon-${os}-${arch}` }
 })()
 
 const folders: string[] = []
@@ -128,7 +128,7 @@ function setup(
   mkdirSync(home)
   const source = path.join(root, 'package', system.name, 'bin')
   mkdirSync(source, { recursive: true })
-  writeFileSync(path.join(source, 'kettu'), kettuScript, { mode: 0o755 })
+  writeFileSync(path.join(source, 'mori'), kettuScript, { mode: 0o755 })
   const folder = path.join(root, 'releases', 'download', `v${version}`)
   mkdirSync(folder, { recursive: true })
   const file = `${system.name}.tar.gz`
@@ -143,37 +143,37 @@ function setup(
   const hash = createHash('sha256')
     .update(spawnSync('cat', [path.join(folder, file)], { maxBuffer: 1 << 26 }).stdout)
     .digest('hex')
-  if (sums) writeFileSync(path.join(folder, 'kettu-daemon-sha256sums.txt'), sums(hash))
+  if (sums) writeFileSync(path.join(folder, 'mori-daemon-sha256sums.txt'), sums(hash))
   return {
     root,
     home,
     hash,
     file,
     releases: `file://${path.join(root, 'releases')}`,
-    versionsDir: path.join(home, '.local', 'share', 'kettu', 'versions'),
-    linkPath: path.join(home, '.local', 'bin', 'kettu'),
-    linked: () => existsSync(path.join(home, '.local', 'bin', 'kettu')),
+    versionsDir: path.join(home, '.local', 'share', 'mori', 'versions'),
+    linkPath: path.join(home, '.local', 'bin', 'mori'),
+    linked: () => existsSync(path.join(home, '.local', 'bin', 'mori')),
   }
 }
 
-/** Places an already-installed Kettu version under `home` and links `~/.local/bin/kettu` to it. */
+/** Places an already-installed Kettu version under `home` and links `~/.local/bin/mori` to it. */
 function installPrevious(
   home: string,
   version: string,
   script: string,
   extraVersions: string[] = [],
 ) {
-  const versionsDir = path.join(home, '.local', 'share', 'kettu', 'versions')
+  const versionsDir = path.join(home, '.local', 'share', 'mori', 'versions')
   for (const extra of extraVersions) {
     mkdirSync(path.join(versionsDir, extra, 'bin'), { recursive: true })
   }
   const prevBin = path.join(versionsDir, version, 'bin')
   mkdirSync(prevBin, { recursive: true })
-  const prevExe = path.join(prevBin, 'kettu')
+  const prevExe = path.join(prevBin, 'mori')
   writeFileSync(prevExe, script, { mode: 0o755 })
   const binDir = path.join(home, '.local', 'bin')
   mkdirSync(binDir, { recursive: true })
-  symlinkSync(prevExe, path.join(binDir, 'kettu'))
+  symlinkSync(prevExe, path.join(binDir, 'mori'))
   return { prevExe }
 }
 
@@ -195,7 +195,7 @@ describe.skipIf(!system.supported)('the install script with checksums given', ()
     const script = installRun('0.2.0', given, { [RELEASES_ENV]: t.releases })
     const run = sh(script, [], t.home, {})
     expect(run.status).toBe(0)
-    expect(run.stdout).toContain('Installed the Kettu daemon 0.2.0')
+    expect(run.stdout).toContain('Installed the Mori daemon 0.2.0')
     expect(t.linked()).toBe(true)
   })
 
@@ -243,7 +243,7 @@ describe.skipIf(!system.supported)('the install script with checksums given', ()
     }
   })
 
-  it('在提供已验签 KETTU_CHECKSUMS 与匹配本地 KETTU_PACKAGE_FILE 时直接本地校验安装而不发起网络下载', () => {
+  it('在提供已验签 MORI_CHECKSUMS 与匹配本地 MORI_PACKAGE_FILE 时直接本地校验安装而不发起网络下载', () => {
     const t = setup()
     const localArchive = path.join(t.root, 'releases', 'download', 'v0.2.0', t.file)
     const run = sh(null, [INSTALL, '--no-service', '--version', '0.2.0'], t.home, {
@@ -254,11 +254,11 @@ describe.skipIf(!system.supported)('the install script with checksums given', ()
     })
     expect(run.status).toBe(0)
     expect(run.stdout).toContain(`Using verified local package ${t.file}`)
-    expect(run.stdout).toContain('Installed the Kettu daemon 0.2.0')
+    expect(run.stdout).toContain('Installed the Mori daemon 0.2.0')
     expect(t.linked()).toBe(true)
   })
 
-  it('本地 KETTU_PACKAGE_FILE 缺失或校验和不匹配时安全回落至远端下载并验证通过后安装', () => {
+  it('本地 MORI_PACKAGE_FILE 缺失或校验和不匹配时安全回落至远端下载并验证通过后安装', () => {
     const t = setup()
     const corruptedLocal = path.join(t.root, 'corrupted.tar.gz')
     writeFileSync(corruptedLocal, 'corrupted-data')
@@ -272,12 +272,12 @@ describe.skipIf(!system.supported)('the install script with checksums given', ()
       })
       expect(run.status).toBe(0)
       expect(run.stderr).toContain('falling back to download')
-      expect(run.stdout).toContain('Installed the Kettu daemon 0.2.0')
-      expect(existsSync(path.join(home, '.local', 'bin', 'kettu'))).toBe(true)
+      expect(run.stdout).toContain('Installed the Mori daemon 0.2.0')
+      expect(existsSync(path.join(home, '.local', 'bin', 'mori'))).toBe(true)
     }
   })
 
-  it('未提供 KETTU_CHECKSUMS 时拒绝直接信任 KETTU_PACKAGE_FILE，回落至远端校验安装', () => {
+  it('未提供 MORI_CHECKSUMS 时拒绝直接信任 MORI_PACKAGE_FILE，回落至远端校验安装', () => {
     const t = setup((hash) => `${hash}  ${system.name}.tar.gz\n`)
     const corruptedLocal = path.join(t.root, 'unverified.tar.gz')
     writeFileSync(corruptedLocal, 'unverified-data')
@@ -286,7 +286,7 @@ describe.skipIf(!system.supported)('the install script with checksums given', ()
       [RELEASES_ENV]: t.releases,
     })
     expect(run.status).toBe(0)
-    expect(run.stderr).toContain('Ignoring KETTU_PACKAGE_FILE without verified KETTU_CHECKSUMS')
+    expect(run.stderr).toContain('Ignoring MORI_PACKAGE_FILE without verified MORI_CHECKSUMS')
     expect(t.linked()).toBe(true)
   })
 })
@@ -315,8 +315,8 @@ describe.skipIf(!system.supported)('the install script rollback when service ins
       '#!/bin/sh',
       'case $1 in',
       '  --version) echo 0.2.0 ;;',
-      "  status) echo 'Kettu daemon 0.1.37 is running in the foreground (pid 42)' ;;",
-      "  service) echo 'kettu: A Kettu daemon runs in the foreground on this data folder (pid 42)' >&2; exit 1 ;;",
+      "  status) echo 'Mori daemon 0.1.37 is running in the foreground (pid 42)' ;;",
+      "  service) echo 'kettu: A Mori daemon runs in the foreground on this data folder (pid 42)' >&2; exit 1 ;;",
       'esac',
       '',
     ].join('\n')
@@ -324,7 +324,7 @@ describe.skipIf(!system.supported)('the install script rollback when service ins
       '#!/bin/sh',
       'case $1 in',
       '  --version) echo 0.1.37 ;;',
-      "  status) echo 'Kettu daemon 0.1.37 is running in the foreground (pid 42)' ;;",
+      "  status) echo 'Mori daemon 0.1.37 is running in the foreground (pid 42)' ;;",
       'esac',
       '',
     ].join('\n')
@@ -345,7 +345,7 @@ describe.skipIf(!system.supported)('the install script rollback when service ins
       '#!/bin/sh',
       'case $1 in',
       '  --version) echo 0.2.0 ;;',
-      "  status) echo 'Kettu daemon 0.2.0 is running as a service (pid 42)' ;;",
+      "  status) echo 'Mori daemon 0.2.0 is running as a service (pid 42)' ;;",
       '  service) exit 1 ;;',
       'esac',
       '',
@@ -355,7 +355,7 @@ describe.skipIf(!system.supported)('the install script rollback when service ins
       '# original-0.2.0',
       'case $1 in',
       '  --version) echo 0.2.0 ;;',
-      "  status) echo 'Kettu daemon 0.2.0 is running as a service (pid 42)' ;;",
+      "  status) echo 'Mori daemon 0.2.0 is running as a service (pid 42)' ;;",
       'esac',
       '',
     ].join('\n')
@@ -375,7 +375,7 @@ describe.skipIf(!system.supported)('the install script rollback when service ins
       '#!/bin/sh',
       'case $1 in',
       '  --version) echo 0.2.0 ;;',
-      "  status) echo 'Kettu daemon 0.2.0 is running as a service (pid 99)' ;;",
+      "  status) echo 'Mori daemon 0.2.0 is running as a service (pid 99)' ;;",
       "  service) echo 'kettu: loginctl enable-linger failed' >&2; exit 1 ;;",
       'esac',
       '',
@@ -384,7 +384,7 @@ describe.skipIf(!system.supported)('the install script rollback when service ins
       '#!/bin/sh',
       'case $1 in',
       '  --version) echo 0.1.37 ;;',
-      "  status) echo 'Kettu daemon 0.1.37 is running as a service (pid 42)' ;;",
+      "  status) echo 'Mori daemon 0.1.37 is running as a service (pid 42)' ;;",
       'esac',
       '',
     ].join('\n')
@@ -399,7 +399,7 @@ describe.skipIf(!system.supported)('the install script rollback when service ins
       t.versionsDir,
       process.platform === 'darwin' ? 'current' : '0.2.0',
     )
-    expect(readlinkSync(t.linkPath)).toBe(path.join(installedDir, 'bin', 'kettu'))
+    expect(readlinkSync(t.linkPath)).toBe(path.join(installedDir, 'bin', 'mori'))
     expect(existsSync(installedDir)).toBe(true)
   })
 
@@ -410,7 +410,7 @@ describe.skipIf(!system.supported)('the install script rollback when service ins
         '#!/bin/sh',
         'case $1 in',
         '  --version) echo 0.2.0 ;;',
-        "  status) echo 'Kettu daemon is not running'; exit 3 ;;",
+        "  status) echo 'Mori daemon is not running'; exit 3 ;;",
         '  service) exit 1 ;;',
         'esac',
         '',
@@ -421,7 +421,7 @@ describe.skipIf(!system.supported)('the install script rollback when service ins
       '#!/bin/sh',
       'case $1 in',
       '  --version) echo 0.1.37 ;;',
-      "  status) echo 'Kettu daemon 0.1.37 is running as a service (pid 42)' ;;",
+      "  status) echo 'Mori daemon 0.1.37 is running as a service (pid 42)' ;;",
       `  service) printf '%s\\n' "$*" > '${restoredFlag}' ;;`,
       'esac',
       '',
@@ -480,8 +480,8 @@ describe.skipIf(!system.supported)('the install script rollback when service ins
       t.versionsDir,
       process.platform === 'darwin' ? 'current' : '0.2.0',
     )
-    expect(readlinkSync(t.linkPath)).toBe(path.join(installedDir, 'bin', 'kettu'))
-    expect(existsSync(path.join(dotfilesData, 'kettu'))).toBe(false)
+    expect(readlinkSync(t.linkPath)).toBe(path.join(installedDir, 'bin', 'mori'))
+    expect(existsSync(path.join(dotfilesData, 'mori'))).toBe(false)
 
     const removed = sh(null, [UNINSTALL], t.home, { XDG_DATA_HOME: dotfilesData })
     expect(removed.status).toBe(0)
@@ -520,8 +520,8 @@ describe.skipIf(!system.supported || process.platform !== 'linux')(
         XDG_DATA_HOME: dotfilesData,
       })
       expect(run.status).toBe(0)
-      expect(readlinkSync(t.linkPath)).toBe(path.join(t.versionsDir, '0.2.0', 'bin', 'kettu'))
-      expect(existsSync(path.join(dotfilesData, 'kettu'))).toBe(false)
+      expect(readlinkSync(t.linkPath)).toBe(path.join(t.versionsDir, '0.2.0', 'bin', 'mori'))
+      expect(existsSync(path.join(dotfilesData, 'mori'))).toBe(false)
     })
 
     it('exports DBUS_SESSION_BUS_ADDRESS from XDG_RUNTIME_DIR/bus before service install when unset', async () => {
@@ -583,7 +583,7 @@ describe.skipIf(!system.supported || process.platform !== 'darwin')(
       const stage = path.join(root, `pkg-${version}`)
       const pkgBin = path.join(stage, system.name, 'bin')
       mkdirSync(pkgBin, { recursive: true })
-      writeFileSync(path.join(pkgBin, 'kettu'), kettuScript, { mode: 0o755 })
+      writeFileSync(path.join(pkgBin, 'mori'), kettuScript, { mode: 0o755 })
       const folder = path.join(root, 'releases', 'download', `v${version}`)
       mkdirSync(folder, { recursive: true })
       const file = `${system.name}.tar.gz`
@@ -601,9 +601,9 @@ describe.skipIf(!system.supported || process.platform !== 'darwin')(
       const home = path.join(root, 'home')
       mkdirSync(home)
       const releases = `file://${path.join(root, 'releases')}`
-      const versionsDir = path.join(home, '.local', 'share', 'kettu', 'versions')
+      const versionsDir = path.join(home, '.local', 'share', 'mori', 'versions')
       const currentDir = path.join(versionsDir, 'current')
-      const linkPath = path.join(home, '.local', 'bin', 'kettu')
+      const linkPath = path.join(home, '.local', 'bin', 'mori')
       const recordedInvocations = path.join(root, 'service-install-paths.log')
 
       const makeKettu = (ver: string) =>
@@ -611,7 +611,7 @@ describe.skipIf(!system.supported || process.platform !== 'darwin')(
           '#!/bin/sh',
           'case $1 in',
           `  --version) echo ${ver} ;;`,
-          `  status) echo 'Kettu daemon ${ver} is running as a service (pid 100)' ;;`,
+          `  status) echo 'Mori daemon ${ver} is running as a service (pid 100)' ;;`,
           `  service) printf '%s|%s\\n' '${ver}' "$(cd "$(dirname "$0")/.." && pwd -P)" >> '${recordedInvocations}' ;;`,
           'esac',
           '',
@@ -633,9 +633,9 @@ describe.skipIf(!system.supported || process.platform !== 'darwin')(
       expect(run1.status).toBe(0)
       expect(lstatSync(currentDir).isDirectory()).toBe(true)
       expect(lstatSync(currentDir).isSymbolicLink()).toBe(false)
-      expect(readlinkSync(linkPath)).toBe(path.join(currentDir, 'bin', 'kettu'))
-      const realCurrentAfter1 = realpathSync(path.join(currentDir, 'bin', 'kettu'))
-      expect(realCurrentAfter1).toContain('/versions/current/bin/kettu')
+      expect(readlinkSync(linkPath)).toBe(path.join(currentDir, 'bin', 'mori'))
+      const realCurrentAfter1 = realpathSync(path.join(currentDir, 'bin', 'mori'))
+      expect(realCurrentAfter1).toContain('/versions/current/bin/mori')
       expect(realCurrentAfter1).not.toContain('0.2.0')
       expect(existsSync(path.join(versionsDir, '0.1.85'))).toBe(true)
       expect(existsSync(path.join(versionsDir, '0.1.84'))).toBe(false)
@@ -650,8 +650,8 @@ describe.skipIf(!system.supported || process.platform !== 'darwin')(
       expect(run2.status).toBe(0)
       expect(lstatSync(currentDir).isDirectory()).toBe(true)
       expect(lstatSync(currentDir).isSymbolicLink()).toBe(false)
-      expect(readlinkSync(linkPath)).toBe(path.join(currentDir, 'bin', 'kettu'))
-      const realCurrentAfter2 = realpathSync(path.join(currentDir, 'bin', 'kettu'))
+      expect(readlinkSync(linkPath)).toBe(path.join(currentDir, 'bin', 'mori'))
+      const realCurrentAfter2 = realpathSync(path.join(currentDir, 'bin', 'mori'))
       // Canonical realpath MUST remain identical across upgrades for macOS TCC.
       expect(realCurrentAfter2).toBe(realCurrentAfter1)
       // Previous version (0.2.0) is kept as rollback backup and older 0.1.85 is pruned.
@@ -672,9 +672,9 @@ describe.skipIf(!system.supported || process.platform !== 'darwin')(
       const home = path.join(root, 'home')
       mkdirSync(home)
       const releases = `file://${path.join(root, 'releases')}`
-      const versionsDir = path.join(home, '.local', 'share', 'kettu', 'versions')
+      const versionsDir = path.join(home, '.local', 'share', 'mori', 'versions')
       const currentDir = path.join(versionsDir, 'current')
-      const linkPath = path.join(home, '.local', 'bin', 'kettu')
+      const linkPath = path.join(home, '.local', 'bin', 'mori')
       const restoredFlag = path.join(root, 'restored')
 
       const v1Kettu = [
@@ -682,7 +682,7 @@ describe.skipIf(!system.supported || process.platform !== 'darwin')(
         '# original-0.2.0',
         'case $1 in',
         '  --version) echo 0.2.0 ;;',
-        "  status) echo 'Kettu daemon 0.2.0 is running as a service (pid 42)' ;;",
+        "  status) echo 'Mori daemon 0.2.0 is running as a service (pid 42)' ;;",
         `  service) printf '%s\\n' "$*" > '${restoredFlag}' ;;`,
         'esac',
         '',
@@ -691,7 +691,7 @@ describe.skipIf(!system.supported || process.platform !== 'darwin')(
         '#!/bin/sh',
         'case $1 in',
         '  --version) echo 0.2.1 ;;',
-        "  status) echo 'Kettu daemon is not running'; exit 3 ;;",
+        "  status) echo 'Mori daemon is not running'; exit 3 ;;",
         '  service) exit 1 ;;',
         'esac',
         '',
@@ -718,8 +718,8 @@ describe.skipIf(!system.supported || process.platform !== 'darwin')(
       )
       expect(run2.status).toBe(1)
       expect(run2.stdout).toContain('Could not set up the service for 0.2.1; kept 0.2.0')
-      expect(readlinkSync(linkPath)).toBe(path.join(currentDir, 'bin', 'kettu'))
-      expect(readFileSync(path.join(currentDir, 'bin', 'kettu'), 'utf8')).toContain(
+      expect(readlinkSync(linkPath)).toBe(path.join(currentDir, 'bin', 'mori'))
+      expect(readFileSync(path.join(currentDir, 'bin', 'mori'), 'utf8')).toContain(
         '# original-0.2.0',
       )
       expect(readFileSync(restoredFlag, 'utf8').trim()).toBe('service install')
@@ -731,21 +731,21 @@ describe.skipIf(!system.supported || process.platform !== 'darwin')(
       const home = path.join(root, 'home')
       mkdirSync(home)
       const releases = `file://${path.join(root, 'releases')}`
-      const versionsDir = path.join(home, '.local', 'share', 'kettu', 'versions')
+      const versionsDir = path.join(home, '.local', 'share', 'mori', 'versions')
       const legacyDir = path.join(versionsDir, '0.1.85')
       const currentDir = path.join(versionsDir, 'current')
       const binDir = path.join(home, '.local', 'bin')
-      const linkPath = path.join(binDir, 'kettu')
+      const linkPath = path.join(binDir, 'mori')
 
       mkdirSync(path.join(legacyDir, 'bin'), { recursive: true })
       writeFileSync(
-        path.join(legacyDir, 'bin', 'kettu'),
+        path.join(legacyDir, 'bin', 'mori'),
         '#!/bin/sh\n# legacy-0.1.85\necho 0.1.85\n',
         { mode: 0o755 },
       )
       symlinkSync(legacyDir, currentDir)
       mkdirSync(binDir, { recursive: true })
-      symlinkSync(path.join(currentDir, 'bin', 'kettu'), linkPath)
+      symlinkSync(path.join(currentDir, 'bin', 'mori'), linkPath)
 
       const newKettu = [
         '#!/bin/sh',
@@ -768,13 +768,11 @@ describe.skipIf(!system.supported || process.platform !== 'darwin')(
       expect(upgraded.status).toBe(0)
       expect(lstatSync(currentDir).isDirectory()).toBe(true)
       expect(lstatSync(currentDir).isSymbolicLink()).toBe(false)
-      expect(readlinkSync(linkPath)).toBe(path.join(currentDir, 'bin', 'kettu'))
+      expect(readlinkSync(linkPath)).toBe(path.join(currentDir, 'bin', 'mori'))
       // Original target of the manual symlink was not overwritten by a symlink.
       expect(lstatSync(legacyDir).isDirectory()).toBe(true)
       expect(lstatSync(legacyDir).isSymbolicLink()).toBe(false)
-      expect(readFileSync(path.join(legacyDir, 'bin', 'kettu'), 'utf8')).toContain(
-        '# legacy-0.1.85',
-      )
+      expect(readFileSync(path.join(legacyDir, 'bin', 'mori'), 'utf8')).toContain('# legacy-0.1.85')
 
       const removed = sh(null, [UNINSTALL], home, { XDG_DATA_HOME: dotfilesData })
       expect(removed.status).toBe(0)

@@ -138,7 +138,7 @@ export function wslExecArgs(
 }
 
 const wslKettuCommand = (subcommand: string): string =>
-  `k="$HOME/.local/bin/kettu"; [ -x "$k" ] || k=$(command -v kettu 2>/dev/null || true); [ -n "$k" ] || { echo "kettu: command not found" >&2; exit 127; }; exec "$k" ${subcommand}`
+  `k="$HOME/.local/bin/mori"; [ -x "$k" ] || k=$(command -v mori 2>/dev/null || true); [ -n "$k" ] || { echo "kettu: command not found" >&2; exit 127; }; exec "$k" ${subcommand}`
 
 /** Runs a POSIX shell script inside a local WSL distribution via `wsl.exe -d <distro> --cd ~ --exec sh -s`. */
 export function runWsl(
@@ -253,7 +253,7 @@ export function parseWslSetupReport(stdout: string): WslSetupReport {
   return { ...base, systemd }
 }
 
-/** Attempts to start an already-installed `kettu.service` user unit inside a systemd WSL distro. */
+/** Attempts to start an already-installed `mori.service` user unit inside a systemd WSL distro. */
 export function startSystemdServiceScript(): string {
   return [
     'cd "$HOME" 2>/dev/null || true',
@@ -265,7 +265,7 @@ export function startSystemdServiceScript(): string {
     '  export DBUS_SESSION_BUS_ADDRESS="unix:path=$XDG_RUNTIME_DIR/bus"',
     'fi',
     'if command -v systemctl >/dev/null 2>&1; then',
-    '  systemctl --user start kettu.service 2>/dev/null || true',
+    '  systemctl --user start mori.service 2>/dev/null || true',
     'fi',
     '',
   ].join('\n')

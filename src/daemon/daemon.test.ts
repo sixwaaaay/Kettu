@@ -186,9 +186,9 @@ describeUnix('startDaemon startup failure rollback', () => {
     activeClaims.push(reclaimed)
   })
 
-  it('goes on without an account when KETTU_ACCOUNT_URL is not valid, and says why', async () => {
+  it('goes on without an account when MORI_ACCOUNT_URL is not valid, and says why', async () => {
     const fixture = await createDaemonFixture()
-    const reason = 'KETTU_ACCOUNT_URL must be an http or https URL without a query'
+    const reason = 'MORI_ACCOUNT_URL must be an http or https URL without a query'
     const call = <M extends 'status' | 'sync.status' | 'account.reload'>(method: M) =>
       callControl(fixture.controlSocket, method, undefined, 5000)
     const answers: unknown[] = []
@@ -207,7 +207,7 @@ describeUnix('startDaemon startup failure rollback', () => {
         controlSocket: fixture.controlSocket,
         version: '0.1.0-test',
         bundleDir: fixture.dataPath,
-        env: { XDG_RUNTIME_DIR: fixture.xdgRun, KETTU_ACCOUNT_URL: 'https://example.com/?x=1' },
+        env: { XDG_RUNTIME_DIR: fixture.xdgRun, MORI_ACCOUNT_URL: 'https://example.com/?x=1' },
         debug: false,
       }),
     ).rejects.toThrow('seen enough')
@@ -248,7 +248,7 @@ describeUnix('startDaemon startup failure rollback', () => {
 
 describe('createDaemonStorageCleanup (#7610)', () => {
   it('resolves the installed versions directory and scans/cleans aged .install.* leftovers', async () => {
-    const root = await mkdtemp(path.join(os.tmpdir(), 'kettu-daemon-storage-'))
+    const root = await mkdtemp(path.join(os.tmpdir(), 'mori-daemon-storage-'))
     tempDirs.push(root)
     const dataPath = path.join(root, 'data')
     const versionsDir = path.join(root, 'versions')
@@ -312,7 +312,7 @@ describe('createDaemonStorageCleanup (#7610)', () => {
   })
 
   it('resolves versions and cleans aged .install.* leftovers for stable macOS versions/current/daemon layouts', async () => {
-    const root = await mkdtemp(path.join(os.tmpdir(), 'kettu-daemon-storage-current-'))
+    const root = await mkdtemp(path.join(os.tmpdir(), 'mori-daemon-storage-current-'))
     tempDirs.push(root)
     const dataPath = path.join(root, 'data')
     const versionsDir = path.join(root, 'versions')
@@ -351,7 +351,7 @@ describe('createDaemonStorageCleanup (#7610)', () => {
   })
 
   it('safely skips .install.* scanning and cleanup for non-installed daemon layouts', async () => {
-    const root = await mkdtemp(path.join(os.tmpdir(), 'kettu-daemon-storage-noninstalled-'))
+    const root = await mkdtemp(path.join(os.tmpdir(), 'mori-daemon-storage-noninstalled-'))
     tempDirs.push(root)
     const dataPath = path.join(root, 'data')
     await mkdir(dataPath, { recursive: true })

@@ -13,7 +13,7 @@ import { controlSocketPath, DATA_ENV, dataPath, logFolderPath } from './paths'
 import type { ServiceDeps, SystemdServiceInspection } from './service'
 import { systemdManagerEnvironment } from './service'
 
-export const RUNTIME_SUBDIR = 'kettu'
+export const RUNTIME_SUBDIR = 'mori'
 export const RUNTIME_RECORD_FILE = 'daemon.json'
 const MAX_RECORD_BYTES = 8192
 
@@ -55,7 +55,7 @@ export interface ResolveCliDaemonTargetInput {
   runtimeRoot?: string
   /** Probes a control socket and returns live DaemonStatus, or null if nothing listens. */
   probeControl(socketPath: string): Promise<DaemonStatus | null>
-  /** Inspects Linux systemd user manager and kettu.service when socket probing misses. */
+  /** Inspects Linux systemd user manager and mori.service when socket probing misses. */
   inspectService?: () => Promise<SystemdServiceInspection | null>
 }
 
@@ -65,12 +65,12 @@ export interface ResolvedDaemonTarget {
   logDir: string
   /**
    * Live status when probed during resolution, null when probed and not running, or undefined
-   * when no socket probe was needed (non-Linux or explicit KETTU_DAEMON_DATA).
+   * when no socket probe was needed (non-Linux or explicit MORI_DAEMON_DATA).
    */
   running: DaemonStatus | null | undefined
   /** True when redirected away from the shell's raw XDG paths to match the running/service daemon. */
   redirected: boolean
-  /** Populated when no daemon answered on any socket, yet kettu.service is active in systemd. */
+  /** Populated when no daemon answered on any socket, yet mori.service is active in systemd. */
   activeSystemdService: ActiveSystemdServiceInfo | null
 }
 
@@ -190,7 +190,7 @@ export async function readRuntimeDaemonRecord(
 
 /**
  * Publishes the running daemon's active data folder and control socket under `$XDG_RUNTIME_DIR`
- * on Linux when no explicit `KETTU_DAEMON_DATA` override is active. Returns the file path written,
+ * on Linux when no explicit `MORI_DAEMON_DATA` override is active. Returns the file path written,
  * or null when skipped or unavailable.
  */
 export async function writeRuntimeDaemonRecord(
@@ -253,10 +253,10 @@ function isActiveSystemdState(state: string | null): boolean {
 /**
  * Resolves the data folder, control socket, and log folder a CLI command should target.
  *
- * Outside Linux or when `KETTU_DAEMON_DATA` is explicitly set, uses the caller's environment
- * verbatim. On Linux without `KETTU_DAEMON_DATA`, tries the shell's socket first and falls back to
+ * Outside Linux or when `MORI_DAEMON_DATA` is explicitly set, uses the caller's environment
+ * verbatim. On Linux without `MORI_DAEMON_DATA`, tries the shell's socket first and falls back to
  * `$XDG_RUNTIME_DIR/kettu/daemon.json`, the standard XDG default (`~/.local/share/kettu`), and the
- * systemd user manager's environment / `kettu.service` unit configuration.
+ * systemd user manager's environment / `mori.service` unit configuration.
  */
 export async function resolveCliDaemonTarget(
   input: ResolveCliDaemonTargetInput,
@@ -369,7 +369,7 @@ export async function resolveCliDaemonTarget(
     }
   }
 
-  // Discovery 3: systemd user manager environment and kettu.service unit configuration.
+  // Discovery 3: systemd user manager environment and mori.service unit configuration.
   const inspection = input.inspectService ? await input.inspectService().catch(() => null) : null
   if (inspection) {
     const candidates: Array<{ dataPath: string; controlSocket: string | null; logDir: string }> = []
@@ -417,7 +417,7 @@ export async function resolveCliDaemonTarget(
         }
       : null
 
-    // When kettu.service is installed (even if stopped or currently unreachable), offline commands
+    // When mori.service is installed (even if stopped or currently unreachable), offline commands
     // such as restart, logs, login, status, and update should target the service's own data folder.
     const serviceTarget = inspection.installed ? candidates[0] : undefined
     if (
@@ -455,9 +455,9 @@ export async function resolveCliDaemonTarget(
 }
 
 /**
- * Resolves the data folder that `kettu service install` should prepare and wait on.
+ * Resolves the data folder that `mori service install` should prepare and wait on.
  *
- * On Linux without an explicit `KETTU_DAEMON_DATA`, systemd starts `kettu.service` with the user
+ * On Linux without an explicit `MORI_DAEMON_DATA`, systemd starts `mori.service` with the user
  * manager's environment rather than the invoking shell's `XDG_DATA_HOME`, so we derive the target
  * from `systemctl --user show-environment` when available.
  */

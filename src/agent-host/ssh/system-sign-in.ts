@@ -154,7 +154,7 @@ export async function openMaster(options: MasterOptions): Promise<SshMaster> {
     [
       '-c',
       WRAPPER,
-      'kettu-ssh',
+      'mori',
       program.command,
       ...options.args(['-o', 'PermitLocalCommand=yes', '-o', `LocalCommand=echo ${ready} >&2`]),
     ],

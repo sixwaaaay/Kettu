@@ -10,6 +10,7 @@ import { createHash, randomBytes, randomUUID } from 'node:crypto'
 import { chmod, mkdir, rename, rm, stat, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import type { AgentId, HarnessId } from '@shared/agents'
+import { APP_NAME } from '@shared/app-identity'
 import { MARKET_NAME, serverFor, type MarketServer } from '@shared/marketplace'
 import { mcpFingerprint } from '@shared/mcp-fingerprint'
 import { uniqueAtomicTempPath } from '../settings-file'
@@ -54,6 +55,7 @@ import {
 import {
   bridgeArgs,
   bridgeEntry,
+  bridgeOwner,
   editKey,
   editServers,
   entryDigest,
@@ -308,6 +310,11 @@ export class McpTerminal {
 
   constructor(private readonly deps: McpTerminalDeps) {
     this.blobs = new SealedBlobStore(path.join(deps.dataPath, 'mcp-terminal'), () => deps.key())
+  }
+
+  /** Agent config files are global; generated names keep this app beside another installation. */
+  private configEntryName(name: string): string {
+    return `${APP_NAME} ${name}`
   }
 
   private run<T>(task: () => Promise<T>): Promise<T> {
@@ -565,7 +572,9 @@ export class McpTerminal {
     }
     for (const [name, raw] of Object.entries(reading.servers)) {
       if (name in target.entries || kept.has(name)) continue
-      if (isBridgeEntry(raw)) {
+      const owner = bridgeOwner(raw)
+      if (owner) {
+        if (owner !== 'mori') continue
         // Kettu's own entry from a write its record missed: it is taken back as Kettu's.
         const entry = object(raw)
         const words = Array.isArray(entry?.command)
@@ -592,8 +601,9 @@ export class McpTerminal {
     }
     for (const server of given) {
       if (placed.has(server.id)) continue
-      if (server.name in reading.servers || kept.has(server.name)) continue
-      place(server.name, server, undefined)
+      const name = this.configEntryName(server.name)
+      if (name in reading.servers || kept.has(name)) continue
+      place(name, server, undefined)
     }
     return { edits, entries, replaced, restored }
   }
@@ -893,9 +903,10 @@ export class McpTerminal {
     const covered = new Set(own.map((item) => item.server?.id).filter(Boolean))
     for (const server of library) {
       if (!terminalGets(server, reading.owner.id) || covered.has(server.id)) continue
-      if (server.name in reading.servers) continue
-      after[server.name] = this.entryValue(reading, launch, server)
-      entries.push({ name: server.name, replaces: false })
+      const name = this.configEntryName(server.name)
+      if (name in reading.servers) continue
+      after[name] = this.entryValue(reading, launch, server)
+      entries.push({ name, replaces: false })
     }
     const files: McpTerminalFileChange[] = [
       {
@@ -908,7 +919,7 @@ export class McpTerminal {
     ]
     const setting = this.toolSetting(reading)
     if (setting) {
-      const byName = new Map(library.map((server) => [server.name, server]))
+      const byName = new Map(library.map((server) => [this.configEntryName(server.name), server]))
       const ours = entries.flatMap(({ name, replaces }) => {
         const server = replaces ? own.find((item) => item.name === name)?.server : byName.get(name)
         return (server?.toolsOff ?? []).map((tool) => setting.item(name, tool))
@@ -1367,7 +1378,7 @@ export async function writeConnectFile(dataPath: string, url: string, key: strin
   const temp = uniqueAtomicTempPath(file)
   await mkdir(dataPath, { recursive: true })
   try {
-    await writeFile(temp, `kettu-mcp-bridge 1\nurl=${url}\nkey=${key}\n`, { mode: 0o600 })
+    await writeFile(temp, `mori-mcp-bridge 1\nurl=${url}\nkey=${key}\n`, { mode: 0o600 })
     await chmod(temp, 0o600)
     await rename(temp, file)
   } catch (error) {

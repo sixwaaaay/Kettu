@@ -26,7 +26,7 @@ const release = keyPair()
 const stranger = keyPair()
 
 const SCRIPT = '#!/bin/sh\necho installing\n'
-const SUMS = `${'b'.repeat(64)}  kettu-daemon-linux-x64.tar.gz\n`
+const SUMS = `${'b'.repeat(64)}  mori-daemon-linux-x64.tar.gz\n`
 
 const signed = (key = release.privateKey, version = '0.2.0') =>
   signedFiles(version, { [INSTALL_SCRIPT]: SCRIPT, [CHECKSUMS]: SUMS }, key)
@@ -43,7 +43,7 @@ function run(
   const installs: { script: string; args: string[]; env: Record<string, string> }[] = []
   const done = update({
     version: '0.1.0',
-    bundleDir: '/home/me/.local/share/kettu/versions/0.1.0/daemon',
+    bundleDir: '/home/me/.local/share/mori/versions/0.1.0/daemon',
     releases,
     userAgent: 'test',
     fetch,
@@ -60,7 +60,7 @@ function run(
   return { done, out: () => out.join(''), installs, requests }
 }
 
-describe('kettu update', () => {
+describe('mori update', () => {
   it('runs the install script with the checksums it verified, pinned to the version', async () => {
     const t = run({ [DOWNLOADS]: place(signed()) }, [DOWNLOADS, RELEASES])
     await expect(t.done).resolves.toBe(0)
@@ -99,7 +99,7 @@ describe('kettu update', () => {
     expect(t.installs).toHaveLength(0)
   })
 
-  it('fails when the one place KETTU_RELEASES_URL names does not sign its files', async () => {
+  it('fails when the one place MORI_RELEASES_URL names does not sign its files', async () => {
     const mirror = 'https://mirror.example/releases'
     const t = run({ [mirror]: place(signed(stranger.privateKey)) }, [mirror])
     await expect(t.done).rejects.toThrow(/does not hold/)
@@ -150,7 +150,7 @@ describe('kettu update', () => {
     expect(seen).toEqual([])
   })
 
-  it('按 KETTU_RELEASES_URL 与 cloud/source 设置解析下载源顺序并校验包名与摘要提取', () => {
+  it('按 MORI_RELEASES_URL 与 cloud/source 设置解析下载源顺序并校验包名与摘要提取', () => {
     expect(resolveReleaseSources(undefined, { cloudEnabled: true, source: 'auto' })).toEqual([
       DOWNLOADS,
       RELEASES,
@@ -168,29 +168,26 @@ describe('kettu update', () => {
       }),
     ).toEqual(['https://mirror.example/releases'])
 
-    expect(daemonPackageFile('linux', 'x64')).toBe('kettu-daemon-linux-x64.tar.gz')
-    expect(daemonPackageFile('linux', 'arm64')).toBe('kettu-daemon-linux-arm64.tar.gz')
-    expect(daemonPackageFile('darwin', 'arm64')).toBe('kettu-daemon-darwin-arm64.tar.gz')
+    expect(daemonPackageFile('linux', 'x64')).toBe('mori-daemon-linux-x64.tar.gz')
+    expect(daemonPackageFile('linux', 'arm64')).toBe('mori-daemon-linux-arm64.tar.gz')
+    expect(daemonPackageFile('darwin', 'arm64')).toBe('mori-daemon-darwin-arm64.tar.gz')
     expect(() => daemonPackageFile('darwin', 'x64')).toThrow(/no package/)
 
     const validHash = 'A'.repeat(64)
     expect(
       checksumForFile(
-        `${'0'.repeat(64)}  other.tar.gz\n${validHash} *kettu-daemon-linux-x64.tar.gz\n`,
-        'kettu-daemon-linux-x64.tar.gz',
+        `${'0'.repeat(64)}  other.tar.gz\n${validHash} *mori-daemon-linux-x64.tar.gz\n`,
+        'mori-daemon-linux-x64.tar.gz',
       ),
     ).toBe('a'.repeat(64))
     expect(
-      checksumForFile(
-        'not-a-hash  kettu-daemon-linux-x64.tar.gz\n',
-        'kettu-daemon-linux-x64.tar.gz',
-      ),
+      checksumForFile('not-a-hash  mori-daemon-linux-x64.tar.gz\n', 'mori-daemon-linux-x64.tar.gz'),
     ).toBeNull()
   })
 
-  it('pre-downloads via downloadPackage, forwards KETTU_PACKAGE_FILE to install.sh, and cleans up stageDir (#5804)', async () => {
+  it('pre-downloads via downloadPackage, forwards MORI_PACKAGE_FILE to install.sh, and cleans up stageDir (#5804)', async () => {
     const stageDir = mkdtempSync(path.join(os.tmpdir(), 'kettu-cli-update-stage-'))
-    const filePath = path.join(stageDir, 'kettu-daemon-linux-x64.tar.gz')
+    const filePath = path.join(stageDir, 'mori-daemon-linux-x64.tar.gz')
     writeFileSync(filePath, 'verified-archive')
     const downloadedInputs: Array<{
       version: string
@@ -211,7 +208,7 @@ describe('kettu update', () => {
     expect(downloadedInputs).toEqual([
       {
         version: '0.2.0',
-        fileName: 'kettu-daemon-linux-x64.tar.gz',
+        fileName: 'mori-daemon-linux-x64.tar.gz',
         expectedSha256: 'b'.repeat(64),
         sources: [DOWNLOADS, RELEASES],
       },
@@ -226,7 +223,7 @@ describe('kettu update', () => {
     expect(existsSync(stageDir)).toBe(false)
   })
 
-  it('parses --beta and --channel flags on kettu update and rejects invalid combinations', () => {
+  it('parses --beta and --channel flags on mori update and rejects invalid combinations', () => {
     expect(parseCommand(['update'])).toEqual({ kind: 'update', force: false })
     expect(parseCommand(['update', '--beta'])).toEqual({
       kind: 'update',
@@ -299,7 +296,7 @@ describe('kettu update', () => {
     const installs: Array<{ args: string[]; env: Record<string, string> }> = []
     const code1 = await update({
       version: '0.1.0',
-      bundleDir: '/home/me/.local/share/kettu/versions/0.1.0/daemon',
+      bundleDir: '/home/me/.local/share/mori/versions/0.1.0/daemon',
       releases: [RELEASES],
       channel: 'beta',
       githubBetaCache: cache,
@@ -322,7 +319,7 @@ describe('kettu update', () => {
     // Second check sends If-None-Match and reuses cached version on 304.
     const code2 = await update({
       version: '0.2.2',
-      bundleDir: '/home/me/.local/share/kettu/versions/0.2.2/daemon',
+      bundleDir: '/home/me/.local/share/mori/versions/0.2.2/daemon',
       releases: [RELEASES],
       channel: 'beta',
       githubBetaCache: cache,
@@ -344,7 +341,7 @@ describe('kettu update', () => {
     await expect(
       update({
         version: '0.1.0',
-        bundleDir: '/home/me/.local/share/kettu/versions/0.1.0/daemon',
+        bundleDir: '/home/me/.local/share/mori/versions/0.1.0/daemon',
         releases: [RELEASES],
         channel: 'beta',
         userAgent: 'test',
@@ -372,28 +369,28 @@ describe('kettu update', () => {
       '/home/me',
       '.local',
       'share',
-      'kettu',
+      'mori',
       'versions',
       '0.1.85',
       'daemon',
     )
-    const expected = path.join('/home/me', '.local', 'share', 'kettu', 'versions')
+    const expected = path.join('/home/me', '.local', 'share', 'mori', 'versions')
 
     expect(installedVersions(installed)).toBe(expected)
     expect(installedVersions(`${installed}${path.sep}`)).toBe(expected)
     // macOS installs into a stable real directory `<versions>/current/daemon`.
     expect(
       installedVersions(
-        path.join('/Users/alice', '.local', 'share', 'kettu', 'versions', 'current', 'daemon'),
+        path.join('/Users/alice', '.local', 'share', 'mori', 'versions', 'current', 'daemon'),
       ),
-    ).toBe(path.join('/Users/alice', '.local', 'share', 'kettu', 'versions'))
+    ).toBe(path.join('/Users/alice', '.local', 'share', 'mori', 'versions'))
     expect(
-      installedVersions(path.join('/home/me', '.local', 'share', 'kettu', 'versions', 'daemon')),
+      installedVersions(path.join('/home/me', '.local', 'share', 'mori', 'versions', 'daemon')),
     ).toBeNull()
     expect(installedVersions(path.join('/home/me', 'repo', 'out', 'daemon'))).toBeNull()
     expect(
       installedVersions(
-        path.join('/home/me', '.local', 'share', 'kettu', 'versions', '0.1.85', 'bin'),
+        path.join('/home/me', '.local', 'share', 'mori', 'versions', '0.1.85', 'bin'),
       ),
     ).toBeNull()
   })
@@ -401,9 +398,9 @@ describe('kettu update', () => {
   it('refuses to install and cleans temporary files when a downloaded archive fails on-disk verification (#7683)', async () => {
     const tmpDir = mkdtempSync(path.join(os.tmpdir(), 'kettu-cli-update-corrupt-'))
     try {
-      const payload = Buffer.from('kettu-daemon-verified-archive-'.repeat(64))
+      const payload = Buffer.from('mori-daemon-verified-archive-'.repeat(64))
       const expectedSha256 = createHash('sha256').update(payload).digest('hex')
-      const sums = `${expectedSha256}  kettu-daemon-linux-x64.tar.gz\n`
+      const sums = `${expectedSha256}  mori-daemon-linux-x64.tar.gz\n`
       const files = signedFiles(
         '0.2.0',
         { [INSTALL_SCRIPT]: SCRIPT, [CHECKSUMS]: sums },

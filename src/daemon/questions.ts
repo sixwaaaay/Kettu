@@ -1,4 +1,4 @@
-// The questions a CLI command asks on the terminal, such as kettu pair's whether to add a device.
+// The questions a CLI command asks on the terminal, such as mori pair's whether to add a device.
 
 import { createInterface, type Interface } from 'node:readline'
 
