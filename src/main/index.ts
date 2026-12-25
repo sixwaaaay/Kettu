@@ -271,6 +271,7 @@ import { computerAppIcon, computerUseStatus, serveComputerCapture } from './comp
 import { devicePlatformForRun, systemReleaseForRun } from './system-name'
 import { isBuiltRenderer, rendererPage, rendererRoot, switchToAppScheme } from './renderer'
 import { SettingsStore } from './settings'
+import { applySshProfile } from './ssh-profile'
 import { answerSettingsCall } from './settings-call'
 import { answerThemeCall } from './theme-call'
 import {
@@ -434,7 +435,7 @@ async function start(): Promise<void> {
   // Read while Electron starts, so the first window already has the right theme and bounds.
   setThemeAppVersion(app.getVersion())
   const loading = Promise.all([
-    SettingsStore.load(userDataPath),
+    SettingsStore.load(userDataPath, applySshProfile),
     WindowStateStore.load(userDataPath),
     AppStateStore.load(userDataPath),
     readThemeFolder(themesDir),

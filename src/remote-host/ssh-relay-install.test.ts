@@ -451,7 +451,7 @@ describe.skipIf(!currentSystem.supported)(
 
       const result = await relayInstallOverSsh({
         program,
-        address: { target: 'user@airgapped-host' },
+        address: { target: 'user@airgapped-host', serverId: 'relay-install-test' },
         version: '0.2.0',
         system: null, // Forces remote OS/arch probe over SSH
         requests: { fetch: fetchMock, userAgent: 'test', keys: [releaseKey.raw] },
@@ -464,7 +464,10 @@ describe.skipIf(!currentSystem.supported)(
       expect(result).not.toBeNull()
       expect(result!.code).toBe(0)
       expect(result!.stdout).toContain('Installed the Kettu daemon 0.2.0')
-      expect(existsSync(path.join(fixture.home, '.local', 'bin', 'kettu'))).toBe(true)
+      const scope = createHash('sha256').update('relay-install-test').digest('hex').slice(0, 24)
+      expect(
+        existsSync(path.join(fixture.home, '.local/share/kettu/ssh', scope, 'bin/kettu')),
+      ).toBe(true)
 
       // Both remote temp dir and local staging dir must be completely cleaned up.
       expect(readdirSync(fixture.remoteTmp)).toEqual([])

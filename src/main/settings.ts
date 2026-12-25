@@ -28,7 +28,6 @@ import {
   type JsonFileFlushOptions,
 } from './json-file'
 import { createLogger } from './log'
-import { applySshProfile } from './ssh-profile'
 import { noteUnread } from './unread-files'
 import {
   directListenFile,
@@ -163,20 +162,24 @@ export class SettingsStore {
     readonly dataPath: string,
     /** What direct-listen.json holds; undefined while there is no such file. */
     private savedListen: DirectListen | undefined,
+    private readonly profile?: (settings: SettingsFile) => void,
   ) {
-    applySshProfile(this.current)
+    this.profile?.(this.current)
     this.listenWriter = writer && new JsonFileWriter(directListenPath(dataPath), log)
     this.saveListen()
   }
 
-  static async load(userDataPath: string): Promise<SettingsStore> {
+  static async load(
+    userDataPath: string,
+    profile?: (settings: SettingsFile) => void,
+  ): Promise<SettingsStore> {
     const path = join(userDataPath, 'settings.json')
     const read = await readJsonFile(path)
     const savedListen = await readDirectListen(userDataPath)
     if (read.kind === 'missing') {
       const { settings } = parseSettingsFile({ version: SETTINGS_VERSION })
       if (savedListen !== undefined) settings.remote.direct.listen = savedListen
-      return new SettingsStore(settings, writer(), userDataPath, savedListen)
+      return new SettingsStore(settings, writer(), userDataPath, savedListen, profile)
     }
     const loaded =
       read.kind === 'ok'
@@ -230,7 +233,7 @@ export class SettingsStore {
     const settings = withDirectPort(loaded.settings, randomDirectPort)
     if (loaded.readOnly) {
       log.warn('settings.json comes from a newer version; changes this run are not saved')
-      return new SettingsStore(settings, null, userDataPath, savedListen)
+      return new SettingsStore(settings, null, userDataPath, savedListen, profile)
     }
     const savedMarker =
       read.kind === 'ok' && isRecord(read.value) ? read.value.agentRegistrationVersion : undefined
@@ -312,18 +315,18 @@ export class SettingsStore {
         `Could not read ${path}: ${read.reason}; it stays as it is, and Kettu runs with the ` +
           'default settings and saves no change of them until it reads',
       )
-      const store = new SettingsStore(settings, null, userDataPath, savedListen)
+      const store = new SettingsStore(settings, null, userDataPath, savedListen, profile)
       noteUnread(path, () => store.retry())
       return store
     }
-    const store = new SettingsStore(settings, writer(), userDataPath, savedListen)
+    const store = new SettingsStore(settings, writer(), userDataPath, savedListen, profile)
     if (loaded.problems.length > 0) {
       log.warn(`settings.json is invalid: ${loaded.problems.join('; ')}`)
       try {
         log.warn(`Moved the invalid file to ${await quarantineFile(path)}`)
       } catch (error) {
         log.error('Could not move the invalid settings.json aside', error)
-        return new SettingsStore(settings, null, userDataPath, savedListen)
+        return new SettingsStore(settings, null, userDataPath, savedListen, profile)
       }
       store.save()
     } else if (
@@ -377,7 +380,7 @@ export class SettingsStore {
    */
   retry(): Promise<boolean> {
     if (!this.unread) return Promise.resolve(true)
-    this.retrying ??= SettingsStore.load(this.dataPath)
+    this.retrying ??= SettingsStore.load(this.dataPath, this.profile)
       .then((read) => {
         if (read.unread) return false
         const before = this.current
@@ -539,7 +542,7 @@ export class SettingsStore {
   }
 
   private replace(next: SettingsFile): SettingsFile {
-    applySshProfile(next)
+    this.profile?.(next)
     const changed = changedSections(this.current, next)
     if (changed.size === 0) return this.current
     this.current = next

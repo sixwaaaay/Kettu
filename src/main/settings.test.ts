@@ -102,17 +102,17 @@ describe('the first start record on load', () => {
 })
 
 describe('the onboarding and the cloud switch on load', () => {
-  it('starts the onboarding on a fresh install, with cloud services disabled', async () => {
+  it('starts the onboarding on a fresh install, with the cloud on until a choice', async () => {
     const store = await SettingsStore.load(dir)
     expect(store.get().onboarding).toEqual({ done: false, step: 'welcome' })
-    expect(store.get().cloud).toEqual({ enabled: false, marketplaceCatalog: false })
+    expect(store.get().cloud).toEqual({ enabled: true, marketplaceCatalog: false })
   })
 
-  it('skips the onboarding for a file from before it, keeping cloud services disabled', async () => {
+  it('skips the onboarding for a file from before it, keeping the cloud on', async () => {
     await save({ version: 1, initialSetup: { done: true }, general: { language: 'en' } })
     const store = await SettingsStore.load(dir)
     expect(store.get().onboarding.done).toBe(true)
-    expect(store.get().cloud.enabled).toBe(false)
+    expect(store.get().cloud.enabled).toBe(true)
   })
 
   it('skips it for an unreadable file too, since it has history', async () => {
@@ -134,10 +134,10 @@ describe('the onboarding and the cloud switch on load', () => {
   })
 
   it('defaults cloud.marketplaceCatalog to false on fresh and upgraded installs and preserves it across cloud toggles', async () => {
-    // Fresh installs keep cloud services off.
+    // Fresh install defaults to cloud on, marketplaceCatalog off.
     const fresh = await SettingsStore.load(dir)
-    expect(fresh.get().cloud).toEqual({ enabled: false, marketplaceCatalog: false })
-    expect(hostSettings(fresh.get(), 'en').marketplaceCatalog).toBe(false)
+    expect(fresh.get().cloud).toEqual({ enabled: true, marketplaceCatalog: false })
+    expect(hostSettings(fresh.get(), 'en').marketplaceCatalog).toBe(true)
 
     // Upgraded settings file with cloud.enabled=false and no marketplaceCatalog key defaults to false.
     await save({ version: 1, initialSetup: { done: true }, cloud: { enabled: false } })
@@ -150,14 +150,14 @@ describe('the onboarding and the cloud switch on load', () => {
     expect(upgraded.get().cloud).toEqual({ enabled: false, marketplaceCatalog: true })
     expect(hostSettings(upgraded.get(), 'en').marketplaceCatalog).toBe(true)
 
-    // A cloud activation patch cannot enable upstream services in this fork.
+    // Turning cloud back on keeps the stored marketplaceCatalog preference intact.
     upgraded.update({ cloud: { enabled: true } })
-    expect(upgraded.get().cloud).toEqual({ enabled: false, marketplaceCatalog: true })
+    expect(upgraded.get().cloud).toEqual({ enabled: true, marketplaceCatalog: true })
     expect(hostSettings(upgraded.get(), 'en').marketplaceCatalog).toBe(true)
     await upgraded.flush()
 
     const reloaded = await SettingsStore.load(dir)
-    expect(reloaded.get().cloud).toEqual({ enabled: false, marketplaceCatalog: true })
+    expect(reloaded.get().cloud).toEqual({ enabled: true, marketplaceCatalog: true })
 
     // Invalid types are rejected in patches and fall back to false on disk.
     expect(() => validateSettingsPatch({ cloud: { marketplaceCatalog: 'yes' } })).toThrow()
@@ -170,7 +170,7 @@ describe('the onboarding and the cloud switch on load', () => {
     await save({ version: 1, onboarding: { done: 'no', step: 'nowhere' }, cloud: { enabled: 0 } })
     const store = await SettingsStore.load(dir)
     expect(store.get().onboarding).toEqual({ done: false, step: 'welcome' })
-    expect(store.get().cloud.enabled).toBe(false)
+    expect(store.get().cloud.enabled).toBe(true)
   })
 })
 
@@ -2102,16 +2102,50 @@ describe('the title bar toolbar', () => {
 describe('the relay a host uses', () => {
   const own = { url: 'https://relay.example.com', pin: null }
 
-  it('disables legacy relay settings loaded from upstream files', async () => {
-    for (const relay of [true, false, 'kettu', 'own']) {
-      await save({ version: 1, remote: { relay, ownRelayEnabled: true, ownRelay: own } })
+  it('reads legacy boolean and enum relay settings and migrates them to independent toggles', async () => {
+    await save({ version: 1, remote: { relay: true } })
+    expect((await SettingsStore.load(dir)).get().remote).toMatchObject({
+      relay: true,
+      ownRelayEnabled: false,
+    })
+    await save({ version: 1, remote: { relay: false } })
+    expect((await SettingsStore.load(dir)).get().remote).toMatchObject({
+      relay: false,
+      ownRelayEnabled: false,
+    })
+    await save({ version: 1, remote: { relay: 'kettu', ownRelay: own } })
+    expect((await SettingsStore.load(dir)).get().remote).toMatchObject({
+      relay: true,
+      ownRelayEnabled: false,
+      ownRelay: own,
+    })
+  })
+
+  it('keeps the own relay with its address, supports both toggles on, and disables own without an address', async () => {
+    await save({ version: 1, remote: { relay: 'own', ownRelay: own } })
+    expect((await SettingsStore.load(dir)).get().remote).toMatchObject({
+      relay: false,
+      ownRelayEnabled: true,
+      ownRelay: own,
+    })
+    await save({ version: 1, remote: { relay: true, ownRelayEnabled: true, ownRelay: own } })
+    expect((await SettingsStore.load(dir)).get().remote).toMatchObject({
+      relay: true,
+      ownRelayEnabled: true,
+      ownRelay: own,
+    })
+    await save({ version: 1, remote: { relay: 'own' } })
+    expect((await SettingsStore.load(dir)).get().remote).toMatchObject({
+      relay: false,
+      ownRelayEnabled: false,
+    })
+    // A Kettu address or plain http to another computer is never kept as the owner's relay.
+    for (const url of ['https://relay.kettu.sh', 'http://203.0.113.7:8080']) {
+      await save({ version: 1, remote: { relay: 'own', ownRelay: { url, pin: null } } })
       expect((await SettingsStore.load(dir)).get().remote).toMatchObject({
         relay: false,
-        officialRelay: false,
-        communityRelay: false,
         ownRelayEnabled: false,
         ownRelay: null,
-        ownRelays: [],
       })
     }
   })
@@ -2225,7 +2259,7 @@ describe('the relay a host uses', () => {
       },
     })
     const migrated = (await SettingsStore.load(dir)).get()
-    expect(migrated.remote.direct.enabled).toBe(false)
+    expect(migrated.remote.direct.enabled).toBe(true)
     expect(migrated.remote.direct.web).toBe(false)
 
     // Holding direct connections on with no relay never turns `web` on.

@@ -205,6 +205,8 @@ const VERBOSE_MS = 24 * 60 * 60 * 1000
 const MAX_TIMER_MS = 2 ** 31 - 1
 
 export interface DaemonOptions {
+  /** Deployment policy enforced when loading or changing this daemon's settings. */
+  settingsProfile?: Parameters<typeof SettingsStore.load>[1]
   dataPath: string
   controlSocket: string
   logDir?: string
@@ -879,7 +881,7 @@ export async function startDaemon(options: DaemonOptions): Promise<RunningDaemon
       return null
     })
     identity = await loadHostKey(options.dataPath, (message) => log.warn(message))
-    settings = await SettingsStore.load(options.dataPath)
+    settings = await SettingsStore.load(options.dataPath, options.settingsProfile)
     settingsToFlush = settings
     // A container publishes a port chosen before it starts, which a random one cannot be.
     const wantedPort = options.env[DIRECT_PORT_ENV]?.trim()

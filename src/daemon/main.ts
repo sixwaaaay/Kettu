@@ -72,6 +72,7 @@ import { guardStart } from './start-guard'
 import { terminalCommand } from './terminal'
 import { configureServerScope } from './server-scope'
 import { startDetachedDaemon } from './detached'
+import { applySshProfile } from '../main/ssh-profile'
 import { confirmDaemonRestart, type RestartGuardAction } from './restart-guard'
 import { resolveCliDaemonTarget, resolveServiceInstallTarget } from './runtime'
 import {
@@ -1081,6 +1082,7 @@ async function run(
     })
     logProcessFailures({ rejections: false })
     const daemon = await startDaemon({
+      settingsProfile: applySshProfile,
       dataPath: data,
       controlSocket: socket,
       logDir,

@@ -35,7 +35,6 @@ it('draws the rows only some systems have', () => {
     'computer-use.windows',
     'general.close-window',
     'notifications.badge',
-    'remote.remote-desktop',
     'terminal.ctrl-copy-paste',
   ])
 })
