@@ -119,7 +119,8 @@ mac:
   # a platform's files as a set of its own and gives a set without an inclusion **/*, so an
   # exclusion there copied the whole project folder into app.asar.
   files:
-    - out/**/*
+    # Include runtime bundles only; out may also contain local logs and verification fixtures.
+    - out/{main,preload,renderer,web,viewers}/**/*
     - package.json
     # node-pty ships its sources and every platform's binaries; only the loader and the
     # binaries for the target platform are needed at runtime.
@@ -158,7 +159,7 @@ dmg:
 win:
   target: nsis
   files:
-    - out/**/*
+    - out/{main,preload,renderer,web,viewers}/**/*
     - package.json
     - '!node_modules/node-pty/{binding.gyp,deps,scripts,src,third_party,typings}{,/**/*}'
     - '!node_modules/node-pty/build/{Makefile,*.mk,config.gypi,gyp-mac-tool,node_gyp_bins}{,/**/*}'
@@ -196,7 +197,7 @@ linux:
     entry:
       StartupWMClass: mori
   files:
-    - out/**/*
+    - out/{main,preload,renderer,web,viewers}/**/*
     - package.json
     - '!node_modules/node-pty/{binding.gyp,deps,scripts,src,third_party,typings}{,/**/*}'
     - '!node_modules/node-pty/build/{Makefile,*.mk,config.gypi,gyp-mac-tool,node_gyp_bins}{,/**/*}'

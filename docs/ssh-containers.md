@@ -33,10 +33,35 @@ it; extension mode requires a separately adapted connector targeting Mori's host
 and browser-extension update downloads are disabled. A Mori daemon refuses self-update; deploy a
 new package built by the controller when upgrading it.
 
+## Windows quick start
+
+For the local x64 preview build, run `dist/Mori-0.0.0-x64-setup.exe`. Copy that installer to
+another Windows x64 computer to install Mori there; neither Node.js nor pnpm is needed on that
+computer. This preview is unsigned, so Windows may show an unknown-publisher warning. Its
+bundled server archive currently supports Linux x64 with glibc 2.28 or newer; Linux arm64 needs
+a separately built archive.
+
+To run the already packaged app without installing, launch `dist/win-unpacked/Mori.exe`.
+Keep the entire `win-unpacked` directory together when moving that version. From source,
+`pnpm dev` builds and runs the development app in its separate `Mori Dev` profile.
+
+Each controller needs the system OpenSSH client and its own working SSH key/configuration.
+Before adding a server in Mori, verify the login from that controller's terminal:
+
+```powershell
+ssh liuwei@pro6000x2
+ssh liuwei@l20x4
+```
+
+Use key or ssh-agent authentication for Mori's noninteractive connections. The desktop uploads
+its bundled daemon archive on the first connection and starts it detached automatically; the
+server needs no separate Node.js installation, root access, systemd or additional public port.
+See the prerequisites below for the small set of server-side utilities it does need.
+
 ## Connect a controller
 
-1. Build and run this fork's desktop application, with a matching fork daemon archive available
-   as described below. An upstream desktop release does not contain these changes.
+1. Install and run Mori, or build this fork's desktop application with a matching fork daemon
+   archive available as described below. An upstream desktop release does not contain these changes.
 2. Open Settings > Computers > Add. Enter an SSH alias or `user@host`, port/key if needed, and a
    **Stable server ID**, such as `pro6000x2`.
 3. On every other controller, enter the same server ID for this server. An SSH alias may differ
@@ -133,6 +158,32 @@ work, stop the daemon for that ID, replace its scoped installation with a newly 
 archive using `tools/daemon/install.sh --local-archive <file> --no-service`, and reconnect.
 Export `MORI_INSTALL_ROOT="$HOME/.local/share/mori/ssh/$scope"` before running that installer.
 The desktop and daemon package versions must match on initial installation.
+
+### Manual offline installation
+
+Automatic installation through the desktop is the normal path. For an offline or administrator
+installation, copy these three files to one directory on the server:
+
+- `resources/ssh-packages/mori-daemon-linux-x64.tar.gz`
+- `resources/ssh-packages/mori-daemon-linux-x64.tar.gz.sha256`
+- `tools/daemon/install.sh`
+
+Then run the following in that directory, choosing the same server ID as the controllers:
+
+```sh
+export MORI_SERVER_ID=pro6000x2
+scope=$(printf %s "$MORI_SERVER_ID" | sha256sum | cut -c1-24)
+export MORI_INSTALL_ROOT="$HOME/.local/share/mori/ssh/$scope"
+export MORI_CHECKSUMS="$(cat mori-daemon-linux-x64.tar.gz.sha256)"
+sh ./install.sh --version 0.0.0 --local-archive "$PWD/mori-daemon-linux-x64.tar.gz" --no-service
+"$MORI_INSTALL_ROOT/bin/mori" restart
+"$MORI_INSTALL_ROOT/bin/mori" status
+```
+
+The commands above match the current local preview package. For later builds, use their matching
+version, archive and checksum. Supply `MORI_CHECKSUMS` for a manual upgrade as well: the installer
+refuses an unchecked local archive. Stop active work and the scoped daemon before replacing an
+existing installation. `restart` starts a detached process; `run` stays in the foreground.
 
 ## Development boundaries
 
