@@ -343,6 +343,20 @@ async function walkComposerMenus() {
       await page.keyboard.press('Escape')
     })
   }
+  await step('composer: connect server dialog', async () => {
+    await page.locator('button.kettu-tray-link--host').first().click()
+    await page.locator('[data-connect-host-trigger]').click()
+    await page.locator('[data-add-host-dialog]').waitFor()
+  })
+  await step('composer: manual SSH server', async () => {
+    const manual = page.locator('[data-add-host-dialog] [data-ssh-manual-trigger]')
+    if (await manual.isVisible()) await manual.click()
+    await page.locator('[data-add-host-dialog] input').first().waitFor()
+  })
+  await step('composer: close connect server dialog', async () => {
+    await page.keyboard.press('Escape')
+    await page.locator('[data-add-host-dialog]').waitFor({ state: 'detached' })
+  })
 }
 
 async function walkSettings() {
@@ -474,6 +488,14 @@ async function walkSshAddDialog(ids) {
   await step('settings: ssh add dialog close', async () => {
     await page.keyboard.press('Escape')
     await page.locator('[data-ssh-add-dialog]').first().waitFor({ state: 'detached' })
+  })
+  await step('settings: connect work server from SSH tools', async () => {
+    await page.locator('[data-setting-row="connect-workspace"] button').click()
+    await page.locator('[data-add-host-dialog]').waitFor()
+  })
+  await step('settings: close work server dialog', async () => {
+    await page.keyboard.press('Escape')
+    await page.locator('[data-add-host-dialog]').waitFor({ state: 'detached' })
   })
 }
 

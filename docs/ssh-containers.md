@@ -35,13 +35,13 @@ new package built by the controller when upgrading it.
 
 ## Windows quick start
 
-For the local x64 preview build, run `dist/Mori-0.0.0-x64-setup.exe`. Copy that installer to
+For the local x64 preview build, run `dist/Mori-0.0.1-x64-setup.exe`. Copy that installer to
 another Windows x64 computer to install Mori there; neither Node.js nor pnpm is needed on that
 computer. This preview is unsigned, so Windows may show an unknown-publisher warning. Its
 bundled server archive currently supports Linux x64 with glibc 2.28 or newer; Linux arm64 needs
 a separately built archive.
 
-To run the already packaged app without installing, launch `dist/win-unpacked/Mori.exe`.
+To run this preview without installing, launch `dist/mori-0.0.1/win-unpacked/Mori.exe`.
 Keep the entire `win-unpacked` directory together when moving that version. From source,
 `pnpm dev` builds and runs the development app in its separate `Mori Dev` profile.
 
@@ -68,6 +68,22 @@ See the prerequisites below for the small set of server-side utilities it does n
    between controllers. Use a different server ID for every container sharing the home.
 4. Select the server in the desktop. Its existing Mori sessions are listed automatically; open
    one to read its history and continue working. External CLI sessions are not imported.
+
+### Start a project or session on the server
+
+The computer picker below the New session input can connect a first SSH server directly. After
+connecting, select that server in the picker, then choose Open project from the adjacent project
+picker. Its folder browser reads the server's filesystem; use New folder to create a project
+directory there, then open it. Choose an agent and model and send a message to start the session
+on that server. Agent installations and provider sign-ins belong to the server too.
+
+Settings > Computers > the server also has Open or create project and New scratch session
+actions. The former uses the same remote folder browser; the latter starts without a project.
+Another controller connected to that server sees the project and session automatically.
+
+Settings > Agent SSH tools is a separate inventory for agents to use SSH as a tool. Adding a
+server only to that inventory does not create a work computer or run Mori sessions there. The
+page's Connect server action opens the same work-computer connection flow as New session.
 
 IDs contain 1-128 ASCII letters, digits, dots, underscores or hyphens and start with a letter or
 digit. The ID is a storage namespace, not a secret or an authentication credential. Changing it
@@ -175,7 +191,7 @@ export MORI_SERVER_ID=pro6000x2
 scope=$(printf %s "$MORI_SERVER_ID" | sha256sum | cut -c1-24)
 export MORI_INSTALL_ROOT="$HOME/.local/share/mori/ssh/$scope"
 export MORI_CHECKSUMS="$(cat mori-daemon-linux-x64.tar.gz.sha256)"
-sh ./install.sh --version 0.0.0 --local-archive "$PWD/mori-daemon-linux-x64.tar.gz" --no-service
+sh ./install.sh --version 0.0.1 --local-archive "$PWD/mori-daemon-linux-x64.tar.gz" --no-service
 "$MORI_INSTALL_ROOT/bin/mori" restart
 "$MORI_INSTALL_ROOT/bin/mori" status
 ```

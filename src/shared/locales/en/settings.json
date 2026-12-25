@@ -31,7 +31,7 @@
     "memory": "Memory",
     "hosts": "Computers",
     "devices": "Simulators & devices",
-    "ssh-servers": "SSH servers",
+    "ssh-servers": "Agent SSH tools",
     "computer-use": "Computer use",
     "system-permissions": "System permissions",
     "project-config": "Project config",
@@ -2873,7 +2873,7 @@
     "hostsWeb": "The computer this page connects to. Its sessions, projects and agents stay on it; here is only how this browser reaches it.",
     "hostsWebSeveral": "The computers this page connects to, shown together in the sidebar. Their sessions, projects and agents stay on them; here is only how this browser reaches them.",
     "devices": "Simulators and phones agents may use without asking.",
-    "ssh-servers": "Servers your agents can sign in to and run commands on.",
+    "ssh-servers": "SSH connections agents can use as tools. To run projects and sessions on a server, connect it as a computer.",
     "computer-use": "Lets agents read and drive the desktop apps of this computer, one app and one session at a time.",
     "computer-use_web": "Lets agents read and drive the desktop apps on {{host}}, one app and one session at a time.",
     "system-permissions": "What macOS lets Kettu do on this Mac. Agents and terminals in Kettu get the same.",
@@ -3823,6 +3823,17 @@
       "batteryPowerIdle": "Battery {{watts}}",
       "old": "Update Kettu on {{name}} to see its load here.",
       "note": "Only these totals are read: CPU, memory, disk, network, power and battery, and only while you look. They travel only between {{name}} and your own devices, end-to-end encrypted; nothing is kept, and Kettu’s servers never receive them."
+    },
+    "workspace": {
+      "title": "Remote projects and sessions",
+      "connect": "Connect server…",
+      "projectTitle": "Project on this server",
+      "projectDescription": "Choose a folder on {{name}}, or create a new folder there. The project and its sessions run on that server.",
+      "openProject": "Open or create project…",
+      "sessionTitle": "Session without a project",
+      "sessionDescription": "Start in a scratch workspace on {{name}}. Choose and configure the coding agent on that server.",
+      "newSession": "New scratch session",
+      "offline": "Connect to {{name}} before opening a project or starting a session."
     }
   },
   "remote": {
@@ -5690,6 +5701,10 @@
       "submit_one": "Connect and add {{count}}",
       "submit_other": "Connect and add {{count}}",
       "loginName": "Password of {{name}} and {{count}} more"
+    },
+    "workspace": {
+      "title": "Want to run a session on the server?",
+      "description": "Connect a work server to browse or create its project folders and start coding sessions there. The SSH tools below only let an agent run remote commands."
     }
   },
   "providers": {

@@ -190,7 +190,7 @@ export function InlineHostName({
 }
 
 /** Add computer, at the end of the list's heading. */
-export function AddHostButton() {
+export function AddHostButton({ label }: { label?: string } = {}) {
   const { t } = useTranslation('settings')
   const keyFailed = useHostsStore((s) => s.status?.keyFailed === true)
   const [open, setOpen] = useState(false)
@@ -204,9 +204,14 @@ export function AddHostButton() {
         disabled={keyFailed}
         onClick={() => setOpen(true)}
       >
-        {t('hosts.add.button')}
+        {label ?? t('hosts.add.button')}
       </SetButton>
-      <AddHostDialog open={open} onOpenChange={setOpen} finalFocus={trigger} />
+      <AddHostDialog
+        open={open}
+        onOpenChange={setOpen}
+        finalFocus={trigger}
+        onAdded={(host) => openSettingsItem('hosts', host.id)}
+      />
     </>
   )
 }

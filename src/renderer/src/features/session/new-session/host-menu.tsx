@@ -1,18 +1,29 @@
 import { useState, type ComponentProps } from 'react'
 import { useTranslation } from 'react-i18next'
+import { lazySoon } from '@renderer/components/lazy-part'
+import { PartBoundary } from '@renderer/components/part-boundary'
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuItem,
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@renderer/components/ui/dropdown-menu'
 import { HostChip } from '@renderer/features/session/composer/host-chip'
 import { useHostInfo } from '@renderer/features/session/composer/host-info'
 import { HostMenuLoad } from '@renderer/features/settings/host-menu-load'
 import { HostIcon } from '@renderer/features/settings/remote-parts'
+import { isWeb } from '@renderer/lib/platform'
 import { isAway, useActiveWorkspaceNewSessionScope, useOtherHosts } from '@renderer/stores/hosts'
 import { THIS_COMPUTER } from '@renderer/stores/view'
+
+const AddHostDialog = lazySoon(() =>
+  import('@renderer/features/settings/host-add').then((module) => ({
+    default: module.AddHostDialog,
+  })),
+)
 
 /**
  * Shared dropdown content for picking a host: column header with CPU and Memory labels, radio
@@ -27,6 +38,7 @@ export function HostMenuContent({
   side = 'top',
   align = 'start',
   sideOffset = 8,
+  onConnect,
 }: {
   hostId: string | null
   onChoose: (hostId: string | null) => void
@@ -38,6 +50,7 @@ export function HostMenuContent({
   side?: ComponentProps<typeof DropdownMenuContent>['side']
   align?: ComponentProps<typeof DropdownMenuContent>['align']
   sideOffset?: number
+  onConnect?: () => void
 }) {
   const { t } = useTranslation('session')
   const { t: ts } = useTranslation('settings')
@@ -94,14 +107,21 @@ export function HostMenuContent({
           </DropdownMenuRadioItem>
         ))}
       </DropdownMenuRadioGroup>
+      {onConnect && (
+        <>
+          <DropdownMenuSeparator />
+          <DropdownMenuItem disabled={disabled} onClick={onConnect} data-connect-host-trigger="">
+            {ts('hosts.workspace.connect')}
+          </DropdownMenuItem>
+        </>
+      )}
     </DropdownMenuContent>
   )
 }
 
 /**
  * New session's host, the first of the tray's choices: this computer and the other hosts, whose
- * projects and agents follow it. With no other host there is nothing to choose, so it is shown
- * as the session's tray shows it.
+ * projects and agents follow it. Desktop controllers can connect their first SSH server here.
  */
 export function HostMenu({
   hostId,
@@ -117,33 +137,54 @@ export function HostMenu({
   const workspaceScope = useActiveWorkspaceNewSessionScope()
   const chosen = useHostInfo(hostId)
   const [open, setOpen] = useState(false)
+  const [adding, setAdding] = useState<boolean | null>(null)
   if (disabled && open) setOpen(false)
-  if (hosts.length === 0) return <HostChip hostId={hostId} />
+  const canConnect = !isWeb && !workspaceScope
+  if (hosts.length === 0 && !canConnect) return <HostChip hostId={hostId} />
 
   return (
-    <DropdownMenu
-      disabled={disabled}
-      open={!disabled && open}
-      onOpenChange={(next) => setOpen(!disabled && next)}
-    >
-      <DropdownMenuTrigger
-        render={
-          <button
-            type="button"
-            aria-label={t('newSession.host')}
-            className="ui-as-tray-link kettu-tray-link--host"
-          />
-        }
-      >
-        <HostIcon platform={chosen.platform} className="size-3.5" />
-        <span className="kettu-tray-link__text">{chosen.name}</span>
-      </DropdownMenuTrigger>
-      <HostMenuContent
-        hostId={hostId}
-        onChoose={onChoose}
+    <>
+      <DropdownMenu
         disabled={disabled}
-        allowedHostIds={workspaceScope?.memberHostIds}
-      />
-    </DropdownMenu>
+        open={!disabled && open}
+        onOpenChange={(next) => setOpen(!disabled && next)}
+      >
+        <DropdownMenuTrigger
+          render={
+            <button
+              type="button"
+              aria-label={t('newSession.host')}
+              className="ui-as-tray-link kettu-tray-link--host"
+            />
+          }
+        >
+          <HostIcon platform={chosen.platform} className="size-3.5" />
+          <span className="kettu-tray-link__text">{chosen.name}</span>
+        </DropdownMenuTrigger>
+        <HostMenuContent
+          hostId={hostId}
+          onChoose={onChoose}
+          disabled={disabled}
+          allowedHostIds={workspaceScope?.memberHostIds}
+          onConnect={
+            canConnect
+              ? () => {
+                  setOpen(false)
+                  setAdding(true)
+                }
+              : undefined
+          }
+        />
+      </DropdownMenu>
+      {adding !== null && (
+        <PartBoundary>
+          <AddHostDialog
+            open={adding}
+            onOpenChange={setAdding}
+            onAdded={(host) => onChoose(host.id)}
+          />
+        </PartBoundary>
+      )}
+    </>
   )
 }

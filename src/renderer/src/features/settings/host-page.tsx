@@ -86,6 +86,7 @@ import {
   hostRemoteDesktopPath,
 } from './relay-ui-model'
 import { HostLoadGroup } from './host-load'
+import { HostWorkspaceActions } from './host-workspace-actions'
 import { HostRoutePill, HostState, InlineHostName } from './hosts-section'
 import { PairDialog } from './remote-pairing'
 import { DeviceTile, HostIcon } from './remote-parts'
@@ -192,6 +193,7 @@ function HostPageBody({ host, onAddAgain }: { host: HostStatus; onAddAgain: () =
 
       <div className="k-groups">
         <StoppedNotice host={host} onAddAgain={onAddAgain} />
+        <HostWorkspaceActions host={host} />
         <HostLoadGroup host={host} />
         <section aria-label={t('hosts.page.connection')} className="k-group">
           <GroupLabel group={{ id: 'connection', label: t('hosts.page.connection') }} />

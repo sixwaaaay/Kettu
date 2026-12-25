@@ -147,7 +147,11 @@ export function SshListBody({
       </SettingsDialogBody>
       <SettingsDialogFooter
         start={
-          <SetButton variant="ghost" onClick={() => adding.setView('manual')}>
+          <SetButton
+            variant="ghost"
+            data-ssh-manual-trigger=""
+            onClick={() => adding.setView('manual')}
+          >
             {t('hosts.add.ssh.manual.button')}
           </SetButton>
         }

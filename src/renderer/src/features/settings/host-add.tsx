@@ -129,7 +129,7 @@ function SshHostFlow({
     pairingRef.current = ssh.busy
   }, [ssh.busy, pairingRef])
   return (
-    <SettingsDialogContent finalFocus={finalFocus}>
+    <SettingsDialogContent finalFocus={finalFocus} data-add-host-dialog="">
       {ssh.manual.kind === 'added' ? (
         <Added
           host={ssh.manual.host}

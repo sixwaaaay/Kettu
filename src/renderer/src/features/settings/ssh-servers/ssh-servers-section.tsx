@@ -4,12 +4,14 @@
 
 import { ServerStack02Icon } from '@hugeicons/core-free-icons'
 import { useTranslation } from 'react-i18next'
+import { isWeb } from '@renderer/lib/platform'
 import { useHostScope } from '@renderer/stores/host-scope'
 import { useHostSshState } from '@renderer/stores/ssh-vault'
 import { openSettingsItem } from '@renderer/stores/view'
-import type { SectionDef } from '../model'
+import type { RowDef, SectionDef } from '../model'
 import { SshAuditPage } from './ssh-audit-page'
 import { SshMasterSwitch, SshServersBody } from './ssh-servers-workbench'
+import { SshWorkspaceNote } from './ssh-workspace-note'
 import './ssh-servers.css'
 
 export function useSshServersSection(): SectionDef {
@@ -25,6 +27,18 @@ export function useSshServersSection(): SectionDef {
     icon: ServerStack02Icon,
     itemPage: (item) => (item === 'audit' ? <SshAuditPage /> : null),
     rows: [
+      ...(!isWeb
+        ? [
+            {
+              id: 'workspaces',
+              setting: 'hosts.add-host',
+              group: { id: 'workspaces', label: t('hosts.workspace.title') },
+              layout: 'custom',
+              unsearched: true,
+              render: () => <SshWorkspaceNote />,
+            } satisfies RowDef,
+          ]
+        : []),
       {
         id: 'enabled',
         setting: 'ssh-servers.enabled',

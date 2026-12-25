@@ -31,7 +31,7 @@
     "memory": "记忆",
     "hosts": "电脑",
     "devices": "模拟器与真机",
-    "ssh-servers": "SSH 服务器",
+    "ssh-servers": "智能体 SSH 工具",
     "computer-use": "Computer use",
     "system-permissions": "系统权限",
     "project-config": "项目配置授权",
@@ -2851,7 +2851,7 @@
     "hostsWeb": "这个页面连着的电脑。会话、项目和智能体都在那台电脑上，这里只管这个浏览器怎么连它。",
     "hostsWebSeveral": "这个网页连接的电脑，会一起显示在侧边栏里。会话、项目和智能体都留在各自的电脑上，这里只管这个浏览器怎么连到它们。",
     "devices": "智能体不用先问就能使用的模拟器和手机。",
-    "ssh-servers": "智能体能登录上去执行命令的服务器。",
+    "ssh-servers": "供智能体调用的 SSH 工具。要在服务器上运行项目和会话，请将其连接为工作电脑。",
     "computer-use": "让智能体读取并操作这台电脑上的桌面应用，同一时间只用一个应用、只给一个会话。",
     "computer-use_web": "让智能体读取并操作 {{host}} 上的桌面应用，同一时间只用一个应用、只给一个会话。",
     "system-permissions": "macOS 允许 Kettu 在这台 Mac 上使用的系统权限，Kettu 里的智能体和终端会继承这些权限。",
@@ -3782,6 +3782,17 @@
       "batteryPowerIdle": "电池功率 {{watts}}",
       "old": "更新 {{name}} 上的 Kettu 后，这里才能显示它的负载。",
       "note": "只读这几项总数：CPU、内存、磁盘、网络、功耗和电池，而且只在你看着时读。它们只在 {{name}} 和你自己的设备之间端到端加密地传，不留存，Kettu 的服务器也收不到。"
+    },
+    "workspace": {
+      "title": "远程项目与会话",
+      "connect": "连接工作服务器…",
+      "projectTitle": "服务器上的项目",
+      "projectDescription": "选择 {{name}} 上的文件夹，或在那里新建文件夹。项目和会话均在这台服务器上运行。",
+      "openProject": "打开或新建项目…",
+      "sessionTitle": "无项目会话",
+      "sessionDescription": "在 {{name}} 的临时工作区开始会话。使用的编码智能体也在该服务器上配置和运行。",
+      "newSession": "新建无项目会话",
+      "offline": "请先连接 {{name}}，再打开项目或启动会话。"
     }
   },
   "remote": {
@@ -5575,6 +5586,10 @@
       "foot": "逐台连接，结果出现在各自的行上。",
       "submit_other": "连接并添加 {{count}} 台",
       "loginName": "{{name}} 等 {{count}} 台的密码"
+    },
+    "workspace": {
+      "title": "想在服务器上开启对话？",
+      "description": "连接工作服务器后，可以浏览或新建服务器上的项目文件夹，并在那里启动编码会话。下方 SSH 工具用于让智能体执行远程命令。"
     }
   },
   "providers": {
