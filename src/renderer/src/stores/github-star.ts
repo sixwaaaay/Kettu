@@ -1,8 +1,9 @@
 import { create } from 'zustand'
 import type { GitHubStarState } from '@shared/agent-host'
+import { REPOSITORY_URL } from '@shared/product'
 import { errorMessage, host } from '@renderer/lib/host'
 
-export const KETTU_REPOSITORY_URL = 'https://github.com/KettuAI/Kettu'
+export const KETTU_REPOSITORY_URL = REPOSITORY_URL
 
 /** How long a prompt shows its thanks before it leaves. */
 const THANKS_MS = 2600

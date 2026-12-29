@@ -3543,7 +3543,7 @@ class SshAdding {
     const wanted = options.client.version
     const device: SshDevice = {
       publicKey: Buffer.from(options.key.publicKey).toString('base64'),
-      name: normalizeDeviceName(options.name()) ?? 'Kettu',
+      name: normalizeDeviceName(options.name()) ?? 'Mori',
       kind: options.client.kind,
       platform: options.client.platform,
       model: isDeviceModel(model) ? model : '',
@@ -4064,7 +4064,7 @@ class WslAdding {
     const wanted = options.client.version
     const device: SshDevice = {
       publicKey: Buffer.from(options.key.publicKey).toString('base64'),
-      name: normalizeDeviceName(options.name()) ?? 'Kettu',
+      name: normalizeDeviceName(options.name()) ?? 'Mori',
       kind: options.client.kind,
       platform: options.client.platform,
       model: isDeviceModel(model) ? model : '',
@@ -6051,7 +6051,7 @@ export class HostClient {
     const account = this.account()
     if (account !== null) hello.account = account
     if (model === undefined) return hello
-    const name = normalizeDeviceName(this.options.name()) ?? 'Kettu'
+    const name = normalizeDeviceName(this.options.name()) ?? 'Mori'
     return { ...hello, device: { name, model: isDeviceModel(model) ? model : '' } }
   }
 
@@ -6545,7 +6545,7 @@ export class HostClient {
    */
   async addReverseHost(host: ReverseHost): Promise<ReverseGrant | null> {
     if (this.stopped) return null
-    const name = normalizeDeviceName(this.options.name()) ?? 'Kettu'
+    const name = normalizeDeviceName(this.options.name()) ?? 'Mori'
     const kept = await this.options.hosts.add({
       publicKey: host.publicKey,
       name: host.name,

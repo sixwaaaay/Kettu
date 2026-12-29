@@ -84,7 +84,7 @@ async function receive(
   const signal = stop ? AbortSignal.any([late.signal, stop]) : late.signal
   let answer: Response | undefined
   try {
-    const response = await fetcher(url, { signal, headers: { 'user-agent': 'Kettu', ...headers } })
+    const response = await fetcher(url, { signal, headers: { 'user-agent': 'Mori', ...headers } })
     answer = response
     if (!response.ok) {
       void response.body?.cancel()

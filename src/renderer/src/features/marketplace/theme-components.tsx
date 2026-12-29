@@ -244,7 +244,7 @@ export function ThemeComponentsMix({ installed }: { installed: readonly Installe
                 value={picks[id] ?? ''}
                 options={[
                   { value: '', label: t('choose.follow') },
-                  { value: BUILTIN_THEME_ID, label: 'Kettu' },
+                  { value: BUILTIN_THEME_ID, label: 'Mori' },
                   ...installed
                     .filter((item) => workingComponents(item).includes(id))
                     .map((item) => ({ value: item.id, label: item.theme.name })),

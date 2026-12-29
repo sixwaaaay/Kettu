@@ -206,7 +206,7 @@ function collectPrograms(
     programs.push({
       id: 'kettu',
       agentId: null,
-      name: 'Kettu',
+      name: 'Mori',
       version: version ?? summary.highestTargetVersion,
       hosts,
     })
@@ -264,7 +264,7 @@ function activeNowDescriptor(
     (node) => node.phase === 'downloading' || node.phase === 'restarting',
   )
   if (activeClient) {
-    return { host: hostLabelOf(activeClient.isSelf, activeClient.name, t), name: 'Kettu' }
+    return { host: hostLabelOf(activeClient.isSelf, activeClient.name, t), name: 'Mori' }
   }
   const waitingHarness = harnesses.items.find(
     (item) => item.phase === 'queued' || item.phase === 'waiting',
@@ -277,7 +277,7 @@ function activeNowDescriptor(
   }
   const waitingClient = summary.primaryNodes.find((node) => node.phase === 'waiting_idle')
   if (waitingClient) {
-    return { host: hostLabelOf(waitingClient.isSelf, waitingClient.name, t), name: 'Kettu' }
+    return { host: hostLabelOf(waitingClient.isSelf, waitingClient.name, t), name: 'Mori' }
   }
   return null
 }
@@ -326,7 +326,7 @@ function buildTasks(
       tone: 'bad',
       hostLabel: host,
       hostId: node.id,
-      title: t('fleet.taskFailedTitle', { name: 'Kettu', host }),
+      title: t('fleet.taskFailedTitle', { name: 'Mori', host }),
       sub: formatFailedSub(cause, node.currentVersion, t),
       cardTitle: isForeground
         ? t('fleet.cardSingleOldDaemonTitle', { host })

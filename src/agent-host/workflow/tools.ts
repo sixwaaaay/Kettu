@@ -115,7 +115,7 @@ export const WORKFLOW_TOOLS: Tool[] = [
     name: LIST_WORKFLOWS_TOOL,
     title: 'List workflows',
     description:
-      "Lists usable workflows in the user's library and public workflows in the Kettu Marketplace, " +
+      "Lists usable workflows in the user's library and public workflows in the public extension catalog, " +
       'including step roles, effective permission metadata, and optional file allowlists. ' +
       'Use it to find a workflow for work that needs stages or spans several platforms or modules.',
     inputSchema: { type: 'object', properties: {}, additionalProperties: false },
@@ -232,7 +232,7 @@ export const WORKFLOW_TOOLS: Tool[] = [
         title: {
           type: 'string',
           maxLength: TASK_TITLE_CHARS,
-          description: 'A short name. If omitted, Kettu titles the task when it starts.',
+          description: 'A short name. If omitted, Mori titles the task when it starts.',
         },
       },
       required: ['workflow_id', 'task'],
@@ -271,7 +271,7 @@ export const WORKFLOW_TOOLS: Tool[] = [
     title: 'Write a workflow',
     description:
       'Writes a workflow as YAML (format: 2; format: 1 is also accepted for backward compatibility). ' +
-      "By default it is for the requirement at hand: Kettu keeps it outside the user's library and " +
+      "By default it is for the requirement at hand: Mori keeps it outside the user's library and " +
       'gives its id for suggest_workflow. With keep, when the user asked for a workflow to keep, ' +
       'the user sees a card that saves it to their library; in Full access and Auto it is saved ' +
       'and approved at once, with Undo in the thread. A file with problems is refused with ' +
@@ -307,8 +307,8 @@ export const WORKFLOW_TOOLS: Tool[] = [
     name: REPORT_TOOL,
     title: 'Report the step',
     description:
-      'Reports that your workflow step is done, with one of its outcomes and what it hands in. Kettu ' +
-      'checks the report and refuses it with what to fix; when it is accepted, Kettu moves the ' +
+      'Reports that your workflow step is done, with one of its outcomes and what it hands in. Mori ' +
+      'checks the report and refuses it with what to fix; when it is accepted, Mori moves the ' +
       'task. When the result asks you to pick who does the next steps, call pick_step_agents. When ' +
       'you cannot go on without the user, pass only waiting_for_user and end your turn.',
     inputSchema: {
@@ -339,7 +339,7 @@ export const WORKFLOW_TOOLS: Tool[] = [
             'What the step made for the user beyond its document, which the task lists when it ' +
             'ends: a file, such as an installer, by its path, absolute or from your folder, or a ' +
             "link to where the work went, such as a store's build page. Leave out pull requests " +
-            'and documents, which Kettu lists by itself.',
+            'and documents, which Mori lists by itself.',
           items: {
             type: 'object',
             properties: {
@@ -379,12 +379,12 @@ export const WORKFLOW_TOOLS: Tool[] = [
       'Picks the agent, model and effort for each step your report listed, from the facts it ' +
       "gave: the user's task prompt complexity, what each step and its hint need (a role's " +
       "suggestions are only hints), the task's inherited main-session model and effort, the " +
-      "agents you may pick with their models, efforts and plan limits, Kettu's notes on the " +
+      "agents you may pick with their models, efforts and plan limits, Mori's notes on the " +
       'models and who did the step before. Infer whether a step needs a faster or stronger model ' +
       'directly from the user prompt and step hint. Omit model and effort (or pass null) to ' +
       'inherit the main session model and effort when offered by the chosen agent, or fall back to ' +
       'its configured/default model; only pass model or effort to override them for that step. ' +
-      'Give a one-line reason for each. Kettu checks that each pick can run, never whether it is ' +
+      'Give a one-line reason for each. Mori checks that each pick can run, never whether it is ' +
       'a good one; a refused pick says why.',
     inputSchema: {
       type: 'object',
@@ -733,9 +733,9 @@ function stepSubject(steps: readonly string[]): { subject: string; plural: boole
 }
 
 function formatStartClause(steps: readonly string[]): string {
-  if (steps.length === 0) return 'Kettu started the next step.'
+  if (steps.length === 0) return 'Mori started the next step.'
   const label = steps.length === 1 ? 'next step' : 'next steps'
-  return `Kettu started the ${label}: ${steps.join(', ')}.`
+  return `Mori started the ${label}: ${steps.join(', ')}.`
 }
 
 function formatWaitClause(wait: CheckNextWait): string {
@@ -776,7 +776,7 @@ function formatAcceptedNext(
   switch (next.kind) {
     case 'user':
       return (
-        `${prefix} Kettu shows the user your question. End your turn now: this step stays open, ` +
+        `${prefix} Mori shows the user your question. End your turn now: this step stays open, ` +
         'and their reply comes here as your next message.'
       )
     case 'pick':
@@ -1074,9 +1074,9 @@ export class WorkflowTools {
     const listed = { library, marketplace, marketplace_status: status }
     const why =
       status === 'signed_out'
-        ? 'Kettu’s Marketplace catalog is turned off on this host.'
+        ? 'public extension catalog is turned off on this host.'
         : status === 'unavailable'
-          ? 'The Kettu Marketplace workflow catalog is unavailable.'
+          ? 'The public extension catalog workflow catalog is unavailable.'
           : ''
     return result(why ? `${why}\n${JSON.stringify(listed)}` : JSON.stringify(listed), listed)
   }
@@ -1653,7 +1653,7 @@ export class WorkflowTools {
     const suggestionId = text(o, 'suggestion_id', ID_CHARS, false)?.trim() || null
     const reason = text(o, 'reason', PICK_REASON_CHARS, false)?.trim() || null
     if (!this.deps.agentOf(sessionId)) {
-      throw new WorkflowToolError('not_found', 'Kettu does not have this session.')
+      throw new WorkflowToolError('not_found', 'Mori does not have this session.')
     }
     if (suggestionId !== null) {
       const card = await this.deps.suggestions.revoke(suggestionId, 'agent', {
@@ -1686,7 +1686,7 @@ export class WorkflowTools {
       throw new WorkflowToolError('invalid', 'keep must be true or false.')
     }
     if (!this.deps.agentOf(sessionId)) {
-      throw new WorkflowToolError('not_found', 'Kettu does not have this session.')
+      throw new WorkflowToolError('not_found', 'Mori does not have this session.')
     }
     const refused = (problems: WorkflowProblem[]) => {
       const lines = problems.map((p) => `- ${p.at ? `${p.at}: ` : ''}${p.message}`)
@@ -1776,7 +1776,7 @@ export class WorkflowTools {
                 ? '\nThe task is waiting for the user; stop now.'
                 : ''
       return result(
-        `Kettu refused the report:\n${checksText(answer.checks)}${hint}`,
+        `Mori refused the report:\n${checksText(answer.checks)}${hint}`,
         structured,
         true,
       )
@@ -1823,7 +1823,7 @@ export class WorkflowTools {
       .join('\n')
     if (answer.next.kind === 'stuck') {
       return result(
-        `Kettu refused the picks too often; the task waits for the user.\n${refused}`,
+        `Mori refused the picks too often; the task waits for the user.\n${refused}`,
         structured,
         true,
       )

@@ -184,6 +184,7 @@ export type FleetNodePhase =
   | 'skipped'
 
 export type FleetSkipReason =
+  | 'disabled'
   | 'offline'
   | 'uptodate'
   | 'development'
@@ -916,6 +917,18 @@ export function deriveFleetNode(input: FleetNodeInput): FleetNodeSnapshot {
   //     fall through to legacy SSH fallback or the "old daemon" classification.
   if (!isSelf && hostInfo && hostInfo.updates === false && hostInfo.updatesUnavailableReason) {
     const reason = hostInfo.updatesUnavailableReason
+    if (reason === 'disabled') {
+      return {
+        ...base,
+        channel: 'unsupported',
+        phase: 'skipped',
+        targetVersion: null,
+        skipReason: 'disabled',
+        manualCommand: null,
+        canTrigger: false,
+        inPrimaryList: false,
+      }
+    }
     const trails = Boolean(
       effectiveFleetLatest && compareFleetVersions(effectiveFleetLatest, effectiveCurrent) > 0,
     )
@@ -1132,6 +1145,18 @@ export function deriveFleetNode(input: FleetNodeInput): FleetNodeSnapshot {
 
   // 7. Development / package-manager / link-only builds cannot be auto-installed.
   if (effectiveStatus.state.kind === 'off') {
+    if (effectiveStatus.state.reason === 'disabled') {
+      return {
+        ...base,
+        channel: 'unsupported',
+        phase: 'skipped',
+        targetVersion: null,
+        skipReason: 'disabled',
+        manualCommand: null,
+        canTrigger: false,
+        inPrimaryList: false,
+      }
+    }
     const trails = Boolean(
       !isSelf &&
       effectiveFleetLatest &&

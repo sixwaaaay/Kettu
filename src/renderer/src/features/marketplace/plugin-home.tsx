@@ -77,7 +77,6 @@ import {
   openMarketplace,
   openPluginPane,
   openSession,
-  openSettingsRow,
   openUsage,
   setMarketplaceTab,
   useViewStore,
@@ -339,31 +338,6 @@ function WhereSection({ plugin }: { plugin: InstalledKettuPlugin }) {
           plugin.enabled && (
             <button type="button" className="k-plug-go" onClick={openBotsEntries}>
               {t('plugin.where.openBots')}
-            </button>
-          )
-        }
-      />,
-    )
-  }
-  if (contents.syncBackend) {
-    const sb = contents.syncBackend
-    const sbTitle = languageText(sb.title, locale) || sb.id
-    const sbDesc = sb.description ? languageText(sb.description, locale) : null
-    rows.push(
-      <WhereRow
-        key="syncBackend"
-        icon={WHERE_ICON.sync}
-        place={t('plugin.where.sync')}
-        title={t('plugin.where.syncProvider')}
-        note={sbDesc ? `${sbTitle} · ${sbDesc}` : sbTitle}
-        end={
-          !isWeb && (
-            <button
-              type="button"
-              className="k-plug-go"
-              onClick={() => openSettingsRow('sync', null, 'backend')}
-            >
-              {t('plugin.where.openSync')}
             </button>
           )
         }

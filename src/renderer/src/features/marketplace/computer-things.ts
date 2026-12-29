@@ -66,13 +66,11 @@ export interface ThingRead {
   page: ThingPage
 }
 
-const OFFICIAL_HANDLES = new Set(['kettu', 'kettu-labs'])
-
-/** The publisher an `@handle/slug` origin names, with Kettu's own as "Kettu". */
+/** Source authors keep their own identity, including imported upstream listings. */
 function handleLabel(origin: string | null | undefined): string | null {
   const handle = /^@([^/]+)/.exec(origin ?? '')?.[1]
   if (!handle) return null
-  return OFFICIAL_HANDLES.has(handle) ? 'Kettu' : `@${handle}`
+  return `@${handle}`
 }
 
 function serverMeta(server: MarketServer, publisher: string | null): string {
@@ -85,7 +83,7 @@ function serverMeta(server: MarketServer, publisher: string | null): string {
 }
 
 function skillMeta(skill: MarketSkill): string {
-  if (skill.source === 'kettu') return handleLabel(skill.origin) ?? 'Kettu'
+  if (skill.source === 'kettu') return handleLabel(skill.origin) ?? tm('community.source')
   if (skill.source === 'catalog') {
     const owner = skill.id.split(':')[0]?.split('/')[0] ?? ''
     return formatCatalogPublisher(owner) || owner || tm('kind.skill')
@@ -233,7 +231,7 @@ function readHost(
     )
     const publisher =
       plugin.source.kind === 'kettu'
-        ? (handleLabel(plugin.origin) ?? 'Kettu')
+        ? (handleLabel(plugin.origin) ?? tm('community.source'))
         : plugin.source.kind === 'github'
           ? (URL.parse(plugin.source.url)?.pathname.split('/')[1] ?? 'GitHub')
           : (plugin.contents.author ?? tm('computers.thing.addedByYou'))
@@ -281,7 +279,7 @@ function readHost(
         kind: 'workflows',
         name: texts.workflow(entry).name,
         meta: origin
-          ? (handleLabel(origin.listingId) ?? 'Kettu')
+          ? (handleLabel(origin.listingId) ?? tm('community.source'))
           : tm('computers.thing.addedByYou'),
         state,
         version: origin?.version ?? null,

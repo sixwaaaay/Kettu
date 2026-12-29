@@ -146,7 +146,7 @@ function itemEntry(item: UpdateItem, current: string | undefined): StackEntry {
   return {
     key: 'kettu',
     agentId: null,
-    name: 'Kettu',
+    name: 'Mori',
     versions: from ? `${from} → ${notice.version}` : notice.version,
   }
 }

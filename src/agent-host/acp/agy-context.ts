@@ -782,7 +782,7 @@ async function probeHttpMcpTools(
       params: {
         protocolVersion: '2025-03-26',
         capabilities: {},
-        clientInfo: { name: 'Kettu', version: '1.0.0' },
+        clientInfo: { name: 'Mori', version: '1.0.0' },
       },
     })
     let requestId = 2

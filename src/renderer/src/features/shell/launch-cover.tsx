@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useTranslation } from 'react-i18next'
-import { BrandFox } from '@renderer/components/brand'
+import { BrandMark } from '@renderer/components/brand'
 import { preloadWhenIdle } from '@renderer/features/session/markdown/preload'
 import { useLaunchCoverShown } from './use-launch-cover'
 
@@ -28,7 +28,7 @@ export function LaunchCover({ onExitComplete }: { onExitComplete?: () => void })
           transition={{ duration: SLOW, ease: EASE }}
           className="fixed inset-0 z-50 flex items-center justify-center bg-sidebar pb-10 app-region-drag"
         >
-          <BrandFox className="size-14 animate-breathe" />
+          <BrandMark className="size-14 animate-breathe" />
           <span className="sr-only">{t('launch.starting')}</span>
         </motion.div>
       )}

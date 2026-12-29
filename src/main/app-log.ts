@@ -188,14 +188,14 @@ export function openAppLog(ownUserData: string | null, debug: boolean): void {
   logProcessFailures({ rejections: true })
   // Dumps stay on this computer; Kettu sends nothing anywhere by itself.
   crashReporter.start({ uploadToServer: false, compress: true })
-  log.info(`Kettu ${app.getVersion()} on ${process.platform} ${process.arch}`, {
+  log.info(`Mori ${app.getVersion()} on ${process.platform} ${process.arch}`, {
     electron: process.versions.electron,
     packaged: app.isPackaged,
     verbose: verboseRun,
     debug: debugRun,
   })
   const problem = memorySuspensionProblem()
-  if (problem) log.warn(`macOS may suspend Kettu when memory runs out: ${problem}`)
+  if (problem) log.warn(`macOS may suspend Mori when memory runs out: ${problem}`)
 }
 
 /** Remembers whether the last run ended without quitting, and marks this one as running. */

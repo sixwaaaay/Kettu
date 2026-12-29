@@ -18,7 +18,7 @@ export function ThemeRow() {
   const { t } = useTranslation('settings')
   const { installed, chosen, failed } = useThemesStore((s) => s.state)
   const active = installed.find((item) => item.id === chosen)
-  const currentName = failed ? 'Kettu' : (active?.theme.name ?? 'Kettu')
+  const currentName = failed ? 'Mori' : (active?.theme.name ?? 'Mori')
 
   return (
     <div className="ui-sg-row k-item">

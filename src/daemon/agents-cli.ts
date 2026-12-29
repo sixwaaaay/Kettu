@@ -102,7 +102,7 @@ export type AgentsCliCommand =
 
 export const AGENTS_HELP = `Usage: mori agents <subcommand> [options]
 
-Control local or paired Kettu agents over the existing local bridge key (no new port).
+Control local or paired Mori agents over the existing local bridge key (no new port).
 Requires explicit opt-in (\`cli.agents.enabled\`, off by default, independent of external MCP).
 CLI sessions are strictly isolated: \`show\`, \`history\`, \`send\`, \`wait\`, and \`sessions\` only
 access sessions created by \`mori agents run\`.
@@ -120,7 +120,7 @@ Subcommands:
 
 Common options:
   --host <H>          Target local or paired host ID/name
-  --data <dir>        Override Kettu data directory containing mcp-bridge.txt
+  --data <dir>        Override Mori data directory containing mcp-bridge.txt
   --json              Emit machine-readable JSON output
   -h, --help          Show help (use \`mori agents <subcommand> --help\` for details)
 `
@@ -134,7 +134,7 @@ and startable permission modes (subject to non-escalating CLI permission ceiling
 Options:
   --agent <id>        Filter to a single agent ID (e.g. codex, claude-code)
   --host <H>          Target host ID or name (default: local)
-  --data <dir>        Override Kettu data directory
+  --data <dir>        Override Mori data directory
   --json              Output JSON
   -h, --help          Show this help
 `,
@@ -152,7 +152,7 @@ Options:
   --prompt <text>     Prompt text inline
   --prompt-file <f>   Read prompt from UTF-8 file (use '-' for stdin)
   --host <H>          Target host ID or name
-  --data <dir>        Override Kettu data directory
+  --data <dir>        Override Mori data directory
   --json              Output JSON
   -h, --help          Show this help
 `,
@@ -166,7 +166,7 @@ Options:
   --prompt-file <f>   Read prompt from UTF-8 file (use '-' for stdin)
   --now               Steer or interrupt an active turn if supported
   --host <H>          Target host ID or name
-  --data <dir>        Override Kettu data directory
+  --data <dir>        Override Mori data directory
   --json              Output JSON
   -h, --help          Show this help
 `,
@@ -179,7 +179,7 @@ Options:
   --turn <N>          Wait for a specific 1-based turn number
   --timeout <S>       Timeout in seconds (default: ${CLI_AGENTS_DEFAULT_TIMEOUT_SEC}, max: ${CLI_AGENTS_MAX_TIMEOUT_SEC})
   --host <H>          Target host ID or name
-  --data <dir>        Override Kettu data directory
+  --data <dir>        Override Mori data directory
   --json              Output JSON
   -h, --help          Show this help
 
@@ -196,7 +196,7 @@ Show current state, metadata, and the full latest reply of a CLI-owned session.
 
 Options:
   --host <H>          Target host ID or name
-  --data <dir>        Override Kettu data directory
+  --data <dir>        Override Mori data directory
   --json              Output JSON
   -h, --help          Show this help
 `,
@@ -208,7 +208,7 @@ Options:
   --before <N>        Read turns strictly before 1-based turn N
   --limit <L>         Maximum turns to return (1-20, default: 5)
   --host <H>          Target host ID or name
-  --data <dir>        Override Kettu data directory
+  --data <dir>        Override Mori data directory
   --json              Output JSON
   -h, --help          Show this help
 `,
@@ -222,13 +222,13 @@ Options:
   --archived          Include archived CLI sessions
   --limit <L>         Maximum sessions to return (1-200, default: 50)
   --host <H>          Target host ID or name
-  --data <dir>        Override Kettu data directory
+  --data <dir>        Override Mori data directory
   --json              Output JSON
   -h, --help          Show this help
 `,
   status: `Usage: mori agents status [--data <dir>] [--json]
 
-Show whether local CLI agent control (\`cli.agents.enabled\`) is enabled on the running Kettu host.
+Show whether local CLI agent control (\`cli.agents.enabled\`) is enabled on the running Mori host.
 `,
   on: `Usage: mori agents on [--json]
 
@@ -635,7 +635,7 @@ export async function readBridgeConnectFile(
     }
   }
   if (!info.isFile() || info.size > CONNECT_LIMIT_BYTES) {
-    return { ok: false, missing: false, message: `${file} is not a valid Kettu bridge file.` }
+    return { ok: false, missing: false, message: `${file} is not a valid Mori bridge file.` }
   }
   if (platform !== 'win32' && (info.mode & 0o077) !== 0) {
     return {
@@ -656,7 +656,7 @@ export async function readBridgeConnectFile(
   }
   const parsed = parseBridgeConnectText(text)
   if (!parsed) {
-    return { ok: false, missing: false, message: `${file} is not a valid Kettu bridge file.` }
+    return { ok: false, missing: false, message: `${file} is not a valid Mori bridge file.` }
   }
   return { ok: true, target: { ...parsed, dataDir } }
 }
@@ -774,7 +774,7 @@ export function callCliAgentsRpc<T = CliAgentsRpcResult>(
           total += chunk.length
           if (total > RESPONSE_MAX_BYTES) {
             req.destroy()
-            finish(() => reject(new CliRpcError('Kettu returned an oversized response.')))
+            finish(() => reject(new CliRpcError('Mori returned an oversized response.')))
             return
           }
           chunks.push(chunk)
@@ -806,7 +806,7 @@ export function callCliAgentsRpc<T = CliAgentsRpcResult>(
           finish(() => reject(new CliRpcError(msg, undefined, res.statusCode)))
         })
         res.on('error', (error) => {
-          finish(() => reject(new CliRpcError(`Connection to Kettu ended: ${error.message}`)))
+          finish(() => reject(new CliRpcError(`Connection to Mori ended: ${error.message}`)))
         })
       },
     )
@@ -828,7 +828,7 @@ export function callCliAgentsRpc<T = CliAgentsRpcResult>(
 
     const rpcTimer = setTimeout(() => {
       req.destroy()
-      finish(() => reject(new CliRpcError('Timed out waiting for Kettu response.')))
+      finish(() => reject(new CliRpcError('Timed out waiting for Mori response.')))
     }, timeoutMs)
 
     req.on('socket', (socket) => {
@@ -844,7 +844,7 @@ export function callCliAgentsRpc<T = CliAgentsRpcResult>(
         finish(() => reject(new CliRpcNotRunningError()))
         return
       }
-      finish(() => reject(new CliRpcError(`Cannot reach Kettu: ${error.message}`)))
+      finish(() => reject(new CliRpcError(`Cannot reach Mori: ${error.message}`)))
     })
 
     req.end(body)
@@ -988,7 +988,7 @@ function formatRunResult(data: CliRunResult): string {
   if (data.model) lines.push(`Model: ${data.model.id}`)
   if (data.effort) lines.push(`Effort: ${data.effort.id}`)
   if (data.held) {
-    lines.push('Note: First message is held in Kettu waiting for user confirmation.')
+    lines.push('Note: First message is held in Mori waiting for user confirmation.')
   }
   return `${lines.join('\n')}\n`
 }
@@ -1005,11 +1005,11 @@ function formatWaitResult(data: CliWaitResult): string {
   if (data.turn !== null) lines.push(`Turn: ${data.turn}`)
   if (data.status === 'awaiting_permission') {
     lines.push(
-      `Pending approvals: ${Math.max(1, data.permissionCount)} (review and approve in Kettu UI)`,
+      `Pending approvals: ${Math.max(1, data.permissionCount)} (review and approve in Mori UI)`,
     )
   }
   if (data.status === 'held') {
-    lines.push('Note: First message is held in Kettu waiting for user confirmation.')
+    lines.push('Note: First message is held in Mori waiting for user confirmation.')
   }
   if (data.error) lines.push(`Error: ${data.error}`)
   if (data.reply !== null && data.reply !== '') {
@@ -1121,7 +1121,7 @@ export async function runAgentsCli(
   if (command.kind === 'toggle') {
     if (!deps.toggleDaemonCliAgents) {
       writeErr(
-        'mori agents: this can only be turned on or off in the Kettu app: "Command line" under Marketplace > Installed > Built into Kettu.\n',
+        'mori agents: this can only be turned on or off in the Mori app: "Command line" under Marketplace > Installed > Built into Mori.\n',
       )
       return 1
     }

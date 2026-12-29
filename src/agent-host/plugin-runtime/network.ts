@@ -288,7 +288,7 @@ export function sentHeaders(value: unknown, any = false): Record<string, string>
       throw new Error(`The header "${name.slice(0, 100)}" is not a name and a string`)
     }
     if (FORBIDDEN_HEADERS.has(name.toLowerCase())) {
-      throw new Error(`The header "${name}" is set by Kettu`)
+      throw new Error(`The header "${name}" is set by Mori`)
     }
     out[name.toLowerCase()] = text
   }
@@ -510,7 +510,7 @@ export function recordAnswer({ record }: PluginCallContext, url: URL, received: 
 }
 
 /** What every request says of itself unless the script says otherwise. */
-export const OWN_REQUEST_HEADERS = { 'user-agent': 'Kettu', 'accept-encoding': 'identity' }
+export const OWN_REQUEST_HEADERS = { 'user-agent': 'Mori', 'accept-encoding': 'identity' }
 
 export interface NetworkFetchOptions {
   /** User-configured origins from `url` settings for plugins holding `network.custom`. */

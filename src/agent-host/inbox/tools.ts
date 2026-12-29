@@ -360,7 +360,7 @@ export class InboxTools {
 
     return reply(
       `Posted "${posted.title}" to Overview (${posted.id}). ` +
-        'Continue your turn; Kettu will notify this session if the user replies or changes the choice.',
+        'Continue your turn; Mori will notify this session if the user replies or changes the choice.',
       { id: posted.id, status: posted.status },
     )
   }

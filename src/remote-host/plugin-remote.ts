@@ -112,7 +112,7 @@ export interface PluginRemoteBridgeDeps {
 /** 将本机收件箱绝对路径中的用户主目录前缀折叠为 `~` 以便安全脱敏展示。 */
 export function formatDisplayInboxDir(dir: string): string {
   const normalized = dir.trim()
-  if (!normalized) return '~/Downloads/Kettu Drop'
+  if (!normalized) return '~/Downloads/Mori Drop'
   const home = os.homedir()
   if (home && normalized === home) return '~'
   if (home && (normalized.startsWith(`${home}/`) || normalized.startsWith(`${home}\\`))) {

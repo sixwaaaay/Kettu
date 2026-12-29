@@ -1,6 +1,7 @@
 import { access, mkdir, statfs } from 'node:fs/promises'
 import { homedir, hostname } from 'node:os'
 import { dirname, join } from 'node:path'
+import { APP_UPDATES_ENABLED } from '@shared/product'
 import {
   app,
   BrowserWindow,
@@ -2117,7 +2118,7 @@ async function start(): Promise<void> {
     facts['sharing.cloudflare'] = shared.cloudflare !== null
     const shown = themes.state()
     const chosen = shown.installed.find((theme) => theme.id === shown.chosen)
-    facts['appearance.theme'] = chosen?.theme.name ?? 'Kettu'
+    facts['appearance.theme'] = chosen?.theme.name ?? 'Mori'
     const update = updater.getStatus()
     facts['about.update'] =
       update.state.kind === 'available' || update.state.kind === 'ready'
@@ -2888,7 +2889,7 @@ async function start(): Promise<void> {
   sharingArtifactsChanged = () => sharing.artifactsChanged()
   let quit: QuitFlow | null = null
   const updater = new Updater({
-    enabled: false,
+    enabled: APP_UPDATES_ENABLED,
     appState,
     settings: () => settings.get(),
     requestRestart: (confirmed, resumeAfterUpdate = true, options) =>

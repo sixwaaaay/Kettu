@@ -13,10 +13,10 @@ export type ThreadHolder = 'this-run' | 'last-run' | 'other-kettu' | 'external' 
 const KINDS: ThreadHolder[] = ['this-run', 'last-run', 'other-kettu', 'external', 'unknown']
 
 const SAID: Record<ThreadHolder, string> = {
-  'this-run': 'a process this run of Kettu started',
-  'last-run': 'a process the last run of this Kettu left',
-  'other-kettu': 'another Kettu',
-  external: 'a program outside Kettu',
+  'this-run': 'a process this run of Mori started',
+  'last-run': 'a process the last run of this Mori left',
+  'other-kettu': 'another Mori',
+  external: 'a program outside Mori',
   unknown: 'a process that could not be identified',
 }
 

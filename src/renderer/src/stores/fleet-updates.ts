@@ -55,6 +55,7 @@ import {
   type FleetVersionByChannel,
 } from '@shared/fleet-updates'
 import type { HarnessId } from '@shared/thread'
+import { APP_UPDATES_ENABLED } from '@shared/product'
 import { evaluateSshAutoUpdate, type SshAutoUpdateAttempt } from '@shared/ssh-auto-update'
 import {
   isHostAdminEvent,
@@ -86,6 +87,7 @@ import {
   updateFleetHarnesses,
 } from '@renderer/features/updates/harness-updates'
 import { errorMessage } from '@renderer/lib/host'
+import { appUpdateNode } from '@renderer/lib/app-update-policy'
 import { i18n } from '@renderer/lib/i18n'
 import { isWeb } from '@renderer/lib/platform'
 import { readJson, writeJson } from '@renderer/lib/storage'
@@ -175,7 +177,7 @@ interface FleetUpdatesStore {
 }
 
 function readRestartSessions(): Record<string, FleetRestartSession> {
-  if (isWeb) return {}
+  if (isWeb || !APP_UPDATES_ENABLED) return {}
   const raw = readJson<unknown>(RESTART_SESSIONS_KEY, null)
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {}
   const now = Date.now()
@@ -679,6 +681,9 @@ function adminCall<M extends HostAdminMethod>(
   method: M,
   ...params: HostAdminArgs<M>
 ): Promise<HostAdminResult<M>> {
+  if (!APP_UPDATES_ENABLED && method.startsWith('updates.')) {
+    return Promise.reject(new Error('Application updates are disabled in Mori'))
+  }
   return window.kettu.hosts.request(hostId, method, params[0]) as Promise<HostAdminResult<M>>
 }
 
@@ -740,6 +745,7 @@ function recordCompleted(hostId: string, fromVersion: string, toVersion: string)
 }
 
 function applyRemoteUpdateStatus(hostId: string, status: UpdateStatus): void {
+  if (!APP_UPDATES_ENABLED) return
   const prev = useFleetUpdatesStore.getState()
   const prevStatus = prev.remoteStatuses[hostId] ?? null
 
@@ -1239,7 +1245,7 @@ export async function syncRemoteHostUpdates(
     resyncIfInFlight?: boolean
   },
 ): Promise<void> {
-  if (isWeb) return
+  if (isWeb || !APP_UPDATES_ENABLED) return
   const existing = syncingHostInfo.get(hostId)
   if (existing) {
     if (options?.resyncIfInFlight) {
@@ -1322,7 +1328,7 @@ export async function syncRemoteHostUpdates(
 
 /** Explicitly checks Kettu updates on a single online paired remote host. */
 export async function checkFleetNode(hostId: string): Promise<void> {
-  if (isWeb) return
+  if (isWeb || !APP_UPDATES_ENABLED) return
   const key = hostKey(hostId)
   setPending(key, 'checking')
   setLocalError(key, null)
@@ -1687,7 +1693,7 @@ async function retrySshHostUpdate(
  * whenever `remote.autoUpdateSshDaemons` is enabled and the remote daemon trails Kettu Desktop.
  */
 export async function evaluateAutoUpdateSshHosts(onlyHostId?: string): Promise<void> {
-  if (isWeb) return
+  if (isWeb || !APP_UPDATES_ENABLED) return
   const enabled = useSettingsStore.getState()?.settings?.remote?.autoUpdateSshDaemons === true
   if (!enabled) return
 
@@ -1757,7 +1763,7 @@ export async function evaluateAutoUpdateSshHosts(onlyHostId?: string): Promise<v
 
 /** Initializes subscriptions for fleet-wide update awareness (desktop only). */
 export function initFleetUpdates(): () => void {
-  if (isWeb) return () => {}
+  if (isWeb || !APP_UPDATES_ENABLED) return () => {}
   if (fleetCleanup) return fleetCleanup
 
   const syncAllOnline = (): void => {
@@ -1918,6 +1924,7 @@ export async function skipKettuVersion(
   hostId: string | null,
   version: string | null,
 ): Promise<UpdateStatus> {
+  if (!APP_UPDATES_ENABLED) throw new Error('Application updates are disabled in Mori')
   const previous =
     hostId === null
       ? useUpdatesStore.getState().status
@@ -2005,6 +2012,7 @@ export async function checkAllFleetUpdates(): Promise<void> {
                 // Gracefully degrade when a host has no checkable harnesses, lacks npm, or disconnects.
               })
         const clientCheck = (async () => {
+          if (!APP_UPDATES_ENABLED) return
           try {
             const info = await adminCall(host.id, 'host.info')
             applyRemoteHostInfo(host.id, info)
@@ -2085,6 +2093,7 @@ export async function updateFleetNode(
   hostId: string | null,
   options: { joinBatch?: boolean } = {},
 ): Promise<void> {
+  if (!APP_UPDATES_ENABLED) return
   const key = hostKey(hostId)
   const store = useFleetUpdatesStore.getState()
   if (options.joinBatch) {
@@ -2268,7 +2277,7 @@ export async function updateFleetNode(
 
 /** Starts a coordinated update across every currently triggerable client in the fleet. */
 export async function startFleetUpdateAll(): Promise<void> {
-  if (isWeb) return
+  if (isWeb || !APP_UPDATES_ENABLED) return
   const summary = computeFleetSummary(Date.now())
   const targets = summary.primaryNodes.filter((n) => n.canTrigger)
   if (targets.length === 0) return
@@ -2411,6 +2420,7 @@ export async function confirmFleetNode(
   action: UpdateConfirmationAction,
   options?: { auto?: boolean },
 ): Promise<boolean> {
+  if (!APP_UPDATES_ENABLED) return false
   const auto = options?.auto === true
   const key = hostKey(hostId)
   if (!auto) immediateRestartHosts.delete(hostId)
@@ -2507,6 +2517,7 @@ export async function confirmFleetNode(
 
 /** Forces an immediate restart on a remote host currently waiting for idle or ready. */
 export async function restartFleetNodeNow(hostId: string): Promise<void> {
+  if (!APP_UPDATES_ENABLED) return
   stalledRestartSignatures.delete(hostId)
   const store = useFleetUpdatesStore.getState()
   const waiting = store.legacySshWaiting[hostId]
@@ -2533,6 +2544,7 @@ export async function restartFleetNodeNow(hostId: string): Promise<void> {
 
 /** Cancels an active download or idle wait on one host. */
 export async function cancelFleetNode(hostId: string | null): Promise<void> {
+  if (!APP_UPDATES_ENABLED) return
   if (hostId !== null) {
     immediateRestartHosts.delete(hostId)
     setAutoSyncMember(hostId, false)
@@ -2897,7 +2909,7 @@ export function computeFleetSummary(now: number): FleetSummary {
     extraRemoteBlockingHosts.push(fleet.hostInfos[hostId]?.name ?? hostId)
   }
 
-  return deriveFleetSummary(nodes, {
+  return deriveFleetSummary(nodes.map(appUpdateNode), {
     checkingAll: fleet.checkingAll,
     batchActive: fleet.batchActive,
     extraRemoteBlocking: blockingHarnessHostIds.length > 0,

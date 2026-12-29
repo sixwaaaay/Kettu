@@ -231,7 +231,7 @@ function BuiltinThemeGalleryCard() {
             toast(errorMessage(error), undefined, { tone: 'warning' })
           }),
       }}
-      name="Kettu"
+      name="Mori"
       onOpen={open}
     />
   ) : active ? (
@@ -243,7 +243,7 @@ function BuiltinThemeGalleryCard() {
     <GetPill
       state="done"
       label={t('listing.installed')}
-      ariaLabel={t('mcp.openNamed', { name: 'Kettu' })}
+      ariaLabel={t('mcp.openNamed', { name: 'Mori' })}
       onClick={open}
     />
   )
@@ -252,8 +252,8 @@ function BuiltinThemeGalleryCard() {
     <MarketCardPart
       kind="theme"
       kindName={null}
-      name="Kettu"
-      publisher="Kettu"
+      name="Mori"
+      publisher="Mori"
       verified
       description={null}
       fact={t('themes.gallery.builtInFact')}
@@ -273,9 +273,9 @@ function BuiltinThemeGalleryCard() {
         {picture}
         <div className="mk4-tc__b">
           <div className="mk4-tc__id">
-            <div className="mk4-tc__n">Kettu</div>
+            <div className="mk4-tc__n">Mori</div>
             <div className="mk4-tc__m">
-              <PublisherField name="Kettu" verified size={12} />
+              <PublisherField name="Mori" verified size={12} />
               <span> · {t('themes.gallery.builtInFact')}</span>
             </div>
           </div>
@@ -301,7 +301,7 @@ function MarketplaceThemeGalleryCard({
 }) {
   const { t } = useTranslation('marketplace')
   const { name } = useListingText(item)
-  const publisher = formatPublisherLabel(item.handle, item.official)
+  const publisher = formatPublisherLabel(item.handle)
   const installsLabel = useInstallsLabel()
   const action = useMarketplaceThemeAction(item.id, name)
   const open = () =>

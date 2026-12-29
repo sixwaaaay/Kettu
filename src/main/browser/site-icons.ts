@@ -378,7 +378,7 @@ function defaultDirectIconRequest(
     }
 
     const headers: http.OutgoingHttpHeaders = {
-      'user-agent': 'Kettu',
+      'user-agent': 'Mori',
       accept: 'image/avif,image/webp,image/png,image/svg+xml,image/x-icon,image/*,*/*;q=0.5',
       'accept-encoding': 'identity',
     }

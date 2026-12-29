@@ -52,6 +52,47 @@ async function waitFor(predicate: () => boolean, timeoutMs = 10_000): Promise<vo
 }
 
 describe('DaemonUpdater channel switching and staged artifact cleanup (#6411)', () => {
+  it('blocks every update path without network or installer work when policy disables updates', async () => {
+    const bundleDir = await makeInstalledBundle('0.1.77')
+    const fetch = vi.fn<typeof globalThis.fetch>()
+    const runInstall = vi.fn(async () => {})
+    const busyWork = vi.fn(async () => ({ sessions: [], terminals: [] }))
+    let channel: UpdateChannel = 'stable'
+    const updater = new DaemonUpdater({
+      enabled: false,
+      version: '0.1.77',
+      bundleDir,
+      service: true,
+      platform: 'linux',
+      env: { [RELEASES_ENV]: BASE },
+      releaseOptions: () => ({ cloudEnabled: true, source: 'auto', channel }),
+      fetch,
+      busyWork,
+      runInstall,
+      onChanged: () => {},
+    })
+    activeUpdaters.push(updater)
+
+    expect(updater.supported).toBe(false)
+    expect(updater.unavailableReason).toBe('disabled')
+    expect(await updater.check()).toMatchObject({
+      state: { kind: 'off', reason: 'disabled' },
+      phase: 'off',
+    })
+    await updater.download()
+    const initiator = { kind: 'remote', deviceId: 'controller', deviceName: 'Mori' } as const
+    expect(updater.startRemoteDownload(initiator).phase).toBe('off')
+    expect(updater.restart(initiator).phase).toBe('off')
+    expect(updater.confirm('stale-request', 'now', initiator).phase).toBe('off')
+    channel = 'beta'
+    updater.settingsChanged(new Set<SettingsSection>(['updates']))
+    await Promise.resolve()
+    expect(updater.getStatus().state).toEqual({ kind: 'off', reason: 'disabled' })
+    expect(fetch).not.toHaveBeenCalled()
+    expect(runInstall).not.toHaveBeenCalled()
+    expect(busyWork).not.toHaveBeenCalled()
+  })
+
   it('broadcasts updates.changed and checks immediately on stable -> beta, and broadcasts without downgrading on beta -> stable', async () => {
     const bundleDir = await makeInstalledBundle('0.1.77')
     const tmpDir = await makeTempDir('mori-daemon-updater-tmp-')

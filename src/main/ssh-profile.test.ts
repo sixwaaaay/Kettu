@@ -13,14 +13,23 @@ describe('SSH fork settings boundary', () => {
     try {
       await writeFile(
         join(dir, 'settings.json'),
-        JSON.stringify({ version: 1, cloud: { enabled: true }, remote: { relay: true } }),
+        JSON.stringify({
+          version: 1,
+          cloud: { enabled: true },
+          remote: { relay: true, autoUpdateSshDaemons: true },
+        }),
       )
       store = await SettingsStore.load(dir, applySshProfile)
       expect(store.get().cloud.enabled).toBe(false)
       expect(store.get().remote.relay).toBe(false)
-      store.update({ cloud: { enabled: true }, remote: { relay: true } })
+      expect(store.get().remote.autoUpdateSshDaemons).toBe(false)
+      store.update({
+        cloud: { enabled: true },
+        remote: { relay: true, autoUpdateSshDaemons: true },
+      })
       expect(store.get().cloud.enabled).toBe(false)
       expect(store.get().remote.relay).toBe(false)
+      expect(store.get().remote.autoUpdateSshDaemons).toBe(false)
       expect(store.get().remote.direct.enabled).toBe(false)
     } finally {
       await store?.flush()

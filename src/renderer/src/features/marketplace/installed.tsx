@@ -1777,7 +1777,7 @@ function InstalledWorkflowRow({
   const steps = entry.workflow?.steps ?? []
   const waits = steps.filter((step) => waitsForYou(step)).length
   const publisher = origin
-    ? formatPublisherLabel(origin.handle, origin.official === true)
+    ? formatPublisherLabel(origin.handle)
     : entry.source === 'github'
       ? 'GitHub'
       : t('skill.source.local')

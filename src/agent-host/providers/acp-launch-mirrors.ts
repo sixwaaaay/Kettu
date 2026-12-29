@@ -253,7 +253,7 @@ function dimcode(input: AcpProviderLaunchInput): AcpProviderLaunch {
       ? { credential: { type: 'custom', customHeaders: { 'x-api-key': keyOf(input) } } }
       : { apiKey: keyOf(input) }),
     ...(Object.keys(input.headers).length > 0 ? { headers: { ...input.headers } } : {}),
-    metadata: { name: 'Kettu', adapter, activeModelId: input.model, models: [model] },
+    metadata: { name: 'Mori', adapter, activeModelId: input.model, models: [model] },
   }
   const root = user.configDir ?? path.join(user.home, '.dimcode', 'v2')
   return {
@@ -350,7 +350,7 @@ function kimchi(input: AcpProviderLaunchInput): AcpProviderLaunch {
       : {}),
   }
   const provider: Record<string, unknown> = {
-    name: 'Kettu',
+    name: 'Mori',
     baseUrl,
     api,
     // The harness expands the variable; a provider's models are hidden when it comes out empty.

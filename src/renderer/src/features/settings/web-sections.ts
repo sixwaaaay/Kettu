@@ -1,23 +1,22 @@
-import { isHosted } from '@renderer/lib/platform'
 import type { SectionDef } from './model'
 
 /**
  * What the web client's Settings leave out, by section and row: only what a browser cannot do.
  * The built-in browser runs in the desktop app, so only how links from agents open is left of
  * it; a page neither holds the app open nor starts at login, has no badge on a Dock or taskbar,
- * and the browser zooms it itself. Of the web clients, only the hosted one signs in to a Kettu
- * account; the others keep the account row, which says to sign in on the host.
+ * and the browser zooms it itself. Desktop connection choices stay on the controlling computer.
  */
 const LEFT_OUT: Partial<Record<SectionDef['id'], readonly string[] | 'all'>> = {
   browser: ['open-links-in', 'clear-data'],
-  // Kettu's cloud is switched on the computer itself.
-  account: [
-    ...(isHosted ? [] : ['plan', 'devices', 'storage', 'points', 'subscription', 'account-footer']),
-    'cloud',
+  general: [
+    'always-on-top',
+    'confirm-quit',
+    'background',
+    'close-window',
+    'open-at-login',
     'marketplace-catalog',
     'other-connections',
   ],
-  general: ['always-on-top', 'confirm-quit', 'background', 'close-window', 'open-at-login'],
   appearance: ['app-icon', 'tray-icon', 'tray-icon-style', 'tray-icon-color', 'zoom'],
   layout: ['toolbar-pin'],
   notifications: ['badge'],

@@ -194,6 +194,8 @@ export interface DaemonInstallEnvResult {
 }
 
 export interface DaemonUpdaterDeps {
+  /** Explicit product policy; false disables all checks, downloads and installation paths. */
+  enabled?: boolean
   version: string
   bundleDir: string
   /** True when the daemon runs under launchd/systemd so install.sh restarts the service cleanly. */
@@ -739,9 +741,11 @@ export class DaemonUpdater implements AdminUpdates {
     this.versionsDir = installedVersions(deps.bundleDir)
     const installed = this.versionsDir !== null
     const container = deps.container === true
-    this.supported = !container && installed && deps.service
+    this.supported = deps.enabled !== false && !container && installed && deps.service
     if (this.supported) {
       this.unavailableReason = null
+    } else if (deps.enabled === false) {
+      this.unavailableReason = 'disabled'
     } else if (container) {
       this.unavailableReason = 'container'
     } else if (installed) {
@@ -775,7 +779,12 @@ export class DaemonUpdater implements AdminUpdates {
       : {
           state: {
             kind: 'off',
-            reason: this.unavailableReason === 'development' ? 'development' : 'unsupported',
+            reason:
+              this.unavailableReason === 'disabled'
+                ? 'disabled'
+                : this.unavailableReason === 'development'
+                  ? 'development'
+                  : 'unsupported',
           },
           mode: 'install',
           readOnly: false,
@@ -1161,7 +1170,7 @@ export class DaemonUpdater implements AdminUpdates {
     action: UpdateConfirmationAction,
     initiator: UpdateInitiator,
   ): UpdateStatus {
-    if (this.stopped) return this.getStatus()
+    if (!this.supported || this.stopped) return this.getStatus()
     const confirmation = this.status.confirmation
     if (!confirmation || confirmation.requestId !== requestId) {
       log.warn(

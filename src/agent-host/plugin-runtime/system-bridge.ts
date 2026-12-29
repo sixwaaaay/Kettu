@@ -48,7 +48,7 @@ export class PluginSystemBridge {
     if (!resolve) return
     this.waiting.delete(callId)
     resolve(
-      pluginSystemAnswer(value) ?? { ok: false, error: 'The computer gave no answer Kettu knows' },
+      pluginSystemAnswer(value) ?? { ok: false, error: 'The computer gave no answer Mori knows' },
     )
   }
 
@@ -60,7 +60,7 @@ export class PluginSystemBridge {
 
   dispose(): void {
     for (const resolve of this.waiting.values()) {
-      resolve({ ok: false, error: 'Kettu is closing' })
+      resolve({ ok: false, error: 'Mori is closing' })
     }
     this.waiting.clear()
   }

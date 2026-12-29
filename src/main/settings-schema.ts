@@ -1259,7 +1259,7 @@ function parseDisabledGroups(raw: unknown, path: string): KettuBuiltinGroup[] | 
   for (let i = 0; i < raw.length; i++) {
     const item = raw[i]
     if (!isKettuBuiltinGroup(item)) {
-      return `"${path}[${i}]" must be a known Kettu built-in group`
+      return `"${path}[${i}]" must be a known Mori built-in group`
     }
     if (!seen.has(item)) {
       seen.add(item)

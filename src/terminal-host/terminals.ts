@@ -1009,7 +1009,7 @@ export class TerminalManager {
       if (liveAllAgents.length - evicted >= maxTotal) {
         return failure(
           'failed',
-          `Kettu already has ${maxTotal} active agent terminals across sessions. Close an unneeded terminal with terminal_stop (close: true) before opening another.`,
+          `Mori already has ${maxTotal} active agent terminals across sessions. Close an unneeded terminal with terminal_stop (close: true) before opening another.`,
         )
       }
     }

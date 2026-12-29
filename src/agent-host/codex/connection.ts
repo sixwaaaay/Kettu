@@ -1260,7 +1260,7 @@ export class CodexConnection implements AgentConnection {
 
   async initialize(appVersion: string, signal?: AbortSignal): Promise<AgentInit> {
     const answer = this.call<InitializeResponse>('initialize', {
-      clientInfo: { name: 'Kettu', title: 'Kettu', version: appVersion },
+      clientInfo: { name: 'Mori', title: 'Mori', version: appVersion },
       capabilities: {
         experimentalApi: true,
         requestAttestation: false,
@@ -3632,14 +3632,14 @@ export class CodexConnection implements AgentConnection {
   private enqueuePending(threadId: string, item: PendingItem): void {
     if (this.isClosed) return
     if (this.unregistered.has(threadId)) {
-      this.hooks.ignored(threadId, 'update for a session Kettu closed')
+      this.hooks.ignored(threadId, 'update for a session Mori closed')
       return
     }
     const now = Date.now()
     for (const [id, entry] of this.pending) {
       if (now - entry.at > PENDING_TTL_MS) {
         this.pending.delete(id)
-        this.hooks.ignored(id, `${entry.items.length} updates for a session Kettu does not have`)
+        this.hooks.ignored(id, `${entry.items.length} updates for a session Mori does not have`)
       }
     }
     let entry = this.pending.get(threadId)
@@ -4395,7 +4395,7 @@ export class CodexConnection implements AgentConnection {
       }
     }
     if (!approval) {
-      this.hooks.ignored(threadId, `${method} that Kettu cannot ask`)
+      this.hooks.ignored(threadId, `${method} that Mori cannot ask`)
       return refusal(method)
     }
     // Running turns may still hold a previously snapshotted approval policy; when the thread is in

@@ -815,7 +815,7 @@ export class ExtensionServer {
         reason: 'desktop_shutdown',
         exitCode: null,
       })
-      conn.close('Kettu desktop shutting down')
+      conn.close('Mori desktop shutting down')
     }
     this.heartbeats.clear()
     this.connections.clear()

@@ -1527,7 +1527,7 @@ function applyThemePatchLayer(base: Theme | null, patch: ThemeTweak): Theme {
   const pinned = themePinnedMode(base)
   const merged: Theme = {
     format: THEME_FORMAT,
-    name: base?.name ?? 'Kettu',
+    name: base?.name ?? 'Mori',
     ...(base?.author ? { author: base.author } : {}),
     ...(base?.version ? { version: base.version } : {}),
     ...(base?.license ? { license: base.license } : {}),
@@ -1833,7 +1833,7 @@ export function resolveEffectiveTheme(
   const hasTweakData = !isEmptyThemeTweak(record.tweak)
   if (hasTweakData) return mergeThemeWithTweak(base, record.tweak)
   if (id === BUILTIN_THEME_ID && record.hasCss) {
-    return { format: THEME_FORMAT, name: 'Kettu', light: { colors: {} }, dark: { colors: {} } }
+    return { format: THEME_FORMAT, name: 'Mori', light: { colors: {} }, dark: { colors: {} } }
   }
   return applyThemeOptions(base, undefined)
 }

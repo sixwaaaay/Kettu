@@ -107,7 +107,7 @@
   --tray-on-solid: var(--on-fill);
   --tray-accent: #2f6fe4;
   --tray-accent-soft: rgb(from var(--tray-accent) r g b / 12%);
-  --tray-fox: #f2581b;
+  --tray-fox: #2b8063;
   --tray-fox-soft: rgb(from var(--tray-fox) r g b / 11%);
   --tray-bar-idle: rgb(from var(--tray-ink) r g b / 12%);
   --tray-bar-peak: var(--tray-fox);
@@ -224,8 +224,8 @@
   --bot-rig-felt-3: color-mix(in srgb, var(--ansi-yellow) 42%, var(--canvas));
   --bot-rig-felt-rim: rgb(from var(--bot-rig-felt-0) r g b / 48%);
   --bot-rig-felt-shadow: rgb(from var(--night) r g b / 30%);
-  /* Kettu's own MCP server's tile in Settings, in the fox's orange. */
-  --brand-kettu-tile: linear-gradient(180deg, #ff7a3d, #e8540f);
+  /* Mori's own MCP server tile follows the forest mark. */
+  --brand-kettu-tile: linear-gradient(180deg, #3e9b7d, #2b8063);
   /* Running work, in the ink's grays: blue is kept for data and code. */
   --info: #48525f;
   /* Amber, dark enough to read at 4.5:1 on the desk and on its tint. */
@@ -396,9 +396,8 @@
   --comment-num: color-mix(in srgb, var(--control-on) 10%, var(--bg-app));
   --comment-num-hover: color-mix(in srgb, var(--control-on) 14%, var(--bg-app));
   --switch-on: #3c85e9;
-  /* The send button once there is something to send: the same fox in both themes, since the
-     lighter dark-theme fox leaves its white arrow under 3:1. */
-  --send: #f2581b;
+  /* The forest send button keeps its white arrow legible in both themes. */
+  --send: #2b8063;
   /* The thumb is white on and off, in both themes. */
   --switch-thumb: #ffffff;
   /* A switch that is off. */
@@ -1206,7 +1205,7 @@
     --tray-on-solid: var(--on-fill);
     --tray-accent: #6b9bff;
     --tray-accent-soft: rgb(from var(--tray-accent) r g b / 18%);
-    --tray-fox: #ff6b2c;
+    --tray-fox: #8cd2b4;
     --tray-fox-soft: rgb(from var(--tray-fox) r g b / 18%);
     --tray-bar-idle: rgb(from var(--tray-ink) r g b / 16%);
     --tray-bar-peak: var(--tray-fox);
@@ -1277,7 +1276,7 @@
     --bot-dock-scrim: rgb(from var(--scrim) r g b / 32%);
     --bot-dock-shadow:
       0 -10px 28px rgb(from var(--scrim) r g b / 48%), 0 -1px 0 var(--border-default);
-    --brand-kettu-tile: linear-gradient(180deg, #ff7a3d, #e8540f);
+    --brand-kettu-tile: linear-gradient(180deg, #3e9b7d, #2b8063);
     --info: #aeb6c1;
     --warning: #d9b463;
     --link: #e8ecf1;
@@ -1387,7 +1386,7 @@
     --comment-num: color-mix(in srgb, var(--control-on) 16%, var(--bg-app));
     --comment-num-hover: color-mix(in srgb, var(--control-on) 22%, var(--bg-app));
     --switch-on: #4d8dff;
-    --send: #f2581b;
+    --send: #2b8063;
     --switch-thumb: #ffffff;
     --track: #3a424d;
 
@@ -1959,7 +1958,7 @@
   --tray-on-solid: var(--on-fill);
   --tray-accent: #6b9bff;
   --tray-accent-soft: rgb(from var(--tray-accent) r g b / 18%);
-  --tray-fox: #ff6b2c;
+  --tray-fox: #8cd2b4;
   --tray-fox-soft: rgb(from var(--tray-fox) r g b / 18%);
   --tray-bar-idle: rgb(from var(--tray-ink) r g b / 16%);
   --tray-bar-peak: var(--tray-fox);
@@ -2030,7 +2029,7 @@
   --bot-dock-scrim: rgb(from var(--scrim) r g b / 32%);
   --bot-dock-shadow:
     0 -10px 28px rgb(from var(--scrim) r g b / 48%), 0 -1px 0 var(--border-default);
-  --brand-kettu-tile: linear-gradient(180deg, #ff7a3d, #e8540f);
+  --brand-kettu-tile: linear-gradient(180deg, #3e9b7d, #2b8063);
   --info: #aeb6c1;
   --warning: #d9b463;
   --link: #e8ecf1;
@@ -2140,7 +2139,7 @@
   --comment-num: color-mix(in srgb, var(--control-on) 16%, var(--bg-app));
   --comment-num-hover: color-mix(in srgb, var(--control-on) 22%, var(--bg-app));
   --switch-on: #4d8dff;
-  --send: #f2581b;
+  --send: #2b8063;
   --switch-thumb: #ffffff;
   --track: #3a424d;
 

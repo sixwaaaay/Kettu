@@ -5287,12 +5287,12 @@ describe('appearance.zoom 默认缩放与重置行为', () => {
 })
 
 describe('appearance.trayIconStyle and appearance.trayIconColor', () => {
-  it('defaults to null style (platform default) and fox orange color, validates patches and normalizes hex', async () => {
+  it('defaults to null style (platform default) and forest green, validates patches and normalizes hex', async () => {
     expect(DEFAULT_SETTINGS.appearance.trayIconStyle).toBeNull()
-    expect(DEFAULT_SETTINGS.appearance.trayIconColor).toBe('#FA5615')
+    expect(DEFAULT_SETTINGS.appearance.trayIconColor).toBe('#58B89B')
     const initial = (await SettingsStore.load(dir)).get().appearance
     expect(initial.trayIconStyle).toBeNull()
-    expect(initial.trayIconColor).toBe('#FA5615')
+    expect(initial.trayIconColor).toBe('#58B89B')
 
     const patch = validateSettingsPatch({
       appearance: { trayIconStyle: 'color', trayIconColor: '#3c85e9' },
@@ -5326,7 +5326,7 @@ describe('appearance.trayIconStyle and appearance.trayIconColor', () => {
     })
     const recovered = (await SettingsStore.load(dir)).get().appearance
     expect(recovered.trayIconStyle).toBeNull()
-    expect(recovered.trayIconColor).toBe('#FA5615')
+    expect(recovered.trayIconColor).toBe('#58B89B')
   })
 })
 

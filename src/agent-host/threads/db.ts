@@ -854,7 +854,7 @@ function typeOf(id: string, row: Row | undefined): ArtifactTypeInfo | null {
   const name = String(row.type)
   if (!isArtifactTypeName(name)) {
     throw new ThreadDbError(
-      `${id} is a ${name}, which this version of Kettu does not know`,
+      `${id} is a ${name}, which this version of Mori does not know`,
       'invalid',
       undefined,
       { key: 'artifacts.newerType', params: { id } },

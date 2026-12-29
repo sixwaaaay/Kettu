@@ -910,7 +910,7 @@ export class MigrationService {
 
           const originLabel =
             bot.origin === 'kettu-zip'
-              ? 'Kettu export'
+              ? 'Mori export'
               : bot.origin === 'folder'
                 ? 'local folder'
                 : MIGRATION_SOURCE_LABELS[bot.source]

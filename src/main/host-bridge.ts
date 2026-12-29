@@ -367,7 +367,7 @@ export async function handleHostBridgeCall(params: {
       return {
         ok: false,
         code: 'failed',
-        message: 'Remote Desktop screen automation is only available in the Kettu desktop app.',
+        message: 'Remote Desktop screen automation is only available in the Mori desktop app.',
       }
     }
     try {
@@ -814,7 +814,7 @@ export async function handleHostBridgeCall(params: {
             ok: false,
             code: 'failed',
             message:
-              'That computer runs a Kettu too old to switch a session agent in place via session tools; update Kettu there first.',
+              'That computer runs a Mori too old to switch a session agent in place via session tools; update Mori there first.',
           }
         }
       }
@@ -833,7 +833,7 @@ export async function handleHostBridgeCall(params: {
           return {
             ok: false,
             code: 'failed',
-            message: `Computer “${label}” needs a newer version of Kettu to support remote Agent computer use.`,
+            message: `Computer “${label}” needs a newer version of Mori to support remote Agent computer use.`,
           }
         }
       }

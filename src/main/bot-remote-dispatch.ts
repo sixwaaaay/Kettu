@@ -320,7 +320,7 @@ export async function dispatchRemoteBotSession(params: {
     return {
       ok: false,
       code: 'failed',
-      message: `Remote computer "${hostLabel}" is running an older version of Kettu that does not enforce Bot permission scopes. Upgrade Kettu on "${hostLabel}" before dispatching work there.`,
+      message: `Remote computer "${hostLabel}" is running an older version of Mori that does not enforce Bot permission scopes. Upgrade Mori on "${hostLabel}" before dispatching work there.`,
     }
   }
   let authorizedRoots: string[] | undefined
@@ -336,7 +336,7 @@ export async function dispatchRemoteBotSession(params: {
       return {
         ok: false,
         code: 'failed',
-        message: `Remote computer "${hostLabel}" is running an older version of Kettu that does not verify Bot authorized root containment for subdirectories. Upgrade Kettu on "${hostLabel}" before dispatching work there.`,
+        message: `Remote computer "${hostLabel}" is running an older version of Mori that does not verify Bot authorized root containment for subdirectories. Upgrade Mori on "${hostLabel}" before dispatching work there.`,
       }
     }
     authorizedRoots = call.authorizedRoots
@@ -432,7 +432,7 @@ export async function dispatchRemoteBotSession(params: {
       return {
         ok: false,
         code: 'failed',
-        message: `Remote computer "${hostLabel}" rejected Bot authorized root parameters (${error.message}). Upgrade Kettu on "${hostLabel}" to enforce Bot directory containment.`,
+        message: `Remote computer "${hostLabel}" rejected Bot authorized root parameters (${error.message}). Upgrade Mori on "${hostLabel}" to enforce Bot directory containment.`,
       }
     }
     if (
@@ -446,7 +446,7 @@ export async function dispatchRemoteBotSession(params: {
       return {
         ok: false,
         code: 'failed',
-        message: `Remote computer "${hostLabel}" rejected Bot scope parameters (${error.message}). Upgrade Kettu on "${hostLabel}" to enforce Bot permissions.`,
+        message: `Remote computer "${hostLabel}" rejected Bot scope parameters (${error.message}). Upgrade Mori on "${hostLabel}" to enforce Bot permissions.`,
       }
     }
     return botRemoteErrorAnswer(error)

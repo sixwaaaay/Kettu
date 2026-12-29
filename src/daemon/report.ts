@@ -14,7 +14,7 @@ const RELAY_ERRORS: Record<string, string> = {
   too_many: 'too many connections',
   unreachable: 'it cannot be reached',
   no_answer: 'it stopped answering',
-  replaced: 'another copy of Kettu signed in as this computer',
+  replaced: 'another copy of Mori signed in as this computer',
 }
 
 function relayLine({ connection }: RelayStatus): string {
@@ -25,7 +25,7 @@ function relayLine({ connection }: RelayStatus): string {
       return 'connected'
     case 'conflict':
       return (
-        'stopped: another copy of Kettu signs in as this computer; ' +
+        'stopped: another copy of Mori signs in as this computer; ' +
         'Retry in Settings › Remote control, or restart the daemon'
       )
     case 'retrying':
@@ -37,12 +37,12 @@ function relayLine({ connection }: RelayStatus): string {
 /** The rows `mori status` shows for the relay: one per region while it is used. */
 function relayRows(relay: RelayReport | undefined): [string, string][] {
   if (!relay) return []
-  if (relay.state === 'off') return [['Kettu relay', 'off, devices connect directly']]
+  if (relay.state === 'off') return [['Mori relay', 'off, devices connect directly']]
   if (relay.state === 'signed_out') {
-    if (relay.accountProblem) return [['Kettu relay', 'off, it needs an account']]
-    return [['Kettu relay', 'not signed in; mori login reaches this computer from anywhere']]
+    if (relay.accountProblem) return [['Mori relay', 'off, it needs an account']]
+    return [['Mori relay', 'not signed in; mori login reaches this computer from anywhere']]
   }
-  if (relay.relays.length === 0) return [['Kettu relay', 'starting']]
+  if (relay.relays.length === 0) return [['Mori relay', 'starting']]
   return relay.relays.map((entry) => [`Relay ${entry.id}`, relayLine(entry)])
 }
 
@@ -204,7 +204,7 @@ export function requestReport(
   const request = pending?.event.request
   if (!pending || request?.state !== 'confirm') {
     return (
-      'No device of your Kettu account asks to be added.\n' +
+      'No device of your upstream application account asks to be added.\n' +
       'Run `mori requests --watch` (or `mori pair`) to wait for incoming requests.\n'
     )
   }

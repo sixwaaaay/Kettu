@@ -12,6 +12,7 @@ import {
   targetVersionOf,
 } from '@shared/fleet-updates'
 import { isPrereleaseVersion, type UpdateChannel } from '@shared/updates'
+import { APP_UPDATES_ENABLED } from '@shared/product'
 import {
   hostDisplayName,
   type HostStatus,
@@ -134,7 +135,7 @@ function failureText(
         />
       )
     case 'uninstall_foreign':
-      return t('hosts.page.uninstall.foreign', { ...values, path: detail ?? '~/.local/bin/kettu' })
+      return t('hosts.page.uninstall.foreign', { ...values, path: detail ?? '~/.local/bin/mori' })
     case 'uninstall_running':
       return t('hosts.page.uninstall.running', values)
     case 'uninstall_failed':
@@ -188,12 +189,14 @@ export function KettuRow({
     )
       ? 'beta'
       : 'stable'
-  const older = canOfferSelfVersionToHost({
-    hostVersion: host.version,
-    remoteStatus,
-    selfVersion: version,
-    selfChannel,
-  })
+  const older =
+    APP_UPDATES_ENABLED &&
+    canOfferSelfVersionToHost({
+      hostVersion: host.version,
+      remoteStatus,
+      selfVersion: version,
+      selfChannel,
+    })
   const updatingSsh = update?.state === 'updating'
   const waitingIdle =
     legacyWaiting !== null ||
@@ -565,10 +568,8 @@ function PickRow({
 }
 
 /** Where the daemon keeps its sessions and settings there, as it names the folder by default. */
-function dataFolder(platform: string): string {
-  return platform === 'darwin'
-    ? '~/Library/Application Support/Kettu Daemon'
-    : '~/.local/share/kettu'
+function dataFolder(): string {
+  return '~/.local/share/mori/servers/<server-scope>/'
 }
 
 /**
@@ -695,7 +696,7 @@ export function RemoveSshHost({
                 label={t('hosts.page.uninstall.data')}
                 hint={t('hosts.page.uninstall.dataHint', {
                   name,
-                  folder: dataFolder(host.platform),
+                  folder: dataFolder(),
                 })}
               />
             )}

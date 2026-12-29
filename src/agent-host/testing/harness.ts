@@ -521,7 +521,7 @@ export async function startTestHost(options: TestHostOptions = {}): Promise<Test
               result: {
                 kind: 'list',
                 chosen: 'kettu',
-                themes: [{ id: 'kettu', name: 'Kettu', active: true, source: 'builtin' }],
+                themes: [{ id: 'kettu', name: 'Mori', active: true, source: 'builtin' }],
               },
             })
           } else {

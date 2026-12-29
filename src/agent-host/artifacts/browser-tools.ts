@@ -222,7 +222,7 @@ const CURRENT_BROWSER_TARGET = object(
     },
     browserName: {
       type: ['string', 'null'],
-      description: 'Browser display name (e.g. Google Chrome), or null for Kettu built-in.',
+      description: 'Browser display name (e.g. Google Chrome), or null for Mori built-in.',
     },
     mode: {
       type: 'string',
@@ -259,7 +259,7 @@ const EXTERNAL_BROWSER_TARGET = object(
     },
     extensionVersion: {
       type: ['string', 'null'],
-      description: 'Connected Kettu Browser Extension version, or null for Chrome direct.',
+      description: 'Connected Mori Browser Extension version, or null for Chrome direct.',
     },
     online: {
       type: 'boolean',
@@ -271,7 +271,7 @@ const EXTERNAL_BROWSER_TARGET = object(
     },
     activeTabs: {
       type: 'integer',
-      description: 'Number of active Kettu-attached or Kettu-grouped tabs in this target.',
+      description: 'Number of active Mori-attached or Mori-grouped tabs in this target.',
     },
     current: {
       type: 'boolean',
@@ -317,7 +317,7 @@ export const BROWSER_TOOLS: Tool[] = [
     title: 'Browser targets',
     description:
       'Lists this session’s effective browser engine, currently bound target, whether this session ' +
-      'is an isolated Bot work session restricted to Kettu’s built-in browser, and all connected ' +
+      'is an isolated Bot work session restricted to Mori’s built-in browser, and all connected ' +
       'external desktop browser profiles (Chrome, Edge, Brave, Arc, Dia, Vivaldi, Chromium via ' +
       'extension or Chrome direct) with their IDs, profile names, connection mode, extension ' +
       'version, online status, default external target flag and active tab count.',
@@ -331,12 +331,12 @@ export const BROWSER_TOOLS: Tool[] = [
       defaultEngine: {
         type: 'string',
         enum: [...BROWSER_ENGINE_ENUM],
-        description: 'Global default browser engine configured in Kettu Settings.',
+        description: 'Global default browser engine configured in Mori Settings.',
       },
       isolated: {
         type: 'boolean',
         description:
-          'True when this is an isolated Bot work session restricted to Kettu built-in browser.',
+          'True when this is an isolated Bot work session restricted to Mori built-in browser.',
       },
       currentTarget: CURRENT_BROWSER_TARGET,
       targets: {
@@ -353,10 +353,10 @@ export const BROWSER_TOOLS: Tool[] = [
     description:
       'Switches this session’s bound browser target to a connected external desktop browser ' +
       'profile (matched by target ID, profile name or display name from browser_targets), back to ' +
-      'Kettu’s built-in browser ("builtin"), to the global default external target ("default"), or ' +
+      'Mori’s built-in browser ("builtin"), to the global default external target ("default"), or ' +
       'to Chrome direct ("autoconnect"). The first switch to another external browser profile in a ' +
       'session asks the user to confirm unless in Full access; isolated Bot work sessions stay ' +
-      'locked to Kettu’s built-in browser and cannot switch to external targets.',
+      'locked to Mori’s built-in browser and cannot switch to external targets.',
     inputSchema: object(
       {
         target: {
@@ -383,7 +383,7 @@ export const BROWSER_TOOLS: Tool[] = [
       isolated: {
         type: 'boolean',
         description:
-          'True when this is an isolated Bot work session restricted to Kettu built-in browser.',
+          'True when this is an isolated Bot work session restricted to Mori built-in browser.',
       },
       currentTarget: CURRENT_BROWSER_TARGET,
     }),
@@ -546,7 +546,7 @@ export const BROWSER_TOOLS: Tool[] = [
     title: 'Upload file',
     description:
       'Attaches one or more local files on this computer to a file input (<input type="file">) ' +
-      'in Kettu’s built-in browser or Chrome direct (autoconnect) via CDP DOM.setFileInputFiles. ' +
+      'in Mori’s built-in browser or Chrome direct (autoconnect) via CDP DOM.setFileInputFiles. ' +
       'Locate the input by snapshot ref or CSS selector (use selector for hidden inputs not in ' +
       'the snapshot). Every upload requires explicit user approval in a confirmation card showing ' +
       'the target site and local file list. Desktop extension mode and cross-host browsers do not ' +
@@ -751,7 +751,7 @@ export const BROWSER_TOOLS: Tool[] = [
       'of opening extra tabs with action "new". Keep tabs the user should view or interact with ' +
       '(such as dev previews, pages waiting for sign-in/review, or pages they asked to open), and ' +
       'close temporary verification, self-check, or screenshot tabs with action "close" before ' +
-      'finishing so tabs do not pile up (especially in the desktop browser Kettu tab group). ' +
+      'finishing so tabs do not pile up (especially in the desktop browser Mori tab group). ' +
       'Never close user-shared tabs unless disconnecting them is needed. Answers the tabs with ' +
       'their indexes.',
     inputSchema: object(

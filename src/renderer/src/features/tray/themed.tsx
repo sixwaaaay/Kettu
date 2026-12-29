@@ -137,7 +137,7 @@ function ActionPart({ item, ...props }: PartProps) {
       data={{
         state: 'ready',
         title: t(fresh ? 'newSession' : 'openKettu'),
-        short: fresh ? t('widgets.newSessionShort') : 'Kettu',
+        short: fresh ? t('widgets.newSessionShort') : 'Mori',
         shortcut: fresh ? '⌘N' : '⌘O',
       }}
       onPress={open}

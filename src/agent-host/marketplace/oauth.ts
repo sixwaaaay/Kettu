@@ -293,7 +293,7 @@ export async function probe(
         params: {
           protocolVersion: PROTOCOL_VERSION,
           capabilities: {},
-          clientInfo: { name: 'Kettu', version: '1' },
+          clientInfo: { name: 'Mori', version: '1' },
         },
       }),
       redirect: 'manual',
@@ -606,7 +606,7 @@ export async function browserLogin(options: BrowserOptions): Promise<BrowserLogi
   })
   try {
     const clientMetadata: OAuthClientMetadata & { application_type: string } = {
-      client_name: 'Kettu',
+      client_name: 'Mori',
       redirect_uris: [back.redirectUrl],
       grant_types: ['authorization_code', 'refresh_token'],
       response_types: ['code'],
@@ -903,7 +903,7 @@ async function accountOf(issuer: string, token: string, fetcher: Fetch): Promise
       headers: {
         Accept: 'application/vnd.github+json',
         Authorization: `Bearer ${token}`,
-        'User-Agent': 'Kettu',
+        'User-Agent': 'Mori',
       },
     })
     const body = (await response.json().catch(() => null)) as unknown

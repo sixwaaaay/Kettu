@@ -115,7 +115,7 @@ function Picture({ step, waiting }: { step: ComputerSetupStep; waiting: boolean 
         <Icon icon={glyph} size={12} />
         <span className="truncate">{t(`computerSetup.${step}.pane`)}</span>
       </span>
-      <PictureRow icon={<BrandIcon size={12} />} label="Kettu" on marked />
+      <PictureRow icon={<BrandIcon size={12} />} label="Mori" on marked />
       <PictureRow icon={blank} label="" on />
     </div>
   )

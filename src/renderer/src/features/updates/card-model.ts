@@ -276,7 +276,7 @@ export function harnessRowNote(item: HarnessItem): string {
 
 /** An update's name: Kettu, a harness, or the browser extension. */
 export function itemName(item: UpdateItem): string {
-  if (item.kind === 'app') return 'Kettu'
+  if (item.kind === 'app') return 'Mori'
   if (item.kind === 'browser-extension') return i18n.t('updates:browserExtension.name')
   return item.offer.name
 }

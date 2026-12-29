@@ -1040,7 +1040,7 @@ export function createMarketplaceStore(
         installedAt = now
       } catch (e) {
         // The rows then show no update; the reason goes to the console.
-        console.warn(`Could not read what came from the Kettu Marketplace: ${errorMessage(e)}`)
+        console.warn(`Could not read what came from the Marketplace: ${errorMessage(e)}`)
       }
     },
     async loadSkills(refresh = false, cached = false) {

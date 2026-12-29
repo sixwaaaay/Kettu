@@ -185,7 +185,7 @@ export function watchRequests(
           handleEvent(pending.event, pending.added, pending.addedName)
         } else {
           terminal.write(
-            'Waiting for pairing requests from devices on your Kettu account… Press Ctrl-C to stop.\n',
+            'Waiting for pairing requests from devices on your upstream application account… Press Ctrl-C to stop.\n',
           )
         }
       })

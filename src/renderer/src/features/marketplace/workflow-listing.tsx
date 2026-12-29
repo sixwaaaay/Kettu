@@ -193,7 +193,7 @@ export function WorkflowListing({
           </span>
           <span className="k-mkt-head__pub">
             {kettu ? (
-              <PublisherField name="Kettu" verified size={14} />
+              <PublisherField name="Mori" verified size={14} />
             ) : listed ? (
               <PublisherField name={`@${listed.handle}`} verified={false} size={14} />
             ) : (

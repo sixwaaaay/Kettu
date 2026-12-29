@@ -123,6 +123,8 @@ export function PairedHostKettuRow({ host }: { host: HostStatus }) {
     description = targetVersion
       ? `${currentVersion} → ${targetVersion} · ${t('fleet.nodeLinkOnly')}`
       : `${currentVersion} · ${t('fleet.nodeLinkOnly')}`
+  } else if (skipReason === 'disabled') {
+    description = `${currentVersion} · ${t('fleet.nodeDisabled')}`
   } else if (skipReason === 'development') {
     description = `${currentVersion} · ${t('fleet.nodeDev')}`
   } else if (skipReason === 'package_manager') {

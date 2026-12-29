@@ -658,11 +658,11 @@ export function webApi(link: HostLink, settings: WebSettings, context: WebHostCo
     },
     // Only the desktop app signs in to a Kettu account so far.
     account: {
-      status: () => unsupported('sign in to a Kettu account'),
-      check: () => unsupported('sign in to a Kettu account'),
-      signIn: () => unsupported('sign in to a Kettu account'),
-      cancelSignIn: () => unsupported('sign in to a Kettu account'),
-      signOut: () => unsupported('sign in to a Kettu account'),
+      status: () => unsupported('use an application account (unavailable in Mori)'),
+      check: () => unsupported('use an application account (unavailable in Mori)'),
+      signIn: () => unsupported('use an application account (unavailable in Mori)'),
+      cancelSignIn: () => unsupported('use an application account (unavailable in Mori)'),
+      signOut: () => unsupported('use an application account (unavailable in Mori)'),
       onChanged: never,
     },
     sharing: {
@@ -811,10 +811,10 @@ export function webApi(link: HostLink, settings: WebSettings, context: WebHostCo
       inboxStatus: () =>
         admin('inbox.status').catch(() => {
           const inbox = settings.current().remote.inbox
-          const resolvedDir = inbox.dir?.trim() || '~/Downloads/Kettu Drop'
+          const resolvedDir = inbox.dir?.trim() || '~/Downloads/Mori Drop'
           return {
             resolvedDir,
-            defaultDir: '~/Downloads/Kettu Drop',
+            defaultDir: '~/Downloads/Mori Drop',
             isCustomDir: inbox.dir !== null && inbox.dir.trim().length > 0,
             freeBytes: null,
             requireConfirm: inbox.requireConfirm,
@@ -996,7 +996,7 @@ export function webApi(link: HostLink, settings: WebSettings, context: WebHostCo
       get: async () => ({ acceleration: true, active: true, crashedLastRun: false }),
       setAcceleration: () => unsupported('change hardware acceleration'),
       dismissNotice: async () => {},
-      restart: () => unsupported('restart Kettu'),
+      restart: () => unsupported('restart Mori'),
       reportLoad: () => {},
     },
     report: webReports(admin, {
@@ -1239,7 +1239,7 @@ export function webApi(link: HostLink, settings: WebSettings, context: WebHostCo
     fileAccess: {
       status: async () => (await admin('computer.status')).fullDiskAccess ?? 'unknown',
       startRecovery: async () => null,
-      restart: () => unsupported('restart Kettu'),
+      restart: () => unsupported('restart Mori'),
       openSettings: () => unsupported('open System Settings'),
       startAppDrag: async () => false,
     },

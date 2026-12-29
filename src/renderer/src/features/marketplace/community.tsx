@@ -620,7 +620,7 @@ function ListedOther({
         server={{ ...keptPage, title: text.name }}
         listing={{ ...fromKept(keptPage), title: text.name }}
         tile={<ItemTile subject={communitySubject({ ...listing, icon })} size="big" />}
-        publisherLabel={formatPublisherLabel(listing.handle, listing.official)}
+        publisherLabel={formatPublisherLabel(listing.handle)}
         verified={listing.official}
         extraAction={updateAction}
         back={back}
@@ -628,7 +628,7 @@ function ListedOther({
     )
   }
 
-  const publisherName = formatPublisherLabel(listing.handle, listing.official)
+  const publisherName = formatPublisherLabel(listing.handle)
   const kindKey = KIND[listing.kind]
   const updated = Date.parse(listing.updatedAt)
 

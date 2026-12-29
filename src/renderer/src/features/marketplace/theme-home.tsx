@@ -205,7 +205,7 @@ export function ThemeHome({
   const loadedOnce =
     (themesLoaded && (isBuiltIn || baseInstalled !== null)) || checkedMissingId === id
   const backLabel = backLabelForTab(tab, t)
-  const themeName = isBuiltIn ? 'Kettu' : baseInstalled ? texts.theme(baseInstalled).name : null
+  const themeName = isBuiltIn ? 'Mori' : baseInstalled ? texts.theme(baseInstalled).name : null
 
   if (!isBuiltIn && !baseInstalled) {
     return (
@@ -266,7 +266,7 @@ function ThemeHomeInner({
   const baseTheme: Theme | null = baseInstalled?.theme ?? null
   const text = useInstalledText()
   const ownText = baseInstalled ? text.theme(baseInstalled) : null
-  const themeName = ownText?.name ?? 'Kettu'
+  const themeName = ownText?.name ?? 'Mori'
   const pinnedMode = useMemo(() => themePinnedMode(baseTheme), [baseTheme])
   const storedRecord = themesState.tweaks?.[id] ?? null
   const isTweaked = hasThemeTweaks(themesState, id)
@@ -866,10 +866,7 @@ function ThemeHomeInner({
     if (baseInstalled?.marketplace) {
       const base = baseInstalled.marketplace.handle
         ? t('marketplace:themes.fromMarketplaceBy', {
-            publisher: formatPublisherLabel(
-              baseInstalled.marketplace.handle,
-              baseInstalled.marketplace.official === true,
-            ),
+            publisher: formatPublisherLabel(baseInstalled.marketplace.handle),
           })
         : t('marketplace:themes.fromMarketplace')
       return `${base} · v${baseInstalled.marketplace.version}`

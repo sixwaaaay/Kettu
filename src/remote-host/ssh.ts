@@ -705,7 +705,7 @@ export async function relayInstallOverSsh(options: RelayInstallOptions): Promise
     return {
       code: 1,
       stdout: '',
-      stderr: `kettu install: The Kettu daemon has no package for remote system (${desc})\n`,
+      stderr: `kettu install: The Mori daemon has no package for remote system (${desc})\n`,
       problem: null,
     }
   }
@@ -792,7 +792,7 @@ export async function relayInstallOverSsh(options: RelayInstallOptions): Promise
     }
     remoteDir = path.posix.dirname(remoteArchive)
 
-    log?.('info', `Remote package verified over SSH; installing Kettu daemon v${version}`)
+    log?.('info', `Remote package verified over SSH; installing Mori daemon v${version}`)
     const script = localArchiveInstallRun(version, checksums, remoteArchive, remoteDir)
     const install = await runSsh(program, address, script, { timeoutMs, signal })
     if (install && install.problem === null && install.code !== null && install.code !== 255) {

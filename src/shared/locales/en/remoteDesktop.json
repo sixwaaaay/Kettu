@@ -10,7 +10,7 @@
     "activeDesc_one": "{{count}} viewer connected right now.",
     "activeDesc_other": "{{count}} viewers connected right now.",
     "enableLocalHint": "Enable on this computer first",
-    "updateLocalHint": "Update Kettu on this computer first",
+    "updateLocalHint": "Update Mori on this computer first",
     "permissionLocalHint": "Grant Screen Recording & Accessibility on this computer first",
     "offlineHint": "Connect to this computer first",
     "checking": "Checking availability…"
@@ -88,7 +88,7 @@
       "timeout": "Direct P2P connection timed out before both sides could reach each other.",
       "iceFailed": "Could not establish a direct P2P path between this device and the host.",
       "rateLimited": "Too many P2P attempts in a short period. Wait a moment and try again.",
-      "unsupported": "Direct P2P is unavailable on this host or client. Update Kettu on both sides or use another direct path.",
+      "unsupported": "Direct P2P is unavailable on this host or client. Update Mori on both sides or use another direct path.",
       "guidanceTitle": "How to connect:",
       "guidanceLan": "Connect on the same LAN or over a VPN for direct access.",
       "guidanceIpv6": "Enable IPv6 direct connectivity if supported by your networks.",
@@ -120,9 +120,9 @@
     },
     "screenSaver": {
       "title": "The other computer’s screen saver is on",
-      "viewOnly": "This connection is read-only, so Kettu leaves it on. Turn off Read-only to close it, or wait: the picture appears by itself when it ends.",
-      "protected": "It asks for a sign-in on that computer, so Kettu can’t close it. The picture appears by itself once someone signs in there.",
-      "active": "Kettu couldn’t close it. The picture appears by itself when it ends."
+      "viewOnly": "This connection is read-only, so Mori leaves it on. Turn off Read-only to close it, or wait: the picture appears by itself when it ends.",
+      "protected": "It asks for a sign-in on that computer, so Mori can’t close it. The picture appears by itself once someone signs in there.",
+      "active": "Mori couldn’t close it. The picture appears by itself when it ends."
     },
     "closed": {
       "host_disconnected": "The remote desktop session was disconnected from the host computer.",

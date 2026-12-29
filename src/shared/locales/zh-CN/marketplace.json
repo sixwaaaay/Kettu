@@ -108,7 +108,7 @@
     "failedText": "“{{query}}”可能还有匹配的结果。{{reason}}",
     "failedTitle": "搜索没有完成",
     "bestMatches": "最佳匹配",
-    "registryNote": "来自官方 MCP Registry · 由个人发布，未经 Kettu 审核",
+    "registryNote": "来自官方 MCP Registry · 由个人发布，未经 Mori 审核",
     "showAllCount": "查看全部 {{count}}",
     "tailNote": "没找到？可通过地址或命令添加 MCP 服务器，或从 GitHub 仓库添加技能、插件或工作流。",
     "addFromGithub": "从 GitHub 添加",
@@ -120,7 +120,7 @@
   },
   "install": {
     "title": "安装 {{name}}",
-    "note": "由 Kettu 保管，在会话开始时交给这些智能体。",
+    "note": "由 Mori 保管，在会话开始时交给这些智能体。",
     "useIn": "用于",
     "allAgents": "所有智能体",
     "required": "必填",
@@ -128,7 +128,7 @@
     "valueHint": "保存在这台电脑上。",
     "submit": "安装",
     "installing": "正在安装",
-    "noSkills": "Kettu 的工具已关闭"
+    "noSkills": "Mori 的工具已关闭"
   },
   "toast": {
     "ready": "{{name}} 已可供所有智能体使用",
@@ -145,7 +145,7 @@
     "disconnectFailed": "无法断开 {{name}}：{{error}}",
     "updated": "{{name}} 已更新到 {{version}}",
     "updateFailed": "{{name}} 没能更新：{{error}}",
-    "reported": "报告已发给 Kettu 市场",
+    "reported": "报告已发给 上游扩展目录",
     "listingFailed": "没能读到这一项：{{error}}",
     "workflowAdded": "已添加 {{name}}。批准之后就能用它开始需求。",
     "workflowInstalledApproved": "已安装并批准 {{name}}，立即可用。",
@@ -203,7 +203,7 @@
     "backToDirectory": "返回市场",
     "signsIn": "在浏览器中登录 {{service}}",
     "signsInDevice": "在 {{service}} 输入验证码连接",
-    "signsInNote": "登录信息由 Kettu 保管，智能体看不到令牌",
+    "signsInNote": "登录信息由 Mori 保管，智能体看不到令牌",
     "verified": "认证发布者",
     "community": "社区"
   },
@@ -215,37 +215,37 @@
     "forAgents_other": "用于 {{count}} 个智能体",
     "plugins": "插件",
     "skills": "技能",
-    "noSkills": "Kettu 还没有保存任何技能。可以在“技能”中安装。",
-    "noServers": "Kettu 还没有保存任何 MCP 服务器。可以在“MCP 服务器”中安装。",
-    "noWorkflows": "Kettu 还没有任何工作流。可以在“工作流”中添加。",
+    "noSkills": "Mori 还没有保存任何技能。可以在“技能”中安装。",
+    "noServers": "Mori 还没有保存任何 MCP 服务器。可以在“MCP 服务器”中安装。",
+    "noWorkflows": "Mori 还没有任何工作流。可以在“工作流”中添加。",
     "own": "智能体自己的",
-    "ownNote": "每个智能体自己保存的技能与原生插件。Kettu 仅作展示，要修改请在对应智能体中进行。",
+    "ownNote": "每个智能体自己保存的技能与原生插件。Mori 仅作展示，要修改请在对应智能体中进行。",
     "mcpConfig": "MCP 配置",
     "offIn": "在 {{agents}} 中已关闭",
     "notCreated": "{{path}} · 尚未创建",
     "workflows": "工作流",
     "kettuPlugins": "插件",
-    "noPlugins": "Kettu 还没有插件。可以从“插件”安装，或用“添加”从 GitHub 或文件夹加入。",
-    "noPluginsWeb": "Kettu 还没有插件。可以从“插件”安装，或用“添加”从 GitHub 加入。"
+    "noPlugins": "Mori 还没有插件。可以从“插件”安装，或用“添加”从 GitHub 或文件夹加入。",
+    "noPluginsWeb": "Mori 还没有插件。可以从“插件”安装，或用“添加”从 GitHub 加入。"
   },
   "kettu": {
-    "note": "产物、会话和浏览器都通过 Kettu 自带的服务器提供给每个智能体。",
+    "note": "产物、会话和浏览器都通过 Mori 自带的服务器提供给每个智能体。",
     "builtIn": "内置",
     "tools_other": "{{count}} 个工具",
     "running": "运行中",
     "notRunning": "未运行",
-    "notRunningTitle": "Kettu 的服务器没有运行",
+    "notRunningTitle": "Mori 的服务器没有运行",
     "notRunningBody": "在它运行之前，会话启动时不带它的工具。",
     "readFailed": "无法读取 MCP 服务器",
     "agent": {
-      "switch": "在 {{name}} 中使用 Kettu 的工具",
+      "switch": "在 {{name}} 中使用 Mori 的工具",
       "takesNone": "{{name}} 不支持通过 HTTP 连接的 MCP 服务器。",
       "nextStart": "将在 {{name}} 下次启动时生效。"
     },
     "agents_other": "{{count}} 个智能体",
     "agentsSome_other": "{{on}}/{{count}} 个智能体",
-    "agentsTitle": "在各智能体中使用 Kettu 的工具",
-    "agentsLabel": "选择哪些智能体使用 Kettu 的工具"
+    "agentsTitle": "在各智能体中使用 Mori 的工具",
+    "agentsLabel": "选择哪些智能体使用 Mori 的工具"
   },
   "own": {
     "withCommand": "它自己的服务器也会连接。在会话中输入 {{command}} 可以查看，或在项目里添加 {{file}}。",
@@ -286,7 +286,7 @@
       "nameHint": "智能体用这个名字称呼它：小写字母、数字、- 和 _。",
       "nameEmpty": "请填写名称。",
       "nameFormat": "只能用小写字母、数字、- 和 _，并以字母或数字开头。",
-      "nameReserved": "kettu 是 Kettu 自带服务器的名称。",
+      "nameReserved": "kettu 是 Mori 自带服务器的名称。",
       "nameTaken": "已有服务器使用这个名称。",
       "kind": "连接方式",
       "kindUrl": "URL",
@@ -325,7 +325,7 @@
     },
     "skill": {
       "title": "从 GitHub 添加技能",
-      "description": "Kettu 会把技能复制到这台电脑上，并交给你选择的智能体。",
+      "description": "Mori 会把技能复制到这台电脑上，并交给你选择的智能体。",
       "url": "URL",
       "urlPlaceholder": "https://github.com/owner/repo",
       "urlHint": "一个仓库，或其中含有 SKILL.md 的文件夹。",
@@ -334,7 +334,7 @@
     },
     "remove": {
       "title": "移除 {{name}}？",
-      "body": "新会话不再带上它，Kettu 也会在这台电脑上退出它的登录。",
+      "body": "新会话不再带上它，Mori 也会在这台电脑上退出它的登录。",
       "confirm": "移除"
     }
   },
@@ -369,13 +369,13 @@
     "needsYou": "{{count}} 项需要处理",
     "publicProfile": "公开主页",
     "publish": "发布…",
-    "signOut": "退出 Kettu 登录"
+    "signOut": "退出 Mori 登录"
   },
   "publishGate": {
     "title": "登录后即可发布",
     "subtitle": "浏览和安装永远不需要账号。",
     "shareTitle": "面向所有人公开",
-    "shareDesc": "以你的名字展示在发现页。Kettu 会先做审核，通常在一天内完成。",
+    "shareDesc": "以你的名字展示在发现页。Mori 会先做审核，通常在一天内完成。",
     "privateTitle": "或仅自己可见",
     "privateDesc": "私有项目会同步到你的其他电脑，其他人看不到。",
     "statsTitle": "查看使用情况",
@@ -445,20 +445,20 @@
   },
   "kindIntro": {
     "plugins": "为你的所有智能体增加消息频道、工具与集成能力的扩展。",
-    "mcp": "为你的智能体提供工具、数据与在线服务。Kettu 只运行一次，将密钥安全保存在钥匙串中，并共享给每个智能体。",
-    "themes": "自定义 Kettu 外观的主题与 Bot 头像包。"
+    "mcp": "为你的智能体提供工具、数据与在线服务。Mori 只运行一次，将密钥安全保存在钥匙串中，并共享给每个智能体。",
+    "themes": "自定义 Mori 外观的主题与 Bot 头像包。"
   },
   "notes": {
     "agentPlugins": "无法读取 {{agent}} 的插件：{{error}}",
     "skills": "无法读取技能目录，内容可能不是最新的：{{error}}",
     "catalog": "无法连接 MCP Registry：{{error}}",
     "search": "无法搜索 MCP Registry：{{error}}",
-    "community": "没能读到 Kettu 市场：{{error}}",
-    "communityMore": "没能读到 Kettu 市场后面的内容：{{error}}",
+    "community": "没能读到 上游扩展目录：{{error}}",
+    "communityMore": "没能读到 上游扩展目录后面的内容：{{error}}",
     "skillRepository": "无法读取 {{repository}}：{{error}}",
     "skillRepositoryStale": "无法重新读取 {{repository}}，下面的可能不是最新的：{{error}}",
     "skillRepositories_other": "有 {{count}} 个技能仓库没能读到，部分技能可能缺失或不是最新的：{{error}}",
-    "harnessPlugins": "Claude Code 和 Codex 的插件现在由 Claude Code 和 Codex 自己管理，已安装的插件在那里照常可用。Kettu 插件在每个智能体上都能用。",
+    "harnessPlugins": "Claude Code 和 Codex 的插件现在由 Claude Code 和 Codex 自己管理，已安装的插件在那里照常可用。Mori 插件在每个智能体上都能用。",
     "harnessPluginsDismiss": "知道了",
     "plugins": "无法读取插件：{{error}}"
   },
@@ -466,8 +466,8 @@
     "skillsTitle": "没有可显示的技能",
     "skills": "技能目录是空的。可以用“添加”从 GitHub 或文件夹加入技能。",
     "pluginsTitle": "没有可显示的插件",
-    "plugins": "Kettu 插件在你用的每个智能体上都能用。可以用“添加”从 GitHub 或文件夹加入插件。",
-    "pluginsWeb": "Kettu 插件在你用的每个智能体上都能用。可以用“添加”从 GitHub 加入插件。",
+    "plugins": "Mori 插件在你用的每个智能体上都能用。可以用“添加”从 GitHub 或文件夹加入插件。",
+    "pluginsWeb": "Mori 插件在你用的每个智能体上都能用。可以用“添加”从 GitHub 加入插件。",
     "themesTitle": "暂无可显示的主题",
     "themes": "市场里还没有上架主题。你仍可以点「+」从文件或文件夹添加主题。"
   },
@@ -492,7 +492,7 @@
       },
       "tools": {
         "name": "给智能体工具",
-        "description": "往 Kettu 的工具服务里加工具。智能体调用前会像用其他工具一样先问你。"
+        "description": "往 Mori 的工具服务里加工具。智能体调用前会像用其他工具一样先问你。"
       },
       "promptAttach": {
         "name": "给消息附内容",
@@ -516,15 +516,15 @@
       },
       "botsBridge": {
         "name": "能代表你给 Bot 下指令",
-        "description": "把聊天软件里的消息交给你的 Bot，再把回答发回去。哪些话算你说的，由这个插件认。要你批准的事只在 Kettu 里批。"
+        "description": "把聊天软件里的消息交给你的 Bot，再把回答发回去。哪些话算你说的，由这个插件认。要你批准的事只在 Mori 里批。"
       },
       "networkCustom": {
         "name": "访问自定义或内网地址",
         "description": "仅允许连接到你在该插件 URL 设置中亲手填写的服务地址（含自定义端口或内网服务）。"
       },
       "kettuConnector": {
-        "name": "接入 Kettu Cloud Connector",
-        "description": "使用当前 Kettu 账号连接官方云中继（connectors.kettu.sh），接收并回复外部 Webhook 提及。"
+        "name": "接入 上游云服务 Connector",
+        "description": "使用当前 上游账号连接官方云中继（the original connector service），接收并回复外部 Webhook 提及。"
       },
       "remoteHosts": {
         "name": "查看已配对主机",
@@ -552,7 +552,7 @@
       },
       "projectsAdd": {
         "name": "请求添加项目",
-        "description": "通过确认卡片请求将本地文件夹添加为 Kettu 项目；未经你确认不会添加任何文件夹。"
+        "description": "通过确认卡片请求将本地文件夹添加为 Mori 项目；未经你确认不会添加任何文件夹。"
       },
       "sessionsControl": {
         "name": "控制任何会话",
@@ -580,19 +580,19 @@
       },
       "filesAnywhere": {
         "name": "这台电脑上的任何文件",
-        "description": "项目之外的文件也能碰，只要你的账号能打开。Kettu 自己的数据和保存密钥、登录信息的地方除外。"
+        "description": "项目之外的文件也能碰，只要你的账号能打开。Mori 自己的数据和保存密钥、登录信息的地方除外。"
       },
       "processRun": {
         "name": "运行程序",
-        "description": "在这台电脑上运行任何程序和命令。你能做的它都能做，包括读取存着登录信息的文件；Kettu 只看得到它启动了什么。"
+        "description": "在这台电脑上运行任何程序和命令。你能做的它都能做，包括读取存着登录信息的文件；Mori 只看得到它启动了什么。"
       },
       "native": {
         "name": "带自己的程序",
-        "description": "在这台电脑上以你的身份运行它自己的程序。你能做的它都能做，包括读取存着登录信息的文件；这里的权限管不住它，Kettu 也看不到它做了什么。"
+        "description": "在这台电脑上以你的身份运行它自己的程序。你能做的它都能做，包括读取存着登录信息的文件；这里的权限管不住它，Mori 也看不到它做了什么。"
       },
       "terminal": {
         "name": "使用终端",
-        "description": "在 Kettu 里打开终端，输入内容，读取显示的结果。"
+        "description": "在 Mori 里打开终端，输入内容，读取显示的结果。"
       },
       "gitRead": {
         "name": "查看 Git",
@@ -620,7 +620,7 @@
       },
       "background": {
         "name": "在后台运行",
-        "description": "随 Kettu 启动，或定时醒来。"
+        "description": "随 Mori 启动，或定时醒来。"
       },
       "networkAny": {
         "name": "连接任何网站",
@@ -640,7 +640,7 @@
       },
       "agentsRegister": {
         "name": "添加智能体",
-        "description": "添加开会话时可以选的智能体。它是插件指定的程序，由 Kettu 在这台电脑上以你的权限启动。"
+        "description": "添加开会话时可以选的智能体。它是插件指定的程序，由 Mori 在这台电脑上以你的权限启动。"
       },
       "extensionsRegister": {
         "name": "添加扩展",
@@ -651,7 +651,7 @@
         "description": "调用其他插件公开的功能。"
       },
       "workspaceRead": {
-        "name": "查看 Kettu 里有什么",
+        "name": "查看 Mori 里有什么",
         "description": "查看项目、任务、工作流、定时任务、产物、智能体、Bot、MCP 服务器、命令和角色的清单，不含里面的内容。"
       },
       "projectsPaths": {
@@ -663,8 +663,8 @@
         "description": "读取、创建和修改产物，以及产物里保存的数据。"
       },
       "memory": {
-        "name": "使用 Kettu 的记忆",
-        "description": "读取和修改 Kettu 为智能体记住的内容。"
+        "name": "使用 Mori 的记忆",
+        "description": "读取和修改 Mori 为智能体记住的内容。"
       },
       "automation": {
         "name": "自动执行任务",
@@ -675,8 +675,8 @@
         "description": "创建、修改你的 Bot，给它们派活，读取它们的工作。权限不会比你在插件主页允许的更宽。"
       },
       "settingsWrite": {
-        "name": "修改 Kettu 的设置",
-        "description": "读取和修改 Kettu 的设置，包括智能体。远程连接和安全相关的除外。"
+        "name": "修改 Mori 的设置",
+        "description": "读取和修改 Mori 的设置，包括智能体。远程连接和安全相关的除外。"
       },
       "browserControl": {
         "name": "使用内置浏览器",
@@ -709,7 +709,7 @@
       "fromNone": "来自 {{repository}}",
       "built": "由 GitHub 上的 {{workflow}} 用提交 {{commit}} 构建。",
       "builtOwn": "由 {{workflow}} 用提交 {{commit}} 构建，但用的是作者自己的机器，作者能改动构建出来的东西。",
-      "unbuilt": "Kettu 会核对它就是插件写明的那个文件，但不知道它是怎么构建的。",
+      "unbuilt": "Mori 会核对它就是插件写明的那个文件，但不知道它是怎么构建的。",
       "folder": "插件文件夹里的 {{path}}。",
       "fromFolder": "来自插件的文件夹",
       "seeBuild": "查看构建",
@@ -724,7 +724,7 @@
         "system": "它的程序不能在这台电脑上运行",
         "systemNote": "它只有 {{systems}} 的版本。在这里只能用插件的其他内容。",
         "screen": "它的程序需要屏幕",
-        "screenNote": "这台电脑上的 Kettu 没有桌面应用，所以程序不会在这里启动。"
+        "screenNote": "这台电脑上的 Mori 没有桌面应用，所以程序不会在这里启动。"
       },
       "state": {
         "stopped": "未运行",
@@ -765,7 +765,7 @@
       "channelsNote": "只收到你选的通知，默认一个都不发",
       "botChannels_other": "{{count}} 个 Bot 频道",
       "botChannelsNote": "在 Bot 设置中将该频道接入你的 Bot",
-      "viewsNote": "由 Kettu 绘制，插件只提供数据",
+      "viewsNote": "由 Mori 绘制，插件只提供数据",
       "tools_other": "{{count}} 个给智能体的工具",
       "toolsNote": "智能体调用前会像用其他工具一样先问你",
       "mentions_other": "{{count}} 个 @ 来源",
@@ -835,7 +835,7 @@
       },
       "slotNote": {
         "sidebar": {
-          "page": "由 Kettu 绘制，插件只提供数据"
+          "page": "由 Mori 绘制，插件只提供数据"
         },
         "message": {
           "action": "点按时才拿到这段文字"
@@ -850,10 +850,10 @@
           "action": "你添加后才会显示"
         },
         "statusbar": {
-          "item": "由 Kettu 绘制，插件只提供文字"
+          "item": "由 Mori 绘制，插件只提供文字"
         },
         "board": {
-          "status": "由 Kettu 绘制，插件只提供文字"
+          "status": "由 Mori 绘制，插件只提供文字"
         },
         "tray": {
           "widget": "你添加后才会显示"
@@ -862,10 +862,10 @@
           "item": "你打开后才会显示"
         },
         "overview": {
-          "card": "由 Kettu 绘制，插件只提供数据"
+          "card": "由 Mori 绘制，插件只提供数据"
         },
         "usage": {
-          "card": "由 Kettu 绘制，插件只提供数据"
+          "card": "由 Mori 绘制，插件只提供数据"
         },
         "composer": {
           "action": "点按时才拿到你的草稿"
@@ -909,7 +909,7 @@
       "runs": "在这台电脑上运行脚本",
       "runsNote": "在它自己的隔离沙盒里，只能用到下面的权限允许的东西。",
       "stopsTools": "在工具运行前拦下它，只对 {{agents}} 有效",
-      "stopsToolsNote": "其他智能体用工具前不会等 Kettu，只有请求授权时它才拦得住。",
+      "stopsToolsNote": "其他智能体用工具前不会等 Mori，只有请求授权时它才拦得住。",
       "listedNote": "安装前会列出它要的权限，要求更多权限的更新会等你决定。",
       "none": "不运行代码",
       "noneNote": "它只添加自己的内容，自己不会运行任何东西。"
@@ -921,13 +921,13 @@
     "allows": {
       "in": "来自 {{items}}",
       "addedIn": "智能体不经询问就能用，来自 {{items}}",
-      "unknown": "会让智能体做什么，Kettu 看不出来"
+      "unknown": "会让智能体做什么，Mori 看不出来"
     },
     "note": {
       "script": "脚本不能读取你的文件、运行命令，也不能访问列出之外的网站。要求更多权限的更新会等你决定。",
       "noScript": "它添加上面的内容，不运行任何代码。",
       "hooksTitle": "钩子",
-      "hooks": "它的钩子是为其他工具写的，Kettu 不会运行。",
+      "hooks": "它的钩子是为其他工具写的，Mori 不会运行。",
       "warnings": "已略过：{{list}}"
     },
     "update": {
@@ -945,7 +945,7 @@
       "native": "新增或更改原生扩展声明",
       "nativeNote": "声明了原生可执行文件或宿主机原生扩展能力。",
       "program": "带来新的程序",
-      "programNote": "更新时 Kettu 会下载这台电脑要用的那一个。它以你的身份运行，你能做的它都能做。",
+      "programNote": "更新时 Mori 会下载这台电脑要用的那一个。它以你的身份运行，你能做的它都能做。",
       "unchanged": "没有变化的权限",
       "unchangedCount_other": "{{count}} 项权限",
       "stay": "留在当前版本",
@@ -953,7 +953,7 @@
     },
     "add": {
       "githubTitle": "添加来自 GitHub 的插件",
-      "githubDescription": "Kettu 会先读取插件，在安装任何东西之前告诉你它添加什么、能做什么。",
+      "githubDescription": "Mori 会先读取插件，在安装任何东西之前告诉你它添加什么、能做什么。",
       "url": "地址",
       "urlHint": "github.com 上的仓库，或仓库中的一个文件夹。",
       "urlInvalid": "请输入 github.com 上的地址。",
@@ -1010,7 +1010,7 @@
       "asksNote": "它需要已安装版本没有的权限，更新之前什么都不会变。",
       "newProgram": "{{version}} 带来新的程序",
       "newProgramNoVersion": "有一个更新带来新的程序",
-      "newProgramNote": "它以你的身份在 Kettu 的沙箱外运行，更新之前什么都不会变。",
+      "newProgramNote": "它以你的身份在 Mori 的沙箱外运行，更新之前什么都不会变。",
       "viewUpdate": "查看更新",
       "items_other": "{{count}} 项内容",
       "devNote": "从 {{path}} 添加。改动在重新载入后生效。",
@@ -1030,7 +1030,7 @@
     "remove": {
       "title": "卸载 {{name}}？",
       "body": "它带来的技能、命令、角色、MCP 和 Workflow 都会删掉。",
-      "memoryGuard": "它正在托管{{layers}}记忆。卸载后这层记忆切回 Kettu 内置的 Markdown，你的本地文件和远端数据都不删。",
+      "memoryGuard": "它正在托管{{layers}}记忆。卸载后这层记忆切回 Mori 内置的 Markdown，你的本地文件和远端数据都不删。",
       "confirm": "卸载"
     },
     "memoryLayer": {
@@ -1042,12 +1042,12 @@
       "name": "来自 {{plugin}}",
       "unknown": "某个插件",
       "note": "它只能随它的插件一起移除。",
-      "source": "Kettu 插件"
+      "source": "Mori 插件"
     },
     "side": {
       "license": "许可证",
       "format": "格式",
-      "formatValue": "Agent Plugins，Kettu {{version}}",
+      "formatValue": "Agent Plugins，Mori {{version}}",
       "versionWaits": "{{version}} · {{next}} 在等你确认",
       "scriptYes": "是，在沙箱里"
     },
@@ -1221,8 +1221,8 @@
     },
     "background": {
       "heading": "后台运行",
-      "start": "随 Kettu 启动",
-      "startNote": "Kettu 启动时加载它的脚本，并一直保持运行。",
+      "start": "随 Mori 启动",
+      "startNote": "Mori 启动时加载它的脚本，并一直保持运行。",
       "everyMinutes_other": "每 {{count}} 分钟唤醒一次",
       "everyHours_other": "每 {{count}} 小时唤醒一次",
       "once": "唤醒一次",
@@ -1296,7 +1296,7 @@
     "large_other": "共 {{size}}、{{count}} 个文件，下载可能要几分钟。",
     "updateBlocked": "这个技能的最新版装不了，会继续用现在这一版：{{reason}}。",
     "filesRead": "已下载 {{done}} / {{total}} 个文件",
-    "installNote": "由 Kettu 保存在这台电脑上，在会话开始时交给这些智能体。",
+    "installNote": "由 Mori 保存在这台电脑上，在会话开始时交给这些智能体。",
     "source": {
       "catalog": "技能目录",
       "github": "GitHub",
@@ -1319,10 +1319,10 @@
   },
   "connect": {
     "title": "连接 {{name}}",
-    "browserNote": "你会在浏览器中登录 {{service}}。登录信息由 Kettu 保管，这些智能体通过 Kettu 访问这个服务器。",
-    "browserNoteOnHost": "你会在 {{host}} 的浏览器中登录 {{service}}。登录信息由 Kettu 保管，这些智能体通过 Kettu 访问这个服务器。",
-    "deviceNote": "你会在 {{service}} 输入一个验证码。登录信息由 Kettu 保管，这些智能体通过 Kettu 访问这个服务器。",
-    "browserOnHost": "这个服务只能在那台电脑自己的浏览器里完成登录，请在那台电脑上的 Kettu 里连接。",
+    "browserNote": "你会在浏览器中登录 {{service}}。登录信息由 Mori 保管，这些智能体通过 Mori 访问这个服务器。",
+    "browserNoteOnHost": "你会在 {{host}} 的浏览器中登录 {{service}}。登录信息由 Mori 保管，这些智能体通过 Mori 访问这个服务器。",
+    "deviceNote": "你会在 {{service}} 输入一个验证码。登录信息由 Mori 保管，这些智能体通过 Mori 访问这个服务器。",
+    "browserOnHost": "这个服务只能在那台电脑自己的浏览器里完成登录，请在那台电脑上的 Mori 里连接。",
     "submit": "连接",
     "browserWaiting": "请在浏览器中完成登录",
     "browserWaitingOnHost": "请在 {{host}} 的浏览器中完成登录",
@@ -1337,7 +1337,7 @@
     "openService": "打开 {{service}}",
     "deviceWaiting": "正在等待 {{service}}…",
     "failed": "无法连接：{{error}}",
-    "timedOut": "登录超过五分钟仍未完成，Kettu 已停止等待。",
+    "timedOut": "登录超过五分钟仍未完成，Mori 已停止等待。",
     "notConnected": "登录没有完成。",
     "stage": {
       "readyTitle": "连接你的 {{name}} 账号以启用工具",
@@ -1345,7 +1345,7 @@
       "startDevice": "开始设备码登录",
       "footerSummary": "目标主机：{{host}} · {{protocol}}",
       "browserTitle": "请在浏览器中完成 {{name}} 授权",
-      "browserBody": "授权通过后会自动将 Kettu 带回前台，无需手动刷新。页面没弹出？可在下方重新打开或复制链接。",
+      "browserBody": "授权通过后会自动将 Mori 带回前台，无需手动刷新。页面没弹出？可在下方重新打开或复制链接。",
       "preparing": "正在为 {{name}} 准备 OAuth 授权…",
       "headlessTitle": "无法在 {{host}} 上自动打开浏览器",
       "stepsLabel": "连接进度",
@@ -1359,7 +1359,7 @@
       "openAgainOnHost": "在 {{host}} 上再次打开",
       "timeoutNote": "回环监听将在 {{time}} 后自动关闭",
       "deviceCodeLabel": "一次性设备验证码",
-      "deviceBody": "点击下方主按钮会自动复制验证码并打开 {{url}}。确认后 Kettu 会自动探测可用工具。",
+      "deviceBody": "点击下方主按钮会自动复制验证码并打开 {{url}}。确认后 Mori 会自动探测可用工具。",
       "copyAndOpen": "复制验证码并打开 {{service}}",
       "copiedOpening": "已复制 · 正在打开 {{service}}…",
       "expiresIn": "剩余有效时间 {{time}}",
@@ -1484,8 +1484,8 @@
       "notRead": "文件还在读取中。",
       "changedWhileShown": "你查看时文件被改动了。这是新版本，请再看一遍再批准。",
       "failed": "无法批准：{{error}}",
-      "communityText": "从 Kettu 市场添加，发布者 {{publisher}}，版本 {{version}}。",
-      "missingTools": "它点名的这些 MCP 服务器或技能还没装进这台电脑的 Kettu：{{tools}}。装好之后它才能开始需求。",
+      "communityText": "从 上游扩展目录添加，发布者 {{publisher}}，版本 {{version}}。",
+      "missingTools": "它点名的这些 MCP 服务器或技能还没装进这台电脑的 Mori：{{tools}}。装好之后它才能开始需求。",
       "diffSummaryLabel": "版本变更与安全摘要",
       "diffStepsAdded": "+{{count}} 步新增",
       "diffStepsRemoved": "-{{count}} 步删除",
@@ -1544,7 +1544,7 @@
       "less": "收起",
       "outcomes": "结果",
       "upTo_other": "最多 {{count}} 次",
-      "yourStep": "你的步骤：Kettu 会问你，等你回答",
+      "yourStep": "你的步骤：Mori 会问你，等你回答",
       "first": "第一步：你开始时选的智能体",
       "reviews": "审查 {{steps}}；不能是同一个智能体加同一个模型",
       "hint": "“{{hint}}”",
@@ -1579,7 +1579,7 @@
       "sessionGone": "已不在的会话"
     },
     "newVersion": "有新版本 {{version}}",
-    "communityEmpty": "这里还没有。大家发布到 Kettu 市场的工作流会出现在这里。",
+    "communityEmpty": "这里还没有。大家发布到上游服务 市场的工作流会出现在这里。",
     "row": {
       "steps_other": "{{count}} 步",
       "waitsHere": "等你"
@@ -1640,35 +1640,35 @@
     }
   },
   "community": {
-    "skillNote": "Kettu 从 Kettu 市场下载它、逐个核对文件，存在这台电脑上，开会话时交给这些智能体。",
-    "signedOut": "登录 Kettu 后能看到社区发布的。",
+    "skillNote": "Mori 从 上游扩展目录下载它、逐个核对文件，存在这台电脑上，开会话时交给这些智能体。",
+    "signedOut": "启用可选的上游公开目录后，可匿名浏览社区项目。",
     "signIn": "登录",
     "openAgain": "再次打开",
     "openAccount": "账号设置",
     "openSettings": "打开设置",
     "readFailed": "没能读到这一项",
-    "gone": "Kettu 市场里已经没有它了。",
+    "gone": "上游扩展目录里已经没有它了。",
     "goneTitle": "已不在目录里",
-    "goneKept": "Kettu 市场里已经没有 {{name}} 了。你装的照常留着，不再更新。",
-    "takenDown": "它已从 Kettu 市场下架。",
+    "goneKept": "上游扩展目录里已经没有 {{name}} 了。你装的照常留着，不再更新。",
+    "takenDown": "它已从 上游扩展目录下架。",
     "takenDownTitle": "已下架",
     "preview": {
       "title": "正在以别人的视角看",
       "public": "这是别人看到的样子。安装和报告问题在这里不能用。",
       "unlisted": "它已下架，不在目录和搜索里，只有装过的人能打开这一页。",
-      "takenDown": "Kettu 下架了它，别人只能看到这些。原因只在你自己的条目页上。",
+      "takenDown": "Mori 下架了它，别人只能看到这些。原因只在你自己的条目页上。",
       "private": "只有你能看到它",
       "privateText": "它设为只有我，别人打不开这一页。",
       "back": "回到你的条目",
       "installOff": "要安装，请到它自己的条目页，不在这个预览里装。"
     },
-    "takenDownKept": "{{name}} 已从 Kettu 市场下架。装好的照常使用，不再更新。只有被 Kettu 召回的插件会关掉。",
+    "takenDownKept": "{{name}} 已从 上游扩展目录下架。装好的照常使用，不再更新。只有被 Mori 召回的插件会关掉。",
     "byYou": "{{handle}} · 你",
     "trust": "社区",
-    "kettu": "Kettu",
-    "source": "Kettu 市场",
+    "kettu": "上游项目",
+    "source": "上游目录",
     "onlyMe": "只有我",
-    "cannotRun": "Kettu 运行不了这个 MCP 服务器：它没有指向 Kettu 能运行的包或 https 远程地址。",
+    "cannotRun": "Mori 运行不了这个 MCP 服务器：它没有指向 Mori 能运行的包或 https 远程地址。",
     "kinds": {
       "mcp": "MCP 服务器",
       "plugin": "插件",
@@ -1689,7 +1689,7 @@
     },
     "report": "报告问题",
     "reportTitle": "报告 {{name}}",
-    "reportDescription": "告诉 Kettu 市场它有什么问题。会发送你选的原因、写的话和你的账号，别的会先在这里列出来。",
+    "reportDescription": "告诉 上游扩展目录它有什么问题。会发送你选的原因、写的话和你的账号，别的会先在这里列出来。",
     "reportLabel": "什么问题",
     "reportPlaceholder": "你看到了什么，什么时候",
     "reportSend": "发送报告",
@@ -1697,17 +1697,17 @@
     "updating": "正在更新",
     "updateLine": "有 {{version}}",
     "takenDownLine": "已下架",
-    "workflowTools": "你批准之后，并且它点名的每个 MCP 服务器和技能都已装进这台电脑的 Kettu，它才能开始需求。"
+    "workflowTools": "你批准之后，并且它点名的每个 MCP 服务器和技能都已装进这台电脑的 Mori，它才能开始需求。"
   },
   "published": {
     "publish": "发布",
     "ask": "让智能体发布",
     "askLine": "开一个会话来发布一个文件夹",
     "folder": "从文件夹发布…",
-    "folderLine": "Kettu 检查后请你确认",
-    "askPrompt": "检查这个项目里的 Skill、插件或 MCP 服务器，把它发布到 Kettu 市场。",
-    "askVersionPrompt": "从 {{folder}} 把 {{name}} 的新版本发布到 Kettu 市场，并写几句更新说明。",
-    "askVersionPromptAnywhere": "把 {{name}} 的新版本发布到 Kettu 市场，并写几句更新说明。",
+    "folderLine": "Mori 检查后请你确认",
+    "askPrompt": "检查这个项目里的 Skill、插件或 MCP 服务器，把它发布到上游服务 市场。",
+    "askVersionPrompt": "从 {{folder}} 把 {{name}} 的新版本发布到上游服务 市场，并写几句更新说明。",
+    "askVersionPromptAnywhere": "把 {{name}} 的新版本发布到上游服务 市场，并写几句更新说明。",
     "fromOrigin": "从 {{folder}} 发布",
     "fromOriginLine": "上次发布用的文件夹",
     "me": {
@@ -1793,15 +1793,15 @@
       "unlistLine": "装了的人照常能用",
       "listAgain": "重新上架",
       "delete": "删除…",
-      "convert": "转换成 Kettu 插件",
-      "convertLine": "用它的文件做出一个 Kettu 插件，检查后再发布",
+      "convert": "转换成 Mori 插件",
+      "convertLine": "用它的文件做出一个 Mori 插件，检查后再发布",
       "viewAsOthersClosed": "Claude Code 和 Codex 的插件不再上架"
     },
-    "foot": "智能体用 Kettu 内置 MCP 服务器的市场工具发布，每次都等你在会话里确认。",
+    "foot": "智能体用 Mori 内置 MCP 服务器的市场工具发布，每次都等你在会话里确认。",
     "seeTools": "看这些工具",
     "empty": {
       "title": "分享你为智能体做的东西",
-      "text": "让智能体发布一个 Skill、插件或 MCP 服务器。它用 Kettu 内置的工具检查文件夹，你在会话里确认之前什么都不会发出去。",
+      "text": "让智能体发布一个 Skill、插件或 MCP 服务器。它用 Mori 内置的工具检查文件夹，你在会话里确认之前什么都不会发出去。",
       "start": "开一个会话",
       "or": "或者<ref>自己选一个文件夹</ref>",
       "who": "所有人，或者只有你",
@@ -1828,13 +1828,13 @@
       "folder": {
         "checking": "正在检查 {{folder}}…",
         "nothing": "这里没有能发布的",
-        "nothingText": "Kettu 能发布带 SKILL.md、.claude-plugin 或 .codex-plugin 文件夹、或 server.json 的文件夹。",
+        "nothingText": "Mori 能发布带 SKILL.md、.claude-plugin 或 .codex-plugin 文件夹、或 server.json 的文件夹。",
         "problems": "先改好这些，再重新检查：",
         "checkAgain": "重新检查",
         "failed": "没能发布：{{error}}",
         "convertTitle": "这是 {{harness}} 的插件",
-        "convertText": "Kettu 市场收的是 Kettu 插件。Kettu 可以在它旁边的新文件夹里做出一个，这个文件夹不会改动。发布之前，你先看过带过来了什么。",
-        "convert": "转换成 Kettu 插件"
+        "convertText": "上游扩展目录收的是 Mori 插件。Mori 可以在它旁边的新文件夹里做出一个，这个文件夹不会改动。发布之前，你先看过带过来了什么。",
+        "convert": "转换成 Mori 插件"
       },
       "profile": {
         "title": "编辑发布者资料",
@@ -1852,7 +1852,7 @@
         "visibleTo": "谁能看到",
         "hint": {
           "link": "不进目录也搜不到，拿到链接的人能看到并安装。",
-          "public": "列进市场，登录 Kettu 的人都能看到。",
+          "public": "列入上游公开目录，目录访问者均可查看。",
           "privateToPublic": "从私有转为公开会触发安全扫描，命中规则或脚本/高危权限时将进入人工审核队列。",
           "private": "不进目录，只在登录了你账号的电脑上安装，算进云端存储。",
           "unlisted": "不在市场里了。装了的人照常能用，也照常收到更新。"
@@ -1919,12 +1919,12 @@
         "folderIn": "在 {{project}} 里",
         "worksWith": "适用于"
       },
-      "countsOnly": "安装数只是数字，Kettu 不告诉你是谁装的。",
-      "takenDown": "Kettu 已把它下架：{{reason}} 它不在市场里了，也不能再发新版本；你仍能修改它、撤回版本或删除它。",
+      "countsOnly": "安装数只是数字，Mori 不告诉你是谁装的。",
+      "takenDown": "Mori 已把它下架：{{reason}} 它不在市场里了，也不能再发新版本；你仍能修改它、撤回版本或删除它。",
       "missingTitle": "这不是你发布的",
       "missingText": "它可能已被删除。",
       "backToPublished": "回到已发布",
-      "closed": "这个 Claude Code 或 Codex 的插件不再接收新版本，也不能再安装。转换成 Kettu 插件就能接着发布；这一项本身保持原样。"
+      "closed": "这个 Claude Code 或 Codex 的插件不再接收新版本，也不能再安装。转换成 Mori 插件就能接着发布；这一项本身保持原样。"
     },
     "checks": {
       "paths": {
@@ -1962,19 +1962,19 @@
       "skipped": "跳过：{{note}}"
     },
     "signedOut": {
-      "title": "登录以发布到 Kettu 市场",
-      "text": "登录 Kettu 账号后，可将你的插件、技能、MCP 服务器与工作流公开发布，或仅在自己的多台电脑间私密同步。"
+      "title": "Mori 不提供目录发布",
+      "text": "请通过 GitHub 或本地文件分享扩展。可选的上游公开目录支持匿名浏览和安装。"
     }
   },
   "builtin": {
-    "line": "Kettu 给智能体的自带工具。可按能力组或单个工具精细关闭，同步裁剪内置技能与系统提示词以节约上下文。",
+    "line": "Mori 给智能体的自带工具。可按能力组或单个工具精细关闭，同步裁剪内置技能与系统提示词以节约上下文。",
     "facts": {
       "from": "来自",
-      "builtInto": "Kettu 内置",
+      "builtInto": "Mori 内置",
       "tools": "工具",
       "skills": "内置技能"
     },
-    "about": "智能体用它和 Kettu 本身打交道：会话、产物、浏览器、你的电脑和设备、终端、记忆和计划。关掉不需要的能力组或工具，可减少发送给模型的上下文体积。",
+    "about": "智能体用它和 Mori 本身打交道：会话、产物、浏览器、你的电脑和设备、终端、记忆和计划。关掉不需要的能力组或工具，可减少发送给模型的上下文体积。",
     "tools": "工具",
     "enabledOfTotal": "已启用 {{on}} / {{total}} 个工具",
     "savedTokens": "已省 ~{{tokens}} tokens",
@@ -2007,7 +2007,7 @@
     "runtimeNote": {
       "workflows": "关闭后仅影响普通会话；运行中的工作流步骤仍会强制保留上报与选人工具。",
       "bots": "关闭后仅影响普通会话；已启用的 Bot 主会话与工作会话仍保留协作所需工具。",
-      "plugins": "来自已安装的 Kettu 插件，请在「已安装 › 插件」页面管理。"
+      "plugins": "来自已安装的 Mori 插件，请在「已安装 › 插件」页面管理。"
     },
     "contextCard": {
       "title": "上下文占用估算",
@@ -2039,12 +2039,12 @@
       "plugins": "插件"
     },
     "new": "新",
-    "whileSignedIn": "登录 Kettu 时提供",
+    "whileSignedIn": "需要上游账号的功能不在 Mori 中提供",
     "waits": "等你确认",
     "more": "+ 其他 {{count}} 个",
     "marketTools": {
       "marketplace_check": "读一个文件夹，认出它是什么，跑一遍发布时的检查。不上传。",
-      "marketplace_convert": "把 Claude Code 或 Codex 的插件转换成 Kettu 插件，写到它旁边的新文件夹里，原来的不会改动。",
+      "marketplace_convert": "把 Claude Code 或 Codex 的插件转换成 Mori 插件，写到它旁边的新文件夹里，原来的不会改动。",
       "marketplace_publish": "把一个文件夹发布成新的一项，或者你已有一项的新版本。",
       "marketplace_mine": "列出你发布的：版本、谁能看到、安装数和问题。",
       "marketplace_unlist": "把你的公开条目从市场下架，装了的人照常能用。",
@@ -2055,16 +2055,16 @@
     "side": {
       "kindValue": "MCP 服务器",
       "runs": "在哪运行",
-      "runsMac": "在这台 Mac 上的 Kettu 里",
-      "runsComputer": "在这台电脑上的 Kettu 里",
-      "runsOn": "在 {{host}} 上的 Kettu 里",
+      "runsMac": "在这台 Mac 上的 Mori 里",
+      "runsComputer": "在这台电脑上的 Mori 里",
+      "runsOn": "在 {{host}} 上的 Mori 里",
       "signedIn": "登录的账号",
       "notSignedIn": "还没登录"
     },
     "external": {
       "title": "外部智能体接入",
-      "enableTitle": "对外开放 Kettu 内置 MCP",
-      "enableDesc": "允许本机其他 MCP 客户端（如 Claude Desktop、Cursor 或终端里的外部助手）编排 Kettu 会话、产物、记忆、浏览器、设备与终端。",
+      "enableTitle": "对外开放 Mori 内置 MCP",
+      "enableDesc": "允许本机其他 MCP 客户端（如 Claude Desktop、Cursor 或终端里的外部助手）编排 Mori 会话、产物、记忆、浏览器、设备与终端。",
       "exposedTools": "已开放 {{count}} 个工具",
       "activeConnections": "当前连接 {{count}} 个",
       "stdioTitle": "Stdio 桥接（推荐）",
@@ -2092,10 +2092,10 @@
   "bundle": {
     "kind": "MCP 包（.mcpb）",
     "from": "来自 {{host}}",
-    "note": "点安装后才下载。运行任何东西之前，Kettu 会先列出它要运行什么、要你填什么。",
+    "note": "点安装后才下载。运行任何东西之前，Mori 会先列出它要运行什么、要你填什么。",
     "preparing": "正在检查",
     "runs": "将运行",
-    "nodeRuntime": "Kettu 自带的 Node.js",
+    "nodeRuntime": "Mori 自带的 Node.js",
     "blockedTitle": "这台电脑装不了 {{name}}",
     "addValue": "再加一个",
     "choose": "选择",
@@ -2121,7 +2121,7 @@
       },
       "agent": {
         "title": "让每个智能体自己跑",
-        "line": "和 Kettu 接管之前一样：每个智能体各起一份、拿到它的密钥，调用不经过滤，也不记录。"
+        "line": "和 Mori 接管之前一样：每个智能体各起一份、拿到它的密钥，调用不经过滤，也不记录。"
       }
     },
     "idle": "空闲多久停",
@@ -2132,75 +2132,75 @@
   },
   "mcpTerminal": {
     "title": "终端和应用",
-    "count": "{{count}} 个里有 {{using}} 个用 Kettu 的服务器",
-    "lede": "让你在终端里运行的智能体和这台电脑上的应用也用 Kettu 的 MCP 服务器。Kettu 改每个文件之前先备份。",
+    "count": "{{count}} 个里有 {{using}} 个用 Mori 的服务器",
+    "lede": "让你在终端里运行的智能体和这台电脑上的应用也用 Mori 的 MCP 服务器。Mori 改每个文件之前先备份。",
     "failed": "读不了智能体和应用的配置文件。",
-    "uses": "用 Kettu 的服务器",
+    "uses": "用 Mori 的服务器",
     "noOwn": "没有自己的服务器",
     "own_other": "自己的 {{count}} 个服务器",
-    "changed_other": "{{count}} 个条目在 Kettu 之外被改过",
+    "changed_other": "{{count}} 个条目在 Mori 之外被改过",
     "backedUp": "{{when}}备份",
     "shared": "{{apps}} 也读这个文件",
     "invalidJson": "JSON 格式不对",
     "unsupported": {
-      "format": "Kettu 还不能写这个智能体的文件",
-      "no-bridge": "这份 Kettu 没有桥接程序"
+      "format": "Mori 还不能写这个智能体的文件",
+      "no-bridge": "这份 Mori 没有桥接程序"
     },
     "review": "查看",
-    "switch": "终端里的 {{agent}} 也用 Kettu 的服务器",
+    "switch": "终端里的 {{agent}} 也用 Mori 的服务器",
     "menu": "{{agent}} 的更多操作",
     "restoreMenu": "恢复备份…",
     "turnOff": "关闭",
     "turnOn": "打开",
     "cancel": "取消",
-    "alsoInTerminal": "终端里也用 Kettu 的 MCP 服务器",
-    "loginNote": "Kettu 尚未开启开机自启动。打开 Kettu 之前，终端和应用里连不上这些服务器。",
-    "openAtLogin": "开机自启动 Kettu",
-    "loginHint": "终端和应用里的服务器经过 Kettu 连接，Kettu 要开着。",
-    "onTitle": "在 {{agent}} 的终端里用 Kettu 的 MCP 服务器",
-    "onSub_other": "Kettu 会改 {{count}} 个文件：",
+    "alsoInTerminal": "终端里也用 Mori 的 MCP 服务器",
+    "loginNote": "Mori 尚未开启开机自启动。打开 Mori 之前，终端和应用里连不上这些服务器。",
+    "openAtLogin": "开机自启动 Mori",
+    "loginHint": "终端和应用里的服务器经过 Mori 连接，Mori 要开着。",
+    "onTitle": "在 {{agent}} 的终端里用 Mori 的 MCP 服务器",
+    "onSub_other": "Mori 会改 {{count}} 个文件：",
     "onlyKey": "只改 {{key}}",
     "toolsKey_other": "在 {{key}} 里关掉 {{count}} 个工具",
     "show": "显示",
-    "importsFirst": "先把 {{agent}} 自己的服务器导入 Kettu",
+    "importsFirst": "先把 {{agent}} 自己的服务器导入 Mori",
     "imported": "导入",
     "keyMoves": "密钥移进钥匙串",
-    "thenGets": "然后 {{agent}} 经过 Kettu 用这些服务器",
-    "noServers": "Kettu 还没有服务器交给这个智能体。",
+    "thenGets": "然后 {{agent}} 经过 Mori 用这些服务器",
+    "noServers": "Mori 还没有服务器交给这个智能体。",
     "replaces": "替换原来的",
     "added": "新增",
-    "bridgeNote": "每个条目只启动 Kettu 的桥接程序，文件里不写密钥、端口或令牌。",
+    "bridgeNote": "每个条目只启动 Mori 的桥接程序，文件里不写密钥、端口或令牌。",
     "exact": "显示确切的改动",
     "restartNote": "终端里已经开着的 {{agent}} 会话重启后才生效。",
-    "turnedOn": "终端里的 {{agent}} 现在用 Kettu 的服务器",
-    "offTitle": "终端里的 {{agent}} 不再用 Kettu 的服务器？",
-    "offSub": "Kettu 把 {{file}} 改回 {{agent}} 原来的样子。",
+    "turnedOn": "终端里的 {{agent}} 现在用 Mori 的服务器",
+    "offTitle": "终端里的 {{agent}} 不再用 Mori 的服务器？",
+    "offSub": "Mori 把 {{file}} 改回 {{agent}} 原来的样子。",
     "comeBack": "{{agent}} 自己的条目放回去",
     "back": "放回",
     "keyBack": "连同原来的密钥",
-    "removedGroup": "Kettu 加的条目去掉",
+    "removedGroup": "Mori 加的条目去掉",
     "removed": "去掉",
     "goesWithout": "终端里的 {{agent}} 不再有这个服务器",
-    "offNote": "Kettu 里的会话还是照常用所有服务器。",
-    "offToolsNote": "Kettu 里的会话还是照常用所有服务器。Kettu 在文件里关掉的工具会重新打开。",
+    "offNote": "Mori 里的会话还是照常用所有服务器。",
+    "offToolsNote": "Mori 里的会话还是照常用所有服务器。Mori 在文件里关掉的工具会重新打开。",
     "turnedOff": "终端里的 {{agent}} 改回用自己的服务器",
     "driftTitle": "{{agent}} 的文件被改过",
-    "driftSub_other": "{{file}} 里有 {{count}} 个 Kettu 写的条目在 Kettu 之外被改过。Kettu 不会自己改回去。",
+    "driftSub_other": "{{file}} 里有 {{count}} 个 Mori 写的条目在 Mori 之外被改过。Mori 不会自己改回去。",
     "driftChanged": "被改过",
     "driftRemoved": "被删了",
     "keepFile": "保留文件里的版本",
-    "keepFileHint": "{{agent}} 自己运行它，Kettu 把它列在“在别处发现的”里",
+    "keepFileHint": "{{agent}} 自己运行它，Mori 把它列在“在别处发现的”里",
     "fileHasKey": "带密钥",
     "leaveOut": "不要了",
     "leaveOutHint": "终端里的 {{agent}} 不再有这个服务器",
-    "putBack": "改回 Kettu 的",
-    "putBackHint": "{{agent}} 重新经过 Kettu 用它",
-    "backupAgain": "Kettu 写入之前会再备份一次。",
+    "putBack": "改回 Mori 的",
+    "putBackHint": "{{agent}} 重新经过 Mori 用它",
+    "backupAgain": "Mori 写入之前会再备份一次。",
     "later": "以后再说",
     "apply": "应用",
     "restoreTitle": "恢复 {{file}}",
-    "restoreSub": "Kettu 每次改这个文件之前都备份了一份。",
-    "beforeTakeover": "交给 Kettu 之前，{{when}}",
+    "restoreSub": "Mori 每次改这个文件之前都备份了一份。",
+    "beforeTakeover": "交给 Mori 之前，{{when}}",
     "before": {
       "takeover": "打开之前，{{when}}",
       "update": "更新之前，{{when}}",
@@ -2209,19 +2209,19 @@
       "off": "关闭之前，{{when}}"
     },
     "ownAsYouHad": "原来自己的服务器。恢复这一份就等于关闭。",
-    "kettuServers_other": "经过 Kettu 的 {{count}} 个服务器",
+    "kettuServers_other": "经过 Mori 的 {{count}} 个服务器",
     "restore": "恢复",
     "restoreWarn": "这之后对文件做的改动会丢掉。",
     "sealed": "所有备份都加密，密钥存在钥匙串里。",
     "restored": "{{file}} 已恢复",
     "app": {
-      "switch": "{{agent}} 也用 Kettu 的服务器",
-      "onTitle": "在 {{agent}} 里用 Kettu 的 MCP 服务器",
-      "rule": "{{agent}} 拿到的是 Kettu 交给所有智能体的服务器。",
-      "importsFirst": "先把 {{agent}} 自己的服务器导入 Kettu，交给所有智能体",
-      "noServers": "Kettu 还没有交给所有智能体的服务器。",
-      "turnedOn": "{{agent}} 现在用 Kettu 的服务器",
-      "offTitle": "{{agent}} 不再用 Kettu 的服务器？",
+      "switch": "{{agent}} 也用 Mori 的服务器",
+      "onTitle": "在 {{agent}} 里用 Mori 的 MCP 服务器",
+      "rule": "{{agent}} 拿到的是 Mori 交给所有智能体的服务器。",
+      "importsFirst": "先把 {{agent}} 自己的服务器导入 Mori，交给所有智能体",
+      "noServers": "Mori 还没有交给所有智能体的服务器。",
+      "turnedOn": "{{agent}} 现在用 Mori 的服务器",
+      "offTitle": "{{agent}} 不再用 Mori 的服务器？",
       "goesWithout": "{{agent}} 不再有这个服务器",
       "turnedOff": "{{agent}} 改回用自己的服务器",
       "leaveOutHint": "{{agent}} 不再有这个服务器",
@@ -2276,7 +2276,7 @@
     "renameConflict": "这个名字已在使用或需要更改。",
     "importAs": "导入为",
     "importTitle": "导入 MCP 服务器",
-    "alreadyKept": "已经在 Kettu 里",
+    "alreadyKept": "已经在 Mori 里",
     "keepOriginal": "智能体自己的条目会保留，在终端里照常能用。",
     "notNow": "以后再说",
     "importCount": "导入 {{count}} 个",
@@ -2320,7 +2320,7 @@
     "save": "保存更改",
     "change": "更改",
     "loginShell": "从登录 Shell 读",
-    "remove": "从 Kettu 移除",
+    "remove": "从 Mori 移除",
     "tabs": {
       "overview": "概览",
       "tools": "工具",
@@ -2370,8 +2370,8 @@
       "projectsExcept": "除了这几个",
       "noProjects": "这台电脑上还没有项目。",
       "namesOnly": "用到时才找工具，所以只带工具名。",
-      "gateway": "经由 Kettu 的网关，这个服务器不占它的上下文。",
-      "gatewayLarge": "这个服务器完整交给它；更大的经由 Kettu 的网关。",
+      "gateway": "经由 Mori 的网关，这个服务器不占它的上下文。",
+      "gatewayLarge": "这个服务器完整交给它；更大的经由 Mori 的网关。",
       "perTurn": "每轮约 {{tokens}} token",
       "agentSwitch": "给 {{name}}",
       "toolsUnknown": "会话或检查列出过它的工具以后，这里才有。",
@@ -2424,12 +2424,12 @@
       "why": {
         "tool-error": "工具报告了错误，它说了什么在会话里。",
         "error": "调用失败了。",
-        "refused": "Kettu 拒绝了这次调用。",
+        "refused": "Mori 拒绝了这次调用。",
         "cancelled": "智能体取消了这次调用。"
       },
       "next": {
-        "error": "调用失败后 Kettu 会检查一遍这个服务器，结果在概览的状态里；命令型的服务器还可以看日志。",
-        "refused": "在 Kettu 里关掉的工具或服务器会被拒绝；要用它，重新打开即可。"
+        "error": "调用失败后 Mori 会检查一遍这个服务器，结果在概览的状态里；命令型的服务器还可以看日志。",
+        "refused": "在 Mori 里关掉的工具或服务器会被拒绝；要用它，重新打开即可。"
       },
       "openInSession": "在会话里打开",
       "callsKept": "调用记录留 30 天。发了什么、回了什么留在会话里。",
@@ -2452,7 +2452,7 @@
       "heldDot": "有扣下的工具变化",
       "heldBanner": "{{count}} 个工具在 {{date}} 变了，接受之前不交给智能体",
       "noteBanner": "{{count}} 个工具在 {{date}} 变了。来源可信，只提示，智能体照常能用。",
-      "byAgentBanner": "{{count}} 个工具在 {{date}} 变了。这个服务器由各个智能体自己跑，Kettu 拦不住。",
+      "byAgentBanner": "{{count}} 个工具在 {{date}} 变了。这个服务器由各个智能体自己跑，Mori 拦不住。",
       "reviewChanges": "查看变化"
     },
     "heldTag": "{{count}} 个工具有变化，已扣下",
@@ -2470,7 +2470,7 @@
       "guard": {
         "hold": "{{tally}}。接受之前不交给智能体。",
         "note": "{{tally}}。来源可信，智能体照常在用，接受以后不再提示。",
-        "by-agent": "{{tally}}。这个服务器由各个智能体自己跑，Kettu 拦不住，接受以后不再提示。"
+        "by-agent": "{{tally}}。这个服务器由各个智能体自己跑，Mori 拦不住，接受以后不再提示。"
       },
       "group": {
         "changed": "有改动",
@@ -2562,7 +2562,7 @@
     "hostMenuHeading": "切换管理主机",
     "hostOffline": "离线",
     "switchHost": "切换主机",
-    "cloudOffShort": "Kettu 云服务已关闭",
+    "cloudOffShort": "上游云服务已关闭",
     "guestBrowsing": "正在浏览公开目录",
     "attentionCount": "{{count}} 项待处理",
     "attentionBar": "当前主机有 {{count}} 项需要处理",
@@ -2582,8 +2582,8 @@
       "builtin": "内置与外部"
     },
     "overviewSub": {
-      "plugins": "已安装的 Kettu 插件",
-      "mcp": "Kettu 内置与托管服务器",
+      "plugins": "已安装的 Mori 插件",
+      "mcp": "Mori 内置与托管服务器",
       "skills": "托管技能与内置技能",
       "workflows": "本地工作流与审批状态",
       "commands": "自定义斜杠命令与角色",
@@ -2592,13 +2592,13 @@
     "commands": {
       "title": "斜杠命令",
       "openFolder": "打开目录",
-      "note": "来自本机 Kettu 命令目录与已装插件的 Markdown 命令定义。",
+      "note": "来自本机 Mori 命令目录与已装插件的 Markdown 命令定义。",
       "empty": "当前主机还没有自定义斜杠命令。"
     },
     "roles": {
       "title": "角色",
       "openFolder": "打开目录",
-      "note": "来自本机 Kettu 角色目录与已装插件的可复用会话角色。",
+      "note": "来自本机 Mori 角色目录与已装插件的可复用会话角色。",
       "empty": "当前主机还没有自定义角色。"
     },
     "publishHere": "发布到市场…",
@@ -2656,9 +2656,9 @@
       "loading": "正在读取技能文件…",
       "treeTitle": "文件列表（{{count}}）"
     },
-    "builtinNote": "由 Kettu 内置提供。单独关闭后仅停止注入技能描述并从系统提示词移除引用，对应 MCP 工具仍可用。",
+    "builtinNote": "由 Mori 内置提供。单独关闭后仅停止注入技能描述并从系统提示词移除引用，对应 MCP 工具仍可用。",
     "disabledByMcp": "随内置 MCP 关闭",
-    "disabledByMcpHint": "该技能所属的 Kettu 内置 MCP 能力组已关闭，技能已自动随组停用。如需重新启用，请先在 Kettu 内置 MCP 页开启对应能力组。",
+    "disabledByMcpHint": "该技能所属的 Mori 内置 MCP 能力组已关闭，技能已自动随组停用。如需重新启用，请先在 Mori 内置 MCP 页开启对应能力组。",
     "soloOffTag": "仅关闭技能",
     "enableInMcp": "前往 MCP 开启",
     "linkedMcpGroup": "关联内置能力组",
@@ -2673,8 +2673,8 @@
       "unreadable": "读不了本地来源",
       "changedNote": "这个文件夹里的文件有改动。同步之前，智能体仍使用原来的版本。",
       "blockedNote": "这个文件夹里的文件有改动，但暂时不能同步。智能体仍使用原来的版本。原因：{{reason}}",
-      "missingNote": "找不到这个文件夹。技能照常可用，用的是 Kettu 保存的那一份。",
-      "unreadableNote": "读不了这个文件夹。技能照常可用，用的是 Kettu 保存的那一份。原因：{{reason}}",
+      "missingNote": "找不到这个文件夹。技能照常可用，用的是 Mori 保存的那一份。",
+      "unreadableNote": "读不了这个文件夹。技能照常可用，用的是 Mori 保存的那一份。原因：{{reason}}",
       "sync": "同步",
       "syncAll": "全部同步",
       "hintLead_other": "{{count}} 个技能的本地来源有改动。",
@@ -2690,7 +2690,7 @@
     },
     "checkUpdates": "检查更新",
     "rescan": "重新扫描",
-    "importToKettu": "导入到 Kettu",
+    "importToKettu": "导入到 Mori",
     "localPreview": {
       "title": "从文件夹添加技能",
       "checking": "正在预检目录与 SKILL.md…",
@@ -2702,7 +2702,7 @@
       "nameReserved": "这是 Windows 的保留名，请换一个。",
       "files": "待复制文件（{{count}}）",
       "batchTitle": "从文件夹批量添加 {{count}} 个技能",
-      "batchSubtitle": "复制到 Kettu 托管库前，请先确认以下所选本地技能。",
+      "batchSubtitle": "复制到 Mori 托管库前，请先确认以下所选本地技能。",
       "checkingBatch": "正在预检目录与 SKILL.md（{{done}}/{{total}}）…",
       "batchSummary": "{{count}} 个技能就绪 · 共 {{files}} 个文件（{{size}}）",
       "batchPreviewErrors": "{{count}} 个目录无法读取，将被跳过。",
@@ -2713,7 +2713,7 @@
       "statusRenamed": "已重命名为 {{name}}",
       "statusReplaced": "已覆盖",
       "statusFailed": "失败",
-      "batchConflictExisting": "所选技能中有 {{count}} 个与 Kettu 托管库中已有技能重名，请选择保留两者（重命名）或覆盖现有技能。",
+      "batchConflictExisting": "所选技能中有 {{count}} 个与 Mori 托管库中已有技能重名，请选择保留两者（重命名）或覆盖现有技能。",
       "batchConflictDuplicate": "所选技能中有 {{count}} 个与同批次其他技能重名，安装时将自动重命名以全部保留。",
       "batchConflictBoth": "所选技能中有 {{existing}} 个与托管库已有技能重名，另有 {{duplicates}} 个在批内重名（批内重名将自动重命名保留）。",
       "installBatch": "安装 {{count}} 个技能",
@@ -2727,7 +2727,7 @@
     },
     "conflict": {
       "title": "托管库中已存在同名技能 {{name}}",
-      "summary": "Kettu 托管库已有名为 {{name}} 的技能（来自 {{from}}），请选择处理方式。",
+      "summary": "Mori 托管库已有名为 {{name}} 的技能（来自 {{from}}），请选择处理方式。",
       "existing": "当前托管版本",
       "incoming": "待导入版本",
       "keepBoth": "保留两者（重命名）",
@@ -2737,17 +2737,17 @@
     },
     "library": {
       "yourSkills": "我的技能",
-      "yourSkillsNote": "由 Kettu 统一托管的技能以及可独立启停的 Kettu 内置技能。",
+      "yourSkillsNote": "由 Mori 统一托管的技能以及可独立启停的 Mori 内置技能。",
       "foundElsewhere": "外部目录发现",
-      "foundElsewhereNote": "在 ~/.claude/skills、~/.agents/skills 等外部智能体目录中发现的技能。一键导入 Kettu 后即可跨所有智能体统一管理。",
+      "foundElsewhereNote": "在 ~/.claude/skills、~/.agents/skills 等外部智能体目录中发现的技能。一键导入 Mori 后即可跨所有智能体统一管理。",
       "noneElsewhere": "未在外部目录发现其他技能。",
       "syncTitle": "同步到终端 CLI",
       "openTerminalSync": "终端与应用",
-      "syncNote": "Kettu 会将启用的技能自动注入当前主机已就绪的 {{count}} 个智能体。",
-      "syncSymlinkNote": "Kettu 会话自动注入启用的技能；下方可按智能体开启终端 CLI 目录受管软链同步（仅管理 Kettu 创建的软链，关闭即还原，不覆盖自有技能）。",
+      "syncNote": "Mori 会将启用的技能自动注入当前主机已就绪的 {{count}} 个智能体。",
+      "syncSymlinkNote": "Mori 会话自动注入启用的技能；下方可按智能体开启终端 CLI 目录受管软链同步（仅管理 Mori 创建的软链，关闭即还原，不覆盖自有技能）。",
       "syncRowTitle": "托管技能自动注入",
       "syncActive": "已生效",
-      "syncRowDesc": "Claude Code、Codex、OpenCode 与 Pi 会话会自动加载你在 Kettu 中启用的技能。",
+      "syncRowDesc": "Claude Code、Codex、OpenCode 与 Pi 会话会自动加载你在 Mori 中启用的技能。",
       "symlinkCount": "已软链 {{count}} 项",
       "symlinkSkipped": "保留 {{count}} 个同名本地目录",
       "symlinkOnDesc": "受管软链已同步至 {{dir}}（关闭后自动清理）",
@@ -2771,7 +2771,7 @@
     "retry": "重试",
     "updateBanner": {
       "title": "发现插件新版本 v{{version}}",
-      "fallbackBody": "可直接原地更新此插件，无需升级 Kettu 主程序。",
+      "fallbackBody": "可直接原地更新此插件，无需升级 Mori 主程序。",
       "action": "立即更新"
     },
     "uninstall": "卸载",
@@ -2788,13 +2788,13 @@
     },
     "failure": {
       "crashedTitle": "因连续崩溃已自动停用",
-      "crashedBody": "该插件在 1 分钟内连续异常退出 3 次，Kettu 已自动将其停用并恢复系统通知，不影响主程序使用。",
+      "crashedBody": "该插件在 1 分钟内连续异常退出 3 次，Mori 已自动将其停用并恢复系统通知，不影响主程序使用。",
       "protocolTitle": "插件版本不兼容",
-      "protocolBody": "已安装的插件版本与当前 Kettu 不兼容，请重新安装以获取匹配版本。",
+      "protocolBody": "已安装的插件版本与当前 Mori 不兼容，请重新安装以获取匹配版本。",
       "missingTitle": "插件文件缺失",
       "missingBody": "磁盘上未找到该插件文件，重新安装即可恢复；在此期间系统通知照常生效。",
       "untrustedTitle": "签名或完整性校验未通过",
-      "untrustedBody": "该插件未通过签名或完整性校验，Kettu 已拒绝运行。",
+      "untrustedBody": "该插件未通过签名或完整性校验，Mori 已拒绝运行。",
       "installErrorTitle": "安装失败",
       "updateErrorTitle": "更新失败"
     },
@@ -2826,7 +2826,7 @@
       "remoteHosts": "包含已配对的远程主机",
       "remoteHostsDesc": "与本机一样实时展示其他已连电脑的待审批请求与会话进度。",
       "updateAlerts": "应用更新提醒",
-      "updateAlertsDesc": "Kettu 新版本就绪或需要手动更新时短暂展开提醒。",
+      "updateAlertsDesc": "Mori 新版本就绪或需要手动更新时短暂展开提醒。",
       "quotaAlerts": "套餐额度预警",
       "quotaAlertsDesc": "套餐窗口达到 90%、用尽或重置时短暂展开提醒。",
       "stuckThreshold": "工具卡住阈值",
@@ -2841,7 +2841,7 @@
       "publisher": "发布者",
       "version": "版本",
       "versionIndependent": "v{{version}}（独立更新）",
-      "versionSynced": "{{version}}（随 Kettu 同步）",
+      "versionSynced": "{{version}}（随 Mori 同步）",
       "diskSize": "磁盘占用",
       "signing": "代码签名",
       "license": "开源协议",
@@ -2880,19 +2880,19 @@
     },
     "sections": {
       "featured": "精选",
-      "featuredSub": "Kettu 团队本周推荐",
+      "featuredSub": "Mori 团队本周推荐",
       "development": "开发",
       "design": "设计",
       "documents": "文档与数据",
       "bots": "Bot 与通知",
       "botsSub": "从你常用的聊天工具联系你的 Bot",
       "community": "来自社区",
-      "communitySub": "由 Kettu 用户发布 · 未经 Kettu 审核",
+      "communitySub": "由 Mori 用户发布 · 未经 Mori 审核",
       "seeAll": "查看全部"
     },
     "workflows": {
       "intro": "工作流把一项任务拆成多个由不同智能体执行的步骤，并在需要你决策的地方停下来。新建会话时可在工作流菜单中选择。",
-      "fromKettu": "来自 Kettu",
+      "fromKettu": "来自 Mori",
       "fromCommunity": "来自社区"
     },
     "toast": {
@@ -2936,21 +2936,21 @@
     },
     "needs": {
       "signInTo": "需要登录 {{name}}",
-      "signInBrowserDetail": "将在浏览器中打开 {{host}}。登录态由 Kettu 保管，智能体无法看到。",
-      "signInDeviceDetail": "将在 {{name}} 输入短验证码。登录态由 Kettu 保管，智能体无法看到。",
+      "signInBrowserDetail": "将在浏览器中打开 {{host}}。登录态由 Mori 保管，智能体无法看到。",
+      "signInDeviceDetail": "将在 {{name}} 输入短验证码。登录态由 Mori 保管，智能体无法看到。",
       "asksForKeys": "需要填写凭据",
-      "asksForKeysDetail": "安全保存在本机 Kettu 钥匙串中。",
+      "asksForKeysDetail": "安全保存在本机 Mori 钥匙串中。",
       "nothingToSetUp": "无需配置",
       "noSignInDetail": "不需要账号、密钥或登录。",
       "nothingRunsHere": "不在本机运行",
-      "remoteDetail": "智能体通过 Kettu 连接 {{host}}。",
+      "remoteDetail": "智能体通过 Mori 连接 {{host}}。",
       "runsOnComputer": "在这台电脑上运行",
       "instructionsOnly": "仅包含提示指令",
       "instructionsOnlyDetail": "不运行代码，也不请求工具权限。",
-      "runsInSandbox": "运行在 Kettu 沙箱中",
-      "programsOutsideSandbox": "会在 Kettu 沙箱之外运行程序",
+      "runsInSandbox": "运行在 Mori 沙箱中",
+      "programsOutsideSandbox": "会在 Mori 沙箱之外运行程序",
       "ownProgram": "运行它自己的程序",
-      "scriptInSandbox": "它的脚本运行在 Kettu 沙箱中",
+      "scriptInSandbox": "它的脚本运行在 Mori 沙箱中",
       "sandboxDomains": "仅可访问 {{domains}}，无法连接其他地址。"
     },
     "skill": {
@@ -2981,7 +2981,7 @@
       "usesAgentsDetail": "可为每个步骤指定任意已安装的智能体。"
     },
     "plugin": {
-      "addsToKettu": "为 Kettu 添加",
+      "addsToKettu": "为 Mori 添加",
       "whatItAdds": "包含的能力"
     },
     "adds": {
@@ -3012,8 +3012,8 @@
     },
     "import": {
       "title": "从你的智能体导入",
-      "subtitle": "Kettu 会统一保存一份副本并共享给所有智能体，各智能体原有配置保持不变。",
-      "empty": "各智能体中配置的能力均已导入到 Kettu。",
+      "subtitle": "Mori 会统一保存一份副本并共享给所有智能体，各智能体原有配置保持不变。",
+      "empty": "各智能体中配置的能力均已导入到 Mori。",
       "mcpMeta": "{{kind}} · 来自 {{sources}}",
       "skillMeta": "{{kind}} · 位于 {{folder}}",
       "selectionToolbar": "选择操作",
@@ -3024,7 +3024,7 @@
       "selected": "已选 {{count}} 项",
       "advanced": "高级导入选项…",
       "confirm": "导入 {{count}} 项",
-      "done_other": "已导入 {{count}} 项到 Kettu"
+      "done_other": "已导入 {{count}} 项到 Mori"
     },
     "empty": {
       "title": "尚未安装任何内容",
@@ -3040,7 +3040,7 @@
       "needsSignIn": "需要登录",
       "signInNote": "重新登录后，智能体才能继续使用 {{name}}",
       "connError": "连接异常",
-      "connErrorNote": "Kettu 暂时无法连接到该服务器",
+      "connErrorNote": "Mori 暂时无法连接到该服务器",
       "waitingFor": "等待填写 {{what}}",
       "waitingNote": "在 {{plugin}} 的设置里填写 {{what}} 后，智能体才能使用 {{name}}",
       "toolsChanged_other": "{{count}} 个工具发生变更",
@@ -3050,7 +3050,7 @@
       "stopped": "已停止",
       "updateNeedsReview": "更新需要审阅",
       "nativeFailedNote": "重启以重新尝试运行",
-      "terminalDriftNote": "配置文件在 Kettu 外部被修改",
+      "terminalDriftNote": "配置文件在 Mori 外部被修改",
       "updatesCount_other": "{{count}} 项可更新",
       "updateAll": "全部更新",
       "updatedAll_other": "已更新 {{count}} 项",
@@ -3063,7 +3063,7 @@
       "ready": "就绪",
       "readyWithTools_other": "就绪 · {{count}} 个工具",
       "workflowMenu": "已在工作流菜单中可用",
-      "builtIntoKettu": "Kettu 内置能力",
+      "builtIntoKettu": "Mori 内置能力",
       "builtInSummary": "制品、浏览器、会话与工作流 · 内置 MCP 工具组与智能体可按需开关",
       "builtInSummaryWithSkills_other": "制品、浏览器、会话、工作流与 {{count}} 项内置技能 · 工具组、技能与智能体可按需开关"
     },
@@ -3074,8 +3074,8 @@
       "allAgents": "所有智能体",
       "allAgentsDesc": "后续新增的智能体也会自动获得",
       "alsoInTerminal": "同时在终端中使用",
-      "alsoInTerminalActive": "你在终端直接运行 {{agents}} 时，也会复用 Kettu 的这份配置",
-      "alsoInTerminalSetup": "开启终端同步，让终端 CLI 智能体也复用 Kettu 的配置",
+      "alsoInTerminalActive": "你在终端直接运行 {{agents}} 时，也会复用 Mori 的这份配置",
+      "alsoInTerminalSetup": "开启终端同步，让终端 CLI 智能体也复用 Mori 的配置",
       "manageTerminals": "管理终端同步",
       "toolsRatio": "已开启 {{on}} / {{total}}",
       "toolsNotLoaded": "尚未读取工具列表",
@@ -3089,7 +3089,7 @@
       "changeKeys": "修改密钥",
       "versionLabel": "版本 {{version}}",
       "fromRegistry": "来自 MCP Registry",
-      "fromKettu": "来自 Kettu 市场",
+      "fromKettu": "来自 上游扩展目录",
       "viewInDiscover": "在发现页查看",
       "uninstallDesc": "从 {{computer}} 上的所有智能体中移除",
       "managedByPluginDesc": "请前往所属插件主页卸载以移除该服务器。",
@@ -3121,15 +3121,15 @@
       "plusWeek": "本周 +{{count}}"
     },
     "signedOut": {
-      "title": "与 Kettu 社区分享你的作品",
-      "body": "登录 Kettu 账号即可发布技能、工作流、插件和 MCP 服务器，并查看安装数据。不登录也可以自由浏览与安装。",
-      "createAccount": "创建账号",
-      "card1Title": "一步完成发布",
-      "card1Body": "直接选择已在使用的技能或工作流，Kettu 会在发布前自动完成检查。",
-      "card2Title": "支持仅自己可见",
-      "card2Body": "私密发布项只同步到你的其他电脑，不会向他人展示。",
-      "card3Title": "了解使用情况",
-      "card3Body": "查看每日安装趋势、版本状态，以及审核反馈的修改建议。"
+      "title": "通过自己的项目分享扩展",
+      "body": "Mori 不提供应用账号或托管发布。可选的上游公开目录支持匿名浏览和安装。",
+      "createAccount": "查看项目",
+      "card1Title": "分享源文件",
+      "card1Body": "通过 GitHub 或本地压缩包分发扩展。",
+      "card2Title": "自行保存",
+      "card2Body": "把私有扩展保存在自己的仓库或文件夹中。",
+      "card3Title": "安装前检查",
+      "card3Body": "安装扩展前，检查发布者和请求的权限。"
     },
     "listing": {
       "visPublicDesc": "所有用户都可以发现并安装。",
@@ -3150,7 +3150,7 @@
       "replacedBy": "已被 {{version}} 替代"
     },
     "publish": {
-      "title": "发布到 Kettu 市场",
+      "title": "发布到上游服务 市场",
       "stepChoose": "选择来源",
       "stepCheck": "自动检查与确认",
       "stepDone": "完成",
@@ -3163,11 +3163,11 @@
       "doneLiveTitle": "{{name}} 已上架",
       "doneLiveBody": "版本 {{version}} 现已可用。",
       "viewListing": "查看条目页",
-      "calloutTitle": "发布到 Kettu 市场",
+      "calloutTitle": "发布到上游服务 市场",
       "calloutBody": "登录后可将你的插件、主题、Skill、工作流或 MCP 服务器公开分享给社区，或设为「仅自己可见」在多台电脑间同步。支持本地文件夹、.zip 与 GitHub 仓库。",
       "calloutNotNow": "暂不",
       "calloutSignIn": "登录并开始发布",
-      "signInFirst": "请先登录 Kettu 账号后再发布到市场。",
+      "signInFirst": "请先登录上游账号后再发布到市场。",
       "newVersionShort": "发新版",
       "formatGuideTitle": "支持发布 5 类扩展（目录包含以下任一清单文件即可自动识别）",
       "formatGuideDocs": "格式规范文档",
@@ -3190,7 +3190,7 @@
       "pickSubpackage": "在 {{source}} 中发现 {{count}} 个可发布扩展，请选择要发布的一项",
       "fixWithAgentHint": "若检查未通过（如缺少版本号或校验问题），可直接让 Agent 自动定位修复。",
       "fixWithAgent": "交给 Agent 修复",
-      "fixWithAgentPrompt": "请检查 {{source}} 并修复以下 Kettu 市场预检问题，修复后重新调用 marketplace_check 确认通过：\n{{problems}}",
+      "fixWithAgentPrompt": "请检查 {{source}} 并修复以下 上游扩展目录预检问题，修复后重新调用 marketplace_check 确认通过：\n{{problems}}",
       "themeCheck": {
         "manifestTitle": "清单与 CSS 安全检查",
         "manifestWithCss": "theme.json 与 theme.css 合法 · 0 外链 · 0 危险规则",
@@ -3230,7 +3230,7 @@
       "scanRepo": "扫描仓库",
       "githubHint": "支持 owner/repo、完整链接、分支/Tag 或子目录链接，自动识别 plugin.json、theme.json、SKILL.md、workflow.yaml 与 server.json。",
       "scanning": "正在扫描仓库…",
-      "githubEmpty": "该仓库中未发现可识别的 Kettu 插件、主题、Skill、工作流或 MCP 服务器。",
+      "githubEmpty": "该仓库中未发现可识别的 Mori 插件、主题、Skill、工作流或 MCP 服务器。",
       "foundCount": "发现 {{count}} 项内容",
       "selectAll": "全选",
       "deselectAll": "取消全选",
@@ -3254,11 +3254,11 @@
       "chooseFolder": "选择文件夹…",
       "chooseFile": "选择文件（.zip / .json / .yaml / .mcpb）…",
       "scanningLocal": "正在识别内容…",
-      "localEmpty": "所选位置未发现可识别的 Kettu 扩展。",
+      "localEmpty": "所选位置未发现可识别的 Mori 扩展。",
       "mcpLabel": "粘贴远程 MCP 网址、启动命令、JSON 或 CLI 命令",
       "mcpHint": "保持现有智能解析与 OAuth / 钥匙串检测闭环。",
       "parseMcp": "解析并配置 →",
-      "importFoundAgents": "在 {{agents}} 本地目录发现了 {{count}} 项内容，可一键导入 Kettu 统一库。",
+      "importFoundAgents": "在 {{agents}} 本地目录发现了 {{count}} 项内容，可一键导入 Mori 统一库。",
       "reviewImport": "查看并导入",
       "safetyFootnote": "安装前均会展示完整权限与变更确认卡",
       "continueCount": "继续安装（{{count}} 项）",
@@ -3267,7 +3267,7 @@
       "workflowAdded": "已添加工作流「{{name}}」，请审阅后启用"
     },
     "publisher": {
-      "kettuOfficialTagline": "来自 Kettu 官方团队的插件与工作流。",
+      "kettuOfficialTagline": "来自上游 Kettu 项目的插件与工作流。",
       "publishingSince": "发布始于",
       "empty": "这位发布者还没有公开作品。"
     }
@@ -3295,7 +3295,7 @@
       "newTheme": "新主题",
       "startsPrivate": "默认仅自己可见",
       "makeAction": "制作主题",
-      "makePrompt": "帮我从零制作一个全新的 Kettu 主题。先问我想从图片、几种颜色还是一句话的风格描述开始，然后生成一个私密主题包并安装好方便我试用。"
+      "makePrompt": "帮我从零制作一个全新的 Mori 主题。先问我想从图片、几种颜色还是一句话的风格描述开始，然后生成一个私密主题包并安装好方便我试用。"
     },
     "use": "使用",
     "installAndUse": "安装并使用",
@@ -3316,9 +3316,9 @@
       "dark": "仅深色"
     },
     "whatItIncludes": "包含内容",
-    "cloudOffNote": "本地模式下已关闭 Kettu 目录。已安装的主题仍可正常使用，也可以点「+」从文件或文件夹添加主题。",
+    "cloudOffNote": "本地模式下已关闭 Mori 目录。已安装的主题仍可正常使用，也可以点「+」从文件或文件夹添加主题。",
     "loadFailedMarker": "主题加载失败",
-    "loadFailedAttentionNote": "已回退到 Kettu 内置主题。请打开“主题”恢复或重新安装。",
+    "loadFailedAttentionNote": "已回退到 Mori 内置主题。请打开“主题”恢复或重新安装。",
     "installFailed": "无法安装 {{name}}：{{reason}}。",
     "contrastWarningTitle": "对比度不足提醒",
     "contrastCountMode": "{{mode}}：有 {{count}} 组配色低于建议对比度",
@@ -3353,17 +3353,17 @@
       "icons": "文件树与标签页的自定义文件类型图标。",
       "sounds": "自定义通知提示音效。",
       "code": "代码块与差异视图的语法高亮配色。",
-      "css": "通过 Kettu 规则校验的附加样式表。"
+      "css": "通过 Mori 规则校验的附加样式表。"
     },
     "cssNote": {
       "title": "包含自定义 CSS",
-      "description": "Kettu 会在安装前校验 theme.css，且自定义主题样式绝不会作用于权限确认框或恢复提示。"
+      "description": "Mori 会在安装前校验 theme.css，且自定义主题样式绝不会作用于权限确认框或恢复提示。"
     },
     "before": {
       "checkedTitle": "写入前整包校验",
       "checkedDetail": "安装前会逐一检查包内所有文件、资源与样式表。",
       "protectedTitle": "恢复入口始终清晰可读",
-      "protectedDetail": "权限弹窗与恢复提示始终保留 Kettu 内置高对比度样式。",
+      "protectedDetail": "权限弹窗与恢复提示始终保留 Mori 内置高对比度样式。",
       "cssTitle": "包含自定义 CSS",
       "cssDetail": "会在工作区中应用通过校验的 theme.css 规则。"
     },
@@ -3590,7 +3590,7 @@
         "syntaxTitle": "代码高亮配色",
         "contrastLiftNote": "与代码块底色对比度低于 4.5:1 的语法颜色会自动提亮以保证可读性。",
         "shikiPreset": "Shiki 代码主题",
-        "defaultTheme": "默认（Kettu）",
+        "defaultTheme": "默认（Mori）",
         "textmateLabel": "TextMate JSON 配色",
         "noTextmate": "未导入",
         "importJson": "导入 .json…",
@@ -3644,7 +3644,7 @@
     "configure": "配置",
     "configuredBadge": "已配置",
     "optionsCount": "{{count}} 项主题选项",
-    "builtInDescription": "Kettu 默认外观，中性白与炭灰，贴近原生桌面质感。",
+    "builtInDescription": "Mori 默认外观，中性白与炭灰，贴近原生桌面质感。",
     "home": {
       "backToThemes": "主题",
       "useTheme": "使用此主题",
@@ -3707,7 +3707,7 @@
         "title": "用 Agent 定制这个主题",
         "desc": "用自然语言调整任意颜色、组件圆角或样式，自动生成并校验新的主题包。",
         "action": "用 Agent 定制",
-        "prompt": "帮我基于「{{name}}」主题（id：{{id}}）定制一套新的 Kettu 第 2 版主题包。先向我确认想调整的视觉方向，并确保生成的 theme.json 与可选 theme.css 通过 Kettu 的主题包与对比度校验。"
+        "prompt": "帮我基于「{{name}}」主题（id：{{id}}）定制一套新的 Mori 第 2 版主题包。先向我确认想调整的视觉方向，并确保生成的 theme.json 与可选 theme.css 通过 Mori 的主题包与对比度校验。"
       },
       "export": {
         "title": "导出或编辑源文件",
@@ -3729,8 +3729,8 @@
     "checking": "正在检查…",
     "check": "检查更新",
     "checkUpdates": "检查更新",
-    "cloudOff": "本地模式下已关闭 Kettu 目录。",
-    "notFromMarketplace": "本地安装条目不通过 Kettu 市场检查更新。",
+    "cloudOff": "本地模式下已关闭 Mori 目录。",
+    "notFromMarketplace": "本地安装条目不通过 上游扩展目录检查更新。",
     "upToDate": "「{{name}}」已是最新版本",
     "found": "发现「{{name}}」的新版本",
     "foundVersion": "发现「{{name}}」新版本 {{version}}",
@@ -3842,7 +3842,7 @@
     "runs": {
       "thisComputer": "在这台电脑运行",
       "publisherServers": "在 {{publisher}} 服务器运行",
-      "sandbox": "在 Kettu 沙箱中运行",
+      "sandbox": "在 Mori 沙箱中运行",
       "noScript": "不运行脚本",
       "program": "在沙箱外运行"
     },
@@ -3876,12 +3876,12 @@
     },
     "plugin": {
       "worksWithBots": "你的 Bot",
-      "worksWithKettu": "Kettu",
+      "worksWithKettu": "Mori",
       "reachesNowhere": "无外网访问",
-      "whatItAdds": "它会给 Kettu 增加什么",
+      "whatItAdds": "它会给 Mori 增加什么",
       "setUpHeading": "一分钟完成配置",
       "setUpStep1Title": "安装插件",
-      "setUpStep1Detail": "Kettu 会在隔离沙箱中加载插件提供的能力。",
+      "setUpStep1Detail": "Mori 会在隔离沙箱中加载插件提供的能力。",
       "setUpStep2Title": "填写配置项",
       "setUpStep2Detail": "安装后按提示填入令牌或选项，敏感密钥保存在系统钥匙串中。",
       "setUpStep3Title": "按需接入工作区",
@@ -3909,12 +3909,12 @@
       "fontsKeepsYours": "沿用你的设置",
       "fontsCustom": "自带字体",
       "colorsOnlyTitle": "仅改配色",
-      "colorsOnlyDetail": "不含脚本；Kettu 会在应用前校验所有主题文件。",
+      "colorsOnlyDetail": "不含脚本；Mori 会在应用前校验所有主题文件。",
       "warningsTitle": "重要提示保持清晰",
-      "warningsDetail": "权限弹窗与错误提示始终保留 Kettu 自带的对比度。",
+      "warningsDetail": "权限弹窗与错误提示始终保留 Mori 自带的对比度。",
       "staysOnTitle": "不会切走当前主题",
       "staysOnDetail": "安装后仍保留你现在的主题，随时可以手动切换。",
-      "previewNote": "强调色与代码高亮跟随该主题；开关与审批弹窗保留 Kettu 原色。",
+      "previewNote": "强调色与代码高亮跟随该主题；开关与审批弹窗保留 Mori 原色。",
       "previewSessions": "会话",
       "previewSession1": "设计评审",
       "previewSession2": "修复单元测试",
@@ -4028,7 +4028,7 @@
         "files": "{{size}} · {{count}} 个文件",
         "stepsValue": "{{count}} 步",
         "stepsWaiting": "{{count}} 步 · {{waits}} 处等你",
-        "machineNote": "{{languages}}由 Kettu 翻译"
+        "machineNote": "{{languages}}由 Mori 翻译"
       },
       "whatHappens": {
         "title": "装好以后会怎样",
@@ -4058,18 +4058,18 @@
   "installSheet": {
     "whatHappensNext": "接下来会发生什么",
     "deviceStepTitle": "使用一次性验证码登录 {{name}}",
-    "deviceStepDetail": "Kettu 会打开 {{url}}，大约需要 30 秒。",
-    "deviceStepDetailGeneric": "Kettu 会在浏览器中打开登录页，大约需要 30 秒。",
+    "deviceStepDetail": "Mori 会打开 {{url}}，大约需要 30 秒。",
+    "deviceStepDetailGeneric": "Mori 会在浏览器中打开登录页，大约需要 30 秒。",
     "browserStepTitle": "在浏览器中登录 {{name}}",
-    "browserStepDetail": "Kettu 会在浏览器中打开 {{host}} 供你授权访问。",
-    "browserStepDetailOnHost": "Kettu 会在 {{computer}} 上打开 {{host}} 供你授权访问。",
-    "remoteThroughKettu": "智能体通过 Kettu 访问 {{name}}",
+    "browserStepDetail": "Mori 会在浏览器中打开 {{host}} 供你授权访问。",
+    "browserStepDetailOnHost": "Mori 会在 {{computer}} 上打开 {{host}} 供你授权访问。",
+    "remoteThroughKettu": "智能体通过 Mori 访问 {{name}}",
     "remoteThroughKettuDetail": "不会在这台电脑运行程序；令牌保存在系统钥匙串中。",
     "localThroughKettu": "在这台电脑上运行",
     "connectsToHost": "连接到 {{host}}",
     "nothingRunsHere": "不会在这台电脑上运行程序。",
     "nothingAddedUntilSignIn": "在你完成登录前不会添加任何内容。",
-    "kettuKeepsSignIn": "登录态由 Kettu 保管，智能体无法看到令牌。",
+    "kettuKeepsSignIn": "登录态由 Mori 保管，智能体无法看到令牌。",
     "keysGoToKeychain": "密钥保存在系统钥匙串中，绝不会传给智能体。",
     "optionalTag": "可选",
     "moreOptions": "更多选项",
@@ -4092,8 +4092,8 @@
     "plugin": {
       "itAdds": "它会添加",
       "itsScriptCan": "它的脚本可以",
-      "runsInSandbox": "运行在 Kettu 的沙箱中。",
-      "programsOutsideSandbox": "它运行的程序不受 Kettu 沙箱限制。",
+      "runsInSandbox": "运行在 Mori 的沙箱中。",
+      "programsOutsideSandbox": "它运行的程序不受 Mori 沙箱限制。",
       "noScriptRuns": "不会在这台电脑上运行任何脚本。",
       "connectDomainTitle": "连接到 {{domain}}",
       "connectDomainDetail": "仅通过 HTTPS 连接，不访问其他地址。",
@@ -4111,7 +4111,7 @@
     "reviewAndImport": "查看并导入",
     "importHintPrefix": "{{agents}} 还有 ",
     "importHintGenericPrefix": "你的智能体还有 ",
-    "importHintSuffix": " 尚未由 Kettu 管理。",
+    "importHintSuffix": " 尚未由 Mori 管理。",
     "importSkills_other": "{{count}} 个技能",
     "importMcp_other": "{{count}} 个 MCP 服务器",
     "alsoInTerminalFor": "同时用于终端",
@@ -4128,7 +4128,7 @@
     "themeLightOnly": "浅色",
     "themeDarkOnly": "深色",
     "off": "已关闭",
-    "kettuToolsName": "Kettu 工具",
+    "kettuToolsName": "Mori 工具",
     "kettuToolsStatus": "{{tools}} 个工具 · {{skills}} 项技能 · 所有智能体",
     "kettuToolsStatusSome": "{{tools}} 个工具 · {{skills}} 项技能 · {{on}} / {{total}} 个智能体",
     "kettuToolsStatusNoSkills": "{{tools}} 个工具 · 所有智能体",
@@ -4175,7 +4175,7 @@
     "mcpTab": {
       "searchPlaceholder": "搜索已安装的 MCP 服务器",
       "addServer": "添加服务器",
-      "footerNote": "Kettu 只运行一次每个服务器并共享给所有智能体，密钥保留在系统钥匙串中。",
+      "footerNote": "Mori 只运行一次每个服务器并共享给所有智能体，密钥保留在系统钥匙串中。",
       "emptyTitle": "尚未安装 MCP 服务器",
       "emptyBody": "从发现页安装 MCP 服务器，或通过 URL 或命令添加。"
     },
@@ -4253,14 +4253,14 @@
     "commandLine": {
       "title": "命令行",
       "desc": "开启后，本机的脚本和其他工具可以用命令在你的项目里新建会话。",
-      "missing": "这个版本的 Kettu 不带命令行。",
+      "missing": "这个版本的 Mori 不带命令行。",
       "prompt": "在这里写要做的事",
       "more": "更多命令",
       "copyFor": {
         "powershell": "复制 PowerShell 命令",
         "cmd": "复制命令提示符命令"
       },
-      "dialogDesc": "Kettu 运行时，把命令粘贴到终端，或在你自己的工具里调用。",
+      "dialogDesc": "Mori 运行时，把命令粘贴到终端，或在你自己的工具里调用。",
       "examples": {
         "run": {
           "title": "新建会话",
@@ -4275,7 +4275,7 @@
           "desc": "继续发消息、等待回复、读取历史等。"
         }
       },
-      "boundary": "命令只能操作由命令行新建的会话，碰不到你的其他会话，也不能使用完全访问。关闭后命令立刻不可用。Kettu 不会改动系统 PATH 或 shell 配置。"
+      "boundary": "命令只能操作由命令行新建的会话，碰不到你的其他会话，也不能使用完全访问。关闭后命令立刻不可用。Mori 不会改动系统 PATH 或 shell 配置。"
     },
     "openGuide": "查看说明",
     "groupNames": {
@@ -4301,7 +4301,7 @@
     "groupDescriptions": {
       "sessions": "发起新会话、读取历史记录，并把任务转交给其他智能体",
       "artifacts": "创建可在对话旁打开的页面、草稿和文档",
-      "browser": "在 Kettu 内置浏览器中打开并检查网页",
+      "browser": "在 Mori 内置浏览器中打开并检查网页",
       "terminal": "在可见终端中运行开发服务器和耗时命令",
       "routines": "按你要求设置定时运行的提示词任务",
       "bots": "管理你的后台 Bot 及其聊天频道",
@@ -4311,12 +4311,12 @@
       "workflows": "发起并协调跨智能体的多步骤工作流",
       "genui": "在对话中直接展示交互式卡片和表单",
       "plan": "在执行任务时编写和更新分步计划",
-      "mcp": "查看和管理连接到 Kettu 的 MCP 服务器",
-      "settings": "按你的要求读取或调整 Kettu 设置",
+      "mcp": "查看和管理连接到 Mori 的 MCP 服务器",
+      "settings": "按你的要求读取或调整 Mori 设置",
       "computer": "按要求查看屏幕并操作这台电脑上的应用",
       "ssh": "在已保存的 SSH 服务器上执行命令和查看文件",
       "reports": "出问题时整理诊断信息并提交问题反馈",
-      "plugins": "由你安装的 Kettu 插件提供的工具"
+      "plugins": "由你安装的 Mori 插件提供的工具"
     }
   },
   "computers": {
@@ -4415,7 +4415,7 @@
       "signInEachDevice": "每台输入一个短代码，都在这个窗口里完成。各台电脑分别保存自己的登录状态，可以单独退出其中一台。",
       "signInEachBrowser": "每台各打开一次登录页，依次进行。各台电脑分别保存自己的登录状态，可以单独退出其中一台。",
       "nothingRunsTitle": "它们上面不运行任何东西",
-      "nothingRunsDetail": "它们上的智能体通过 Kettu 访问 {{name}}。",
+      "nothingRunsDetail": "它们上的智能体通过 Mori 访问 {{name}}。",
       "runsOnEach": "在每台电脑上运行",
       "nothingRunsThese": "这些电脑上不会运行任何程序。",
       "allAgents": "每台电脑上所有智能体可用"
@@ -4502,7 +4502,7 @@
       "hasOfThem_other": "已有其中 {{count}} 项",
       "missingOn": "{{to}} 缺少",
       "nothingMissing": "{{from}} 上能装到 {{to}} 的内容，{{to}} 都已经有了。",
-      "neverCopied": "密钥和登录信息不会复制过去。Kettu 会在 {{to}} 上逐个询问。",
+      "neverCopied": "密钥和登录信息不会复制过去。Mori 会在 {{to}} 上逐个询问。",
       "sameAgents": "智能体保持一致",
       "install_other": "在 {{to}} 上安装 {{count}} 项",
       "sub": {
@@ -4539,7 +4539,7 @@
         "deleteTitle": "从 {{computer}} 删除「{{name}}」？",
         "skillBody": "移除后，{{computer}} 上的智能体将不再使用该技能。随时可以重新安装。",
         "mcpBody": "{{computer}} 上的新会话将不再带上它，保存在 {{computer}} 上的密钥也会一起删除。",
-        "mcpOauthBody": "{{computer}} 上的新会话将不再带上它，Kettu 也会在 {{computer}} 上退出它的登录并清除令牌。",
+        "mcpOauthBody": "{{computer}} 上的新会话将不再带上它，Mori 也会在 {{computer}} 上退出它的登录并清除令牌。",
         "pluginBody": "在 {{computer}} 上，它带来的内容会一起移除：技能、MCP 服务器、命令、角色和工作流。",
         "workflowBody": "将从 {{computer}} 的工作流库中删除它；正在运行的任务不受影响。"
       }
@@ -4572,7 +4572,7 @@
       "installs": "{{count}} 次安装",
       "onComputers": "在你的 {{count}} 台电脑上",
       "onNone": "尚未安装",
-      "foot": "Agent 也可以通过 Kettu 市场工具发起发布，每次都会在会话中等你确认。",
+      "foot": "Agent 也可以通过 上游扩展目录工具发起发布，每次都会在会话中等你确认。",
       "empty": {
         "text": "发布 Skill、插件、工作流、主题或 MCP 服务器——面向所有人，或仅限你自己的电脑。",
         "who": "所有人，或仅自己",
@@ -4585,7 +4585,7 @@
     },
     "sheet": {
       "title": "发布到市场",
-      "subtitle": "选择要发布的内容。上传前 Kettu 会先完成本地检查。",
+      "subtitle": "选择要发布的内容。上传前 Mori 会先完成本地检查。",
       "here": "这台电脑上",
       "found": "找到 {{count}} 项",
       "newVersion": "新版本",
@@ -4615,7 +4615,7 @@
       "githubPlaceholder": "粘贴 GitHub 仓库、子目录或标签地址",
       "fetch": "拉取并检查",
       "foundIn": "在 {{source}} 中找到 {{count}} 个包",
-      "manifests": "Kettu 通过清单文件识别类型：SKILL.md、plugin.json、theme.json、workflow.yaml 或 server.json。",
+      "manifests": "Mori 通过清单文件识别类型：SKILL.md、plugin.json、theme.json、workflow.yaml 或 server.json。",
       "formatGuide": "格式说明",
       "noUpload": "点击发布前不会上传任何文件。",
       "error": {
@@ -4643,10 +4643,10 @@
       "waits": "正在等待你确认。",
       "checkFailed": "无法检查 {{source}}",
       "refused": "版本 {{version}} 未通过审核",
-      "refusedTitle": "Kettu 市场发现 {{count}} 处要改",
+      "refusedTitle": "上游扩展目录发现 {{count}} 处要改",
       "refusedText": "这份列表会留在这里，直到这个文件夹有版本通过检查。",
       "problemsTitle": "发布前有 {{count}} 项问题需要修复",
-      "problemsText": "Kettu 检查后在{{where}}中发现了问题，尚未上传任何内容。",
+      "problemsText": "Mori 检查后在{{where}}中发现了问题，尚未上传任何内容。",
       "publishFailed": "无法发布 {{name}}",
       "fixWithAgent": "让 Agent 修复",
       "checkAgain": "重新检查",
@@ -4663,7 +4663,7 @@
       "optional": "可选",
       "who": "谁能看到",
       "visibilityLine": {
-        "public": "对所有登录 Kettu 的用户公开列出",
+        "public": "对所有登录 Mori 的用户公开列出",
         "private": "仅限你自己的电脑，别处不可见"
       },
       "scanPublic": "发布时会运行安全扫描；被标记的版本将等待人工审核，通常一天内完成。",
@@ -4713,7 +4713,7 @@
     },
     "live": {
       "title": "{{name}} 已上架",
-      "body": "版本 {{version}} 已上架到市场“{{section}}”分区，所有登录 Kettu 的用户都可以安装。",
+      "body": "版本 {{version}} 已上架到市场“{{section}}”分区，所有登录 Mori 的用户都可以安装。",
       "privateBody": "版本 {{version}} 已就绪，可在登录你账号的电脑上安装。",
       "heldTitle": "{{name}} 正在审核中",
       "heldBody": "版本 {{version}} 被安全扫描标记，正在等待人工审核，通常一天内完成。",
@@ -4791,23 +4791,23 @@
     "yesterday": "昨天"
   },
   "localCatalog": {
-    "title": "本地模式下已关闭 Kettu 目录",
-    "body": "工作流、Bot 头像包以及发布到 Kettu 的其他项目来自 Kettu 目录。",
-    "bodyDiscover": "工作流、Bot 头像包以及发布到 Kettu 的其他项目来自 Kettu 目录。来自 GitHub 的技能与 MCP Registry 的服务器仍照常显示在下方。",
+    "title": "本地模式下已关闭 Mori 目录",
+    "body": "工作流、Bot 头像包以及发布到上游服务 的其他项目来自 Mori 目录。",
+    "bodyDiscover": "工作流、Bot 头像包以及发布到上游服务 的其他项目来自 Mori 目录。来自 GitHub 的技能与 MCP Registry 的服务器仍照常显示在下方。",
     "privacy": "仅限只读。无需账号，也不发送任何能识别你或这台电脑的信息。",
     "turnOn": "开启",
     "openSettings": "前往设置开启"
   },
   "yourListings": {
     "signedOutSubtitle": "以你自己的名义分享技能、插件、工作流、主题或头像包。",
-    "accountCardTitle": "发布需要使用你的 Kettu 账号",
+    "accountCardTitle": "发布需要使用你的上游账号",
     "accountCardBody": "与侧栏底部的是同一个账号。浏览和安装不需要登录。",
     "signingInTitle": "请在浏览器中继续",
-    "signingInBody": "已在浏览器打开 kettu.sh。登录完成后，侧栏与此页面会同步更新。",
+    "signingInBody": "已在浏览器打开 原服务网站。登录完成后，侧栏与此页面会同步更新。",
     "howTitle": "发布流程",
     "step1Title": "选择要分享的内容",
     "step1Body": "文件夹、.zip 压缩包、GitHub 仓库，或你在这台电脑上制作的技能与主题。",
-    "step2Title": "Kettu 会先检查",
+    "step2Title": "Mori 会先检查",
     "step2Body": "在上传任何内容之前，你会先看到它包含什么以及需要哪些权限。",
     "step3Title": "选择可见范围",
     "step3Body": "经简短审核后向所有人公开，或仅限你自己在名下电脑上使用。",
@@ -4944,7 +4944,7 @@
       "whenNow": "现在就能用",
       "whenNewRequest": "新建需求时可选",
       "pluginWhere": "装在{{host}}",
-      "pluginSandbox": "装在{{host}}，在 Kettu 沙盒里运行",
+      "pluginSandbox": "装在{{host}}，在 Mori 沙盒里运行",
       "pluginNeeds": "填好 {{setting}} 就能用",
       "avatarWhere": "装在{{host}}，在 Bot 设置里给 Bot 换上",
       "themeWhere": "整个 App 都换了，随时能撤销",
@@ -4978,7 +4978,7 @@
       "noTools": "它只是说明，不会自己运行任何工具",
       "agents": "给哪些智能体",
       "agentsWhen": "新会话起生效",
-      "unchecked": "来自 {{where}}，Kettu 没有检查过它。",
+      "unchecked": "来自 {{where}}，Mori 没有检查过它。",
       "where": {
         "github": "GitHub",
         "community": "社区",
@@ -5040,13 +5040,13 @@
       "channels": "它给 Bot 加的渠道",
       "channelsNote": "用这个渠道的 Bot 不再从这里收消息。",
       "memory": "交给它保管的记忆",
-      "memoryNote": "改回由 Kettu 自己保管。",
+      "memoryNote": "改回由 Mori 自己保管。",
       "serverKeys": "它的密钥",
       "serverKeysNote": "存在钥匙串里的那一份，10 分钟内撤销会原样回来。",
       "serverToken": "登录",
       "serverTokenNote": "10 分钟内撤销，不用重新连接。",
       "skillFiles": "它的文件",
-      "skillFilesNote": "Kettu 保管的那一份。",
+      "skillFilesNote": "Mori 保管的那一份。",
       "undoNote": "卸载后 10 分钟内能撤销，全部原样恢复。",
       "confirm": "卸载",
       "done": "已卸载 {{name}}",
@@ -5121,7 +5121,7 @@
       "machineYours": "机器翻译 · 你的界面语言",
       "machineShort": "机器翻译",
       "missing": "还没有",
-      "foot": "必填的只有原文和 English。其他语言发布后由市场机器翻译并标出来，你懂哪种可以自己写。Kettu 多支持一种界面语言，这里就多一行。",
+      "foot": "必填的只有原文和 English。其他语言发布后由市场机器翻译并标出来，你懂哪种可以自己写。Mori 多支持一种界面语言，这里就多一行。",
       "machineLater": "发布后机器翻译"
     },
     "left": {
@@ -5161,7 +5161,7 @@
     },
     "category": {
       "pick": "选一个分类",
-      "title": "Kettu 的分类",
+      "title": "Mori 的分类",
       "titleMany": "最多选 {{max}} 个分类"
     },
     "originalIs": "原文：{{text}}",
@@ -5222,7 +5222,7 @@
       "repositoryFile": "仓库 · {{file}}",
       "repositoryInfo": "GitHub · 仓库信息",
       "release": "GitHub · release {{tag}}",
-      "pinned": "在 Kettu 里改过 · 不再跟仓库",
+      "pinned": "在 Mori 里改过 · 不再跟仓库",
       "unpin": "改回跟仓库"
     },
     "readme": {
@@ -5267,7 +5267,7 @@
       "permissionsSame": "没有变化",
       "permissionsAdded": "多了 {{list}}",
       "permissionsRemoved": "少了 {{list}}",
-      "textFollows": "跟着仓库走，你在 Kettu 里改过的除外"
+      "textFollows": "跟着仓库走，你在 Mori 里改过的除外"
     },
     "panel": {
       "title": "发布 {{name}}",
@@ -5319,7 +5319,7 @@
     },
     "add": {
       "title": "添加",
-      "subtitle": "从外面加进来，Kettu 会认出是什么",
+      "subtitle": "从外面加进来，Mori 会认出是什么",
       "tabGithub": "GitHub",
       "tabLocal": "文件夹或文件",
       "tabMcp": "MCP 服务器",
@@ -5336,16 +5336,16 @@
       "tabs": {
         "themes": "主题",
         "avatars": "头像包",
-        "builtin": "Kettu 自带"
+        "builtin": "Mori 自带"
       },
       "intro": {
-        "plugins": "给 Kettu 本身加的功能：Bot 渠道、通知、菜单栏上的小工具。",
+        "plugins": "给 Mori 本身加的功能：Bot 渠道、通知、菜单栏上的小工具。",
         "mcp": "智能体能调用的外部工具。",
         "skills": "智能体按需读取的做事方法，可以只给部分智能体用。",
         "workflows": "新建需求时能选的流程。",
         "themes": "整个 App 的颜色、字体、背景和组件。",
         "avatars": "给 Bot 用的头像。给 Bot 换头像在 Bot 设置里，这里只管装和卸载。",
-        "builtin": "智能体用 Kettu 本身能做的事。随 App 自带，不能卸载。"
+        "builtin": "智能体用 Mori 本身能做的事。随 App 自带，不能卸载。"
       },
       "needsYou": {
         "title": "要你处理",
@@ -5370,7 +5370,7 @@
       "skills": {
         "usedOn": "{{date}}用过",
         "foundElsewhere": "在别处发现的",
-        "foundElsewhereSub": "在智能体自己的目录里，Kettu 还没接管",
+        "foundElsewhereSub": "在智能体自己的目录里，Mori 还没接管",
         "importAll": "全部导入",
         "onlyAgents": "只有 {{agents}}",
         "importGivesAll": "导入后所有智能体都能用",
@@ -5425,18 +5425,18 @@
     },
     "access": {
       "ok": "你能管理这个仓库，可以发给所有人。",
-      "install": "Kettu 的 GitHub App 还读不到这个仓库。先在仓库里装上它，再拉取一次。",
-      "connect": "要发给别人，先把 GitHub 连到你的 Kettu 账号；不连也能只发给自己。",
+      "install": "Mori 的 GitHub App 还读不到这个仓库。先在仓库里装上它，再拉取一次。",
+      "connect": "要发给别人，先把 GitHub 连到你的上游账号；不连也能只发给自己。",
       "only-you": "你不能管理或维护这个仓库，所以只能发给自己。"
     }
   },
   "recall": {
-    "mark": "已被 Kettu 召回",
-    "markOn": "{{computer}} 上的 {{name}} 已被 Kettu 召回",
-    "title": "Kettu 召回了这个插件",
-    "titleOn": "Kettu 召回了这个插件，你又打开了它",
+    "mark": "已被 Mori 召回",
+    "markOn": "{{computer}} 上的 {{name}} 已被 Mori 召回",
+    "title": "Mori 召回了这个插件",
+    "titleOn": "Mori 召回了这个插件，你又打开了它",
     "stopped": "它和它添加的东西都已关掉，什么都没删。",
-    "stopFailed": "没能停下它，它可能还在运行。Kettu 会再试。",
+    "stopFailed": "没能停下它，它可能还在运行。Mori 会再试。",
     "running": "它又在运行了，这次召回不会再关掉它。",
     "why": "原因",
     "access": "它有过的权限",
@@ -5446,7 +5446,7 @@
     "advice": "卸载它。如果给过它密钥或密码，也一并更换。",
     "adviceKeys": "卸载它，再更换你给过它的：{{keys}}。",
     "adviceAndKeys": "{{advice}}你给过它：{{keys}}。",
-    "leftover": "它启动过的程序可能躲过了 Kettu。请重启电脑，并检查开机启动项。",
+    "leftover": "它启动过的程序可能躲过了 Mori。请重启电脑，并检查开机启动项。",
     "seeActivity": "看它做过什么",
     "view": "查看原因",
     "turnOn": "仍然打开",
@@ -5454,9 +5454,9 @@
     "installNote": "清楚风险再安装。",
     "confirmTitle": "仍然打开 {{name}}？",
     "confirmNote": "它会拿回全部权限，这次召回不会再关掉它。",
-    "toast": "Kettu 召回了 {{name}}，它已关掉",
-    "toastOneHost": "Kettu 召回了 {{host}} 上的 {{name}}，它已关掉",
-    "toastMany": "Kettu 召回了 {{count}} 台电脑上的 {{name}}，它已关掉"
+    "toast": "Mori 召回了 {{name}}，它已关掉",
+    "toastOneHost": "Mori 召回了 {{host}} 上的 {{name}}，它已关掉",
+    "toastMany": "Mori 召回了 {{count}} 台电脑上的 {{name}}，它已关掉"
   },
   "activity": {
     "heading": "它做过什么",
@@ -5464,7 +5464,7 @@
     "clearTitle": "清空 {{name}} 做过的事？",
     "clearBody": "这台电脑上的记录会删掉，找不回来。插件本身不变。",
     "empty": "还没有。它连接过的地址、操作过的会话和别的事，做了就会列在这里。",
-    "note": "只记在这台电脑上，除非你附在报告里，不会发到别处。Kettu 只看得到插件通过 Kettu 做的事；它启动的程序（包括 MCP 服务器）自己做了什么，这里没有。",
+    "note": "只记在这台电脑上，除非你附在报告里，不会发到别处。Mori 只看得到插件通过 Mori 做的事；它启动的程序（包括 MCP 服务器）自己做了什么，这里没有。",
     "sent": "发出 {{size}}",
     "received": "收到 {{size}}",
     "read": "读取 {{size}}",
@@ -5483,7 +5483,7 @@
       "git_other": "操作过 {{n}} 个文件夹的 Git",
       "session_other": "操作过 {{n}} 个会话",
       "approval_other": "回答过 {{n}} 个请求",
-      "tool_other": "用过 Kettu 的 {{n}} 个工具",
+      "tool_other": "用过 Mori 的 {{n}} 个工具",
       "model_other": "调用过 {{n}} 个模型",
       "setting_other": "改过 {{n}} 项设置",
       "plugin_other": "用过 {{n}} 个其他插件",
@@ -5492,7 +5492,7 @@
     }
   },
   "report": {
-    "signedOut": "登录 Kettu 后才能发送报告。",
+    "signedOut": "Mori 不提供上游账号报告功能。请通过发布者的项目页面联系。",
     "reason": "原因",
     "category": {
       "steals_data": "窃取数据",
@@ -5518,7 +5518,7 @@
       "git": "Git",
       "session": "会话",
       "approval": "回答请求",
-      "tool": "Kettu 工具",
+      "tool": "Mori 工具",
       "model": "模型",
       "setting": "设置",
       "plugin": "插件",
@@ -5531,16 +5531,16 @@
     "copiedToast": "已复制链接",
     "installed": "已安装 {{version}}。",
     "installedUpdate": "已安装 {{version}}，可以更新到 {{update}}。",
-    "needsKettu": "需要 Kettu {{needed}} 或更新，现在是 {{current}}。",
-    "needsNewer": "这个种类需要更新版本的 Kettu。",
-    "updateKettu": "更新 Kettu",
+    "needsKettu": "需要 Mori {{needed}} 或更新，现在是 {{current}}。",
+    "needsNewer": "这个种类需要更新版本的 Mori。",
+    "updateKettu": "更新 Mori",
     "askTitle": "要看这个条目，得先打开市场",
-    "askText": "你在设置里关掉了市场。打开后 Kettu 会连接 kettu.sh。",
+    "askText": "你在设置里关掉了市场。打开后 Mori 会连接 原服务网站。",
     "openInBrowser": "在浏览器里看",
     "turnOn": "打开市场",
     "backToMarket": "返回市场",
     "takenDownTitle": "已下架",
-    "takenDown": "它已从 Kettu 市场下架，已经装了的照常能用。",
+    "takenDown": "它已从 上游扩展目录下架，已经装了的照常能用。",
     "goneTitle": "找不到这个条目",
     "gone": "链接可能不完整，或者作者不再分享它了。",
     "waitsForDialog": "关掉这个对话框后，会打开市场条目"

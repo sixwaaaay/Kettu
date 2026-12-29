@@ -202,6 +202,7 @@ function nodeSubtext(
     case 'unknown':
       return t('fleet.nodeUnknown')
     case 'skipped':
+      if (node.skipReason === 'disabled') return t('fleet.nodeDisabled')
       if (node.skipReason === 'container') return t('fleet.nodeContainer')
       if (node.skipReason === 'foreground') return t('fleet.nodeForeground')
       if (node.skipReason === 'old_daemon') return t('fleet.nodeOldDaemon')

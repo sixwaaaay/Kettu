@@ -256,7 +256,7 @@ export function Choice({
     <div className="kettu-sd__choice" data-checked={checked || undefined}>
       <label htmlFor={id}>
         <RadioGroupItem id={id} value={value} className="mt-0.5" />
-        <span className="ui-sg-label">
+        <span className="ui-sg-label flex min-w-0 flex-col gap-1">
           <b>{title}</b>
           <small>{description}</small>
         </span>

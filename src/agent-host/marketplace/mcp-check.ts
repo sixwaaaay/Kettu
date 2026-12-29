@@ -83,7 +83,7 @@ export async function checkMcp(
   let step: 'start' | 'initialize' | 'tools' = 'start'
   let timedOut = false
   let timer: ReturnType<typeof setTimeout> | undefined
-  const client = new Client({ name: 'Kettu', version: '1.0.0' })
+  const client = new Client({ name: 'Mori', version: '1.0.0' })
   try {
     let transport: Transport
     if (spec.type === 'stdio') {

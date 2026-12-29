@@ -145,7 +145,7 @@ export function browserText(
   let text = ''
   if (hostedLink) {
     text +=
-      'Or open this link in a browser on any network (HTTPS, signed in to your Kettu account):\n\n' +
+      'Or open this link in a browser on any network (HTTPS, signed in to your upstream application account):\n\n' +
       `  ${hostedLink}\n\n`
   }
   if (relayLink) {
@@ -232,7 +232,7 @@ export function pairDevice(
     client.close()
     terminal.error(
       'Adding a device needs a person to confirm it. Run `mori pair` yourself in a terminal on this computer, ' +
-        'or add the device from the Kettu app in Settings > Remote control > Add device.',
+        'or add the device from the Mori app in Settings > Remote control > Add device.',
     )
     return Promise.resolve(1)
   }
@@ -301,36 +301,36 @@ export function pairDevice(
     ): void => {
       const payload = parsePairingLink(pairing.link)
       const shortCodeBlock = mintedShortCode
-        ? 'Short pairing code (enter in Kettu on iPhone, iPad, Android, HarmonyOS, or Desktop):\n\n' +
+        ? 'Short pairing code (enter in Mori on iPhone, iPad, Android, HarmonyOS, or Desktop):\n\n' +
           `  ${mintedShortCode}\n\n`
         : ''
       const appBlock = noQr
         ? mintedShortCode
-          ? `Or paste this pairing link in Kettu:\n\n  ${pairing.link}\n\n`
-          : `Paste this pairing link in Kettu on your phone or another computer (Settings › Remote control › Add computer…):\n\n  ${pairing.link}\n\n`
+          ? `Or paste this pairing link in Mori:\n\n  ${pairing.link}\n\n`
+          : `Paste this pairing link in Mori on your phone or another computer (Settings › Remote control › Add computer…):\n\n  ${pairing.link}\n\n`
         : `${terminalQr(pairing.link)}\n\n` +
           shortCodeBlock +
           (mintedShortCode
-            ? 'Scan the QR code with Kettu on iPhone, iPad, Android, or HarmonyOS, enter the short code\n' +
+            ? 'Scan the QR code with Mori on iPhone, iPad, Android, or HarmonyOS, enter the short code\n' +
               `above, or paste this pairing link:\n\n  ${pairing.link}\n\n`
-            : 'Scan it with Kettu on iPhone, iPad, Android, or HarmonyOS. Or paste this link in the app\n' +
+            : 'Scan it with Mori on iPhone, iPad, Android, or HarmonyOS. Or paste this link in the app\n' +
               `or another computer's Settings › Remote control › Add computer…:\n\n  ${pairing.link}\n\n`)
       const linkBlock =
         'What follows # in a link is only read on the phone, never sent to the website.\n' +
         (mintedShortCode
-          ? 'For the short code, the Kettu account service keeps the link for a while.\n\n'
+          ? 'For the short code, the upstream application account service keeps the link for a while.\n\n'
           : shortCodeAsked
             ? 'No 8-character code could be made; use the link instead.\n\n'
             : shortCodeOffered
               ? 'For an 8-character code to type instead, run mori pair --code, which hands the link to\n' +
-                'the Kettu account service for a while.\n\n'
+                'the upstream application account service for a while.\n\n'
               : '\n')
       const discoveryBlock =
         watchDiscovery && discoverable
           ? yes
-            ? 'If your phone is signed in to the same Kettu account, you can also tap Connect there —\n' +
+            ? 'If your phone is signed in to the same upstream application account, you can also tap Connect there —\n' +
               'this terminal will automatically approve it because --yes is set.\n\n'
-            : 'If your phone is signed in to the same Kettu account, you can also tap Connect there —\n' +
+            : 'If your phone is signed in to the same upstream application account, you can also tap Connect there —\n' +
               'this terminal will show the 6-digit code and let you approve it here.\n\n'
           : ''
       const autoApproveBlock = yes
@@ -439,14 +439,14 @@ export function pairDevice(
           // 显式指定 -y / --yes 时跳过终端询问，采用规范化默认名称自动批准同账号发现请求。
           name = defaultName
           terminal.write(
-            `\n${label} on your Kettu account asks to be added.\n` +
+            `\n${label} on your upstream application account asks to be added.\n` +
               `Verification code: ${formattedCode}\n` +
               `Auto-approving ${name} (--yes).\n`,
           )
           if (settled || closedDiscovery.has(requestId)) return
         } else {
           terminal.write(
-            `\n${label} on your Kettu account asks to be added.\n` +
+            `\n${label} on your upstream application account asks to be added.\n` +
               `Verification code: ${formattedCode}\n` +
               (deviceConfirmed
                 ? 'Its user already confirmed the code. Check that it matches before adding.\n\n'

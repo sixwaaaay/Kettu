@@ -1,44 +1,34 @@
 # Mori
 
-[简体中文](README.zh-CN.md) · [Upstream](https://github.com/KettuAI/Kettu) · [Container guide](docs/ssh-containers.md)
+An independent desktop workbench for coding agents on your own computers and SSH servers.
 
-A desktop workbench for coding agents, adapted for connecting directly to SSH servers and Linux
-containers. This fork builds on Kettu by KettuAI and keeps its agent, session and terminal UI.
+[简体中文](./README.zh-CN.md) · [Setup and container guide](./docs/ssh-containers.md) · [Workflow guide](./docs/mori-workflows.md)
 
-Mori installs alongside Kettu with its own application ID, profile, single-instance lock, URL
-scheme and background registrations. It does not migrate or open Kettu's profile automatically.
+Mori connects over your system OpenSSH client. The desktop deploys a bundled daemon, starts it
+in the background, and shows that server's projects, sessions, terminals and files. It needs no
+Mori account, hosted relay, systemd, root access, or extra public port.
 
-- Each controller connects with the system OpenSSH client; no Kettu account or relay is required.
-- A daemon starts on demand with a detached POSIX process. It keeps running after SSH disconnects
-  and requires no systemd.
-- Every controller paired to a server can discover and continue that server's Mori sessions.
-- A configurable stable server ID isolates installations, identities and session stores when
-  several containers share one home directory.
-- Retained home data survives container replacement. Runtime sockets live in local /tmp;
-  destroyed agent and terminal processes cannot be brought back from session records.
-- Cloud/relay access, LAN listeners, P2P and automatic upstream updates are disabled in production.
-- The daemon refuses upstream self-updates; publish upgrades by distributing a new fork package.
-- All GitHub Actions workflows are removed and repository Actions are disabled.
+- Run Claude Code, Codex CLI and other supported coding agents locally or on a work server.
+- Create a remote project by opening a server folder or creating a new folder in the browser.
+- Connect another controller to the same server to discover and continue its Mori sessions.
+- Keep containers with a shared home separate using an explicit stable server ID.
+- Install alongside Kettu with independent application identity, profile, locks and icons.
 
-## Use
+Coding agents and their provider credentials belong to the selected work computer. Their own
+sign-in is separate from the application; Mori never asks you to create an application account.
 
-Build this fork's desktop app and a daemon package for the server's OS/architecture. Put the
-archive in resources/ssh-packages before packaging the desktop, or point MORI_PACKAGES at
-an archive directory when starting it. Upstream release binaries do not include these changes.
+For the current Windows preview, use the installer produced in `dist/`. It bundles the Linux
+x64 server package. Copy that installer to another Windows computer; Node.js is not needed on
+controllers. Preview packages are unsigned. Build and package instructions are in
+[CONTRIBUTING.md](./CONTRIBUTING.md).
 
-In Settings > Computers > Add, enter the SSH address and a **Stable server ID**. Use the same ID
-on every controller connecting to that server. For example, all controllers use pro6000x2 for
-one server and l20x4 for the other, even though both servers share home.
+A retained home preserves history when a container is replaced. Running processes cannot
+survive container destruction. See the setup guide for server IDs and reconnect behavior.
 
-See the [container guide](docs/ssh-containers.md) for storage paths, prerequisites, package builds,
-manual start/stop, upgrades and restart behavior. Development commands and local checks live in
-[CONTRIBUTING.md](CONTRIBUTING.md).
+## Origin and license
 
-## Maintenance and license
-
-The fork's policy and server scoping live in small modules beside the existing daemon and SSH
-code. The generic upstream protocol modules remain available to their tests; production entry
-points enforce the SSH profile.
-
-Kettu is AGPL-3.0 with an additional permission for affectUI. See [LICENSE](LICENSE) and
-[LICENSE-EXCEPTION](LICENSE-EXCEPTION). Existing copyright and third-party notices are retained.
+Mori is a modified fork of [Kettu](https://github.com/KettuAI/Kettu), an upstream project by
+KettuAI and its contributors. It is an independent distribution, not an official Kettu release.
+Original copyright and license notices are preserved. See [LICENSE](./LICENSE),
+[LICENSE-EXCEPTION](./LICENSE-EXCEPTION), and bundled third-party notices. Mori's forest artwork
+is original to this fork.

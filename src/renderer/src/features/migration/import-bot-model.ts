@@ -74,7 +74,7 @@ export function originLabelKey(origin: MigrationBotOrigin) {
 }
 
 export function originDisplayName(origin: MigrationBotOrigin): string {
-  if (origin === 'kettu-zip') return 'Kettu export'
+  if (origin === 'kettu-zip') return 'Mori export'
   if (origin === 'folder') return 'folder'
   return MIGRATION_SOURCE_LABELS[origin]
 }

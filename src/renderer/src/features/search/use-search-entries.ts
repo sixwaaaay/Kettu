@@ -1156,7 +1156,7 @@ function useSectionEntries(): SearchEntry[] {
   const hasEnglish = useHasEnglish()
   return useMemo(() => {
     const english = i18n.getFixedT('en', ['settings', 'usage'])
-    return SETTINGS_SECTIONS.filter((id) => !(isWeb && id === 'account')).map((id): SearchEntry => {
+    return SETTINGS_SECTIONS.map((id): SearchEntry => {
       const title = t(`settings:sections.${id}`)
       const inEnglish = hasEnglish ? english(`settings:sections.${id}`) : null
       const description = t(

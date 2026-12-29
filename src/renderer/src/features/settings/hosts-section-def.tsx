@@ -22,7 +22,6 @@ import {
 import { useDiscoveredHosts } from './use-discovered'
 import {
   AddHostButton,
-  AutoUpdateSshDaemonsSwitch,
   HostRowById,
   HostsLoading,
   HostsNote,
@@ -154,8 +153,7 @@ function useDesktopHostsSection(): SectionDef {
         ? 'NULL'
         : st.hosts
             .map(
-              (h) =>
-                `${h.id}\x1f${hostDisplayName(h)}\x1f${hostLine(t, h, origin, st.relayNodes)}\x1f${h.ssh ? '1' : '0'}`,
+              (h) => `${h.id}\x1f${hostDisplayName(h)}\x1f${hostLine(t, h, origin, st.relayNodes)}`,
             )
             .join('\x1e')
     return [
@@ -192,16 +190,14 @@ function useDesktopHostsSection(): SectionDef {
     const hostItems =
       hasStatus && !hostsNull && hostsRaw !== ''
         ? hostsRaw.split('\x1e').map((entry) => {
-            const [id, name, description, sshFlag] = entry.split('\x1f')
+            const [id, name, description] = entry.split('\x1f')
             return {
               id: id ?? '',
               name: name ?? '',
               description: description ?? '',
-              hasSsh: sshFlag === '1',
             }
           })
         : []
-    const hasSshHosts = hostItems.some((host) => host.hasSsh)
     const list = group('hosts', t('hosts.connectedGroup'), {
       count: hasStatus ? 1 + hostItems.length : undefined,
       actions: <AddHostButton />,
@@ -337,16 +333,6 @@ function useDesktopHostsSection(): SectionDef {
       layout: 'custom',
       render: () => <HostWorkspacesCard />,
     })
-    // Only render the SSH daemon auto-update switch when at least one SSH host exists.
-    if (hasSshHosts) {
-      const sshUpdates = group('ssh-updates', t('hosts.sshUpdates.group'))
-      rows.push({
-        id: 'auto-update-ssh-daemons',
-        setting: 'hosts.auto-update-ssh-daemons',
-        group: sshUpdates,
-        render: () => <AutoUpdateSshDaemonsSwitch label={t('hosts.sshUpdates.autoUpdate.name')} />,
-      })
-    }
     return {
       id: 'hosts',
       title: t('sections.hosts'),

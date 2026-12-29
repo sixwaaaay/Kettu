@@ -56,7 +56,7 @@ export async function answerThemeCall(call: unknown, owner: ThemeOwner): Promise
       const list: HostThemeSummary[] = [
         {
           id: BUILTIN_THEME_ID,
-          name: 'Kettu',
+          name: 'Mori',
           active: chosen === BUILTIN_THEME_ID,
           source: 'builtin',
         },

@@ -261,7 +261,7 @@ export class MuseClient implements ExternalClient {
         {
           protocolVersion: '2024-11-05',
           capabilities: {},
-          clientInfo: { name: 'Kettu', version: '1' },
+          clientInfo: { name: 'Mori', version: '1' },
         },
         CALL_MS,
       )

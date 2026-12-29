@@ -31,7 +31,7 @@ function SectionIds({ onIds }: { onIds: (ids: SettingsPart[]) => void }) {
 }
 
 describe.each(['en', 'zh-CN'] as const)('Settings mounts every section (%s)', (locale) => {
-  it('opens each of the 24 sections and legacy aliases without a crash', async () => {
+  it('opens every displayed section and legacy aliases without a crash', async () => {
     applyLanguage(locale)
     seedStores()
 
@@ -39,7 +39,7 @@ describe.each(['en', 'zh-CN'] as const)('Settings mounts every section (%s)', (l
     const probe = render(<SectionIds onIds={(found) => (ids = found)} />)
     probe.unmount()
     expect(ids).toEqual([...SETTINGS_SECTIONS])
-    expect(ids).toHaveLength(24)
+    expect(ids).toHaveLength(SETTINGS_SECTIONS.length)
 
     // Opened as the section list opens one, starting from the first so no earlier run's choice
     // carries over.
@@ -63,6 +63,18 @@ describe.each(['en', 'zh-CN'] as const)('Settings mounts every section (%s)', (l
         guard.expectNoCrash(`Settings alias › ${alias}`)
         expect(useViewStore.getState().settings.section).toBe(expectedSection)
         expect(document.querySelector(`[data-setting-row="${expectedRow}"]`)).not.toBeNull()
+      }
+      for (const [alias, expectedSection] of [
+        ['account', 'general'],
+        ['sync', 'hosts'],
+      ] as const) {
+        act(() => openSettingsItem(alias, 'legacy-item'))
+        await settle()
+        guard.expectNoCrash(`Retired Settings alias › ${alias}`)
+        expect(useViewStore.getState().settings).toMatchObject({
+          section: expectedSection,
+          item: null,
+        })
       }
       act(() => openSettingsRow('workflows', null, 'workflow-auto'))
       await settle()
@@ -184,11 +196,6 @@ const CONDITIONAL_ROWS: ReadonlySet<SettingId> = new Set<SettingId>([
   'appearance.sidebar-remoteDesktop',
   'appearance.sidebar-plugin-pages',
   'appearance.toolbar-plugin-buttons',
-  'account.devices',
-  'account.storage',
-  'account.points',
-  'account.subscription',
-  'hosts.auto-update-ssh-daemons',
   'hosts.relay-nodes',
   'browser.external-connection',
   'browser.isolate-tabs',
@@ -198,7 +205,6 @@ const CONDITIONAL_ROWS: ReadonlySet<SettingId> = new Set<SettingId>([
   'computer-use.pause-on-use',
   'computer-use.stop-shortcut',
   'memory.entries',
-  'sharing.kettu-storage',
   'sharing.cloudflare',
   'advanced.scratch-session-subdirs',
   // Name a whole list, whose rows are its items.
@@ -207,9 +213,9 @@ const CONDITIONAL_ROWS: ReadonlySet<SettingId> = new Set<SettingId>([
   'providers.discovered',
 ])
 
-/** Sync and remote access list most of their rows only once they are on. */
+/** Remote access lists most of its rows only once it is on. */
 const isConditional = (id: SettingId): boolean =>
-  CONDITIONAL_ROWS.has(id) || id.startsWith('sync.') || id.startsWith('remote.')
+  CONDITIONAL_ROWS.has(id) || id.startsWith('remote.')
 
 /** Every row each section holds, those only search finds included. */
 function SectionRows({ onRows }: { onRows: (rows: Set<string>) => void }) {

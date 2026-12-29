@@ -156,7 +156,7 @@ export function listingTitle(scope: HostScope, key: string): string | null {
   if (!ref) return null
   const texts = installedTextOf(scope, currentLocale())
   if (ref.kind === 'theme') {
-    if (ref.id === BUILTIN_THEME_ID) return 'Kettu'
+    if (ref.id === BUILTIN_THEME_ID) return 'Mori'
     const theme = useThemesStore.getState().state.installed.find((item) => item.id === ref.id)
     return theme ? texts.theme(theme).name : null
   }

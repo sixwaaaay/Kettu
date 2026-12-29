@@ -25,6 +25,7 @@ import {
   type ProviderTestResult,
 } from '@shared/providers'
 import { brandKeyForModelFamily, resolveBrandKey } from '@renderer/components/providers/brand-icons'
+import { ISSUES_URL } from '@shared/product'
 import { money } from '@renderer/lib/format'
 import { currentLocale } from '@renderer/lib/i18n'
 
@@ -41,7 +42,7 @@ export const QUICK_AGENT_PRESET_IDS: readonly string[] = [
   'siliconflow',
 ]
 
-export const PARTNER_APPLY_URL = 'https://kettu.sh/partners'
+export const PARTNER_APPLY_URL = `${ISSUES_URL}/new`
 
 export function isZhLocale(): boolean {
   return currentLocale().toLowerCase().startsWith('zh')

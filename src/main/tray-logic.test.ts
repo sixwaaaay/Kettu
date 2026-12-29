@@ -169,7 +169,7 @@ describe('shared tray icon defaults, normalization & WCAG contrast', () => {
     expect(normalizeTrayIconColor('FA5615')).toBeNull()
     expect(normalizeTrayIconColor('#12345')).toBeNull()
     expect(normalizeTrayIconColor(null)).toBeNull()
-    expect(DEFAULT_TRAY_ICON_COLOR).toBe('#FA5615')
+    expect(DEFAULT_TRAY_ICON_COLOR).toBe('#58B89B')
   })
 
   it('evaluates WCAG contrast ratios accurately for low-contrast warnings', () => {

@@ -163,9 +163,9 @@ export function resolveToolSessionPermission(
   ]
   const text = effectiveMode
     ? nativeModeOut
-      ? ` in ${effectiveMode.name} (${effectiveMode.id}; Kettu Bot ceiling: ${ceilingParts.join(', ')}; native agent mode: ${nativeModeOut.name} / ${nativeModeOut.id})`
-      : ` in ${effectiveMode.name} (${effectiveMode.id}; Kettu Bot ceiling: ${ceilingParts.join(', ')})`
-    : ` (Kettu Bot ceiling: ${ceilingParts.join(', ')})`
+      ? ` in ${effectiveMode.name} (${effectiveMode.id}; Mori Bot ceiling: ${ceilingParts.join(', ')}; native agent mode: ${nativeModeOut.name} / ${nativeModeOut.id})`
+      : ` in ${effectiveMode.name} (${effectiveMode.id}; Mori Bot ceiling: ${ceilingParts.join(', ')})`
+    : ` (Mori Bot ceiling: ${ceilingParts.join(', ')})`
   return {
     mode: effectiveMode,
     nativeMode: nativeModeOut,

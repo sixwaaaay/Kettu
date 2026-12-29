@@ -15,6 +15,7 @@ import {
 import { useTranslation } from 'react-i18next'
 import type { PublishPlan } from '@shared/agent-host'
 import type { PublishCandidate } from '@shared/market-inspect'
+import { DOCS_URL } from '@shared/product'
 import {
   isSourcedFrom,
   type MarketProblem,
@@ -48,7 +49,7 @@ import { FlowError, PickCard } from './publish-parts'
 import { ItemTile } from './tiles'
 import './publish-flow.css'
 
-const DOCS_PUBLISH_URL = 'https://kettu.sh/docs/marketplace/publishing'
+const DOCS_PUBLISH_URL = DOCS_URL
 
 type Source = 'folder' | 'github'
 type Tab = 'here' | 'github'

@@ -15,6 +15,7 @@ export function applySshProfile(settings: SettingsFile): void {
   settings.remote.relayMode = 'priority'
   settings.remote.relayPreference = 'auto'
   settings.remote.discoverable = false
+  settings.remote.autoUpdateSshDaemons = false
   settings.remote.direct.enabled = false
   settings.remote.direct.web = false
   settings.updates.automatic = 'off'

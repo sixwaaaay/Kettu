@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import type { FleetHarnessBatchEntry } from '@shared/fleet-harness-updates'
+import { APP_UPDATES_ENABLED } from '@shared/product'
 import { createUpdateListRegistry } from '@shared/open-updates'
 import type { AgentId } from '@shared/thread'
 import {
@@ -19,6 +20,7 @@ import {
   type UpdateStatus,
 } from '@shared/updates'
 import { readJson, writeJson } from '@renderer/lib/storage'
+import { appUpdateStatus } from '@renderer/lib/app-update-policy'
 
 /** A harness update asked for in the batch the update card follows, with how it ended so far. */
 export interface HarnessBatchEntry {
@@ -122,6 +124,7 @@ export function askUpdateList(): boolean {
 
 /** Shows what the downloaded update brings, with Restart now and Later. */
 export function openUpdateDialog(open = true): void {
+  if (open && !APP_UPDATES_ENABLED) return
   useUpdatesStore.setState((s) => ({
     ...transitionUpdateDialogOpen(s, open),
     dialogAfterNotes: null,
@@ -309,6 +312,7 @@ export function restartToUpdate(): void {
  * opens the update dialog, without the notes just read; main asks about unsaved files itself.
  */
 export async function restartFromReleaseNotes(): Promise<void> {
+  if (!APP_UPDATES_ENABLED) return
   const { updates } = window.kettu
   const ask = (error: unknown): void => {
     closeReleaseNotes()
@@ -328,6 +332,7 @@ export async function restartFromReleaseNotes(): Promise<void> {
 }
 
 export async function checkForUpdates(): Promise<void> {
+  if (!APP_UPDATES_ENABLED) return
   const status = await window.kettu.updates.check()
   useUpdatesStore.setState({ status })
   clearReleaseNotesCache()
@@ -395,9 +400,11 @@ export function useIsLocalBetaBuild(): boolean {
 }
 
 export async function initUpdates(): Promise<void> {
-  window.kettu.updates.onChanged((status) => useUpdatesStore.setState({ status }))
+  window.kettu.updates.onChanged((status) =>
+    useUpdatesStore.setState({ status: appUpdateStatus(status) }),
+  )
   window.kettu.updates.onBetaChanged((beta) => useUpdatesStore.setState({ beta }))
-  const status = await window.kettu.updates.getStatus()
+  const status = appUpdateStatus(await window.kettu.updates.getStatus())
   const updatedDismissed = updatedNoticeDismissed(status)
   useUpdatesStore.setState(updatedDismissed ? { status, updatedDismissed } : { status })
   void refreshBetaStatus(false)

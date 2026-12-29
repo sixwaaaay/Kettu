@@ -42,7 +42,7 @@ export function artifactPathProblem(path: string): string | null {
     if (/[. ]$/.test(segment)) return 'has a name that ends in a dot or a space'
   }
   if (path.startsWith(ARTIFACT_RESERVED)) {
-    return `starts with ${ARTIFACT_RESERVED}, which Kettu keeps for itself`
+    return `starts with ${ARTIFACT_RESERVED}, which Mori keeps for itself`
   }
   return null
 }

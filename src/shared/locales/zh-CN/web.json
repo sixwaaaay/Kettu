@@ -1,23 +1,23 @@
 {
   "pair": {
-    "title": "在这个浏览器里用 Kettu",
-    "intro": "在电脑上的 Kettu 里，或在已经添加到它的设备上，打开 设置 › 远程控制 › 添加设备，选“浏览器”，用这台设备的相机扫它的二维码，或者把它的链接粘贴到这里。",
-    "introHosted": "选一台登录了同一个 Kettu 账号的电脑，或输入“添加设备” / `kettu pair --code` 显示的 8 位配对码或链接。",
+    "title": "在这个浏览器里用 Mori",
+    "intro": "在电脑上的 Mori 里，或在已经添加到它的设备上，打开 设置 › 远程控制 › 添加设备，选“浏览器”，用这台设备的相机扫它的二维码，或者把它的链接粘贴到这里。",
+    "introHosted": "选一台登录了同一个上游账号的电脑，或输入“添加设备” / `mori pair --code` 显示的 8 位配对码或链接。",
     "introOwnRelay": "输入这台自建中继的访问密钥即可免账号发现所有在线电脑，也可以改用配对链接。",
     "linkLabel": "配对链接",
     "linkLabelHosted": "配对链接或 8 位配对码",
     "linkPlaceholder": "http://…/pair#…",
-    "linkPlaceholderHosted": "K7M9-P4X2 或 https://kettu.sh/pair#…",
+    "linkPlaceholderHosted": "K7M9-P4X2 或 mori://pair#…",
     "linkToggle": "改用配对链接",
     "linkToggleHosted": "改用配对码或链接",
-    "notLink": "请输入“添加设备”或 kettu pair 提供的完整 Kettu 配对链接。",
-    "notLinkHosted": "请输入有效的 8 位配对码或 Kettu 配对链接。",
+    "notLink": "请输入“添加设备”或 mori pair 提供的完整 Mori 配对链接。",
+    "notLinkHosted": "请输入有效的 8 位配对码或 Mori 配对链接。",
     "submit": "配对",
     "connecting": "正在连接电脑…",
     "waiting": "在显示这个码的地方确认",
-    "waitingHint": "那里的 Kettu 在问要不要添加“{{name}}”，在那里点添加。",
+    "waitingHint": "那里的 Mori 在问要不要添加“{{name}}”，在那里点添加。",
     "waitingCodeHint": "确认那里为“{{name}}”显示相同的 6 位验证码，再点添加。",
-    "added": "已添加，正在打开 Kettu…",
+    "added": "已添加，正在打开 Mori…",
     "again": "重试",
     "back": "返回",
     "cancel": "取消",
@@ -29,15 +29,15 @@
       "codeLabel": "验证码 {{code}}",
       "empty": {
         "title": "没有可连接的电脑",
-        "body": "电脑登录同一个 Kettu 账号，并开启远程访问、Kettu 中继和“让账号下的设备找到这台电脑”后，会显示在这里。"
+        "body": "电脑登录同一个上游账号，并开启远程访问、上游中继和“让账号下的设备找到这台电脑”后，会显示在这里。"
       },
       "unavailable": {
-        "title": "连不上 Kettu 中继",
+        "title": "连不上 上游中继",
         "body": "中继恢复后，你的电脑会显示在这里。"
       },
       "signedOut": {
         "title": "登录已失效",
-        "body": "重新登录后即可查看 Kettu 账号下的电脑。"
+        "body": "重新登录后即可查看 上游账号下的电脑。"
       },
       "pair": {
         "title": "连接 {{name}}",
@@ -52,15 +52,15 @@
       "failed": {
         "void": "{{name}} 添加之前请求就结束了：已过期，或在那边被关掉了。再试一次。",
         "rejected": "{{name}} 没有添加这个浏览器。",
-        "unreachable": "经 Kettu 中继连不上 {{name}}。检查网络并确认 {{name}} 开着机，再试一次。",
-        "host_offline": "{{name}} 现在不在 Kettu 中继上。确认它开着机、已登录账号，并允许账号下的设备找到它。",
+        "unreachable": "经 上游中继连不上 {{name}}。检查网络并确认 {{name}} 开着机，再试一次。",
+        "host_offline": "{{name}} 现在不在 上游中继上。确认它开着机、已登录账号，并允许账号下的设备找到它。",
         "busy": "{{name}} 正在处理另一台设备的配对请求。稍等一下再试。",
         "cooling_down": "{{name}} 连续拒绝了多次配对请求，暂停接收几分钟。请稍后再试，或用配对链接添加。",
-        "wrong_account": "{{name}} 登录的是另一个 Kettu 账号。在这里用那个账号登录。",
-        "other_account": "{{name}} 属于另一个 Kettu 账号，用那个账号登录后才能用。",
+        "wrong_account": "{{name}} 登录的是另一个上游账号。在这里用那个账号登录。",
+        "other_account": "{{name}} 属于另一个上游账号，用那个账号登录后才能用。",
         "signed_out": "登录状态已失效，请重新登录后再连接。",
-        "update_client": "这个页面比 {{name}} 上的 Kettu 旧，刷新一下页面。",
-        "update_host": "{{name}} 上的 Kettu 太旧了，更新 {{name}} 上的 Kettu。"
+        "update_client": "这个页面比 {{name}} 上的 Mori 旧，刷新一下页面。",
+        "update_host": "{{name}} 上的 Mori 太旧了，更新 {{name}} 上的 Mori。"
       }
     },
     "ownRelay": {
@@ -90,15 +90,15 @@
     "failed": {
       "void": "这个码已经不能用了：过期了、被关掉了，或者给别的设备用过了。重新打开“添加设备”拿一个新的。",
       "rejected": "电脑的主人没有添加这个浏览器。",
-      "unreachable": "连不上电脑。看看它是否开着、Kettu 是否在运行并打开了远程访问、这台设备是否在同一个网络或 VPN 里。",
-      "update_client": "这个页面比电脑上的 Kettu 旧，刷新一下页面。",
-      "update_host": "电脑上的 Kettu 太旧了，更新电脑上的 Kettu。",
+      "unreachable": "连不上电脑。看看它是否开着、Mori 是否在运行并打开了远程访问、这台设备是否在同一个网络或 VPN 里。",
+      "update_client": "这个页面比电脑上的 Mori 旧，刷新一下页面。",
+      "update_host": "电脑上的 Mori 太旧了，更新电脑上的 Mori。",
       "failed": "配对没有完成，再试一次。",
-      "relay_off": "这个配对码只用于电脑自己的网络：它没用中继。在它的设置 › 远程控制 › 中继里选 Kettu 中继，或者在同一网络里打开“添加设备”给的浏览器链接。",
-      "wrong_account": "电脑登录的是另一个 Kettu 账号。在这里用电脑登录的那个账号登录。",
-      "other_account": "这台电脑属于另一个 Kettu 账号，用那个账号登录后才能用。",
-      "host_offline": "电脑现在不在 Kettu 中继上。看看它是否开着、Kettu 是否在运行并打开了远程访问、是否登录了你的 Kettu 账号。",
-      "own_relay": "这台电脑用的是自己的中继，不是 Kettu 中继。打开“添加设备”给的浏览器链接，它会打开那台中继提供的网页版。",
+      "relay_off": "这个配对码只用于电脑自己的网络：它没用中继。在它的设置 › 远程控制 › 中继里选 上游中继，或者在同一网络里打开“添加设备”给的浏览器链接。",
+      "wrong_account": "电脑登录的是另一个上游账号。在这里用电脑登录的那个账号登录。",
+      "other_account": "这台电脑属于另一个上游账号，用那个账号登录后才能用。",
+      "host_offline": "电脑现在不在 上游中继上。看看它是否开着、Mori 是否在运行并打开了远程访问、是否登录了你的上游账号。",
+      "own_relay": "这台电脑用的是自己的中继，不是 上游中继。打开“添加设备”给的浏览器链接，它会打开那台中继提供的网页版。",
       "other_relay": "这个配对码不经过这台中继。在电脑上打开“添加设备”给的浏览器链接，它会去电脑用的那台中继。"
     },
     "removed": "这个浏览器已经从电脑上移除了，要在这里用就重新配对。"
@@ -109,7 +109,7 @@
     "body": "对话仍是加密的，但同一网络里的人能改这个页面本身。在不信任的网络里，改用 SSH 转发或 HTTPS（比如 Tailscale 的）。通知也要这两种方式之一才有。"
   },
   "connection": {
-    "updated": "电脑上的 Kettu 更新了。",
+    "updated": "电脑上的 Mori 更新了。",
     "reload": "刷新"
   },
   "cache": {
@@ -169,7 +169,7 @@
   "notifications": {
     "onHost": "{{host}} · {{title}}",
     "stillRunning_other": "本轮已回复，还有 {{count}} 个后台任务 · {{body}}",
-    "testTitle": "Kettu",
+    "testTitle": "Mori",
     "testBody": "通知已打开。这个页面开着时，需要你的智能体会这样找到你。",
     "openOnly": "这个页面要在浏览器里开着才有通知，放在后台标签页也行；关掉的页面收不到。",
     "testBodyPush": "通知已打开。需要你的智能体会这样找到你，关掉这个页面也一样。",
@@ -184,23 +184,23 @@
   },
   "hosted": {
     "signIn": {
-      "title": "登录后使用 Kettu",
-      "intro": "用电脑上登录的那个 Kettu 账号登录，就能在任何网络上连回它。",
+      "title": "登录后使用 Mori",
+      "intro": "用电脑上登录的那个上游账号登录，就能在任何网络上连回它。",
       "button": "登录",
       "pairing": "登录后接着添加这个浏览器。",
       "own": "在电脑自己的网络里，也可以打开“添加设备”给的浏览器链接，不用账号。",
       "reasons": {
         "account-page": "这个浏览器已在账号页面上被退出登录。",
-        "admin": "Kettu 支持团队结束了这个浏览器上的登录。",
-        "disabled": "你的 Kettu 账号已被停用。如需帮助，请联系 hello@kettu.sh。",
+        "admin": "Mori 支持团队结束了这个浏览器上的登录。",
+        "disabled": "你的上游账号已被停用。如需帮助，请联系原服务管理员。",
         "reused": "登录凭据被使用了两次，为保护你的账号，这个浏览器已退出登录。",
         "expired": "登录已过期，请重新登录。",
         "invalid": "登录已失效，比如账号已被删除。"
       },
       "failures": {
-        "network": "Kettu 连不上账号服务。请检查网络后重试。",
+        "network": "Mori 连不上账号服务。请检查网络后重试。",
         "service": "账号服务没能完成登录，请重试。",
-        "disabled": "这个 Kettu 账号已被停用。如需帮助，请联系 hello@kettu.sh。",
+        "disabled": "这个上游账号已被停用。如需帮助，请联系原服务管理员。",
         "device-limit": "这个账号的设备已满。先登出一台，再重新登录。",
         "timeout": "登录没有完成，请重试。",
         "local": "登录没有完成，请重试。"
@@ -210,10 +210,10 @@
     "account": "已登录 {{email}}",
     "switchAccount": "换一个账号",
     "problem": {
-      "host_offline": "{{name}} 现在不在 Kettu 中继上：可能关机或睡眠了、Kettu 没在运行，或者退出了登录、没用中继。",
-      "wrong_account": "{{name}} 登录的 Kettu 账号和这个浏览器的不一样。",
-      "other_account": "{{name}} 属于另一个 Kettu 账号，用那个账号登录后才能用。",
-      "unreachable": "连不上 Kettu 中继。检查这台设备的网络。",
+      "host_offline": "{{name}} 现在不在 上游中继上：可能关机或睡眠了、Mori 没在运行，或者退出了登录、没用中继。",
+      "wrong_account": "{{name}} 登录的上游账号和这个浏览器的不一样。",
+      "other_account": "{{name}} 属于另一个上游账号，用那个账号登录后才能用。",
+      "unreachable": "连不上 上游中继。检查这台设备的网络。",
       "retry": "重试"
     }
   },
@@ -221,7 +221,7 @@
     "showPassword": "显示密码",
     "hidePassword": "隐藏密码",
     "screen": {
-      "title": "Kettu 已锁定",
+      "title": "Mori 已锁定",
       "intro": "输入此浏览器的锁屏密码以重新连接并继续使用。",
       "placeholder": "锁屏密码",
       "unlock": "解锁",
@@ -239,7 +239,7 @@
     "settings": {
       "setPassword": "设置密码",
       "lockNow": "立即锁定",
-      "lockNowHint": "立即锁定 Kettu（{{shortcut}}）",
+      "lockNowHint": "立即锁定 Mori（{{shortcut}}）",
       "change": "修改密码",
       "turnOff": "关闭密码",
       "autoLockName": "无操作自动锁定"

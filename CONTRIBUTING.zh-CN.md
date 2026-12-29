@@ -1,62 +1,106 @@
-# 参与 Kettu 贡献
+# 参与 Mori 贡献
 
 [English](./CONTRIBUTING.md)
 
-感谢你帮助打磨 Kettu。
+Mori 是面向本机与 SSH 工作区的 Kettu 独立分支。工程、界面、安全、依赖与 Git 规则见
+[AGENTS.md](./AGENTS.md)。部署、共享 home、固定服务器 ID 和预览安装包说明见
+[SSH／容器指南](./docs/ssh-containers.md)，完整使用流程见
+[流程检查文档](./docs/mori-workflows.md)。
 
-## 如何参与
+## 改动范围与评审
 
-现在就欢迎提交 Bug 反馈与功能建议，采纳后会在更新说明里致谢。这个仓库暂时还不接受外部 Pull Request，GitHub 上只有协作者能提交；如果你已经有修复方案，请开一个 Issue，写明问题和重现方法。下文关于 Pull Request 的内容在开放之后适用，计划从 v0.2 开始。**届时所有 Pull Request 均须经过维护者（`@Amigoer`）Code Review 批准且通过检查后才能合并。**
+保持改动聚焦，说明具体问题、改动后的行为和验证结果。从准备扩展的 Mori 版本建立特性分支，
+必要时在评审中说明基线。不要把上游分支或上游发行包当作 Mori 构建。
 
-- **Bug 反馈与功能建议**：欢迎通过 [Issue 表单](https://github.com/KettuAI/Kettu/issues/new/choose)用任意语言提交，附带截图更佳。
-- **安全漏洞**：请遵循 [SECURITY.md](./SECURITY.md) 私下上报，切勿在公开 Issue 或 PR 中披露。
-- **社区行为准则**：请遵守 [KettuAI 行为准则](https://github.com/KettuAI/.github/blob/main/CODE_OF_CONDUCT.md)。
+提交前阅读并验证全部 diff，包括编码工具产生的改动。界面改动需要浅色、深色以及大小窗口的
+修改前后证据。复用已有组件、图标基础组件和主题变量。新增依赖仍须遵循 AGENTS.md 中的
+维护者批准规则。
 
-### 哪些 PR 受欢迎
+提交和评审标题使用英文 Conventional Commits，祈使句主题最多 50 个字符，正文解释改动原因。
+保留 [LICENSE](./LICENSE)、[LICENSE-EXCEPTION](./LICENSE-EXCEPTION) 以及第三方源码中的
+许可和版权声明。上游作者信息放在来源说明中，不作为 Mori 的产品名称、图形或登录流程。
 
-- **Bug 修复、跨平台兼容修复（Windows / Linux / macOS）与文档改进**：欢迎直接提 PR（如有对应 Issue 请关联）。
-- **新功能、UI 交互改动、架构调整或引入新依赖**：**请先在 Issue 中讨论确认**（或认领带 `good first issue` / `help wanted` 标签的 Issue），得到维护者认可后再动手编码。未经讨论的大体量功能 PR 或顺带大面积重构可能会被礼貌关闭。
+请勿在问题反馈中公开凭据、私钥或未经脱敏的诊断记录。提供复现步骤、操作系统与架构、Mori
+版本，以及工作是在本机还是 SSH 服务器上运行。用不同的固定 ID 区分服务器，无需公开私有
+主机名或认证材料。
 
-### Pull Request 提交流程
+## 从源码运行
 
-1. Fork 本仓库，并从 **`dev`** 分支切出特性/修复分支（切勿基于 `main`）。
-2. 保持改动聚焦于单个问题，并遵守 [AGENTS.md](./AGENTS.md) 中的架构、UI 技术栈与安全红线。
-3. 提 PR 前在本地运行检查：
+使用 Node.js 22.13 或更新版本，以及 `package.json` 固定的 pnpm 版本：
 
-   ```bash
-   pnpm format:check
-   pnpm lint
-   pnpm typecheck
-   pnpm test
-   ```
+```sh
+pnpm install --frozen-lockfile
+pnpm dev
+```
 
-   涉及界面改动时，请同时检查浅色与深色主题，并在 PR 描述中附上对比截图。
+开发环境使用独立的 `Mori Dev` 配置。并行运行多个检出目录时，用 `MORI_USER_DATA` 指定不同
+的配置目录，并为每个实例设置不同的调试端口。例如在 PowerShell 中：
 
-4. 将 Pull Request 的目标分支设为 **`dev`**（不要向 `main` 提 PR；`main` 仅用于 `dev → main` 正式发版晋升）。PR 标题请遵循英文 Conventional Commits 1.0.0（例如 `fix(sidebar): keep pinned group collapsed on restart`），因为仓库采用 Squash Merge，PR 标题会直接成为合并后的 commit 信息。
-5. **签署 CLA**：首次提交 PR 时，机器人会在 PR 下贴出 [KettuAI 贡献者许可协议（CLA）](https://github.com/KettuAI/.github/blob/main/CLA.md) 链接。阅读后按评论指引回复那句英文确认语即可完成电子签署（同一仓库只需签一次）。
-6. **维护者审核合并**：外部 Fork 的 CI 需维护者批准后运行；所有 PR 均须通过 `CI`、`CLA`、`PR Guard` 并获得 `@Amigoer` 的 Approve 后才会以 Squash Merge 合入 `dev`。审批后若再次推送新提交，旧的 Approve 会自动失效并重新审核。
+```powershell
+$env:MORI_USER_DATA = 'C:\temp\mori-feature'
+$env:REMOTE_DEBUGGING_PORT = '9223'
+pnpm dev
+```
 
-### PR 评审硬性要求（社区 PR 必填）
+这些变量只属于当前开发终端。开发配置应与已安装 Mori 的配置分开。每个控制端都需要自己可用
+的系统 OpenSSH 配置。Mori 会向服务器上传匹配的内置 daemon，并在后台启动；本地开发无需
+安装系统服务。
 
-所有社区及外部 PR 在合并到 `dev` 或 `main` 之前，均须经过维护者（`@Amigoer`）评审同意。为方便直接按端到端效果高效评审，提交 PR 时必须满足以下两点：
+## 检查改动
 
-1. **涉及 UI 改动：必须附上修改前后的对比截图（或短录屏）**（如适用，需包含浅色与深色主题）。未提供前后对比视觉材料的 UI PR 无法进行评审。
-2. **涉及逻辑或行为改动：必须写清楚具体是怎么做的**——说明问题根因或需求背景、**核心实现思路**、影响范围以及**端到端实际验证结果**。
+本分支已关闭 GitHub Actions，请在本地运行适用的检查：
 
-### AI 辅助开发规范
+```sh
+pnpm format:check
+pnpm lint
+pnpm typecheck
+pnpm test
+pnpm build
+```
 
-我们欢迎你使用 Kettu 或任意编程助手辅助开发，但必须遵守以下底线：
+标准构建会执行类型检查，并将桌面端、daemon、网页端和查看器构建到 `out/`。
+`pnpm build:only` 跳过类型检查。测试范围以及不添加 UI 单元测试的规则见 AGENTS.md；界面
+改动使用现有的渲染检查和真实应用 GUI 检查。记录实际结果、已知失败与平台限制，不能将未执行
+的检查写成通过。
 
-- 提交前必须亲自阅读、理解并在本地验证 diff 中的每一行改动。
-- 忽视仓库规范、未经实测的批量生成式低质 PR 会被直接关闭。
-- Commit 信息、PR 描述和代码注释保持简洁客观，不附带工具自动生成的署名尾巴。
+构建后，在临时配置中运行真实桌面应用检查：
 
-### 许可证、依赖与商标边界
+```sh
+node tools/gui-smoke/run.mjs --app <electron-executable> --arg .
+node tools/gui-smoke/run.mjs --app <electron-executable> --arg . --locale zh-CN --sidebar activity
+```
 
-- **开源协议与 CLA**：本仓库代码采用 [AGPL-3.0](./LICENSE) 许可（含 [LICENSE-EXCEPTION](./LICENSE-EXCEPTION) 中的 affectUI 附加许可；`packages/plugin-api` 采用 [MIT](./packages/plugin-api/LICENSE)）。签署 [KettuAI CLA](https://github.com/KettuAI/.github/blob/main/CLA.md) 后，你仍保留自己代码的著作权，同时向项目方授予开源及商业再授权所需的许可。
-- **第三方依赖与代码复用**：未经维护者在 Issue 中提前同意，禁止新增第三方依赖；新依赖与复用代码仅限 MIT / Apache-2.0 / BSD / ISC 等宽松商业友好协议，严禁搬运外部 GPL/AGPL 或无许可证代码。涉及 `src/renderer/src/components/affect/` 请先阅读 `LICENSE-EXCEPTION`。
-- **商标声明**：Kettu 名称、Logo 及官方品牌资产归 KettuAI 所有，修改后的衍生分发不得冒用官方名义。
+将 `<electron-executable>` 替换为已安装的 Electron 程序，例如 Windows 上的
+`node_modules/electron/dist/electron.exe`。保留 Chromium 沙箱。报告和截图保存在
+`gui-smoke-results/`。还要在浅色和深色主题下查看本次改动的流程；自动遍历界面不等于验证了
+真实 SSH 部署。
 
-## 本地开发与 UI 技术栈
+## 图形与安装包
 
-完整开发环境搭建（Node.js 22.13+、pnpm 10、`pnpm dev`、Fake agent、Daemon、Hosted Web 客户端）及 UI 技术栈细则，请直接查阅英文版 [CONTRIBUTING.md](./CONTRIBUTING.md#run-from-source) 与 [AGENTS.md](./AGENTS.md)。
+Mori 的原创应用和托盘图形由 `tools/brand/mori.mjs` 生成。通过仓库的 Electron 运行时重新生成：
+
+```sh
+node node_modules/electron/cli.js tools/brand/build.mjs
+```
+
+图形源码和生成结果一起提交，确保桌面、托盘、网页和安装包的标记保持一致。内部兼容键可能
+保留历史名称；不要用重命名持久化键或协议来代替替换可见品牌。
+
+在 daemon 的目标系统和架构上构建，将校验过的归档放入 `resources/ssh-packages/`，再打包
+桌面控制端。具体依赖和离线安装命令见 SSH／容器指南。缺少分支自己的归档时必须明确报错，
+不能转而下载上游发行包。
+
+准备归档并执行 `pnpm build` 后，可生成 Windows x64 预览安装包：
+
+```sh
+pnpm exec electron-builder --win nsis --x64 --publish never --config.directories.output=dist/mori-preview
+```
+
+输出目录应与正在运行的免安装应用所在目录分开。macOS 和 Linux 安装包需要满足目标平台的原生
+构建条件并实际验证；在 macOS 上打包前先构建 Dock 和进程控制辅助程序。可选的计算机操作、
+远程桌面和原生浏览器辅助程序使用 `package.json` 中各自的构建或获取命令；预览包缺少它们时
+应明确记录。
+
+上述命令都不会发布发行版。本分支的应用更新采用手动安装方式。保留的通用网页／中继开发脚本
+和上游兼容模块不属于 Mori 支持的账号或部署流程。智能体服务商的认证与更新独立于应用账号和
+应用更新。

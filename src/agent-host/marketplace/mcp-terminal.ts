@@ -881,7 +881,7 @@ export class McpTerminal {
   ): Promise<McpTerminalPlan & { own: Own[]; owner: TerminalOwner }> {
     const launch = this.deps.launch()
     if (!launch) throw new Error('This build has no MCP bridge')
-    if (!this.deps.key()) throw new Error('Kettu cannot keep a sealed backup on this computer now')
+    if (!this.deps.key()) throw new Error('Mori cannot keep a sealed backup on this computer now')
     const reading = await this.read(targetId)
     await this.notShared(reading)
     const library = this.deps.library()
@@ -974,7 +974,7 @@ export class McpTerminal {
       if (other && path.resolve(other.path) === file) {
         throw new Error(
           owner.app
-            ? `${MCP_TERMINAL_APPS[owner.app]} uses this same file through Kettu; turn it off there first`
+            ? `${MCP_TERMINAL_APPS[owner.app]} uses this same file through Mori; turn it off there first`
             : 'An agent reads this same file; turn it on for that agent',
         )
       }
@@ -1368,7 +1368,7 @@ export function bridgeDataArg(
     const xdg = env.XDG_CONFIG_HOME
     base = xdg && p.isAbsolute(xdg) ? xdg : p.join(home, '.config')
   }
-  if (base && p.resolve(base, 'Kettu') === p.resolve(dataPath)) return null
+  if (base && p.resolve(base, 'Mori') === p.resolve(dataPath)) return null
   return dataPath
 }
 

@@ -323,7 +323,7 @@ export function editServers(
   }
   const got = serversAt(parseTerminalText(next, format), container)
   if (entryDigest(got) !== entryDigest(want)) {
-    throw new Error('The file would not hold the entries Kettu meant to write')
+    throw new Error('The file would not hold the entries Mori meant to write')
   }
   return next
 }
@@ -332,7 +332,7 @@ export function editServers(
 export function editKey(text: string, key: readonly string[], value: unknown): string {
   const next = editJson(text, [{ key: [...key], value }])
   if (entryDigest(valueAt(parseTerminalText(next, 'json'), key)) !== entryDigest(value)) {
-    throw new Error('The file would not hold the setting Kettu meant to write')
+    throw new Error('The file would not hold the setting Mori meant to write')
   }
   return next
 }

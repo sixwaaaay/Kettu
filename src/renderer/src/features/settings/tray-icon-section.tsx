@@ -1,4 +1,5 @@
 import { useId, useState } from 'react'
+import { MORI_TRAY_OUTLINE, MORI_TRAY_TRANSFORM } from '@shared/mori-mark'
 import { Toggle } from '@base-ui/react/toggle'
 import { ToggleGroup } from '@base-ui/react/toggle-group'
 import { Tick02Icon } from '@hugeicons/core-free-icons'
@@ -57,9 +58,7 @@ const LINUX_SCENES: readonly PreviewScene[] = [
   { id: 'lin-kde', dark: false },
 ]
 
-const FOX_TRANSFORM = 'translate(9 9.1) scale(0.0274) translate(-620 -626.5)'
-
-function LayeredFoxSvg({ fill, size }: { fill: string; size: number }) {
+function LayeredMarkSvg({ fill, size }: { fill: string; size: number }) {
   const maskId = useId()
   return (
     <svg
@@ -71,7 +70,7 @@ function LayeredFoxSvg({ fill, size }: { fill: string; size: number }) {
       aria-hidden
     >
       <mask id={maskId} maskUnits="userSpaceOnUse" x="0" y="0" width="18" height="18">
-        <g transform={FOX_TRANSFORM}>
+        <g transform={MORI_TRAY_TRANSFORM}>
           {TRAY_MONO_LAYERS.map(([d, level], i) => (
             <path key={i} d={d} fill={level} />
           ))}
@@ -82,7 +81,7 @@ function LayeredFoxSvg({ fill, size }: { fill: string; size: number }) {
   )
 }
 
-function BrandFoxSvg({ size }: { size: number }) {
+function BrandMarkSvg({ size }: { size: number }) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -92,9 +91,17 @@ function BrandFoxSvg({ size }: { size: number }) {
       className="k-tray-fox-svg"
       aria-hidden
     >
-      <g transform={FOX_TRANSFORM}>
+      <g transform={MORI_TRAY_TRANSFORM}>
         {TRAY_BRAND_LAYERS.map(([d, fill], i) => (
-          <path key={i} d={d} fill={fill} />
+          <path
+            key={i}
+            d={d}
+            fill={fill}
+            stroke={MORI_TRAY_OUTLINE}
+            strokeWidth={22}
+            strokeLinejoin="round"
+            paintOrder="stroke"
+          />
         ))}
       </g>
     </svg>
@@ -114,7 +121,7 @@ function TrayPreviewGlyph({
   size: number
   barDark: boolean
 }) {
-  if (style === 'brand') return <BrandFoxSvg size={size} />
+  if (style === 'brand') return <BrandMarkSvg size={size} />
   if (style === 'app-icon') {
     const needsLightEdge = DARK_TILE_APP_ICONS.has(appIcon) && barDark
     const needsDarkEdge = LIGHT_TILE_APP_ICONS.has(appIcon) && !barDark
@@ -138,7 +145,7 @@ function TrayPreviewGlyph({
             ? TRAY_MONOCHROME_HEX.white
             : TRAY_MONOCHROME_HEX.black
           : color
-  return <LayeredFoxSvg fill={fill} size={size} />
+  return <LayeredMarkSvg fill={fill} size={size} />
 }
 
 function SimulatedSystemBar({
@@ -502,15 +509,15 @@ export function TrayIconSection() {
               {id === 'auto' ? (
                 <span className="k-tray-tile__stage k-tray-tile__stage--split" aria-hidden>
                   <span className="k-tray-tile__half k-tray-tile__half--light">
-                    <LayeredFoxSvg fill={TRAY_MONOCHROME_HEX.black} size={22} />
+                    <LayeredMarkSvg fill={TRAY_MONOCHROME_HEX.black} size={22} />
                   </span>
                   <span className="k-tray-tile__half k-tray-tile__half--dark">
-                    <LayeredFoxSvg fill={TRAY_MONOCHROME_HEX.white} size={22} />
+                    <LayeredMarkSvg fill={TRAY_MONOCHROME_HEX.white} size={22} />
                   </span>
                 </span>
               ) : id === 'brand' ? (
                 <span className="k-tray-tile__stage k-tray-tile__stage--dark" aria-hidden>
-                  <BrandFoxSvg size={24} />
+                  <BrandMarkSvg size={24} />
                 </span>
               ) : id === 'app-icon' ? (
                 <span className="k-tray-tile__stage k-tray-tile__stage--neutral" aria-hidden>
@@ -524,15 +531,15 @@ export function TrayIconSection() {
                 </span>
               ) : id === 'white' ? (
                 <span className="k-tray-tile__stage k-tray-tile__stage--dark" aria-hidden>
-                  <LayeredFoxSvg fill={TRAY_MONOCHROME_HEX.white} size={24} />
+                  <LayeredMarkSvg fill={TRAY_MONOCHROME_HEX.white} size={24} />
                 </span>
               ) : id === 'black' ? (
                 <span className="k-tray-tile__stage k-tray-tile__stage--light" aria-hidden>
-                  <LayeredFoxSvg fill={TRAY_MONOCHROME_HEX.black} size={24} />
+                  <LayeredMarkSvg fill={TRAY_MONOCHROME_HEX.black} size={24} />
                 </span>
               ) : (
                 <span className="k-tray-tile__stage k-tray-tile__stage--dark" aria-hidden>
-                  <LayeredFoxSvg fill={activeColor} size={24} />
+                  <LayeredMarkSvg fill={activeColor} size={24} />
                 </span>
               )}
 

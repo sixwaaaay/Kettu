@@ -174,7 +174,7 @@ function Finding({ address, back }: { address: string; back: () => void }) {
     )
   }
   if (shared.state === 'newer') {
-    const by = formatPublisherLabel(shared.handle, shared.official)
+    const by = formatPublisherLabel(shared.handle)
     return (
       <LinkCard
         icon={Store01Icon}

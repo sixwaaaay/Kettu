@@ -960,10 +960,10 @@ function createScope(hostId: string): OtherScope {
     inboxStatus: () =>
       admin('inbox.status').catch(() => {
         const inbox = settings.getState().settings.remote.inbox
-        const resolvedDir = inbox.dir?.trim() || '~/Downloads/Kettu Drop'
+        const resolvedDir = inbox.dir?.trim() || '~/Downloads/Mori Drop'
         return {
           resolvedDir,
-          defaultDir: '~/Downloads/Kettu Drop',
+          defaultDir: '~/Downloads/Mori Drop',
           isCustomDir: inbox.dir !== null && inbox.dir.trim().length > 0,
           freeBytes: null,
           requireConfirm: inbox.requireConfirm,

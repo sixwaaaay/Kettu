@@ -13,6 +13,7 @@ import {
   targetVersionOf,
 } from '@shared/fleet-updates'
 import { isPrereleaseVersion, type UpdateChannel } from '@shared/updates'
+import { APP_UPDATES_ENABLED } from '@shared/product'
 import {
   hostDisplayName,
   type HostStatus,
@@ -252,12 +253,14 @@ export function WslKettuRow({ host, version }: { host: WslHost; version: string 
     )
       ? 'beta'
       : 'stable'
-  const older = canOfferSelfVersionToHost({
-    hostVersion: host.version,
-    remoteStatus,
-    selfVersion: version,
-    selfChannel,
-  })
+  const older =
+    APP_UPDATES_ENABLED &&
+    canOfferSelfVersionToHost({
+      hostVersion: host.version,
+      remoteStatus,
+      selfVersion: version,
+      selfChannel,
+    })
   const updatingWsl = update?.state === 'updating'
   const waitingIdle =
     remoteStatus?.phase === 'waiting_for_idle' || (remoteStatus?.restartWhenIdle ?? null) !== null

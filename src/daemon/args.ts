@@ -136,135 +136,45 @@ export type Command =
 
 export const HELP = `Usage: mori <command>
 
-Runs Mori's hosts on this computer, for Mori's clients to connect over SSH.
+Run Mori on a Linux SSH server. The desktop installs and starts it automatically.
+No application account, relay, public port, or system service is required.
 
 Commands:
-  run                          Run the daemon in the foreground
-  restart [--force|-y]         Start or restart the daemon, confirming if built-in terminals or cgroup
-                               background processes (nohup/setsid on Linux) are active
-  status                       Say whether the daemon is running, with its details
-  stop                         Stop this server's daemon without deleting its history
-  devices                      List the devices paired with this computer
-  devices remove <id>          Remove a paired device and close its sessions
-  hosts                        List the remote hosts this computer connects to
-  hosts discover               List online hosts of your Kettu account you can pair with
-  hosts add <link|code>        Pair with a remote host using a pairing link or 8-character code
-  hosts pair <relay-id>        Pair with a discovered host of your Kettu account
-  hosts ssh <user@host[:port]> Add a remote machine over SSH
-  hosts remove <id>            Remove a paired remote host and disconnect it
-  pair [--link] [--code] [--yes]
-                               Add a device: QR code, link, or live account approval, and an
-                               8-character code with --code
-  requests [--watch]           Show or interactively watch account pairing requests
-  requests add [<name>]        Add it, under another name if given, once the codes match
-  requests reject              Turn it down
-  direct                       Show the port and the addresses devices connect to directly
-  direct port <port>           Listen on another port, from 1024 to 65535
-  direct add <host>:<port>     Add an address of your own, such as a forwarded port
-  direct remove <host>:<port>  Remove an address of your own
-  direct listen all|<name>...  Listen on every address, or only on the interfaces and IP
-                               addresses named, such as tailscale0, eth0/ipv4 or 100.64.0.1;
-                               one that is not there is waited for, never replaced by all
-  direct web on|off            Serve the web client over cleartext HTTP on the direct port
-                               (off by default; trusted private network or VPN only)
-  web-admin [status]           Say whether paired web clients may manage relays and pairing
-  web-admin on|off             Allow or disallow paired web clients to manage this host's
-                               relays, discovery and device pairing (off by default)
-  terminal                     Say that paired devices may use this computer's terminal, which runs
-                               any command; devices remove takes a device's access away
-  proxy [status]               Show the daemon's proxy mode, redacted URL and effective NO_PROXY
-  proxy set <url>              Configure a custom proxy URL (supports --no-proxy and --mode)
-  proxy clear                  Reset proxy mode to environment and clear any custom proxy URL
-  proxy off                    Disable proxy (force direct connections, ignoring environment proxy)
-  service install              Run the daemon as a service that starts with the computer
-  service uninstall            Stop the service and remove it
-  update [--force|-y] [--beta|--channel <stable|beta>]
-                               Update to the latest release, and restart the service with it
-  login [--no-qr]              Sign in to a Kettu account, confirmed in a browser on any device
-  logout                       Sign out of the Kettu account
-  report                       Save a problem report: the logs and settings, in a zip, and
-                               submit it to Kettu when signed in, for an id to put in an issue
-  logs                         Show the logs, filtered by the options below
-  verbose on                   Turn on detailed records for 24 hours; they hold prompts and code
-  verbose off                  Turn detailed records off
-  ssh-setup [<request>]        Run by Kettu's desktop app when it adds this computer over SSH
-  mcp connect <server>         Connect an MCP client that speaks stdio to a server Kettu runs
-                               (pass "mori" to connect to Kettu's own built-in MCP server)
-  mcp [status]                 Show external Kettu MCP status, stdio command, HTTP URL and token
-  mcp on|off                   Enable or disable Kettu's built-in MCP for external local agents
-  mcp http on|off              Enable or disable the local Streamable HTTP MCP endpoint
-  mcp port <port|auto>         Set the local HTTP MCP port (1024-65535, or auto for random)
-  mcp rotate-token             Rotate the bearer token for the local HTTP MCP endpoint
-  agents <subcommand>          Control local or paired agents (list, run, send, wait, show, history, sessions;
-                               run \`mori agents --help\` for full usage)
-  sync [status]                Show E2EE cloud sync status, backend, quota and domains
-  sync init                    Create a new 256-bit E2EE master key and run initial sync
-  sync restore <code>          Restore an existing E2EE master key from a recovery code
-  sync handoff [<host-id>]     Pull the E2EE master key from an online paired computer
-  sync now [--accept-reset]    Run a bidirectional E2EE sync immediately (or accept a remote vault reset)
-  sync on|off                  Enable or pause E2EE cloud sync
-  sync domain <name> on|off    Enable or disable a specific sync domain
-  sync backend <id>            Switch sync backend (kettu-cloud, own-relay, or plugin id)
-  sync auto-trust on|off       Auto-approve paired device key handoff over Noise
-  sync gate on|off             Require explicit approval for synced executable assets
-  sync reset --yes             Reset the encrypted remote sync vault and increment generation
+  run                         Run in the foreground
+  restart [--force|-y]         Start detached, or restart after checking active work
+  status                      Show this server's daemon status
+  stop                        Stop the daemon without deleting history
+  devices                     List authorized controllers
+  devices remove <id>         Revoke a controller
+  hosts                       List connected work servers
+  hosts ssh <user@host[:port]> Connect a work server over SSH
+  hosts remove <id>           Disconnect a work server
+  agents <subcommand>          List, start, continue and inspect coding sessions
+                              Run mori agents --help for details
+  terminal                    Show whether controller terminals are allowed
+  proxy [status|set|clear|off] Manage outbound proxy settings
+  logs                        Read process logs (-f follows, --process filters)
+  report                      Save logs and settings locally as a report ZIP
+  verbose on|off              Enable detailed logs for 24 hours, or disable them
 
 Options:
-  --debug                      With run or restart: open the daemon's and its hosts' Node.js
-                               inspectors on 127.0.0.1 for that run only. They have no password,
-                               so any program on this computer can run code in the daemon
-  -y, --yes                    mori pair: approve the device for this one-time code without asking;
-                               mori direct port: change the port without asking;
-                               mori restart / update: skip active terminal and background process confirmation;
-                               mori sync reset: confirm wiping the remote encrypted sync vault
-  --force                      mori restart / update: restart without prompting even when built-in
-                               terminals or Linux mori.service cgroup background processes run
-  --beta                       mori update: update from the beta channel (shorthand for --channel beta)
-  --channel <stable|beta>      mori update: release channel to check (stable or beta)
-  --link                       mori pair: omit the terminal QR code (print the link only)
-  --code                       mori pair: also make an 8-character code to type on the device,
-                               which hands the link to the Kettu account service for a while
-  --no-qr                      mori pair / mori login: omit the terminal QR code
-  -w, --watch                  mori requests: stay open and approve incoming requests interactively
-  --reverse                    mori hosts pair: also let the remote host connect back here
-  -p, --port <port>            mori hosts ssh: SSH server port
-  -i, --identity <file>        mori hosts ssh: absolute path to an SSH private key file
-  -m, --message <text>         mori report: what happened; asked for when left out
-  --range <range>              mori report: the time the logs cover: hour (the default),
-                               today or 2d
-  --with <items>               mori report: also add any of titles, messages, verbose and
-                               dumps, comma-separated; messages, verbose and dumps may hold
-                               prompts, code and keys
-  -o, --output <file>          mori report: where to save the zip
-  --submit                     mori report: submit it to Kettu too, without asking
-  --process <name>             mori logs: one process's records, such as daemon or agent-host
-  --level <level>              mori logs: this level and above: debug, info, warn or error
-  --op <id>                    mori logs: one action's records
-  --since <time>               mori logs: from a time, or a span ago such as 30m, 2h or 1d
-  --until <time>               mori logs: up to a time, or a span ago
-  -f, --follow                 mori logs: keep showing new records
-  --no-proxy <list>            mori proxy set: comma-separated hosts/CIDRs that bypass the proxy
-  --mode <mode>                mori proxy set: proxy mode (custom, environment or off)
-  --accept-reset               mori sync now: accept a newer remote vault generation after a vault reset
-  -h, --help                   Show this help
-  --version                    Show the version
+  --force                     Restart even when background processes are active
+  -y, --yes                   Confirm restart without asking
+  -p, --port <port>           SSH server port for hosts ssh
+  -i, --identity <file>       SSH private key file for hosts ssh
+  -m, --message <text>        Problem description for report
+  -o, --output <file>         Report ZIP destination
+  --debug                     Enable localhost Node inspectors for this run
+  --version                   Show the version
+  -h, --help                  Show this help
 
 Environment:
-  MORI_DAEMON_DATA            The data folder to use instead of the default
-  MORI_ACCOUNT_URL            The account service to sign in to instead of https://www.kettu.sh
-  MORI_DIRECT_PORT            The port for direct connections, applied at every start; without
-                               it the first start picks one at random and keeps it
-  MORI_DIRECT_LISTEN          Where direct connections listen, applied at every start: all, or
-                               interfaces and IP addresses separated by commas
-  MORI_WEB_REMOTE_ADMIN       Allow paired web clients to manage relays, discovery and device
-                               pairing (on/off or 1/0, applied at every start)
+  MORI_SERVER_ID              Stable identifier, unique per container sharing home
+  MORI_DAEMON_DATA            Explicit daemon data folder override
 
-Write an IPv6 address in brackets, as [fd00::1]:4567.
-mori status and the devices, hosts, requests, pair, direct, web-admin, terminal and verbose commands exit
-with 3 when the daemon is not running. mori direct exits with 1 when direct connections cannot
-listen. mori report without a running daemon saves the logs and settings alone. On Linux,
-mori.service keeps KillMode=mixed to prevent orphan leaks, so restarting terminates active built-in
-terminals and any background processes left in its cgroup (including nohup/setsid jobs).
+Set the same MORI_SERVER_ID as the desktop connection before administering a server.
+Home retains history; /tmp holds container-local locks and sockets. Container restart
+ends running processes. The next desktop connection starts the daemon again.
 `
 
 export const PROXY_HELP = `Usage: mori proxy <subcommand> [options]
@@ -993,7 +903,7 @@ function parseHosts(rest: string[]): Command {
     if (shortCode) {
       return { kind: 'hosts-add-code', code: shortCode }
     }
-    return { kind: 'usage', message: 'That is not a valid Kettu pairing link or 8-character code' }
+    return { kind: 'usage', message: 'That is not a valid Mori pairing link or 8-character code' }
   }
   if (action === 'pair') {
     if (value === undefined) return { kind: 'usage', message: "Name the host's relay id to pair" }

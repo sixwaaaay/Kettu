@@ -110,7 +110,7 @@
     "failedText": "There may still be matches for “{{query}}”. {{reason}}",
     "failedTitle": "Couldn’t finish the search",
     "bestMatches": "Best matches",
-    "registryNote": "From the official MCP Registry · published by individuals, not reviewed by Kettu",
+    "registryNote": "From the official MCP Registry · published by individuals, not reviewed by Mori",
     "showAllCount": "Show all {{count}}",
     "tailNote": "Not here? Add an MCP server by URL or command, or a Skill, plugin or workflow from a GitHub repo.",
     "addFromGithub": "Add from GitHub",
@@ -122,7 +122,7 @@
   },
   "install": {
     "title": "Install {{name}}",
-    "note": "Kettu keeps it and hands it to these agents when a session starts.",
+    "note": "Mori keeps it and hands it to these agents when a session starts.",
     "useIn": "Use in",
     "allAgents": "All agents",
     "required": "Required",
@@ -130,7 +130,7 @@
     "valueHint": "Kept on this computer.",
     "submit": "Install",
     "installing": "Installing",
-    "noSkills": "Kettu’s tools are off"
+    "noSkills": "Mori’s tools are off"
   },
   "toast": {
     "ready": "{{name}} is ready for every agent",
@@ -147,7 +147,7 @@
     "disconnectFailed": "Couldn’t disconnect {{name}}: {{error}}",
     "updated": "{{name}} updated to {{version}}",
     "updateFailed": "Couldn’t update {{name}}: {{error}}",
-    "reported": "Report sent to the Kettu Marketplace",
+    "reported": "Report sent to the upstream extension catalog",
     "listingFailed": "Couldn’t read the listing: {{error}}",
     "workflowAdded": "Added {{name}}. Approve it to start tasks with it.",
     "workflowInstalledApproved": "{{name}} installed and ready to run.",
@@ -205,7 +205,7 @@
     "backToDirectory": "Back to the Marketplace",
     "signsIn": "Signs in with {{service}} in your browser",
     "signsInDevice": "Connects with a code at {{service}}",
-    "signsInNote": "Kettu keeps the sign-in; no agent sees the token",
+    "signsInNote": "Mori keeps the sign-in; no agent sees the token",
     "verified": "Verified publisher",
     "community": "Community"
   },
@@ -218,31 +218,31 @@
     "forAgents_other": "For {{count}} agents",
     "plugins": "Plugins",
     "skills": "Skills",
-    "noSkills": "Kettu keeps no skills yet. Install one from Skills.",
-    "noServers": "Kettu keeps no MCP servers yet. Install one from MCP servers.",
-    "noWorkflows": "Kettu has no workflows yet. Add one from Workflows.",
+    "noSkills": "Mori keeps no skills yet. Install one from Skills.",
+    "noServers": "Mori keeps no MCP servers yet. Install one from MCP servers.",
+    "noWorkflows": "Mori has no workflows yet. Add one from Workflows.",
     "own": "From your agents",
-    "ownNote": "The skills and agent-native plugins each agent keeps itself. Kettu shows them; change them in the agent.",
+    "ownNote": "The skills and agent-native plugins each agent keeps itself. Mori shows them; change them in the agent.",
     "mcpConfig": "MCP configuration",
     "offIn": "Off in {{agents}}",
     "notCreated": "{{path}} · not created yet",
     "workflows": "Workflows",
     "kettuPlugins": "Plugins",
-    "noPlugins": "Kettu has no plugins yet. Install one from Plugins, or add one from GitHub or a folder with Add.",
-    "noPluginsWeb": "Kettu has no plugins yet. Install one from Plugins, or add one from GitHub with Add."
+    "noPlugins": "Mori has no plugins yet. Install one from Plugins, or add one from GitHub or a folder with Add.",
+    "noPluginsWeb": "Mori has no plugins yet. Install one from Plugins, or add one from GitHub with Add."
   },
   "kettu": {
-    "note": "Artifacts, sessions and the browser reach every agent through Kettu’s own server.",
+    "note": "Artifacts, sessions and the browser reach every agent through Mori’s own server.",
     "builtIn": "Built in",
     "tools_one": "{{count}} tool",
     "tools_other": "{{count}} tools",
     "running": "Running",
     "notRunning": "Not running",
-    "notRunningTitle": "Kettu’s server isn’t running",
+    "notRunningTitle": "Mori’s server isn’t running",
     "notRunningBody": "Sessions start without its tools until it runs.",
     "readFailed": "Couldn’t read the MCP servers",
     "agent": {
-      "switch": "Kettu’s tools in {{name}}",
+      "switch": "Mori’s tools in {{name}}",
       "takesNone": "{{name}} takes no MCP servers over HTTP.",
       "nextStart": "Takes effect from {{name}}’s next start."
     },
@@ -250,8 +250,8 @@
     "agents_other": "{{count}} agents",
     "agentsSome_one": "{{on}} of {{count}} agent",
     "agentsSome_other": "{{on}} of {{count}} agents",
-    "agentsTitle": "Kettu’s tools in each agent",
-    "agentsLabel": "Choose which agents get Kettu’s tools"
+    "agentsTitle": "Mori’s tools in each agent",
+    "agentsLabel": "Choose which agents get Mori’s tools"
   },
   "own": {
     "withCommand": "Its own servers too. Type {{command}} in a session to see them, or add {{file}} to a project.",
@@ -264,7 +264,7 @@
   "dialogs": {
     "keys": {
       "title": "Keys for {{name}}",
-      "description": "Type a value to replace the one kept on this computer. Kettu never shows a secret again.",
+      "description": "Type a value to replace the one kept on this computer. Mori never shows a secret again.",
       "replace": "Set · type to replace",
       "notSet": "Not set",
       "cleared": "Cleared when you save",
@@ -292,7 +292,7 @@
       "nameHint": "What agents call it: lowercase letters, digits, - and _.",
       "nameEmpty": "Give it a name.",
       "nameFormat": "Use lowercase letters, digits, - and _, starting with a letter or digit.",
-      "nameReserved": "kettu is the name of Kettu’s own server.",
+      "nameReserved": "kettu is the name of Mori’s own server.",
       "nameTaken": "Another server already has this name.",
       "kind": "Connects through",
       "kindUrl": "A URL",
@@ -331,7 +331,7 @@
     },
     "skill": {
       "title": "Add a skill from GitHub",
-      "description": "Kettu copies the skill to this computer and hands it to the agents you choose.",
+      "description": "Mori copies the skill to this computer and hands it to the agents you choose.",
       "url": "URL",
       "urlPlaceholder": "https://github.com/owner/repo",
       "urlHint": "A repository, or a folder in it with a SKILL.md.",
@@ -340,7 +340,7 @@
     },
     "remove": {
       "title": "Remove {{name}}?",
-      "body": "New sessions won’t include it, and Kettu will sign out of it on this computer.",
+      "body": "New sessions won’t include it, and Mori will sign out of it on this computer.",
       "confirm": "Remove"
     }
   },
@@ -375,13 +375,13 @@
     "needsYou": "{{count}} needs you",
     "publicProfile": "Public profile",
     "publish": "Publish…",
-    "signOut": "Sign out of Kettu"
+    "signOut": "Sign out of Mori"
   },
   "publishGate": {
     "title": "Sign in to publish",
     "subtitle": "Browsing and installing never need an account.",
     "shareTitle": "Share with everyone",
-    "shareDesc": "Listed in Discover under your name. Kettu checks it first, usually within a day.",
+    "shareDesc": "Listed in Discover under your name. Mori checks it first, usually within a day.",
     "privateTitle": "Or keep it to yourself",
     "privateDesc": "Private listings sync to your other computers; nobody else sees them.",
     "statsTitle": "See it used",
@@ -451,21 +451,21 @@
   },
   "kindIntro": {
     "plugins": "Extensions that add channels, tools, and integrations across all your agents.",
-    "mcp": "Tools, data and services for your agents. Kettu runs each server once, keeps its keys in the Keychain and shares it with every agent.",
-    "themes": "Themes and Bot avatar packs for customizing Kettu’s look."
+    "mcp": "Tools, data and services for your agents. Mori runs each server once, keeps its keys in the Keychain and shares it with every agent.",
+    "themes": "Themes and Bot avatar packs for customizing Mori’s look."
   },
   "notes": {
     "agentPlugins": "Couldn’t read {{agent}}’s plugins: {{error}}",
     "skills": "Couldn’t read the skills catalog, so it may be out of date: {{error}}",
     "catalog": "Couldn’t reach the MCP Registry: {{error}}",
     "search": "Couldn’t search the MCP Registry: {{error}}",
-    "community": "Couldn’t read the Kettu Marketplace: {{error}}",
-    "communityMore": "Couldn’t read more of the Kettu Marketplace: {{error}}",
+    "community": "Couldn’t read the upstream extension catalog: {{error}}",
+    "communityMore": "Couldn’t read more of the upstream extension catalog: {{error}}",
     "skillRepository": "Couldn’t read {{repository}}: {{error}}",
     "skillRepositoryStale": "Couldn’t read {{repository}} again, so these may be out of date: {{error}}",
     "skillRepositories_one": "Couldn’t read {{count}} skill repository, so some skills may be missing or out of date: {{error}}",
     "skillRepositories_other": "Couldn’t read {{count}} skill repositories, so some skills may be missing or out of date: {{error}}",
-    "harnessPlugins": "Claude Code and Codex plugins are now managed by Claude Code and Codex. The ones you installed keep working there. Kettu plugins work on every agent.",
+    "harnessPlugins": "Claude Code and Codex plugins are now managed by Claude Code and Codex. The ones you installed keep working there. Mori plugins work on every agent.",
     "harnessPluginsDismiss": "Got it",
     "plugins": "Couldn’t read the plugins: {{error}}"
   },
@@ -473,8 +473,8 @@
     "skillsTitle": "No skills to show",
     "skills": "The skills catalog is empty. Add a skill from GitHub or a folder with Add.",
     "pluginsTitle": "No plugins to show",
-    "plugins": "A Kettu plugin works on every agent you run. Add one from GitHub or a folder with Add.",
-    "pluginsWeb": "A Kettu plugin works on every agent you run. Add one from GitHub with Add.",
+    "plugins": "A Mori plugin works on every agent you run. Add one from GitHub or a folder with Add.",
+    "pluginsWeb": "A Mori plugin works on every agent you run. Add one from GitHub with Add.",
     "themesTitle": "No themes to show",
     "themes": "No Marketplace themes are listed yet. You can still use + to add a theme from a file or folder."
   },
@@ -500,7 +500,7 @@
       },
       "tools": {
         "name": "Give agents tools",
-        "description": "Add tools to Kettu’s tool service. An agent asks you before it calls one, as it does for any tool."
+        "description": "Add tools to Mori’s tool service. An agent asks you before it calls one, as it does for any tool."
       },
       "promptAttach": {
         "name": "Attach to messages",
@@ -524,15 +524,15 @@
       },
       "botsBridge": {
         "name": "Can instruct your Bots in your name",
-        "description": "Hands messages from a chat app to your Bots and sends the answers back. This plugin decides which messages count as yours. Approvals stay in Kettu."
+        "description": "Hands messages from a chat app to your Bots and sends the answers back. This plugin decides which messages count as yours. Approvals stay in Mori."
       },
       "networkCustom": {
         "name": "Connect to custom or private URLs",
         "description": "Connect only to the custom or internal server origins you explicitly enter in this plugin's URL settings."
       },
       "kettuConnector": {
-        "name": "Use Kettu Cloud Connector",
-        "description": "Connect to Kettu Cloud Connectors (connectors.kettu.sh) using your signed-in Kettu account to receive and reply to webhook mentions."
+        "name": "Use upstream cloud services Connector",
+        "description": "Connect to upstream cloud services Connectors (the original connector service) using your signed-in upstream account to receive and reply to webhook mentions."
       },
       "remoteHosts": {
         "name": "See paired hosts",
@@ -560,7 +560,7 @@
       },
       "projectsAdd": {
         "name": "Ask to add projects",
-        "description": "Ask you in a confirmation card to add a local folder as a Kettu project. Nothing is added without your confirmation."
+        "description": "Ask you in a confirmation card to add a local folder as a Mori project. Nothing is added without your confirmation."
       },
       "sessionsControl": {
         "name": "Control any session",
@@ -588,19 +588,19 @@
       },
       "filesAnywhere": {
         "name": "Files anywhere on this computer",
-        "description": "Lets it reach files outside your projects too, wherever your account can. Kettu's own data and the places that keep keys and sign-ins stay closed."
+        "description": "Lets it reach files outside your projects too, wherever your account can. Mori's own data and the places that keep keys and sign-ins stay closed."
       },
       "processRun": {
         "name": "Run programs",
-        "description": "Run any program or command on this computer. It can then do anything you can, including reading files that hold your sign-ins, and Kettu sees only what it started."
+        "description": "Run any program or command on this computer. It can then do anything you can, including reading files that hold your sign-ins, and Mori sees only what it started."
       },
       "native": {
         "name": "Bring its own program",
-        "description": "Runs a program of its own on this computer, as you. It can do anything you can, including reading files that hold your sign-ins. The permissions here don’t hold it back, and Kettu doesn’t see what it does."
+        "description": "Runs a program of its own on this computer, as you. It can do anything you can, including reading files that hold your sign-ins. The permissions here don’t hold it back, and Mori doesn’t see what it does."
       },
       "terminal": {
         "name": "Use terminals",
-        "description": "Open terminals in Kettu, type into them and read what they show."
+        "description": "Open terminals in Mori, type into them and read what they show."
       },
       "gitRead": {
         "name": "See Git",
@@ -628,7 +628,7 @@
       },
       "background": {
         "name": "Run in the background",
-        "description": "Start with Kettu, or wake up on a schedule."
+        "description": "Start with Mori, or wake up on a schedule."
       },
       "networkAny": {
         "name": "Connect to any website",
@@ -648,7 +648,7 @@
       },
       "agentsRegister": {
         "name": "Add agents",
-        "description": "Add an agent you can pick for a session. It’s a program the plugin chooses, and Kettu starts it on this computer with your access."
+        "description": "Add an agent you can pick for a session. It’s a program the plugin chooses, and Mori starts it on this computer with your access."
       },
       "extensionsRegister": {
         "name": "Add extensions",
@@ -659,7 +659,7 @@
         "description": "Call the functions other plugins offer."
       },
       "workspaceRead": {
-        "name": "See what is in Kettu",
+        "name": "See what is in Mori",
         "description": "See the lists of your projects, tasks, Workflows, Routines, artifacts, agents, Bots, MCP servers, commands and roles, but not what is in them."
       },
       "projectsPaths": {
@@ -671,8 +671,8 @@
         "description": "Read, create and change artifacts and the data they keep."
       },
       "memory": {
-        "name": "Use Kettu’s memory",
-        "description": "Read and change what Kettu remembers for your agents."
+        "name": "Use Mori’s memory",
+        "description": "Read and change what Mori remembers for your agents."
       },
       "automation": {
         "name": "Automate with Routines and Workflows",
@@ -683,11 +683,11 @@
         "description": "Create, change and message your Bots, no more freely than you allow on the plugin’s page, and read their work."
       },
       "settingsWrite": {
-        "name": "Change Kettu’s settings",
-        "description": "Read and change Kettu’s settings, agents included. Not the ones for remote access and safety."
+        "name": "Change Mori’s settings",
+        "description": "Read and change Mori’s settings, agents included. Not the ones for remote access and safety."
       },
       "browserControl": {
-        "name": "Use Kettu’s browser",
+        "name": "Use Mori’s browser",
         "description": "Open pages, read them, click and type, with the sites you are signed in to."
       },
       "devicesControl": {
@@ -717,7 +717,7 @@
       "fromNone": "From {{repository}}",
       "built": "Built on GitHub by {{workflow}} from commit {{commit}}.",
       "builtOwn": "Built by {{workflow}} from commit {{commit}} on a machine of the author’s own, where the author can change what comes out.",
-      "unbuilt": "Kettu checks that it’s the file the plugin names, not how it was built.",
+      "unbuilt": "Mori checks that it’s the file the plugin names, not how it was built.",
       "folder": "{{path}} in the plugin’s folder.",
       "fromFolder": "From the plugin’s folder",
       "seeBuild": "See the build",
@@ -732,7 +732,7 @@
         "system": "Its program doesn’t run on this computer",
         "systemNote": "It’s made for {{systems}}. Here you get the rest of the plugin.",
         "screen": "Its program needs a screen",
-        "screenNote": "This computer runs Kettu without the desktop app, so the program never starts here."
+        "screenNote": "This computer runs Mori without the desktop app, so the program never starts here."
       },
       "state": {
         "stopped": "Not running",
@@ -782,7 +782,7 @@
       "botChannels_one": "{{count}} Bot channel",
       "botChannels_other": "{{count}} Bot channels",
       "botChannelsNote": "Connect a Bot to it in Bot settings",
-      "viewsNote": "Drawn by Kettu; the plugin only gives the data",
+      "viewsNote": "Drawn by Mori; the plugin only gives the data",
       "tools_one": "{{count}} tool for agents",
       "tools_other": "{{count}} tools for agents",
       "toolsNote": "Agents ask you before each call, as with any tool",
@@ -875,7 +875,7 @@
       },
       "slotNote": {
         "sidebar": {
-          "page": "Drawn by Kettu; the plugin only gives the data"
+          "page": "Drawn by Mori; the plugin only gives the data"
         },
         "message": {
           "action": "Gets the text only when you click it"
@@ -890,10 +890,10 @@
           "action": "Not shown until you add it"
         },
         "statusbar": {
-          "item": "Drawn by Kettu; the plugin only gives the text"
+          "item": "Drawn by Mori; the plugin only gives the text"
         },
         "board": {
-          "status": "Drawn by Kettu; the plugin only gives the text"
+          "status": "Drawn by Mori; the plugin only gives the text"
         },
         "tray": {
           "widget": "Not shown until you add it"
@@ -902,10 +902,10 @@
           "item": "Not shown until you turn it on"
         },
         "overview": {
-          "card": "Drawn by Kettu; the plugin only gives the data"
+          "card": "Drawn by Mori; the plugin only gives the data"
         },
         "usage": {
-          "card": "Drawn by Kettu; the plugin only gives the data"
+          "card": "Drawn by Mori; the plugin only gives the data"
         },
         "composer": {
           "action": "Gets your draft only when you click it"
@@ -949,7 +949,7 @@
       "runs": "Runs a script on this computer",
       "runsNote": "In an isolated sandbox of its own, reaching only what the permissions below allow.",
       "stopsTools": "Stops tools before they run, with {{agents}} only",
-      "stopsToolsNote": "Other agents don’t wait for Kettu before they use a tool, so there it can stop only what needs a permission.",
+      "stopsToolsNote": "Other agents don’t wait for Mori before they use a tool, so there it can stop only what needs a permission.",
       "listedNote": "Its permissions are listed before you install it, and an update that asks for more waits for you.",
       "none": "Runs no code",
       "noneNote": "It only adds its items; nothing of it runs on its own."
@@ -961,13 +961,13 @@
     "allows": {
       "in": "In {{items}}",
       "addedIn": "Agents may use it without asking, in {{items}}",
-      "unknown": "Lets an agent do something Kettu can’t tell"
+      "unknown": "Lets an agent do something Mori can’t tell"
     },
     "note": {
       "script": "A script can’t read your files, run commands or reach other sites than those listed. An update that asks for more waits for your answer.",
       "noScript": "It adds the items above and runs no code.",
       "hooksTitle": "Hooks",
-      "hooks": "Its hooks are written for other tools. Kettu doesn’t run them.",
+      "hooks": "Its hooks are written for other tools. Mori doesn’t run them.",
       "warnings": "Left out: {{list}}"
     },
     "update": {
@@ -985,7 +985,7 @@
       "native": "Adds or changes native integration",
       "nativeNote": "Declares native executable or host integration capabilities.",
       "program": "Brings a new program of its own",
-      "programNote": "Kettu downloads the one for this computer when you update. It runs as you, and can do anything you can.",
+      "programNote": "Mori downloads the one for this computer when you update. It runs as you, and can do anything you can.",
       "unchanged": "Unchanged permissions",
       "unchangedCount_one": "{{count}} permission",
       "unchangedCount_other": "{{count}} permissions",
@@ -994,7 +994,7 @@
     },
     "add": {
       "githubTitle": "Add a plugin from GitHub",
-      "githubDescription": "Kettu reads the plugin and shows what it adds and may do before anything is installed.",
+      "githubDescription": "Mori reads the plugin and shows what it adds and may do before anything is installed.",
       "url": "Address",
       "urlHint": "A repository, or a folder in one, on github.com.",
       "urlInvalid": "Enter an address on github.com.",
@@ -1059,7 +1059,7 @@
       "asksNote": "It needs permissions the installed version doesn’t have. Nothing changes until you update.",
       "newProgram": "{{version}} brings a new program",
       "newProgramNoVersion": "An update brings a new program",
-      "newProgramNote": "It runs outside Kettu’s sandbox, as you. Nothing changes until you update.",
+      "newProgramNote": "It runs outside Mori’s sandbox, as you. Nothing changes until you update.",
       "viewUpdate": "Review update",
       "items_one": "{{count}} item",
       "items_other": "{{count}} items",
@@ -1081,7 +1081,7 @@
     "remove": {
       "title": "Uninstall {{name}}?",
       "body": "Its skills, commands, roles, MCP servers, and Workflows will be deleted.",
-      "memoryGuard": "It’s currently providing {{layers}} memory. Uninstalling switches back to Kettu’s built-in Markdown without deleting your local files or remote data.",
+      "memoryGuard": "It’s currently providing {{layers}} memory. Uninstalling switches back to Mori’s built-in Markdown without deleting your local files or remote data.",
       "confirm": "Uninstall"
     },
     "memoryLayer": {
@@ -1093,12 +1093,12 @@
       "name": "From {{plugin}}",
       "unknown": "a plugin",
       "note": "It leaves only with its plugin.",
-      "source": "A Kettu plugin"
+      "source": "A Mori plugin"
     },
     "side": {
       "license": "License",
       "format": "Format",
-      "formatValue": "Agent Plugins, Kettu {{version}}",
+      "formatValue": "Agent Plugins, Mori {{version}}",
       "versionWaits": "{{version}} · {{next}} waits for you",
       "scriptYes": "Yes, in a sandbox"
     },
@@ -1274,8 +1274,8 @@
     },
     "background": {
       "heading": "In the background",
-      "start": "Runs with Kettu",
-      "startNote": "Its script loads when Kettu starts and stays loaded.",
+      "start": "Runs with Mori",
+      "startNote": "Its script loads when Mori starts and stays loaded.",
       "everyMinutes_one": "Wakes every minute",
       "everyMinutes_other": "Wakes every {{count}} minutes",
       "everyHours_one": "Wakes every hour",
@@ -1355,7 +1355,7 @@
     "large_other": "{{size}} in {{count}} files. Downloading it may take a few minutes.",
     "updateBlocked": "The newest version of this skill can’t be installed, so you keep the one you have. {{reason}}.",
     "filesRead": "{{done}} of {{total}} files",
-    "installNote": "Kettu keeps it on this computer and hands it to these agents when a session starts.",
+    "installNote": "Mori keeps it on this computer and hands it to these agents when a session starts.",
     "source": {
       "catalog": "Skills catalog",
       "github": "GitHub",
@@ -1378,10 +1378,10 @@
   },
   "connect": {
     "title": "Connect {{name}}",
-    "browserNote": "You sign in with {{service}} in your browser. Kettu keeps the sign-in, and these agents reach the server through Kettu.",
-    "browserNoteOnHost": "You sign in with {{service}} in a browser on {{host}}. Kettu keeps the sign-in, and these agents reach the server through Kettu.",
-    "deviceNote": "You enter a code at {{service}}. Kettu keeps the sign-in, and these agents reach the server through Kettu.",
-    "browserOnHost": "This service finishes its sign-in in a browser on the host itself, so connect it in Kettu on that host.",
+    "browserNote": "You sign in with {{service}} in your browser. Mori keeps the sign-in, and these agents reach the server through Mori.",
+    "browserNoteOnHost": "You sign in with {{service}} in a browser on {{host}}. Mori keeps the sign-in, and these agents reach the server through Mori.",
+    "deviceNote": "You enter a code at {{service}}. Mori keeps the sign-in, and these agents reach the server through Mori.",
+    "browserOnHost": "This service finishes its sign-in in a browser on the host itself, so connect it in Mori on that host.",
     "submit": "Connect",
     "browserWaiting": "Finish signing in in your browser",
     "browserWaitingOnHost": "Finish signing in in the browser on {{host}}",
@@ -1396,7 +1396,7 @@
     "openService": "Open {{service}}",
     "deviceWaiting": "Waiting for {{service}}…",
     "failed": "Couldn’t connect: {{error}}",
-    "timedOut": "Signing in took longer than five minutes, so Kettu stopped waiting.",
+    "timedOut": "Signing in took longer than five minutes, so Mori stopped waiting.",
     "notConnected": "The sign-in did not finish.",
     "stage": {
       "readyTitle": "Connect your {{name}} account to enable tools",
@@ -1404,7 +1404,7 @@
       "startDevice": "Start device sign-in",
       "footerSummary": "Host: {{host}} · {{protocol}}",
       "browserTitle": "Finish signing in to {{name}} in your browser",
-      "browserBody": "Kettu returns to the front automatically once approved. If the page did not open, reopen it or copy the link below.",
+      "browserBody": "Mori returns to the front automatically once approved. If the page did not open, reopen it or copy the link below.",
       "preparing": "Preparing OAuth authorization for {{name}}…",
       "headlessTitle": "Could not open a browser on {{host}}",
       "stepsLabel": "Connection progress",
@@ -1418,7 +1418,7 @@
       "openAgainOnHost": "Open on {{host}} again",
       "timeoutNote": "Loopback listener closes in {{time}}",
       "deviceCodeLabel": "One-time device code",
-      "deviceBody": "Click below to copy the code and open {{url}}. Once confirmed, Kettu discovers available tools automatically.",
+      "deviceBody": "Click below to copy the code and open {{url}}. Once confirmed, Mori discovers available tools automatically.",
       "copyAndOpen": "Copy code & open {{service}}",
       "copiedOpening": "Copied · opening {{service}}…",
       "expiresIn": "Expires in {{time}}",
@@ -1543,8 +1543,8 @@
       "notRead": "The file is still being read.",
       "changedWhileShown": "The file changed while you were looking at it. This is the new version; look at it again before you approve.",
       "failed": "Couldn’t approve it: {{error}}",
-      "communityText": "Added from {{publisher}} on the Kettu Marketplace, version {{version}}.",
-      "missingTools": "It names MCP servers or Skills that aren’t installed in Kettu on this computer: {{tools}}. Install them before it can start a task.",
+      "communityText": "Added from {{publisher}} on the upstream extension catalog, version {{version}}.",
+      "missingTools": "It names MCP servers or Skills that aren’t installed in Mori on this computer: {{tools}}. Install them before it can start a task.",
       "diffSummaryLabel": "Structured security summary",
       "diffStepsAdded": "+{{count}} step(s) added",
       "diffStepsRemoved": "-{{count}} step(s) removed",
@@ -1608,7 +1608,7 @@
       "outcomes": "Outcomes",
       "upTo_one": "up to {{count}} time",
       "upTo_other": "up to {{count}} times",
-      "yourStep": "Your step: Kettu asks you and waits for your answer",
+      "yourStep": "Your step: Mori asks you and waits for your answer",
       "first": "First step: the agent you start with",
       "reviews": "Reviews {{steps}}; never the same agent and model",
       "hint": "“{{hint}}”",
@@ -1643,7 +1643,7 @@
       "sessionGone": "A session that is gone"
     },
     "newVersion": "New version {{version}}",
-    "communityEmpty": "Nothing here yet. Workflows people publish to the Kettu Marketplace show up here.",
+    "communityEmpty": "Nothing here yet. Workflows people publish to the upstream extension catalog show up here.",
     "row": {
       "steps_one": "{{count}} step",
       "steps_other": "{{count}} steps",
@@ -1705,35 +1705,35 @@
     }
   },
   "community": {
-    "skillNote": "Kettu downloads it from the Kettu Marketplace, checks every file, keeps it on this computer and hands it to these agents when a session starts.",
-    "signedOut": "Sign in to Kettu to see what the community published.",
+    "skillNote": "Mori downloads it from the upstream extension catalog, checks every file, keeps it on this computer and hands it to these agents when a session starts.",
+    "signedOut": "Enable the optional upstream public catalog to browse community items anonymously.",
     "signIn": "Sign in",
     "openAgain": "Open again",
     "openAccount": "Account settings",
     "openSettings": "Open settings",
     "readFailed": "Couldn’t read this listing",
-    "gone": "This is no longer in the Kettu Marketplace.",
+    "gone": "This is no longer in the upstream extension catalog.",
     "goneTitle": "No longer listed",
-    "goneKept": "{{name}} is no longer in the Kettu Marketplace. What you installed stays, without updates.",
-    "takenDown": "This was taken down from the Kettu Marketplace.",
+    "goneKept": "{{name}} is no longer in the upstream extension catalog. What you installed stays, without updates.",
+    "takenDown": "This was taken down from the upstream extension catalog.",
     "takenDownTitle": "Taken down",
     "preview": {
       "title": "Viewing as others",
       "public": "This is how your listing looks to other people. Install and Report a problem are off here.",
       "unlisted": "It’s unlisted, so it’s out of the directory and search. Only people who installed it can open this page.",
-      "takenDown": "Kettu took it down, so this is all others see. The reason shows only on your listing’s page.",
+      "takenDown": "Mori took it down, so this is all others see. The reason shows only on your listing’s page.",
       "private": "Only you can see it",
       "privateText": "It’s Only me, so no one else can open this page.",
       "back": "Back to your listing",
       "installOff": "Install from the listing’s own page, not from this preview."
     },
-    "takenDownKept": "{{name}} was taken down from the Kettu Marketplace. What you installed keeps working, without updates. Only a plugin Kettu recalls is turned off.",
+    "takenDownKept": "{{name}} was taken down from the upstream extension catalog. What you installed keeps working, without updates. Only a plugin Mori recalls is turned off.",
     "byYou": "{{handle}} · you",
     "trust": "Community",
-    "kettu": "Kettu",
-    "source": "Kettu Marketplace",
+    "kettu": "Upstream project",
+    "source": "Upstream catalog",
     "onlyMe": "Only me",
-    "cannotRun": "Kettu can’t run this MCP server: it names no package or https remote that Kettu runs.",
+    "cannotRun": "Mori can’t run this MCP server: it names no package or https remote that Mori runs.",
     "kinds": {
       "mcp": "MCP server",
       "plugin": "Plugin",
@@ -1754,7 +1754,7 @@
     },
     "report": "Report a problem",
     "reportTitle": "Report {{name}}",
-    "reportDescription": "Tell the Kettu Marketplace what’s wrong with it. Your reason and your words go with your account; anything else sent is shown here first.",
+    "reportDescription": "Tell the upstream extension catalog what’s wrong with it. Your reason and your words go with your account; anything else sent is shown here first.",
     "reportLabel": "What’s wrong",
     "reportPlaceholder": "What you saw, and when",
     "reportSend": "Send report",
@@ -1762,17 +1762,17 @@
     "updating": "Updating",
     "updateLine": "{{version}} available",
     "takenDownLine": "Taken down",
-    "workflowTools": "It can start a task once you approve it and every MCP server and Skill it names is installed in Kettu on this computer."
+    "workflowTools": "It can start a task once you approve it and every MCP server and Skill it names is installed in Mori on this computer."
   },
   "published": {
     "publish": "Publish",
     "ask": "Ask an agent",
     "askLine": "Start a session that publishes a folder",
     "folder": "From a folder…",
-    "folderLine": "Kettu checks it and asks you to confirm",
-    "askPrompt": "Check the skill, plugin or MCP server in this project and publish it to the Kettu Marketplace.",
-    "askVersionPrompt": "Publish a new version of {{name}} from {{folder}} to the Kettu Marketplace, with short notes on what changed.",
-    "askVersionPromptAnywhere": "Publish a new version of {{name}} to the Kettu Marketplace, with short notes on what changed.",
+    "folderLine": "Mori checks it and asks you to confirm",
+    "askPrompt": "Check the skill, plugin or MCP server in this project and publish it to the upstream extension catalog.",
+    "askVersionPrompt": "Publish a new version of {{name}} from {{folder}} to the upstream extension catalog, with short notes on what changed.",
+    "askVersionPromptAnywhere": "Publish a new version of {{name}} to the upstream extension catalog, with short notes on what changed.",
     "fromOrigin": "From {{folder}}",
     "fromOriginLine": "The folder it was last published from",
     "me": {
@@ -1859,15 +1859,15 @@
       "unlistLine": "People who have it keep it",
       "listAgain": "List again",
       "delete": "Delete…",
-      "convert": "Convert to a Kettu plugin",
-      "convertLine": "Makes a Kettu plugin from its files, to check and publish",
+      "convert": "Convert to a Mori plugin",
+      "convertLine": "Makes a Mori plugin from its files, to check and publish",
       "viewAsOthersClosed": "Claude Code and Codex plugins are no longer listed"
     },
-    "foot": "Agents publish with the Marketplace tools of Kettu’s built-in MCP server, and each publish waits for your OK in the session.",
+    "foot": "Agents publish with the Marketplace tools of Mori’s built-in MCP server, and each publish waits for your OK in the session.",
     "seeTools": "See the tools",
     "empty": {
       "title": "Share what you made for agents",
-      "text": "Ask an agent to publish a skill, a plugin or an MCP server. It checks the folder with Kettu’s built-in tools, and nothing goes out until you confirm in the session.",
+      "text": "Ask an agent to publish a skill, a plugin or an MCP server. It checks the folder with Mori’s built-in tools, and nothing goes out until you confirm in the session.",
       "start": "Start a session",
       "or": "or <ref>publish a folder yourself</ref>",
       "who": "Everyone, or only you",
@@ -1894,13 +1894,13 @@
       "folder": {
         "checking": "Checking {{folder}}…",
         "nothing": "Nothing to publish here",
-        "nothingText": "Kettu publishes a folder with a SKILL.md, a .claude-plugin or .codex-plugin folder, or a server.json.",
+        "nothingText": "Mori publishes a folder with a SKILL.md, a .claude-plugin or .codex-plugin folder, or a server.json.",
         "problems": "Fix these first, then check again:",
         "checkAgain": "Check again",
         "failed": "Couldn’t publish: {{error}}",
         "convertTitle": "This is a {{harness}} plugin",
-        "convertText": "The Kettu Marketplace takes Kettu plugins. Kettu can make one from it in a new folder next to it, and leaves this folder as it is. You review what came over before anything is published.",
-        "convert": "Convert to a Kettu plugin"
+        "convertText": "The upstream extension catalog takes Mori plugins. Mori can make one from it in a new folder next to it, and leaves this folder as it is. You review what came over before anything is published.",
+        "convert": "Convert to a Mori plugin"
       },
       "profile": {
         "title": "Edit your publisher profile",
@@ -1918,7 +1918,7 @@
         "visibleTo": "Visible to",
         "hint": {
           "link": "Not listed or found by search. Anyone with its link can see and install it.",
-          "public": "Listed in the Marketplace for anyone signed in to Kettu.",
+          "public": "Listed in the Marketplace for anyone signed in to Mori.",
           "privateToPublic": "Switching from private to public runs a safety scan and may hold versions for review before listing.",
           "private": "Not listed. Installs on the computers signed in to your account, and counts against your cloud storage.",
           "unlisted": "Out of the Marketplace. People who have it keep it and its updates."
@@ -1986,12 +1986,12 @@
         "folderIn": "in {{project}}",
         "worksWith": "Works with"
       },
-      "countsOnly": "Installs are counts only: Kettu doesn’t tell you who installed it.",
-      "takenDown": "Kettu took it down: {{reason}} It’s out of the Marketplace and takes no new versions; you can still change it, withdraw a version or delete it.",
+      "countsOnly": "Installs are counts only: Mori doesn’t tell you who installed it.",
+      "takenDown": "Mori took it down: {{reason}} It’s out of the Marketplace and takes no new versions; you can still change it, withdraw a version or delete it.",
       "missingTitle": "This isn’t one of yours",
       "missingText": "It may have been deleted.",
       "backToPublished": "Back to Published",
-      "closed": "This Claude Code or Codex plugin takes no new versions and can’t be installed any more. Convert it to a Kettu plugin to keep publishing it; the listing stays as it is."
+      "closed": "This Claude Code or Codex plugin takes no new versions and can’t be installed any more. Convert it to a Mori plugin to keep publishing it; the listing stays as it is."
     },
     "checks": {
       "paths": {
@@ -2030,19 +2030,19 @@
       "skipped": "Skipped: {{note}}"
     },
     "signedOut": {
-      "title": "Sign in to publish to Kettu Marketplace",
-      "text": "Share your plugins, skills, MCP servers, and workflows with everyone or keep them private across your own computers."
+      "title": "Publishing unavailable in Mori",
+      "text": "Share extensions through GitHub or local files. The optional upstream public catalog supports anonymous browsing and installation."
     }
   },
   "builtin": {
-    "line": "Kettu’s own tools for your agents. Turn off whole groups or individual tools to save context, keeping built-in skills and prompts in sync.",
+    "line": "Mori’s own tools for your agents. Turn off whole groups or individual tools to save context, keeping built-in skills and prompts in sync.",
     "facts": {
       "from": "From",
-      "builtInto": "Built into Kettu",
+      "builtInto": "Built into Mori",
       "tools": "Tools",
       "skills": "Built-in skills"
     },
-    "about": "Agents use it to work with Kettu itself: sessions, artifacts, the browser, your computer and devices, the terminal, memory and plans. Turn off capabilities you do not need to trim context overhead.",
+    "about": "Agents use it to work with Mori itself: sessions, artifacts, the browser, your computer and devices, the terminal, memory and plans. Turn off capabilities you do not need to trim context overhead.",
     "tools": "Tools",
     "enabledOfTotal": "{{on}} of {{total}} tools on",
     "savedTokens": "~{{tokens}} tokens saved",
@@ -2058,7 +2058,7 @@
     "openLinkedSkill": "View skill {{name}}",
     "skillLinkedOff": "{{name}} off with group",
     "skillSoloOff": "{{name}} skill off",
-    "infraNote": "{{count}} protocol tools ({{tools}}) follow active features automatically and stay managed by Kettu.",
+    "infraNote": "{{count}} protocol tools ({{tools}}) follow active features automatically and stay managed by Mori.",
     "presets": {
       "label": "Presets",
       "full": "All on",
@@ -2075,7 +2075,7 @@
     "runtimeNote": {
       "workflows": "Affects regular sessions only; active workflow steps always keep report_step and pick_step_agents.",
       "bots": "Affects regular sessions only; Bot main and work sessions keep required coordination tools.",
-      "plugins": "Provided by installed Kettu plugins; manage them under Installed › Plugins."
+      "plugins": "Provided by installed Mori plugins; manage them under Installed › Plugins."
     },
     "contextCard": {
       "title": "Estimated context",
@@ -2107,12 +2107,12 @@
       "plugins": "Plugins"
     },
     "new": "New",
-    "whileSignedIn": "While you’re signed in to Kettu",
+    "whileSignedIn": "While you’re signed in to Mori",
     "waits": "Waits for you",
     "more": "+ {{count}} more",
     "marketTools": {
       "marketplace_check": "Reads a folder, works out what it is and runs the checks publishing would. Uploads nothing.",
-      "marketplace_convert": "Turns a Claude Code or Codex plugin into a Kettu plugin in a new folder next to it. The original is not changed.",
+      "marketplace_convert": "Turns a Claude Code or Codex plugin into a Mori plugin in a new folder next to it. The original is not changed.",
       "marketplace_publish": "Publishes a folder as a new listing or a new version of one of yours.",
       "marketplace_mine": "Lists what you published: versions, who can see it, installs and problems.",
       "marketplace_unlist": "Takes a public listing out of the Marketplace; people who have it keep it.",
@@ -2123,20 +2123,20 @@
     "side": {
       "kindValue": "MCP server",
       "runs": "Runs",
-      "runsMac": "Inside Kettu on this Mac",
-      "runsComputer": "Inside Kettu on this computer",
-      "runsOn": "Inside Kettu on {{host}}",
+      "runsMac": "Inside Mori on this Mac",
+      "runsComputer": "Inside Mori on this computer",
+      "runsOn": "Inside Mori on {{host}}",
       "signedIn": "Signed in",
       "notSignedIn": "Not signed in"
     },
     "external": {
       "title": "External agents",
-      "enableTitle": "Expose Kettu MCP to external local agents",
-      "enableDesc": "Let external MCP clients on this computer (such as Claude Desktop, Cursor, or CLI assistants) orchestrate Kettu sessions, artifacts, memory, browser, devices, and terminals.",
+      "enableTitle": "Expose Mori MCP to external local agents",
+      "enableDesc": "Let external MCP clients on this computer (such as Claude Desktop, Cursor, or CLI assistants) orchestrate Mori sessions, artifacts, memory, browser, devices, and terminals.",
       "exposedTools": "{{count}} tools exposed",
       "activeConnections": "{{count}} active connections",
       "stdioTitle": "Stdio bridge (recommended)",
-      "stdioDesc": "Zero-config local bridge that discovers Kettu’s port and private key automatically.",
+      "stdioDesc": "Zero-config local bridge that discovers Mori’s port and private key automatically.",
       "copyCommand": "Copy command",
       "copyJson": "Copy JSON",
       "httpTitle": "Local Streamable HTTP endpoint",
@@ -2160,10 +2160,10 @@
   "bundle": {
     "kind": "MCP bundle (.mcpb)",
     "from": "from {{host}}",
-    "note": "Downloaded only when you click Install. Before anything runs, Kettu shows what it runs and what you fill in.",
+    "note": "Downloaded only when you click Install. Before anything runs, Mori shows what it runs and what you fill in.",
     "preparing": "Checking",
     "runs": "Will run",
-    "nodeRuntime": "Kettu’s Node.js",
+    "nodeRuntime": "Mori’s Node.js",
     "blockedTitle": "Can’t install {{name}} here",
     "addValue": "Add another",
     "choose": "Choose",
@@ -2189,7 +2189,7 @@
       },
       "agent": {
         "title": "Let each agent run it",
-        "line": "As before Kettu ran servers: each agent starts its own copy and gets its keys, and calls are not filtered or recorded."
+        "line": "As before Mori ran servers: each agent starts its own copy and gets its keys, and calls are not filtered or recorded."
       }
     },
     "idle": "Stop when idle for",
@@ -2203,80 +2203,80 @@
   },
   "mcpTerminal": {
     "title": "Terminal and apps",
-    "count": "{{using}} of {{count}} use Kettu’s servers",
-    "lede": "Let the agents you run in a terminal, and the apps on this computer, use Kettu’s MCP servers. Kettu backs up each file first.",
+    "count": "{{using}} of {{count}} use upstream servers",
+    "lede": "Let the agents you run in a terminal, and the apps on this computer, use Mori’s MCP servers. Mori backs up each file first.",
     "failed": "Couldn’t read the agents’ and apps’ files.",
-    "uses": "Uses Kettu’s servers",
+    "uses": "Uses upstream servers",
     "noOwn": "No servers of its own",
     "own_one": "Its own {{count}} server",
     "own_other": "Its own {{count}} servers",
-    "changed_one": "{{count}} entry changed outside Kettu",
-    "changed_other": "{{count}} entries changed outside Kettu",
+    "changed_one": "{{count}} entry changed outside Mori",
+    "changed_other": "{{count}} entries changed outside Mori",
     "backedUp": "Backed up {{when}}",
     "shared": "{{apps}} reads this file too",
     "invalidJson": "Invalid JSON",
     "unsupported": {
-      "format": "Kettu can’t write this agent’s file yet",
-      "no-bridge": "This copy of Kettu has no bridge program"
+      "format": "Mori can’t write this agent’s file yet",
+      "no-bridge": "This copy of Mori has no bridge program"
     },
     "review": "Review",
-    "switch": "Use Kettu’s servers in {{agent}}’s terminal",
+    "switch": "Use upstream servers in {{agent}}’s terminal",
     "menu": "More for {{agent}}",
     "restoreMenu": "Restore a backup…",
     "turnOff": "Turn off",
     "turnOn": "Turn on",
     "cancel": "Cancel",
     "alsoInTerminal": "Also in the terminal",
-    "loginNote": "Kettu doesn’t open at login. Until you open it, these servers don’t connect in a terminal or an app.",
-    "openAtLogin": "Open Kettu at login",
-    "loginHint": "The servers in a terminal or an app connect through Kettu, so it needs to be running.",
-    "onTitle": "Use Kettu’s MCP servers in {{agent}}’s terminal",
-    "onSub_one": "Kettu changes one file:",
-    "onSub_other": "Kettu changes {{count}} files:",
+    "loginNote": "Mori doesn’t open at login. Until you open it, these servers don’t connect in a terminal or an app.",
+    "openAtLogin": "Open Mori at login",
+    "loginHint": "The servers in a terminal or an app connect through Mori, so it needs to be running.",
+    "onTitle": "Use Mori’s MCP servers in {{agent}}’s terminal",
+    "onSub_one": "Mori changes one file:",
+    "onSub_other": "Mori changes {{count}} files:",
     "onlyKey": "Only {{key}} changes",
     "toolsKey_one": "{{count}} tool turned off, in {{key}}",
     "toolsKey_other": "{{count}} tools turned off, in {{key}}",
     "show": "Show",
-    "importsFirst": "First, {{agent}}’s own servers move into Kettu",
+    "importsFirst": "First, {{agent}}’s own servers move into Mori",
     "imported": "Imported",
     "keyMoves": "Its key moves into the keychain",
-    "thenGets": "Then {{agent}} gets these through Kettu",
-    "noServers": "None of Kettu’s servers go to this agent yet.",
+    "thenGets": "Then {{agent}} gets these through Mori",
+    "noServers": "None of upstream servers go to this agent yet.",
     "replaces": "Replaces its own",
     "added": "Added",
-    "bridgeNote": "Each entry only starts Kettu’s bridge program. No keys, ports or tokens are written into the file.",
+    "bridgeNote": "Each entry only starts Mori’s bridge program. No keys, ports or tokens are written into the file.",
     "exact": "Show the exact change",
     "restartNote": "{{agent}} sessions already open in a terminal pick this up when they restart.",
-    "turnedOn": "{{agent}} in a terminal now uses Kettu’s servers",
-    "offTitle": "Stop using Kettu’s servers in {{agent}}’s terminal?",
-    "offSub": "Kettu puts {{file}} back as {{agent}} had it.",
+    "turnedOn": "{{agent}} in a terminal now uses upstream servers",
+    "offTitle": "Stop using upstream servers in {{agent}}’s terminal?",
+    "offSub": "Mori puts {{file}} back as {{agent}} had it.",
     "comeBack": "{{agent}}’s own entries come back",
     "back": "Back",
     "keyBack": "With its key, as before",
-    "removedGroup": "Entries Kettu added are removed",
+    "removedGroup": "Entries Mori added are removed",
     "removed": "Removed",
     "goesWithout": "{{agent}} goes without it in a terminal",
-    "offNote": "Kettu sessions keep every server as they are.",
-    "offToolsNote": "Kettu sessions keep every server as they are. The tools Kettu turned off in the file are turned on again.",
+    "offNote": "Mori sessions keep every server as they are.",
+    "offToolsNote": "Mori sessions keep every server as they are. The tools Mori turned off in the file are turned on again.",
     "turnedOff": "{{agent}} in a terminal uses its own servers again",
     "driftTitle": "{{agent}}’s file changed",
-    "driftSub_one": "In {{file}}, {{count}} entry Kettu wrote was changed outside Kettu. Kettu won’t change it back on its own.",
-    "driftSub_other": "In {{file}}, {{count}} entries Kettu wrote were changed outside Kettu. Kettu won’t change them back on its own.",
+    "driftSub_one": "In {{file}}, {{count}} entry Mori wrote was changed outside Mori. Mori won’t change it back on its own.",
+    "driftSub_other": "In {{file}}, {{count}} entries Mori wrote were changed outside Mori. Mori won’t change them back on its own.",
     "driftChanged": "Changed",
     "driftRemoved": "Removed",
     "keepFile": "Keep the file’s version",
-    "keepFileHint": "{{agent}} runs it itself, and Kettu lists it under Found elsewhere",
+    "keepFileHint": "{{agent}} runs it itself, and Mori lists it under Found elsewhere",
     "fileHasKey": "has a key",
     "leaveOut": "Leave it out",
     "leaveOutHint": "{{agent}} goes without this server in a terminal",
-    "putBack": "Put Kettu’s back",
-    "putBackHint": "{{agent}} gets it through Kettu again",
-    "backupAgain": "Kettu backs up the file again before it writes.",
+    "putBack": "Put Mori’s back",
+    "putBackHint": "{{agent}} gets it through Mori again",
+    "backupAgain": "Mori backs up the file again before it writes.",
     "later": "Decide later",
     "apply": "Apply",
     "restoreTitle": "Restore {{file}}",
-    "restoreSub": "Kettu backed up the file before each change it made.",
-    "beforeTakeover": "Before Kettu, {{when}}",
+    "restoreSub": "Mori backed up the file before each change it made.",
+    "beforeTakeover": "Before Mori, {{when}}",
     "before": {
       "takeover": "Before turning on, {{when}}",
       "update": "Before an update, {{when}}",
@@ -2285,20 +2285,20 @@
       "off": "Before turning off, {{when}}"
     },
     "ownAsYouHad": "Its own servers, as you had them. Restoring this turns it off.",
-    "kettuServers_one": "{{count}} server through Kettu",
-    "kettuServers_other": "{{count}} servers through Kettu",
+    "kettuServers_one": "{{count}} server through Mori",
+    "kettuServers_other": "{{count}} servers through Mori",
     "restore": "Restore",
     "restoreWarn": "Changes made to the file since then are lost.",
     "sealed": "Every backup is encrypted, its key kept in the keychain.",
     "restored": "{{file}} restored",
     "app": {
-      "switch": "Use Kettu’s servers in {{agent}}",
-      "onTitle": "Use Kettu’s MCP servers in {{agent}}",
-      "rule": "{{agent}} gets the servers Kettu gives every agent.",
-      "importsFirst": "First, {{agent}}’s own servers move into Kettu, for every agent",
-      "noServers": "Kettu has no servers for every agent yet.",
-      "turnedOn": "{{agent}} now uses Kettu’s servers",
-      "offTitle": "Stop using Kettu’s servers in {{agent}}?",
+      "switch": "Use upstream servers in {{agent}}",
+      "onTitle": "Use Mori’s MCP servers in {{agent}}",
+      "rule": "{{agent}} gets the servers Mori gives every agent.",
+      "importsFirst": "First, {{agent}}’s own servers move into Mori, for every agent",
+      "noServers": "Mori has no servers for every agent yet.",
+      "turnedOn": "{{agent}} now uses upstream servers",
+      "offTitle": "Stop using upstream servers in {{agent}}?",
       "goesWithout": "{{agent}} goes without it",
       "turnedOff": "{{agent}} uses its own servers again",
       "leaveOutHint": "{{agent}} goes without this server",
@@ -2354,7 +2354,7 @@
     "renameConflict": "This name is already used or needs to be changed.",
     "importAs": "Import as",
     "importTitle": "Import MCP servers",
-    "alreadyKept": "Already in Kettu",
+    "alreadyKept": "Already in Mori",
     "keepOriginal": "The agents’ own entries stay in place and keep working in the terminal.",
     "notNow": "Not now",
     "importCount": "Import {{count}}",
@@ -2400,7 +2400,7 @@
     "save": "Save changes",
     "change": "Change",
     "loginShell": "Read from the login shell",
-    "remove": "Remove from Kettu",
+    "remove": "Remove from Mori",
     "tabs": {
       "overview": "Overview",
       "tools": "Tools",
@@ -2450,8 +2450,8 @@
       "projectsExcept": "All but these",
       "noProjects": "No projects on this computer yet.",
       "namesOnly": "Looks tools up when it needs them, so it carries their names only.",
-      "gateway": "Goes through Kettu's gateway, so this server costs it no context.",
-      "gatewayLarge": "Carries this one in full; larger servers go through Kettu's gateway.",
+      "gateway": "Goes through Mori's gateway, so this server costs it no context.",
+      "gatewayLarge": "Carries this one in full; larger servers go through Mori's gateway.",
       "perTurn": "~{{tokens}} tokens / turn",
       "agentSwitch": "Give it to {{name}}",
       "toolsUnknown": "Its tools show here once a session or a check has listed them.",
@@ -2504,12 +2504,12 @@
       "why": {
         "tool-error": "The tool reported an error. What it said is in the session.",
         "error": "The call failed.",
-        "refused": "Kettu refused the call.",
+        "refused": "Mori refused the call.",
         "cancelled": "The agent cancelled the call."
       },
       "next": {
-        "error": "Kettu checks the server after a failed call; see Status on Overview, and Logs for a command server.",
-        "refused": "Kettu refuses a tool or server turned off in it; turn it back on to allow the call."
+        "error": "Mori checks the server after a failed call; see Status on Overview, and Logs for a command server.",
+        "refused": "Mori refuses a tool or server turned off in it; turn it back on to allow the call."
       },
       "openInSession": "Open in session",
       "callsKept": "Calls are kept for 30 days. What was sent and returned stays in the session.",
@@ -2534,8 +2534,8 @@
       "heldBanner_other": "{{count}} tools changed on {{date}}; agents don't get them until you accept them.",
       "noteBanner_one": "{{count}} tool changed on {{date}}. Its source is trusted, so agents already have it.",
       "noteBanner_other": "{{count}} tools changed on {{date}}. Their source is trusted, so agents already have them.",
-      "byAgentBanner_one": "{{count}} tool changed on {{date}}. Each agent runs this server itself, so Kettu cannot hold it back.",
-      "byAgentBanner_other": "{{count}} tools changed on {{date}}. Each agent runs this server itself, so Kettu cannot hold them back.",
+      "byAgentBanner_one": "{{count}} tool changed on {{date}}. Each agent runs this server itself, so Mori cannot hold it back.",
+      "byAgentBanner_other": "{{count}} tools changed on {{date}}. Each agent runs this server itself, so Mori cannot hold them back.",
       "reviewChanges": "Review changes"
     },
     "heldTag_one": "{{count}} tool changed, held back",
@@ -2556,7 +2556,7 @@
       "guard": {
         "hold": "{{tally}}. Agents do not get them until you accept them.",
         "note": "{{tally}}. The source is trusted, so agents have them already; accepting stops the notice.",
-        "by-agent": "{{tally}}. Each agent runs this server itself, so Kettu cannot hold them back; accepting stops the notice."
+        "by-agent": "{{tally}}. Each agent runs this server itself, so Mori cannot hold them back; accepting stops the notice."
       },
       "group": {
         "changed": "Changed",
@@ -2652,7 +2652,7 @@
     "hostMenuHeading": "Manage host",
     "hostOffline": "Offline",
     "switchHost": "Switch host",
-    "cloudOffShort": "Kettu services are off",
+    "cloudOffShort": "Mori services are off",
     "guestBrowsing": "Browsing public catalog",
     "attentionCount": "{{count}} items need attention",
     "attentionBar": "{{count}} items need attention on this host",
@@ -2672,8 +2672,8 @@
       "builtin": "Built-in & External"
     },
     "overviewSub": {
-      "plugins": "Installed Kettu plugins",
-      "mcp": "Kettu built-in and managed servers",
+      "plugins": "Installed Mori plugins",
+      "mcp": "Mori built-in and managed servers",
       "skills": "Managed and built-in skills",
       "workflows": "Library workflows & approvals",
       "commands": "Custom slash commands and roles",
@@ -2682,13 +2682,13 @@
     "commands": {
       "title": "Slash commands",
       "openFolder": "Open folder",
-      "note": "Markdown command files from your Kettu commands folder and installed plugins.",
+      "note": "Markdown command files from your Mori commands folder and installed plugins.",
       "empty": "No custom commands found on this host yet."
     },
     "roles": {
       "title": "Roles",
       "openFolder": "Open folder",
-      "note": "Reusable session roles from your Kettu roles folder and installed plugins.",
+      "note": "Reusable session roles from your Mori roles folder and installed plugins.",
       "empty": "No custom roles found on this host yet."
     },
     "publishHere": "Publish…",
@@ -2746,9 +2746,9 @@
       "loading": "Reading skill files…",
       "treeTitle": "Files ({{count}})"
     },
-    "builtinNote": "Built into Kettu. Turning it off alone stops injecting this skill and removes its prompt reference while keeping MCP tools available.",
+    "builtinNote": "Built into Mori. Turning it off alone stops injecting this skill and removes its prompt reference while keeping MCP tools available.",
     "disabledByMcp": "Off with built-in MCP",
-    "disabledByMcpHint": "Its linked Kettu built-in MCP group is turned off, so this skill is paused automatically. Turn the group back on in Kettu built-in MCP to re-enable it.",
+    "disabledByMcpHint": "Its linked Mori built-in MCP group is turned off, so this skill is paused automatically. Turn the group back on in Mori built-in MCP to re-enable it.",
     "soloOffTag": "Skill only off",
     "enableInMcp": "Enable in MCP",
     "linkedMcpGroup": "Linked MCP group",
@@ -2763,8 +2763,8 @@
       "unreadable": "Local source can’t be read",
       "changedNote": "The files in this folder changed. Agents use the earlier version until you sync.",
       "blockedNote": "The files in this folder changed, but can’t be synced as they are. Agents keep using the earlier version. Reason: {{reason}}",
-      "missingNote": "This folder can’t be found. The skill still works, from the copy Kettu keeps.",
-      "unreadableNote": "This folder can’t be read. The skill still works, from the copy Kettu keeps. Reason: {{reason}}",
+      "missingNote": "This folder can’t be found. The skill still works, from the copy Mori keeps.",
+      "unreadableNote": "This folder can’t be read. The skill still works, from the copy Mori keeps. Reason: {{reason}}",
       "sync": "Sync",
       "syncAll": "Sync all",
       "hintLead_one": "{{count}} skill changed in its local folder.",
@@ -2782,7 +2782,7 @@
     },
     "checkUpdates": "Check for updates",
     "rescan": "Rescan",
-    "importToKettu": "Import to Kettu",
+    "importToKettu": "Import to Mori",
     "localPreview": {
       "title": "Add skill from folder",
       "checking": "Checking folder and SKILL.md…",
@@ -2794,7 +2794,7 @@
       "nameReserved": "Windows reserves this name. Choose another.",
       "files": "Files to copy ({{count}})",
       "batchTitle": "Add {{count}} skills from folders",
-      "batchSubtitle": "Review the selected local skills before copying them into Kettu.",
+      "batchSubtitle": "Review the selected local skills before copying them into Mori.",
       "checkingBatch": "Checking folders and SKILL.md ({{done}}/{{total}})…",
       "batchSummary_one": "{{count}} skill ready · {{files}} files ({{size}})",
       "batchSummary_other": "{{count}} skills ready · {{files}} files ({{size}})",
@@ -2808,11 +2808,11 @@
       "statusRenamed": "Installed as {{name}}",
       "statusReplaced": "Replaced",
       "statusFailed": "Failed",
-      "batchConflictExisting_one": "{{count}} selected skill already exists in Kettu. Choose whether to keep both (rename) or replace existing skills.",
-      "batchConflictExisting_other": "{{count}} selected skills already exist in Kettu. Choose whether to keep both (rename) or replace existing skills.",
+      "batchConflictExisting_one": "{{count}} selected skill already exists in Mori. Choose whether to keep both (rename) or replace existing skills.",
+      "batchConflictExisting_other": "{{count}} selected skills already exist in Mori. Choose whether to keep both (rename) or replace existing skills.",
       "batchConflictDuplicate_one": "{{count}} selected skill shares a name with another skill in this batch and will be renamed automatically so all are kept.",
       "batchConflictDuplicate_other": "{{count}} selected skills share a name with other skills in this batch and will be renamed automatically so all are kept.",
-      "batchConflictBoth": "{{existing}} selected skills already exist in Kettu, and {{duplicates}} share a name within this batch (batch duplicates will be renamed automatically).",
+      "batchConflictBoth": "{{existing}} selected skills already exist in Mori, and {{duplicates}} share a name within this batch (batch duplicates will be renamed automatically).",
       "installBatch_one": "Install {{count}} skill",
       "installBatch_other": "Install {{count}} skills",
       "installingBatch": "Installing {{current}}/{{total}}…",
@@ -2827,9 +2827,9 @@
       "installFailedGeneric": "Could not install this skill."
     },
     "conflict": {
-      "title": "{{name}} already exists in Kettu",
+      "title": "{{name}} already exists in Mori",
       "summary": "A managed skill named {{name}} already exists (from {{from}}). Choose how to proceed.",
-      "existing": "Existing in Kettu",
+      "existing": "Existing in Mori",
       "incoming": "Incoming skill",
       "keepBoth": "Keep both (rename)",
       "replace": "Replace existing",
@@ -2838,17 +2838,17 @@
     },
     "library": {
       "yourSkills": "Your skills",
-      "yourSkillsNote": "Skills managed by Kettu and built-in Kettu skills handed to your agents.",
+      "yourSkillsNote": "Skills managed by Mori and built-in Mori skills handed to your agents.",
       "foundElsewhere": "Found elsewhere",
-      "foundElsewhereNote": "Skills discovered in external agent folders such as ~/.claude/skills and ~/.agents/skills. Import them into Kettu to manage once across all agents.",
-      "noneElsewhere": "No external skills found outside Kettu.",
+      "foundElsewhereNote": "Skills discovered in external agent folders such as ~/.claude/skills and ~/.agents/skills. Import them into Mori to manage once across all agents.",
+      "noneElsewhere": "No external skills found outside Mori.",
       "syncTitle": "Sync to terminal CLI",
       "openTerminalSync": "Terminal & apps",
-      "syncNote": "Kettu automatically hands enabled skills to {{count}} ready agents on this host.",
-      "syncSymlinkNote": "Kettu sessions inject enabled skills automatically. Optionally enable managed directory symlinks below for terminal CLIs (Kettu only touches its own symlinks and restores on disable).",
+      "syncNote": "Mori automatically hands enabled skills to {{count}} ready agents on this host.",
+      "syncSymlinkNote": "Mori sessions inject enabled skills automatically. Optionally enable managed directory symlinks below for terminal CLIs (Mori only touches its own symlinks and restores on disable).",
       "syncRowTitle": "Managed skill injection",
       "syncActive": "Active",
-      "syncRowDesc": "Claude Code, Codex, OpenCode, and Pi sessions automatically receive your enabled Kettu skills.",
+      "syncRowDesc": "Claude Code, Codex, OpenCode, and Pi sessions automatically receive your enabled Mori skills.",
       "symlinkCount": "{{count}} linked",
       "symlinkSkipped": "{{count}} local kept",
       "symlinkOnDesc": "Managed symlinks synced to {{dir}} (cleaned up when off)",
@@ -2872,7 +2872,7 @@
     "retry": "Try again",
     "updateBanner": {
       "title": "Plugin update v{{version}} available",
-      "fallbackBody": "Update this plugin in place without upgrading Kettu.",
+      "fallbackBody": "Update this plugin in place without upgrading Mori.",
       "action": "Update"
     },
     "uninstall": "Uninstall",
@@ -2891,11 +2891,11 @@
       "crashedTitle": "Stopped after repeated crashes",
       "crashedBody": "This plugin exited 3 times within a minute and was automatically disabled. System notifications have taken over so you will not miss alerts.",
       "protocolTitle": "Incompatible plugin version",
-      "protocolBody": "The installed plugin version is not compatible with this version of Kettu. Reinstall to fetch a matching release.",
+      "protocolBody": "The installed plugin version is not compatible with this version of Mori. Reinstall to fetch a matching release.",
       "missingTitle": "Plugin files missing",
       "missingBody": "The plugin files could not be found on disk. Reinstall to restore them; system notifications remain active.",
       "untrustedTitle": "Signature verification failed",
-      "untrustedBody": "Kettu refused to run this plugin because its signature or integrity check could not be verified.",
+      "untrustedBody": "Mori refused to run this plugin because its signature or integrity check could not be verified.",
       "installErrorTitle": "Installation failed",
       "updateErrorTitle": "Update failed"
     },
@@ -2927,7 +2927,7 @@
       "remoteHosts": "Include paired remote hosts",
       "remoteHostsDesc": "Show waiting approvals and turns from linked servers alongside This Mac.",
       "updateAlerts": "App update alerts",
-      "updateAlertsDesc": "Expand briefly when a Kettu update is downloaded or needs action.",
+      "updateAlertsDesc": "Expand briefly when a Mori update is downloaded or needs action.",
       "quotaAlerts": "Plan quota warnings",
       "quotaAlertsDesc": "Expand briefly when a plan limit window hits 90%, runs out, or resets.",
       "stuckThreshold": "Stuck tool threshold",
@@ -2942,7 +2942,7 @@
       "publisher": "Publisher",
       "version": "Version",
       "versionIndependent": "v{{version}} (independent channel)",
-      "versionSynced": "{{version}} (synced with Kettu)",
+      "versionSynced": "{{version}} (synced with Mori)",
       "diskSize": "Disk size",
       "signing": "Signing",
       "license": "License",
@@ -2981,19 +2981,19 @@
     },
     "sections": {
       "featured": "Featured",
-      "featuredSub": "Picked by the Kettu team this week",
+      "featuredSub": "Picked by the Mori team this week",
       "development": "Development",
       "design": "Design",
       "documents": "Documents and data",
       "bots": "Bots and notifications",
       "botsSub": "Reach your Bots from the chat apps you already use",
       "community": "From the community",
-      "communitySub": "Published by people who use Kettu · not reviewed by Kettu",
+      "communitySub": "Published by people who use Mori · not reviewed by Mori",
       "seeAll": "See all"
     },
     "workflows": {
       "intro": "A workflow splits a task into steps run by different agents, and stops where you need to decide. Pick one from the Workflow menu when you start a session.",
-      "fromKettu": "From Kettu",
+      "fromKettu": "From Mori",
       "fromCommunity": "From the community"
     },
     "toast": {
@@ -3037,21 +3037,21 @@
     },
     "needs": {
       "signInTo": "You sign in to {{name}}",
-      "signInBrowserDetail": "{{host}} opens in your browser. Kettu keeps the sign-in; agents never see it.",
-      "signInDeviceDetail": "You enter a short code at {{name}}. Kettu keeps the sign-in; agents never see it.",
+      "signInBrowserDetail": "{{host}} opens in your browser. Mori keeps the sign-in; agents never see it.",
+      "signInDeviceDetail": "You enter a short code at {{name}}. Mori keeps the sign-in; agents never see it.",
       "asksForKeys": "Asks for credentials",
-      "asksForKeysDetail": "Kept securely in Kettu’s keychain on this computer.",
+      "asksForKeysDetail": "Kept securely in Mori’s keychain on this computer.",
       "nothingToSetUp": "Nothing to set up",
       "noSignInDetail": "No account, key or sign-in.",
       "nothingRunsHere": "Nothing runs on this computer",
-      "remoteDetail": "Agents reach {{host}} through Kettu.",
+      "remoteDetail": "Agents reach {{host}} through Mori.",
       "runsOnComputer": "Runs on this computer",
       "instructionsOnly": "Instructions only",
       "instructionsOnlyDetail": "It runs no code and asks for no tools.",
-      "runsInSandbox": "Runs in Kettu’s sandbox",
-      "programsOutsideSandbox": "Runs programs outside Kettu’s sandbox",
+      "runsInSandbox": "Runs in Mori’s sandbox",
+      "programsOutsideSandbox": "Runs programs outside Mori’s sandbox",
       "ownProgram": "Runs a program of its own",
-      "scriptInSandbox": "Its script runs in Kettu’s sandbox",
+      "scriptInSandbox": "Its script runs in Mori’s sandbox",
       "sandboxDomains": "It can reach {{domains}} and nothing else."
     },
     "skill": {
@@ -3084,7 +3084,7 @@
       "usesAgentsDetail": "You can assign any agent you have to each step."
     },
     "plugin": {
-      "addsToKettu": "Adds to Kettu",
+      "addsToKettu": "Adds to Mori",
       "whatItAdds": "What it adds"
     },
     "adds": {
@@ -3117,8 +3117,8 @@
     },
     "import": {
       "title": "Import from your agents",
-      "subtitle": "Kettu keeps one copy of each and gives it to every agent. Your agents' own settings stay as they are.",
-      "empty": "Everything your agents set up is already in Kettu.",
+      "subtitle": "Mori keeps one copy of each and gives it to every agent. Your agents' own settings stay as they are.",
+      "empty": "Everything your agents set up is already in Mori.",
       "mcpMeta": "{{kind}} · in {{sources}}",
       "skillMeta": "{{kind}} · in {{folder}}",
       "selectionToolbar": "Selection actions",
@@ -3129,8 +3129,8 @@
       "selected": "{{count}} selected",
       "advanced": "Advanced options…",
       "confirm": "Import {{count}}",
-      "done_one": "Imported {{count}} item into Kettu",
-      "done_other": "Imported {{count}} items into Kettu"
+      "done_one": "Imported {{count}} item into Mori",
+      "done_other": "Imported {{count}} items into Mori"
     },
     "empty": {
       "title": "Nothing installed yet",
@@ -3147,7 +3147,7 @@
       "needsSignIn": "Needs sign-in",
       "signInNote": "Agents can't use {{name}} until you sign in again",
       "connError": "Connection error",
-      "connErrorNote": "Kettu could not reach this server",
+      "connErrorNote": "Mori could not reach this server",
       "waitingFor": "Waiting for {{what}}",
       "waitingNote": "Agents can’t use {{name}} until you fill in {{what}} in the settings of {{plugin}}",
       "toolsChanged_one": "{{count}} tool changed",
@@ -3158,7 +3158,7 @@
       "stopped": "Stopped",
       "updateNeedsReview": "Update needs review",
       "nativeFailedNote": "Restart it to try again",
-      "terminalDriftNote": "Changed outside Kettu",
+      "terminalDriftNote": "Changed outside Mori",
       "updatesCount_one": "{{count}} update",
       "updatesCount_other": "{{count}} updates",
       "updateAll": "Update all",
@@ -3174,7 +3174,7 @@
       "readyWithTools_one": "Ready · {{count}} tool",
       "readyWithTools_other": "Ready · {{count}} tools",
       "workflowMenu": "In the Workflow menu",
-      "builtIntoKettu": "Built into Kettu",
+      "builtIntoKettu": "Built into Mori",
       "builtInSummary": "Artifacts, browser, sessions and workflows · configurable MCP tool groups per agent",
       "builtInSummaryWithSkills_one": "Artifacts, browser, sessions, workflows and {{count}} built-in skill · configurable per agent",
       "builtInSummaryWithSkills_other": "Artifacts, browser, sessions, workflows and {{count}} built-in skills · configurable per agent"
@@ -3186,8 +3186,8 @@
       "allAgents": "All your agents",
       "allAgentsDesc": "Agents you add later get it too",
       "alsoInTerminal": "Also in the terminal",
-      "alsoInTerminalActive": "{{agents}} use Kettu's copy when you run them yourself",
-      "alsoInTerminalSetup": "Set up terminal sync so your CLI agents use Kettu's copy",
+      "alsoInTerminalActive": "{{agents}} use Mori's copy when you run them yourself",
+      "alsoInTerminalSetup": "Set up terminal sync so your CLI agents use Mori's copy",
       "manageTerminals": "Manage terminals",
       "toolsRatio": "{{on}} of {{total}} on",
       "toolsNotLoaded": "Tools not listed yet",
@@ -3201,7 +3201,7 @@
       "changeKeys": "Change keys",
       "versionLabel": "Version {{version}}",
       "fromRegistry": "From MCP Registry",
-      "fromKettu": "From Kettu Marketplace",
+      "fromKettu": "From upstream extension catalog",
       "viewInDiscover": "View in Discover",
       "uninstallDesc": "Removes it from every agent on {{computer}}",
       "managedByPluginDesc": "Uninstall its plugin to remove this server.",
@@ -3233,15 +3233,15 @@
       "plusWeek": "+{{count}} this week"
     },
     "signedOut": {
-      "title": "Share what you make with Kettu",
-      "body": "Sign in with your Kettu account to publish skills, workflows, plugins and MCP servers, and to see how they're used. Browsing and installing work without an account.",
-      "createAccount": "Create an account",
-      "card1Title": "Publish in one step",
-      "card1Body": "Pick a skill or workflow you already use; Kettu checks it before it goes out.",
-      "card2Title": "Keep some private",
-      "card2Body": "Private listings sync to your other computers and nobody else sees them.",
-      "card3Title": "See who uses it",
-      "card3Body": "Installs per day, per version, and what reviewers asked you to change."
+      "title": "Share extensions through your own project",
+      "body": "Mori has no application account or hosted publishing. The optional upstream public catalog supports anonymous browsing and installation.",
+      "createAccount": "View project",
+      "card1Title": "Share source files",
+      "card1Body": "Use GitHub or a local archive to distribute your extensions.",
+      "card2Title": "Keep your own copies",
+      "card2Body": "Store private extensions in your own repositories or folders.",
+      "card3Title": "Review before installing",
+      "card3Body": "Check each publisher and requested permission before installing an extension."
     },
     "listing": {
       "visPublicDesc": "Anyone can find and install it.",
@@ -3275,11 +3275,11 @@
       "doneLiveTitle": "{{name}} is published",
       "doneLiveBody": "Version {{version}} is now available.",
       "viewListing": "View listing",
-      "calloutTitle": "Publish to the Kettu Marketplace",
+      "calloutTitle": "Publish to the upstream extension catalog",
       "calloutBody": "Sign in to publish plugins, themes, Skills, workflows, or MCP servers for everyone, or keep them private across your computers. Supports local folders, .zip archives, and GitHub repositories.",
       "calloutNotNow": "Not now",
       "calloutSignIn": "Sign in & publish",
-      "signInFirst": "Sign in to a Kettu account to publish to the Marketplace.",
+      "signInFirst": "Sign in to an upstream account to publish to the Marketplace.",
       "newVersionShort": "New version",
       "formatGuideTitle": "Supports 5 extension kinds (detected automatically from any manifest below)",
       "formatGuideDocs": "Format guide",
@@ -3302,7 +3302,7 @@
       "pickSubpackage": "Found {{count}} publishable packages in {{source}} — choose one to check",
       "fixWithAgentHint": "Checks found issues? Hand them to an Agent to fix automatically.",
       "fixWithAgent": "Ask Agent to fix",
-      "fixWithAgentPrompt": "Please inspect {{source}} and fix the Kettu Marketplace pre-publish check issues below, then re-run marketplace_check:\n{{problems}}",
+      "fixWithAgentPrompt": "Please inspect {{source}} and fix the upstream extension catalog pre-publish check issues below, then re-run marketplace_check:\n{{problems}}",
       "themeCheck": {
         "manifestTitle": "Manifest & CSS safety",
         "manifestWithCss": "theme.json & theme.css valid · 0 external URLs · 0 unsafe rules",
@@ -3331,7 +3331,7 @@
     },
     "smartAdd": {
       "title": "Add to {{computer}}",
-      "subtitle": "No need to pick a kind first — paste a GitHub link or choose a folder/file and Kettu detects it automatically.",
+      "subtitle": "No need to pick a kind first — paste a GitHub link or choose a folder/file and Mori detects it automatically.",
       "tabGithub": "GitHub repo",
       "tabGithubSub": "Single or multi-package scan",
       "tabLocal": "Folder or file",
@@ -3346,7 +3346,7 @@
       "scanRepo": "Scan repo",
       "githubHint": "Supports owner/repo, full URLs, branches/tags, or subfolder links. Detects plugin.json, theme.json, SKILL.md, workflow.yaml, and server.json.",
       "scanning": "Scanning repository…",
-      "githubEmpty": "No supported Kettu plugins, themes, Skills, workflows, or MCP servers found in this repository.",
+      "githubEmpty": "No supported Mori plugins, themes, Skills, workflows, or MCP servers found in this repository.",
       "foundCount_one": "Found {{count}} item",
       "foundCount_other": "Found {{count}} items",
       "selectAll": "Select all",
@@ -3377,11 +3377,11 @@
       "chooseFolder": "Choose folder…",
       "chooseFile": "Choose file (.zip / .json / .yaml / .mcpb)…",
       "scanningLocal": "Inspecting path…",
-      "localEmpty": "No recognized Kettu extension was found at that location.",
+      "localEmpty": "No recognized Mori extension was found at that location.",
       "mcpLabel": "Paste a remote MCP URL, launch command, JSON block, or CLI command",
-      "mcpHint": "Uses Kettu's smart MCP parser with OAuth and keychain secret handling.",
+      "mcpHint": "Uses Mori's smart MCP parser with OAuth and keychain secret handling.",
       "parseMcp": "Parse & configure →",
-      "importFoundAgents": "Found {{count}} items across {{agents}} ready to import into Kettu.",
+      "importFoundAgents": "Found {{count}} items across {{agents}} ready to import into Mori.",
       "reviewImport": "Review & import",
       "safetyFootnote": "Every installation shows permissions and changes before applying.",
       "continueCount": "Continue to install ({{count}})",
@@ -3390,7 +3390,7 @@
       "workflowAdded": "Added workflow {{name}} for review"
     },
     "publisher": {
-      "kettuOfficialTagline": "Official plugins and workflows from the team that makes Kettu.",
+      "kettuOfficialTagline": "Plugins and workflows from the upstream Kettu project.",
       "publishingSince": "Publishing since",
       "empty": "No public listings from this publisher yet."
     }
@@ -3418,7 +3418,7 @@
       "newTheme": "New theme",
       "startsPrivate": "Starts private",
       "makeAction": "Make a theme",
-      "makePrompt": "Help me create a new Kettu theme from scratch. Ask whether I want to start from a photo, a few colors, or a mood, then create a private theme package and install it so I can try it."
+      "makePrompt": "Help me create a new Mori theme from scratch. Ask whether I want to start from a photo, a few colors, or a mood, then create a private theme package and install it so I can try it."
     },
     "use": "Use",
     "installAndUse": "Install & use",
@@ -3439,9 +3439,9 @@
       "dark": "Dark only"
     },
     "whatItIncludes": "What it includes",
-    "cloudOffNote": "Kettu’s catalog is off in Local mode. Installed themes keep working, and + adds a theme from a file or folder.",
+    "cloudOffNote": "Mori’s catalog is off in Local mode. Installed themes keep working, and + adds a theme from a file or folder.",
     "loadFailedMarker": "Theme failed to load",
-    "loadFailedAttentionNote": "Kettu switched to its built-in theme. Open Themes to recover or reinstall.",
+    "loadFailedAttentionNote": "Mori switched to its built-in theme. Open Themes to recover or reinstall.",
     "installFailed": "Could not install {{name}}: {{reason}}.",
     "contrastWarningTitle": "Low contrast warning",
     "contrastCountMode": "{{mode}}: {{count}} pair(s) below recommended contrast",
@@ -3476,17 +3476,17 @@
       "icons": "Custom file type icon pack for files and explorers.",
       "sounds": "Custom notification sound effects.",
       "code": "Syntax highlighting palette for code blocks and diffs.",
-      "css": "Additional stylesheet checked against Kettu rules."
+      "css": "Additional stylesheet checked against Mori rules."
     },
     "cssNote": {
       "title": "Includes custom CSS",
-      "description": "Kettu checks theme.css before installing and never applies custom theme styles to permission prompts or recovery notices."
+      "description": "Mori checks theme.css before installing and never applies custom theme styles to permission prompts or recovery notices."
     },
     "before": {
       "checkedTitle": "Checked before writing",
       "checkedDetail": "Every file, asset, and stylesheet in the package is verified before installation.",
       "protectedTitle": "Recovery stays readable",
-      "protectedDetail": "Permission dialogs and recovery notices always keep built-in Kettu contrast.",
+      "protectedDetail": "Permission dialogs and recovery notices always keep built-in Mori contrast.",
       "cssTitle": "Includes custom CSS",
       "cssDetail": "Applies checked rules from theme.css across the app workspace."
     },
@@ -3713,7 +3713,7 @@
         "syntaxTitle": "Code highlighting",
         "contrastLiftNote": "Syntax colors below 4.5:1 against the code block surface are automatically lifted for legibility.",
         "shikiPreset": "Shiki code theme",
-        "defaultTheme": "Default (Kettu)",
+        "defaultTheme": "Default (Mori)",
         "textmateLabel": "TextMate JSON theme",
         "noTextmate": "None imported",
         "importJson": "Import .json...",
@@ -3833,7 +3833,7 @@
         "title": "Customize with Agent",
         "desc": "Describe any color, spacing, or component changes in plain language to build a validated theme package.",
         "action": "Customize with Agent",
-        "prompt": "Help me customize the \"{{name}}\" theme (id: {{id}}) into a new Kettu format 2 theme package. Ask what visual changes I want, and make sure the resulting theme.json and optional theme.css pass Kettu theme validation and contrast checks."
+        "prompt": "Help me customize the \"{{name}}\" theme (id: {{id}}) into a new Mori format 2 theme package. Ask what visual changes I want, and make sure the resulting theme.json and optional theme.css pass Mori theme validation and contrast checks."
       },
       "export": {
         "title": "Export or edit source files",
@@ -3855,8 +3855,8 @@
     "checking": "Checking…",
     "check": "Check for updates",
     "checkUpdates": "Check updates",
-    "cloudOff": "Kettu’s catalog is off in Local mode.",
-    "notFromMarketplace": "Installed locally — updates are managed outside Kettu Marketplace.",
+    "cloudOff": "Mori’s catalog is off in Local mode.",
+    "notFromMarketplace": "Installed locally — updates are managed outside upstream extension catalog.",
     "upToDate": "{{name}} is up to date.",
     "found": "An update is available for {{name}}.",
     "foundVersion": "{{name}} {{version}} is available.",
@@ -3971,7 +3971,7 @@
     "runs": {
       "thisComputer": "On this computer",
       "publisherServers": "On {{publisher}}’s servers",
-      "sandbox": "In Kettu’s sandbox",
+      "sandbox": "In Mori’s sandbox",
       "noScript": "No script",
       "program": "Outside the sandbox"
     },
@@ -4006,14 +4006,14 @@
     },
     "plugin": {
       "worksWithBots": "Your Bots",
-      "worksWithKettu": "Kettu",
+      "worksWithKettu": "Mori",
       "reachesNowhere": "Nowhere",
-      "whatItAdds": "What it adds to Kettu",
+      "whatItAdds": "What it adds to Mori",
       "setUpHeading": "Set it up in a minute",
       "setUpStep1Title": "Install the plugin",
-      "setUpStep1Detail": "Kettu adds its capabilities in a sandboxed runtime.",
+      "setUpStep1Detail": "Mori adds its capabilities in a sandboxed runtime.",
       "setUpStep2Title": "Configure its settings",
-      "setUpStep2Detail": "Kettu asks for any token or options after install; secrets stay in the Keychain.",
+      "setUpStep2Detail": "Mori asks for any token or options after install; secrets stay in the Keychain.",
       "setUpStep3Title": "Connect it to your workspace",
       "setUpStep3Detail": "Pick which Bots, sessions, or notices use it whenever you are ready."
     },
@@ -4039,12 +4039,12 @@
       "fontsKeepsYours": "Keeps yours",
       "fontsCustom": "Custom fonts",
       "colorsOnlyTitle": "Colors only",
-      "colorsOnlyDetail": "No scripts. Kettu checks every file before it applies one.",
+      "colorsOnlyDetail": "No scripts. Mori checks every file before it applies one.",
       "warningsTitle": "Warnings stay readable",
-      "warningsDetail": "Permission prompts and errors keep Kettu’s own contrast.",
+      "warningsDetail": "Permission prompts and errors keep Mori’s own contrast.",
       "staysOnTitle": "Your theme stays on",
       "staysOnDetail": "Installing doesn’t switch themes. Use it when you’re ready.",
-      "previewNote": "Accent and code colors follow the theme; switches and approvals keep Kettu’s colors.",
+      "previewNote": "Accent and code colors follow the theme; switches and approvals keep Mori’s colors.",
       "previewSessions": "Sessions",
       "previewSession1": "Design review",
       "previewSession2": "Fix unit tests",
@@ -4158,7 +4158,7 @@
         "files": "{{size}} · {{count}} files",
         "stepsValue": "{{count}} steps",
         "stepsWaiting": "{{count}} steps · {{waits}} wait for you",
-        "machineNote": "{{languages}} by Kettu"
+        "machineNote": "{{languages}} by Mori"
       },
       "whatHappens": {
         "title": "What happens after you install",
@@ -4188,18 +4188,18 @@
   "installSheet": {
     "whatHappensNext": "What happens next",
     "deviceStepTitle": "Sign in to {{name}} with a one-time code",
-    "deviceStepDetail": "Kettu opens {{url}}. Takes about 30 seconds.",
-    "deviceStepDetailGeneric": "Kettu opens the sign-in page in your browser. Takes about 30 seconds.",
+    "deviceStepDetail": "Mori opens {{url}}. Takes about 30 seconds.",
+    "deviceStepDetailGeneric": "Mori opens the sign-in page in your browser. Takes about 30 seconds.",
     "browserStepTitle": "Sign in to {{name}} in your browser",
-    "browserStepDetail": "Kettu opens {{host}} in your browser so you can approve access.",
-    "browserStepDetailOnHost": "Kettu opens {{host}} on {{computer}} so you can approve access.",
-    "remoteThroughKettu": "Agents reach {{name}} through Kettu",
+    "browserStepDetail": "Mori opens {{host}} in your browser so you can approve access.",
+    "browserStepDetailOnHost": "Mori opens {{host}} on {{computer}} so you can approve access.",
+    "remoteThroughKettu": "Agents reach {{name}} through Mori",
     "remoteThroughKettuDetail": "Nothing runs on this computer. The token stays in the Keychain.",
     "localThroughKettu": "Runs on this computer",
     "connectsToHost": "Connects to {{host}}",
     "nothingRunsHere": "Nothing runs on this computer.",
     "nothingAddedUntilSignIn": "Nothing is added until you sign in.",
-    "kettuKeepsSignIn": "Kettu keeps the sign-in; agents never see the token.",
+    "kettuKeepsSignIn": "Mori keeps the sign-in; agents never see the token.",
     "keysGoToKeychain": "Keys go to the Keychain, never to agents.",
     "optionalTag": "optional",
     "moreOptions": "More options",
@@ -4222,8 +4222,8 @@
     "plugin": {
       "itAdds": "It adds",
       "itsScriptCan": "Its script can",
-      "runsInSandbox": "Runs in Kettu’s sandbox.",
-      "programsOutsideSandbox": "Its programs run outside Kettu’s sandbox.",
+      "runsInSandbox": "Runs in Mori’s sandbox.",
+      "programsOutsideSandbox": "Its programs run outside Mori’s sandbox.",
       "noScriptRuns": "Runs no script on this computer.",
       "connectDomainTitle": "Connect to {{domain}}",
       "connectDomainDetail": "Over https, and nowhere else.",
@@ -4241,7 +4241,7 @@
     "reviewAndImport": "Review and import",
     "importHintPrefix": "{{agents}} have ",
     "importHintGenericPrefix": "Your agents have ",
-    "importHintSuffix": " Kettu doesn’t manage yet.",
+    "importHintSuffix": " Mori doesn’t manage yet.",
     "importSkills_one": "{{count}} Skill",
     "importSkills_other": "{{count}} Skills",
     "importMcp_one": "{{count}} MCP server",
@@ -4264,7 +4264,7 @@
     "themeLightOnly": "light",
     "themeDarkOnly": "dark",
     "off": "off",
-    "kettuToolsName": "Kettu tools",
+    "kettuToolsName": "Mori tools",
     "kettuToolsStatus": "{{tools}} tools · {{skills}} Skills · all agents",
     "kettuToolsStatusSome": "{{tools}} tools · {{skills}} Skills · {{on}} of {{total}} agents",
     "kettuToolsStatusNoSkills": "{{tools}} tools · all agents",
@@ -4314,7 +4314,7 @@
     "mcpTab": {
       "searchPlaceholder": "Search your MCP servers",
       "addServer": "Add a server",
-      "footerNote": "Kettu runs each server once and shares it with every agent. Keys stay in the Keychain.",
+      "footerNote": "Mori runs each server once and shares it with every agent. Keys stay in the Keychain.",
       "emptyTitle": "No MCP servers installed",
       "emptyBody": "Install an MCP server from Discover or add one by URL or command."
     },
@@ -4395,14 +4395,14 @@
     "commandLine": {
       "title": "Command line",
       "desc": "Scripts and other tools on this computer could start sessions in your projects with a command.",
-      "missing": "This build of Kettu has no command line.",
+      "missing": "This build of Mori has no command line.",
       "prompt": "Describe the task here",
       "more": "More commands",
       "copyFor": {
         "powershell": "Copy for PowerShell",
         "cmd": "Copy for Command Prompt"
       },
-      "dialogDesc": "Paste a command into a terminal, or call it from your own tools, while Kettu is running.",
+      "dialogDesc": "Paste a command into a terminal, or call it from your own tools, while Mori is running.",
       "examples": {
         "run": {
           "title": "Start a session",
@@ -4417,7 +4417,7 @@
           "desc": "Send a follow-up, wait for a reply, read the history and more."
         }
       },
-      "boundary": "Commands only reach sessions started from the command line, never your other sessions, and cannot use Full access. Turning this off stops them at once. Kettu does not change your PATH or shell settings."
+      "boundary": "Commands only reach sessions started from the command line, never your other sessions, and cannot use Full access. Turning this off stops them at once. Mori does not change your PATH or shell settings."
     },
     "openGuide": "View guide",
     "groupNames": {
@@ -4443,7 +4443,7 @@
     "groupDescriptions": {
       "sessions": "Start sessions, read their history and hand work to another agent",
       "artifacts": "Make pages, drafts and documents you open beside the chat",
-      "browser": "Open and check web pages in Kettu’s browser while you watch",
+      "browser": "Open and check web pages in Mori’s browser while you watch",
       "terminal": "Run dev servers and long commands in a terminal you can see",
       "routines": "Set up prompts that run on a schedule, when you ask",
       "bots": "Manage your background Bots and their chat channels",
@@ -4453,12 +4453,12 @@
       "workflows": "Start and coordinate multi-step workflows across agents",
       "genui": "Show interactive cards and forms right inside the chat",
       "plan": "Write and update a step-by-step plan while working",
-      "mcp": "Inspect and manage the MCP servers connected to Kettu",
-      "settings": "Read and adjust Kettu preferences when you ask",
+      "mcp": "Inspect and manage the MCP servers connected to Mori",
+      "settings": "Read and adjust Mori preferences when you ask",
       "computer": "See the screen and control apps on this computer when asked",
       "ssh": "Run commands and inspect files on your saved SSH servers",
       "reports": "File bug reports and attach diagnostics when something breaks",
-      "plugins": "Tools added by your installed Kettu plugins"
+      "plugins": "Tools added by your installed Mori plugins"
     }
   },
   "computers": {
@@ -4565,7 +4565,7 @@
       "signInEachDevice": "One short code each, here in this window. Each computer keeps its own sign-in, so you can sign one out alone.",
       "signInEachBrowser": "One sign-in page each, opened in turn. Each computer keeps its own sign-in, so you can sign one out alone.",
       "nothingRunsTitle": "Nothing runs on them",
-      "nothingRunsDetail": "Their agents reach {{name}} through Kettu.",
+      "nothingRunsDetail": "Their agents reach {{name}} through Mori.",
       "runsOnEach": "Runs on each computer",
       "nothingRunsThese": "Nothing runs on these computers.",
       "allAgents": "All agents on each computer"
@@ -4658,7 +4658,7 @@
       "hasOfThem_other": "Has {{count}} of them",
       "missingOn": "Missing on {{to}}",
       "nothingMissing": "{{to}} already has everything {{from}} can give it.",
-      "neverCopied": "Keys and sign-ins never copy across. Kettu asks for each one on {{to}}.",
+      "neverCopied": "Keys and sign-ins never copy across. Mori asks for each one on {{to}}.",
       "sameAgents": "Same agents",
       "install_one": "Install {{count}} on {{to}}",
       "install_other": "Install {{count}} on {{to}}",
@@ -4700,7 +4700,7 @@
         "deleteTitle": "Delete {{name}} from {{computer}}?",
         "skillBody": "Agents on {{computer}} will no longer use this skill. You can install it again anytime.",
         "mcpBody": "New sessions on {{computer}} will stop using it, and any keys saved for it on {{computer}} will be removed.",
-        "mcpOauthBody": "New sessions on {{computer}} will stop using it, and Kettu will sign it out on {{computer}} and delete its token.",
+        "mcpOauthBody": "New sessions on {{computer}} will stop using it, and Mori will sign it out on {{computer}} and delete its token.",
         "pluginBody": "Everything it added on {{computer}} will be removed with it: skills, MCP servers, commands, roles, and workflows.",
         "workflowBody": "Removes it from {{computer}}’s workflow library; running tasks are not affected."
       }
@@ -4735,7 +4735,7 @@
       "onComputers_one": "on 1 computer",
       "onComputers_other": "on your {{count}} computers",
       "onNone": "not installed yet",
-      "foot": "Agents can publish too, with Kettu's Marketplace tools. Each publish waits for your OK in the session.",
+      "foot": "Agents can publish too, with Mori's Marketplace tools. Each publish waits for your OK in the session.",
       "empty": {
         "text": "Publish a Skill, plugin, workflow, theme or MCP server — for everyone, or only for your own computers.",
         "who": "Everyone, or only you",
@@ -4748,7 +4748,7 @@
     },
     "sheet": {
       "title": "Publish to the Marketplace",
-      "subtitle": "Pick what to publish. Kettu checks it before anything is uploaded.",
+      "subtitle": "Pick what to publish. Mori checks it before anything is uploaded.",
       "here": "On this computer",
       "found": "{{count}} found",
       "newVersion": "New version",
@@ -4779,7 +4779,7 @@
       "fetch": "Fetch and check",
       "foundIn_one": "Found 1 package in {{source}}",
       "foundIn_other": "Found {{count}} packages in {{source}}",
-      "manifests": "Kettu reads the kind from its manifest: SKILL.md, plugin.json, theme.json, workflow.yaml or server.json.",
+      "manifests": "Mori reads the kind from its manifest: SKILL.md, plugin.json, theme.json, workflow.yaml or server.json.",
       "formatGuide": "Format guide",
       "noUpload": "Nothing is uploaded until you publish.",
       "error": {
@@ -4814,8 +4814,8 @@
       "refusedText": "This list stays here until a version from this folder passes.",
       "problemsTitle_one": "1 thing to fix before it can be published",
       "problemsTitle_other": "{{count}} things to fix before it can be published",
-      "problemsText_one": "Kettu checked the package and found an issue in {{where}}. Nothing was uploaded.",
-      "problemsText_other": "Kettu checked the package and found issues in {{where}}. Nothing was uploaded.",
+      "problemsText_one": "Mori checked the package and found an issue in {{where}}. Nothing was uploaded.",
+      "problemsText_other": "Mori checked the package and found issues in {{where}}. Nothing was uploaded.",
       "publishFailed": "Couldn't publish {{name}}",
       "fixWithAgent": "Fix with an agent",
       "checkAgain": "Check again",
@@ -4832,7 +4832,7 @@
       "optional": "optional",
       "who": "Who can see it",
       "visibilityLine": {
-        "public": "Listed for anyone signed in to Kettu",
+        "public": "Listed for anyone signed in to Mori",
         "private": "On your own computers, nowhere else"
       },
       "scanPublic": "A safety scan runs when you publish; a version it flags waits for a review, usually within a day.",
@@ -4886,7 +4886,7 @@
     },
     "live": {
       "title": "{{name}} is live",
-      "body": "Version {{version}} is in the Marketplace under {{section}}. Anyone signed in to Kettu can install it.",
+      "body": "Version {{version}} is in the Marketplace under {{section}}. Anyone signed in to Mori can install it.",
       "privateBody": "Version {{version}} is ready on computers signed in to your account.",
       "heldTitle": "{{name}} is in review",
       "heldBody": "Version {{version}} was flagged by the safety scan and waits for review, usually within a day.",
@@ -4964,23 +4964,23 @@
     "yesterday": "yesterday"
   },
   "localCatalog": {
-    "title": "Kettu’s catalog is off in Local mode",
-    "body": "Workflows, Bot avatar packs and anything else published on Kettu come from Kettu’s catalog.",
-    "bodyDiscover": "Workflows, Bot avatar packs and anything else published on Kettu come from Kettu’s catalog. Skills from GitHub and MCP servers from the MCP Registry are below as usual.",
+    "title": "Mori’s catalog is off in Local mode",
+    "body": "Workflows, Bot avatar packs and anything else published on Mori come from Mori’s catalog.",
+    "bodyDiscover": "Workflows, Bot avatar packs and anything else published on Mori come from Mori’s catalog. Skills from GitHub and MCP servers from the MCP Registry are below as usual.",
     "privacy": "Read-only. It needs no account and sends nothing that identifies you or this computer.",
     "turnOn": "Turn on",
     "openSettings": "Open Settings"
   },
   "yourListings": {
     "signedOutSubtitle": "Share a Skill, plugin, workflow, theme or avatar pack under your own name.",
-    "accountCardTitle": "Publishing uses your Kettu account",
+    "accountCardTitle": "Publishing uses your upstream account",
     "accountCardBody": "The same account as at the bottom of the sidebar. Browsing and installing never need it.",
     "signingInTitle": "Continue in your browser",
-    "signingInBody": "kettu.sh is open there. When you’re signed in, the sidebar and this page update together.",
+    "signingInBody": "the original service website is open there. When you’re signed in, the sidebar and this page update together.",
     "howTitle": "How publishing works",
     "step1Title": "Pick what to share",
     "step1Body": "A folder, a .zip, a GitHub repo, or a Skill or theme you made on this computer.",
-    "step2Title": "Kettu checks it first",
+    "step2Title": "Mori checks it first",
     "step2Body": "You see what it contains and what it asks for before anything uploads.",
     "step3Title": "Choose who gets it",
     "step3Body": "Everyone, after a short review, or only you, on your own computers.",
@@ -5124,7 +5124,7 @@
       "whenNow": "Ready now",
       "whenNewRequest": "Ready for new requests",
       "pluginWhere": "On {{host}}",
-      "pluginSandbox": "On {{host}}, running in Kettu's sandbox",
+      "pluginSandbox": "On {{host}}, running in Mori's sandbox",
       "pluginNeeds": "Fill in {{setting}} to start",
       "avatarWhere": "On {{host}}. Put it on a Bot in Bot settings",
       "themeWhere": "The whole app changed. You can undo it any time",
@@ -5158,7 +5158,7 @@
       "noTools": "It is instructions only and runs no tools on its own",
       "agents": "Which agents",
       "agentsWhen": "From new sessions on",
-      "unchecked": "From {{where}}. Kettu has not checked it.",
+      "unchecked": "From {{where}}. Mori has not checked it.",
       "where": {
         "github": "GitHub",
         "community": "the community",
@@ -5193,14 +5193,14 @@
     "update": {
       "later": "Later",
       "skip": "Skip this version",
-      "skipNote": "Kettu stops reminding you about {{version}}. You can restore it on the plugin's page, and a newer version is offered as usual.",
-      "skipNoteNoVersion": "Kettu stops reminding you about this version. You can restore it on the plugin's page, and a newer version is offered as usual.",
+      "skipNote": "Mori stops reminding you about {{version}}. You can restore it on the plugin's page, and a newer version is offered as usual.",
+      "skipNoteNoVersion": "Mori stops reminding you about this version. You can restore it on the plugin's page, and a newer version is offered as usual.",
       "skippedTitle": "You skipped {{version}}",
       "skippedTitleNoVersion": "You skipped a new version",
       "skippedBody": "A newer version is offered as usual.",
       "skippedBodyPermissions": "It asks for: {{permissions}}. A newer version is offered as usual.",
       "restore": "Restore reminders",
-      "restored": "Kettu reminds you about new versions of {{name}} again",
+      "restored": "Mori reminds you about new versions of {{name}} again",
       "skippedToast": "Skipped {{name}} {{version}}",
       "viewVersion": "View this version"
     },
@@ -5225,13 +5225,13 @@
       "channels": "The channels it added for Bots",
       "channelsNote": "Bots that use them stop getting messages from there.",
       "memory": "The memory it keeps",
-      "memoryNote": "Kettu keeps it again.",
+      "memoryNote": "Mori keeps it again.",
       "serverKeys": "Its keys",
       "serverKeysNote": "The copy in the keychain. Undo within 10 minutes brings them back.",
       "serverToken": "Its sign-in",
       "serverTokenNote": "Undo within 10 minutes and you stay connected.",
       "skillFiles": "Its files",
-      "skillFilesNote": "Kettu's copy.",
+      "skillFilesNote": "Mori's copy.",
       "undoNote": "You can undo it for 10 minutes and get everything back as it was.",
       "confirm": "Uninstall",
       "done": "Uninstalled {{name}}",
@@ -5309,7 +5309,7 @@
       "machineYours": "Machine translation · your language",
       "machineShort": "Machine translation",
       "missing": "Not written yet",
-      "foot": "Only the original and English are required. The Marketplace machine-translates the others after publishing and marks them; write any you know yourself. Each language Kettu adds shows up here.",
+      "foot": "Only the original and English are required. The Marketplace machine-translates the others after publishing and marks them; write any you know yourself. Each language Mori adds shows up here.",
       "machineLater": "Machine-translated after publishing"
     },
     "left": {
@@ -5351,7 +5351,7 @@
     },
     "category": {
       "pick": "Pick a category",
-      "title": "Kettu's categories",
+      "title": "Mori's categories",
       "titleMany": "Up to {{max}} categories"
     },
     "originalIs": "Original: {{text}}",
@@ -5415,7 +5415,7 @@
       "repositoryFile": "Repository · {{file}}",
       "repositoryInfo": "GitHub · repository info",
       "release": "GitHub · release {{tag}}",
-      "pinned": "Edited in Kettu, no longer follows the repository",
+      "pinned": "Edited in Mori, no longer follows the repository",
       "unpin": "Follow the repository again"
     },
     "readme": {
@@ -5461,7 +5461,7 @@
       "permissionsSame": "No change",
       "permissionsAdded": "added {{list}}",
       "permissionsRemoved": "removed {{list}}",
-      "textFollows": "Follows the repository, except what you edited in Kettu"
+      "textFollows": "Follows the repository, except what you edited in Mori"
     },
     "panel": {
       "title": "Publish {{name}}",
@@ -5513,7 +5513,7 @@
     },
     "add": {
       "title": "Add",
-      "subtitle": "Bring something in from outside; Kettu works out what it is.",
+      "subtitle": "Bring something in from outside; Mori works out what it is.",
       "tabGithub": "GitHub",
       "tabLocal": "Folder or file",
       "tabMcp": "MCP server",
@@ -5530,16 +5530,16 @@
       "tabs": {
         "themes": "Themes",
         "avatars": "Avatar packs",
-        "builtin": "Built into Kettu"
+        "builtin": "Built into Mori"
       },
       "intro": {
-        "plugins": "What adds to Kettu itself: Bot channels, notifications, menu bar tools.",
+        "plugins": "What adds to Mori itself: Bot channels, notifications, menu bar tools.",
         "mcp": "Outside tools your agents can call.",
         "skills": "Ways of working your agents read when they need them; you can give one to some agents only.",
         "workflows": "The flows you can pick when you start a request.",
         "themes": "The colors, fonts, background and parts of the whole app.",
         "avatars": "Avatars for your Bots. You change a Bot's avatar in its settings; here you only install and uninstall.",
-        "builtin": "What your agents can do with Kettu itself. It comes with the app and can't be uninstalled."
+        "builtin": "What your agents can do with Mori itself. It comes with the app and can't be uninstalled."
       },
       "needsYou": {
         "title": "Needs you",
@@ -5566,7 +5566,7 @@
       "skills": {
         "usedOn": "Used {{date}}",
         "foundElsewhere": "Found elsewhere",
-        "foundElsewhereSub": "In your agents' own folders; Kettu doesn't manage them yet",
+        "foundElsewhereSub": "In your agents' own folders; Mori doesn't manage them yet",
         "importAll": "Import all",
         "onlyAgents": "Only {{agents}}",
         "importGivesAll": "Every agent can use it once imported",
@@ -5622,18 +5622,18 @@
     },
     "access": {
       "ok": "You can publish this repository to everyone.",
-      "install": "Kettu’s GitHub App can’t read this repository yet. Install it there, then fetch again.",
-      "connect": "Connect GitHub to your Kettu account to publish it to others. Without it, you can publish it for only you.",
+      "install": "Mori’s GitHub App can’t read this repository yet. Install it there, then fetch again.",
+      "connect": "Connect GitHub to your upstream account to publish it to others. Without it, you can publish it for only you.",
       "only-you": "You don’t administer or maintain this repository, so you can publish it for only you."
     }
   },
   "recall": {
-    "mark": "Recalled by Kettu",
-    "markOn": "Kettu recalled {{name}} on {{computer}}",
-    "title": "Kettu recalled this plugin",
-    "titleOn": "Kettu recalled this plugin, and you turned it back on",
+    "mark": "Recalled by Mori",
+    "markOn": "Mori recalled {{name}} on {{computer}}",
+    "title": "Mori recalled this plugin",
+    "titleOn": "Mori recalled this plugin, and you turned it back on",
     "stopped": "It’s off, with everything it added. Nothing was deleted.",
-    "stopFailed": "Kettu couldn’t stop it, so it may still be running. Kettu will try again.",
+    "stopFailed": "Mori couldn’t stop it, so it may still be running. Mori will try again.",
     "running": "It’s running again. This recall won’t turn it off a second time.",
     "why": "Why",
     "access": "It had access to",
@@ -5643,7 +5643,7 @@
     "advice": "Uninstall it. If you gave it a key or a password, change that too.",
     "adviceKeys": "Uninstall it, then replace what you gave it: {{keys}}.",
     "adviceAndKeys": "{{advice}} You gave it: {{keys}}.",
-    "leftover": "A program it started may have hidden from Kettu. Restart the computer, and check what opens at login.",
+    "leftover": "A program it started may have hidden from Mori. Restart the computer, and check what opens at login.",
     "seeActivity": "See what it did",
     "view": "See why",
     "turnOn": "Turn on anyway",
@@ -5651,9 +5651,9 @@
     "installNote": "Install it only if you know the risk.",
     "confirmTitle": "Turn on {{name}} anyway?",
     "confirmNote": "It gets all its access back, and this recall won’t turn it off again.",
-    "toast": "Kettu recalled {{name}}. It’s off now",
-    "toastOneHost": "Kettu recalled {{name}} on {{host}}. It’s off now",
-    "toastMany": "Kettu recalled {{name}} on {{count}} computers. It’s off now"
+    "toast": "Mori recalled {{name}}. It’s off now",
+    "toastOneHost": "Mori recalled {{name}} on {{host}}. It’s off now",
+    "toastMany": "Mori recalled {{name}} on {{count}} computers. It’s off now"
   },
   "activity": {
     "heading": "What it did",
@@ -5661,7 +5661,7 @@
     "clearTitle": "Clear what {{name}} did?",
     "clearBody": "The record on this computer is deleted and can’t be brought back. The plugin itself stays as it is.",
     "empty": "Nothing yet. The addresses it reaches, the sessions it works in and whatever else it does show up here.",
-    "note": "Kept on this computer, and sent nowhere unless you attach it to a report. Kettu only sees what the plugin does through Kettu. What a program it started did by itself, an MCP server included, isn’t here.",
+    "note": "Kept on this computer, and sent nowhere unless you attach it to a report. Mori only sees what the plugin does through Mori. What a program it started did by itself, an MCP server included, isn’t here.",
     "sent": "{{size}} sent",
     "received": "{{size}} received",
     "read": "{{size}} read",
@@ -5691,8 +5691,8 @@
       "session_other": "Worked in {{n}} sessions",
       "approval_one": "Answered {{n}} request",
       "approval_other": "Answered {{n}} requests",
-      "tool_one": "Used {{n}} of Kettu’s tools",
-      "tool_other": "Used {{n}} of Kettu’s tools",
+      "tool_one": "Used {{n}} of Mori’s tools",
+      "tool_other": "Used {{n}} of Mori’s tools",
       "model_one": "Asked {{n}} model",
       "model_other": "Asked {{n}} models",
       "setting_one": "Changed {{n}} setting",
@@ -5706,7 +5706,7 @@
     }
   },
   "report": {
-    "signedOut": "Sign in to Kettu to send a report.",
+    "signedOut": "Upstream account reports are unavailable in Mori. Contact the publisher through its project page.",
     "reason": "Reason",
     "category": {
       "steals_data": "Steals data",
@@ -5732,7 +5732,7 @@
       "git": "Git",
       "session": "Sessions",
       "approval": "Requests answered",
-      "tool": "Kettu tool",
+      "tool": "Mori tool",
       "model": "Model",
       "setting": "Setting",
       "plugin": "Plugin",
@@ -5745,16 +5745,16 @@
     "copiedToast": "Link copied",
     "installed": "{{version}} installed.",
     "installedUpdate": "{{version}} installed, {{update}} available.",
-    "needsKettu": "Needs Kettu {{needed}} or later. This is {{current}}.",
-    "needsNewer": "This kind of item needs a newer Kettu.",
-    "updateKettu": "Update Kettu",
+    "needsKettu": "Needs Mori {{needed}} or later. This is {{current}}.",
+    "needsNewer": "This kind of item needs a newer Mori.",
+    "updateKettu": "Update Mori",
     "askTitle": "To see this listing, turn on the Marketplace",
-    "askText": "You turned the Marketplace off in Settings. Once it’s on, Kettu connects to kettu.sh.",
+    "askText": "You turned the Marketplace off in Settings. Once it’s on, Mori connects to the original service website.",
     "openInBrowser": "View in browser",
     "turnOn": "Turn on Marketplace",
     "backToMarket": "Back to Marketplace",
     "takenDownTitle": "Taken down",
-    "takenDown": "It was taken down from the Kettu Marketplace. If you already installed it, it keeps working.",
+    "takenDown": "It was taken down from the upstream extension catalog. If you already installed it, it keeps working.",
     "goneTitle": "Listing not found",
     "gone": "The link may be incomplete, or its author no longer shares it.",
     "waitsForDialog": "The Marketplace listing opens once you close this dialog"

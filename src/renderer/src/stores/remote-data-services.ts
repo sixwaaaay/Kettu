@@ -196,7 +196,7 @@ export function formatStorageBytes(bytes: number | null | undefined): string {
 /** Compacts a home-directory prefix to `~` for compact display. */
 export function formatInboxDirDisplay(dir: string): string {
   const normalized = dir.trim()
-  if (!normalized) return '~/Downloads/Kettu Drop'
+  if (!normalized) return '~/Downloads/Mori Drop'
   const unixHome = normalized.match(/^\/(?:Users|home)\/[^/]+(\/.*)?$/)
   if (unixHome) return `~${unixHome[1] ?? ''}`
   return normalized
@@ -256,7 +256,7 @@ export function resolveRemoteDataSnapshot(params: {
     }
   }
   const customDir = params.inboxSetting.dir?.trim() || null
-  const defaultDir = '~/Downloads/Kettu Drop'
+  const defaultDir = '~/Downloads/Mori Drop'
   return {
     userForwards: {
       enabled: params.allowUserForwardsSetting,

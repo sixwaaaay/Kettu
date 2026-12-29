@@ -151,7 +151,7 @@
     "allowOnce": "Allow once",
     "open": "Open",
     "discoveryTitle": "A device asks to be added",
-    "discoveryBody": "{{name}}, signed in to your Mori account, asks to be added as a device of this computer.",
+    "discoveryBody": "{{name}}, signed in to your upstream account, asks to be added as a device of this computer.",
     "joinedTitle": "{{name}} joined {{host}}",
     "joinedBody": "It can now use this computer. Remove it if you did not add it.",
     "remove": "Remove",
@@ -170,9 +170,9 @@
     "remoteFailed": "Remote access could not start",
     "remoteOn_one": "Remote access on · {{count}} device online",
     "remoteOn_other": "Remote access on · {{count}} devices online",
-    "relayConnected": "Reachable from anywhere through the Mori relay",
-    "relayConnecting": "Connecting to the Mori relay",
-    "relayFailed": "Cannot reach the Mori relay",
+    "relayConnected": "Reachable from anywhere through the upstream relay",
+    "relayConnecting": "Connecting to the upstream relay",
+    "relayFailed": "Cannot reach the upstream relay",
     "relayConflict": "Another copy of Mori uses this computer’s identity",
     "relaySignedOut": "Sign in to reach this computer from anywhere",
     "open": "Open {{name}}",
@@ -196,7 +196,7 @@
     "empty": "This canvas has no pages yet."
   },
   "market": {
-    "unexpected": "The Mori Marketplace answered {{what}} in a form not understood",
+    "unexpected": "The upstream extension catalog answered {{what}} in a form not understood",
     "answered": {
       "publisher": "the publisher",
       "listing": "a listing",
@@ -207,14 +207,14 @@
       "request": "the request"
     },
     "answeredStatus": "Mori answered {{status}}",
-    "unreachable": "Could not reach the Mori Marketplace: {{reason}}",
-    "signedOut": "Not signed in to a Mori account, or Mori’s services are off.",
+    "unreachable": "Could not reach the upstream extension catalog: {{reason}}",
+    "signedOut": "This operation requires an upstream application account and is unavailable in Mori.",
     "failure": {
-      "notFound": "It is not in the Mori Marketplace.",
+      "notFound": "It is not in the upstream extension catalog.",
       "takenDown": "Mori took this listing down.",
       "takenDownNoVersions": "Mori took this listing down, so it takes no new versions.",
-      "checkFailed": "The version did not pass the Mori Marketplace’s checks.",
-      "checkFailedWith": "The version did not pass the Mori Marketplace’s checks:\n{{problems}}",
+      "checkFailed": "The version did not pass the upstream extension catalog’s checks.",
+      "checkFailedWith": "The version did not pass the upstream extension catalog’s checks:\n{{problems}}",
       "moreProblems": "… and {{count}} more",
       "tooLarge": "The version is too large: a version has a limit on its size and on its number of files.",
       "storageFull": "The account has no cloud storage left for this.",
@@ -230,7 +230,7 @@
       "kindClosed": "Claude Code and Codex plugins take no new versions. Convert it to a Mori plugin instead.",
       "githubUnavailable": "GitHub didn’t answer. Try again in a moment.",
       "githubApp": "Mori’s GitHub App can’t read this repository yet. Install it there first.",
-      "githubNotLinked": "Connect GitHub to your Mori account to publish a repository to others.",
+      "githubNotLinked": "Connect GitHub to your upstream account to publish a repository to others.",
       "githubPermission": "Only someone who administers or maintains the repository can publish it to others. You can still publish it for only you.",
       "githubRevoked": "Mori’s GitHub App can no longer read this repository. Authorize it again to publish new versions.",
       "githubRef": "GitHub has no such release, branch or commit in this repository.",
@@ -238,7 +238,7 @@
       "sourceChanged": "This listing comes from another folder of a repository. Publish from that one, or give this one another name.",
       "slugTaken": "You already have a listing with the same name, so you can’t claim this one.",
       "alreadyYours": "This listing is yours already.",
-      "noPluginReports": "The Mori Marketplace can’t take a report of a plugin from GitHub or a folder yet. Try again later."
+      "noPluginReports": "The upstream extension catalog can’t take a report of a plugin from GitHub or a folder yet. Try again later."
     }
   },
   "nativePlugins": {
@@ -449,7 +449,7 @@
   "daemon": {
     "noTrash": "This computer has no trash that Mori can use.",
     "noAccount": "The daemon cannot use an account: KETTU_ACCOUNT_URL is not valid.",
-    "notSignedIn": "The daemon is not signed in to a Mori account."
+    "notSignedIn": "The daemon is not signed in to an upstream account."
   },
   "fileAccess": {
     "openTitle": "Allow Mori to read this file",

@@ -4057,7 +4057,7 @@ export function checkBotExtraFolderSafety(
       return {
         ok: false,
         code: 'kettu_data_directory',
-        reason: 'Cannot authorize Kettu internal configuration or data directories.',
+        reason: 'Cannot authorize Mori internal configuration or data directories.',
       }
     }
     for (const seg of lowerSegs) {
@@ -4147,7 +4147,7 @@ export function checkBotExtraFolderSafety(
     return {
       ok: false,
       code: 'kettu_data_directory',
-      reason: 'Cannot authorize Kettu internal configuration or data directories.',
+      reason: 'Cannot authorize Mori internal configuration or data directories.',
     }
   }
   if (options?.userDataPath) {
@@ -4156,7 +4156,7 @@ export function checkBotExtraFolderSafety(
       return {
         ok: false,
         code: 'kettu_data_directory',
-        reason: 'Cannot authorize Kettu application data directory or its parent.',
+        reason: 'Cannot authorize Mori application data directory or its parent.',
       }
     }
   }
@@ -5132,7 +5132,7 @@ export function buildBotMentionGuidance(
   const firstActive = targets.find((bot) => !bot.paused)
   const firstHandle = targets[0]!.handle
   const anyPaused = targets.some((bot) => bot.paused === true)
-  const body: string[] = ['The user mentioned existing Kettu Bot(s):', ...lines]
+  const body: string[] = ['The user mentioned existing Mori Bot(s):', ...lines]
   if (mode === 'enabled') {
     if (firstActive) {
       body.push(
@@ -5169,7 +5169,7 @@ export function buildBotMentionGuidance(
     )
   } else {
     body.push(
-      '`handoff_to_bot` is unavailable in this session because Kettu MCP tools are not connected.',
+      '`handoff_to_bot` is unavailable in this session because Mori MCP tools are not connected.',
     )
     body.push(
       'NEVER call `start_session` or `invoke_subagent` to impersonate a Bot or recreate its persona as an ordinary sub-session.',

@@ -151,7 +151,7 @@ export function ExternalMcpSection({
 
   const enabled = config.enabled
   const httpEnabled = config.httpEnabled
-  const bridgeCommand = status?.bridgeCommand ?? 'kettu'
+  const bridgeCommand = status?.bridgeCommand ?? 'mori'
   const bridgeArgs = status?.bridgeArgs ?? ['mcp', 'connect', 'kettu']
   const bridgeLine = [shellQuote(bridgeCommand), ...bridgeArgs.map(shellQuote)].join(' ')
   const stdioJson = buildStdioConfigJson(bridgeCommand, bridgeArgs)

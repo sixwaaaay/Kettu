@@ -317,7 +317,7 @@ export function InstalledThemesSection({
     })
   }, [installed, liftedIds, query, texts])
 
-  const showBuiltIn = !query.trim() || matchesText(['Kettu'], query)
+  const showBuiltIn = !query.trim() || matchesText(['Mori'], query)
   const visiblePluginFailures = (failedPlugins ?? []).filter((item) => item.id !== failed?.id)
   const usingCustomTheme = chosen !== BUILTIN_THEME_ID
   const standings = communityInstalled?.standings
@@ -398,9 +398,9 @@ export function InstalledThemesSection({
             ? [
                 {
                   id: BUILTIN_THEME_ID,
-                  name: 'Kettu',
+                  name: 'Mori',
                   theme: resolveEffectiveTheme(themesState, BUILTIN_THEME_ID),
-                  publisherName: 'Kettu',
+                  publisherName: 'Mori',
                   publisherVerified: true,
                   factOverride: t('marketplace:v5.installed.themes.builtIn'),
                   version: null as string | null,
@@ -420,7 +420,7 @@ export function InstalledThemesSection({
                 ? item.plugin.title
                 : item.marketplace
                   ? item.marketplace.handle
-                    ? formatPublisherLabel(item.marketplace.handle, publisherVerified)
+                    ? formatPublisherLabel(item.marketplace.handle)
                     : t('marketplace:themes.fromMarketplace')
                   : item.github
                     ? 'GitHub'
@@ -769,7 +769,7 @@ function ThemeMixSection({ installed }: { installed: InstalledTheme[] }) {
         {visibleParts.map(({ part, current, providers }) => {
           const options: { value: string; label: string }[] = [
             { value: 'theme', label: t('themes.mix.followTheme') },
-            { value: 'builtin', label: 'Kettu' },
+            { value: 'builtin', label: 'Mori' },
             ...providers.map((item) => ({ value: item.id, label: item.theme.name })),
           ]
           if (

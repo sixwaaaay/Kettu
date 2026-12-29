@@ -2618,7 +2618,7 @@ export class AgentManager {
       slot.init = null
       slot.initRecord = null
     }
-    this.deps.diagnostics.event(h.def.id, 'uninstall', 'removed what Kettu installed')
+    this.deps.diagnostics.event(h.def.id, 'uninstall', 'removed what Mori installed')
     h.latest = null
     h.skipped = null
     h.cliSkipped = null

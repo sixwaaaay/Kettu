@@ -11,13 +11,11 @@ import {
 } from '@hugeicons/core-free-icons'
 import { useTranslation } from 'react-i18next'
 import { Icon } from '@renderer/components/affect/app-shell'
-import { useCloudOff } from '@renderer/lib/cloud'
 import { useHostContext } from '@renderer/lib/host-features'
 import { useHostPlatform } from '@renderer/lib/host-platform'
 import { isWeb } from '@renderer/lib/platform'
 import { useSettingsStore } from '@renderer/stores/settings'
 import { openSettingsItem, type SettingsSection } from '@renderer/stores/view'
-import { useWebHostStore } from '@renderer/stores/web-host'
 import type { Platform } from '@shared/platform'
 import type { SettingId } from '@shared/settings-catalog'
 import { useAdvancedSection } from './advanced-section'
@@ -34,7 +32,7 @@ import { PartPage } from './part-page'
 import { ItemLine, ItemRow } from './rows'
 import { useRemoteSection } from './remote-section-def'
 import { useAboutSection, useUpdatesSection } from './updates-section-def'
-import { useAccountSection, useUsageSection } from './account-section-def'
+import { useUsageSection } from './account-section-def'
 import { useAgentsSection, useHarnessesSection } from './agents-section-def'
 import { useAppearanceSection } from './appearance-section-def'
 import { useArchivedSection } from './archived-section-def'
@@ -48,7 +46,6 @@ import { useNotificationsSection } from './notifications-section-def'
 import { useSharingSection } from './sharing-section-def'
 import { useShortcutsSection } from './shortcuts-section'
 import { useSshServersSection } from './ssh-servers/ssh-servers-section'
-import { useSyncSection } from './sync-section-def'
 import { BotMcpToolGrants } from './bot-mcp-tools'
 import { useSystemPermissionsSection } from './system-permissions-section'
 
@@ -194,32 +191,23 @@ function joined(
  * show this computer's own.
  */
 export function useClientParts() {
-  const cloudOff = useCloudOff()
-  const webHasConfigSync = useWebHostStore((s) => s.info?.configSync !== false)
   const general = useGeneralSection()
   const conversation = useConversationSection()
   const appearance = useAppearanceSection()
   const notifications = useNotificationsSection()
   const shortcuts = useShortcutsSection()
-  const account = useAccountSection()
-  const sync = useSyncSection()
   const browser = useBrowserSection()
   const hosts = useHostsSection()
   const devices = useDevicesSection()
   const updates = useUpdatesSection()
   const about = useAboutSection()
-  const showSync = !isWeb || webHasConfigSync
   return useMemo(
     () => ({
-      cloudOff,
-      showSync,
       general,
       conversation,
       appearance,
       notifications,
       shortcuts,
-      account,
-      sync,
       browser,
       hosts,
       devices,
@@ -227,15 +215,11 @@ export function useClientParts() {
       about,
     }),
     [
-      cloudOff,
-      showSync,
       general,
       conversation,
       appearance,
       notifications,
       shortcuts,
-      account,
-      sync,
       browser,
       hosts,
       devices,
@@ -274,15 +258,11 @@ export function useSettingsSections(client: ClientParts): SectionDef[][] {
   const { t } = useTranslation(['settings', 'updates'])
   const onHost = useHostContext()
   const {
-    cloudOff,
-    showSync,
     general,
     conversation,
     appearance,
     notifications,
     shortcuts,
-    account,
-    sync,
     browser,
     hosts,
     devices,
@@ -328,6 +308,7 @@ export function useSettingsSections(client: ClientParts): SectionDef[][] {
       ...general,
       rows: [
         ...take(general, ['web-lock', 'web-lock-timeout']),
+        ...take(general, ['marketplace-catalog', 'other-connections']),
         ...under(group('language', t('general.groups.language')), take(general, ['language'])),
         ...under(
           group('startup', t('general.groups.startup')),
@@ -421,40 +402,6 @@ export function useSettingsSections(client: ClientParts): SectionDef[][] {
         ]),
       ],
     }
-
-    // Pushing sync through the relay is controlled inside Remote control › Relay.
-    const isRelayPush = (row: RowDef) => row.id === 'relay-push' && row.group?.id === 'backend'
-    const syncPage: SectionDef = { ...sync, rows: sync.rows.filter((row) => !isRelayPush(row)) }
-
-    const storageGroup = group('cloud-storage', t('account.groups.storage'))
-    const accountPage = joined(
-      {
-        id: 'account',
-        title: account.title,
-        description: account.description,
-        icon: account.icon,
-      },
-      [
-        ...(cloudOff ? [] : without(account, ['storage'])),
-        ...(cloudOff ? [] : under(storageGroup, take(account, ['storage']))),
-        ...(cloudOff ? [] : edge(account, 'footer')),
-        ...take(general, ['cloud', 'marketplace-catalog', 'other-connections']),
-        ...(showSync
-          ? [
-              linkRow(
-                'sync',
-                'account.sync',
-                'account',
-                sync,
-                group('sync', t('sections.sync'), { unlabeled: true }),
-              ),
-              ...pageRows('account', syncPage),
-            ]
-          : []),
-      ],
-      [account],
-      showSync ? [syncPage] : [],
-    )
 
     const isBrowserSiteRow = (row: RowDef) =>
       row.id === 'allowed-sites' || row.id.startsWith('site-') || row.id === 'remembered-sites'
@@ -806,7 +753,6 @@ export function useSettingsSections(client: ClientParts): SectionDef[][] {
         notifications,
         shortcuts,
         browserPage,
-        accountPage,
         hosts,
       ],
       [
@@ -829,15 +775,11 @@ export function useSettingsSections(client: ClientParts): SectionDef[][] {
   }, [
     t,
     onHost,
-    cloudOff,
-    showSync,
     general,
     conversation,
     appearance,
     notifications,
     shortcuts,
-    account,
-    sync,
     browser,
     hosts,
     devices,

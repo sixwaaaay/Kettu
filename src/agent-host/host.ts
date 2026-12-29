@@ -6718,7 +6718,7 @@ export class AgentHost {
     return new Promise((resolve) => {
       const timer = setTimeout(() => {
         if (!this.fileAccessReopenCalls.delete(callId)) return
-        resolve({ ok: false, error: 'Timed out waiting to reopen Kettu' })
+        resolve({ ok: false, error: 'Timed out waiting to reopen Mori' })
       }, 10_000)
       timer.unref?.()
       this.fileAccessReopenCalls.set(callId, (res) => {
@@ -8118,10 +8118,7 @@ export class AgentHost {
     const handed = this.sessionMcp.get(sessionId)?.get(serverId)
     if (!handed) throw new HostError('not_found', 'The session was not handed this server')
     if (handed.how === 'agent' || handed.how === 'own') {
-      throw new HostError(
-        'conflict',
-        'The agent runs this server itself, so Kettu cannot change it',
-      )
+      throw new HostError('conflict', 'The agent runs this server itself, so Mori cannot change it')
     }
     if (action === 'reconnect') return this.mcpRouter.reconnect(sessionId, serverId)
     this.mcpRouter.setSessionOff(sessionId, serverId, action === 'off')
@@ -10284,13 +10281,13 @@ export class AgentHost {
     this.browserCalls.clear()
     for (const resolve of this.deviceCalls.values()) {
       resolve({
-        error: { code: 'unavailable', message: 'Kettu stopped before the device answered.' },
+        error: { code: 'unavailable', message: 'Mori stopped before the device answered.' },
       })
     }
     this.deviceCalls.clear()
     for (const resolve of this.terminalCalls.values()) {
       resolve({
-        error: { code: 'unavailable', message: 'Kettu stopped before the terminal answered.' },
+        error: { code: 'unavailable', message: 'Mori stopped before the terminal answered.' },
       })
     }
     this.terminalCalls.clear()
@@ -10299,19 +10296,19 @@ export class AgentHost {
       resolve({
         ok: false,
         code: 'unavailable',
-        message: 'Kettu stopped before the remote host answered.',
+        message: 'Mori stopped before the remote host answered.',
       })
     }
     this.pluginRemoteCalls.clear()
     for (const resolve of this.marketCalls.values()) {
       resolve({
-        error: { code: 'network', status: null, message: 'Kettu stopped before it answered.' },
+        error: { code: 'network', status: null, message: 'Mori stopped before it answered.' },
       })
     }
     this.marketCalls.clear()
     for (const resolve of this.mcpInstallCalls.values()) resolve('The host stopped.')
     this.mcpInstallCalls.clear()
-    for (const resolve of this.trashCalls.values()) resolve('Kettu stopped before it answered.')
+    for (const resolve of this.trashCalls.values()) resolve('Mori stopped before it answered.')
     this.trashCalls.clear()
     for (const resolve of this.revealCalls.values()) resolve(false)
     this.revealCalls.clear()
@@ -10331,20 +10328,20 @@ export class AgentHost {
     for (const resolve of this.proxyCalls.values()) resolve(null)
     this.proxyCalls.clear()
     for (const call of this.protocolBridgeCalls.values()) {
-      call.settle({ path: null, error: { code: 'unknown', message: 'Kettu stopped' } })
+      call.settle({ path: null, error: { code: 'unknown', message: 'Mori stopped' } })
     }
     this.protocolBridgeCalls.clear()
     for (const resolve of this.pluginSecretCalls.values())
-      resolve('Kettu stopped before it answered.')
+      resolve('Mori stopped before it answered.')
     this.pluginSecretCalls.clear()
     for (const resolve of this.botChannelSecretCalls.values())
-      resolve('Kettu stopped before it answered.')
+      resolve('Mori stopped before it answered.')
     this.botChannelSecretCalls.clear()
     for (const resolve of this.botWebhookSecretCalls.values())
-      resolve('Kettu stopped before it answered.')
+      resolve('Mori stopped before it answered.')
     this.botWebhookSecretCalls.clear()
     for (const resolve of this.providerKeyCalls.values())
-      resolve('Kettu stopped before it answered.')
+      resolve('Mori stopped before it answered.')
     this.providerKeyCalls.clear()
   }
 
@@ -10772,7 +10769,7 @@ export class AgentHost {
       servers: [
         {
           name: SERVICE_NAME,
-          title: 'Kettu',
+          title: 'Mori',
           builtIn: true,
           running: service.listeningPort !== null,
           error: service.error,
@@ -13162,7 +13159,7 @@ export class AgentHost {
           return answer.data as RemoteComputerCallResult
         }
         if (!this.computer) {
-          const message = `Computer use is not available on “${this.localHostName()}”: it runs only in the Kettu desktop app.`
+          const message = `Computer use is not available on “${this.localHostName()}”: it runs only in the Mori desktop app.`
           return {
             content: [{ type: 'text' as const, text: message }],
             structuredContent: { code: 'unavailable', message },

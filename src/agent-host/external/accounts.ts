@@ -235,7 +235,7 @@ export class ExternalAccounts {
   mused(signal?: AbortSignal): Promise<string> {
     if (this.deps.fake?.mused) return Promise.resolve(this.deps.fake.mused)
     if (heldBack(this.deps.musedRule(), MUSED_VERSION)) {
-      const why = 'This connection to Muse was withdrawn because it no longer works. Update Kettu.'
+      const why = 'This connection to Muse was withdrawn because it no longer works. Update Mori.'
       return Promise.reject(new ExternalError('unreachable', why))
     }
     return ensureMused({ ...this.musedOptions, ...(signal ? { signal } : {}) })

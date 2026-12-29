@@ -17,7 +17,7 @@ const DOWNLOADED = '0181'
 export async function markDownloaded(app: string): Promise<void> {
   if (!MARKS_DOWNLOADS) return
   const seconds = Math.floor(Date.now() / 1000).toString(16)
-  const mark = `${DOWNLOADED};${seconds};Kettu;${randomUUID().toUpperCase()}`
+  const mark = `${DOWNLOADED};${seconds};Mori;${randomUUID().toUpperCase()}`
   await runTool('/usr/bin/xattr', ['-w', '-r', 'com.apple.quarantine', mark, app], MARK_MS)
 }
 

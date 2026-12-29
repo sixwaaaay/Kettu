@@ -5,53 +5,27 @@
   "continue": "继续",
   "welcome": {
     "title": "欢迎使用 Mori",
-    "lead": "你已经在用的编码智能体的家：Claude Code、Codex、OpenCode 和 Pi 并排在一个窗口里。",
+    "lead": "在一个工作区中使用本机与 SSH 服务器上的编码智能体。项目和会话保留在运行它们的机器上。",
     "start": "开始",
-    "fine": "免费、开源，你的工作留在这台电脑上",
+    "fine": "无需 Mori 账号，直接连接你自己的机器。",
     "hello": "你好，我是 Mori",
     "language": "语言"
   },
   "choose": {
-    "title": "你想怎么用 Mori？",
-    "lead": "两种方式下这台电脑上的功能都一样，以后能在设置里改。",
-    "account": {
-      "name": "使用 Mori 账号",
-      "badge": "免费",
-      "desc": "在任何地方连回这台电脑",
-      "network": "任何网络都能连",
-      "notifications": "iPhone 上收通知",
-      "web": "网页版 Mori",
-      "share": "用链接分享页面",
-      "note": "端到端加密，Mori 也看不到"
+    "title": "你想在哪里工作？",
+    "lead": "先连接 SSH 服务器，或使用这台电脑。之后随时可以添加更多工作电脑和项目。",
+    "connect": "连接服务器",
+    "accountFree": "Mori 没有云账号。编码智能体可能需要登录其各自的服务商。",
+    "remote": {
+      "name": "SSH 服务器",
+      "description": "使用 SSH 配置或密钥文件连接。Mori 会自动启动服务器程序。",
+      "note": "连接后，在服务器上打开或新建项目。"
     },
-    "selfHosted": {
-      "name": "本地",
-      "desc": "不经过 Mori 的服务器",
-      "network": "同一 Wi-Fi 或 Tailscale",
-      "ssh": "用 SSH 连接",
-      "cloudflare": "页面发布到自己的 Cloudflare",
-      "account": "不要账号",
-      "note": "一切留在你自己的网络里"
+    "local": {
+      "name": "这台电脑",
+      "description": "使用安装在这台电脑上的编码智能体。",
+      "note": "打开本机项目文件夹后开始会话。"
     }
-  },
-  "signIn": {
-    "title": "登录 Mori",
-    "lead": "用邮箱、GitHub、Google 或 Apple 登录，账号免费。",
-    "browser": "在浏览器中继续",
-    "later": "稍后登录",
-    "fine": "在浏览器里打开 www.kettu.sh，完成后回到这里",
-    "waiting": "等待浏览器…",
-    "waitingHint": "在 www.kettu.sh 完成登录后回来",
-    "openAgain": "再次打开",
-    "cancel": "取消",
-    "failed": "登录没有完成",
-    "retry": "重试",
-    "doneTitle": "已登录",
-    "doneLead": "这台电脑已经用上 Mori 云服务，随时可以配对手机或打开网页版。",
-    "devices": "设备",
-    "devicesUsed": "{{used}} / {{max}}",
-    "manage": "在 kettu.sh 管理账号",
-    "open": "打开"
   },
   "agents": {
     "title": "你的智能体准备好了",
@@ -63,33 +37,28 @@
     "unstartedHint": "它没有给出原因。",
     "lead": "Mori 在这台电脑上找到了它们，沿用你在终端里已有的登录。",
     "ready": "可以用了",
-    "note": "在设置 › 智能体里随时添加或移除",
+    "note": "在「设置 › 智能体」中配置本机智能体。每台 SSH 服务器有各自的智能体与登录信息。",
     "start": "开始使用 Mori",
     "noneTitle": "添加第一个智能体",
-    "noneLead": "在这里装一个，或者在终端里装好后回来重新检测。",
+    "noneLead": "可以在这里安装本机智能体，也可以先进入 Mori，再连接 SSH 服务器。本机无需安装智能体。",
     "failedTitle": "没能读取智能体列表",
     "failedLead": "重试一下，或先跳过，稍后再到设置 › 智能体里查看。",
     "failed": "加载智能体列表失败",
     "failedHint": "本地智能体服务暂时没有返回列表。",
     "retry": "重试",
-    "skip": "先跳过",
+    "skip": "稍后配置",
     "loading": "正在这台电脑上找智能体…"
   },
   "stage": {
-    "noModels": "Mori 自己不跑模型",
-    "noModelsHint": "它驱动你装的编码智能体，用你自己的账号。",
-    "phone": "iPhone",
-    "phoneHint": "会话、通知",
-    "browser": "任何浏览器",
-    "page": "分享的页面",
-    "pageHint": "默认私有",
-    "cloud": "Mori 云服务",
-    "cloudHint": "中继、通知、分享",
-    "connected": "已连接",
-    "encrypted": "端到端加密",
-    "thisComputer": "这台电脑",
-    "thisComputerHint": "这台电脑 · 你的智能体在这里运行",
-    "caption": "Mori 只转交加密后的会话，读不到内容"
+    "workspace": "你的机器，你的工作区",
+    "workspaceHint": "项目、会话和编码智能体在你选中的机器上运行。",
+    "controller": "Mori 控制端",
+    "server": "SSH 服务器",
+    "projects": "另一台控制端连接同一服务器，即可发现它的 Mori 会话。",
+    "noModels": "Mori 本身不运行模型",
+    "noModelsHint": "它驱动你在各台机器上安装和配置的编码智能体。",
+    "local": "本机的编码智能体",
+    "localHint": "智能体使用各自服务商的登录信息，Mori 本身无需账号。"
   },
   "migrationStrip": {
     "conjunction": " 与 ",

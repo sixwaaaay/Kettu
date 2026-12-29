@@ -2,7 +2,7 @@
 
 import type { Exec } from './exec'
 
-const NAME = ['-c', 'user.name=Kettu']
+const NAME = ['-c', 'user.name=Mori']
 const EMAIL = ['-c', 'user.email=kettu@localhost']
 /** What the user did set stays, so only what is missing is given, and Git's guesses do not count. */
 const GIVEN = [EMAIL, NAME, [...NAME, ...EMAIL]]

@@ -413,7 +413,7 @@ export function highestGitHubReleaseVersion(items: readonly unknown[]): string |
 
 /** What the updater's requests say they are, which tells the service an update from a download. */
 export function updaterUserAgent(version: string, platform: string, arch: string): string {
-  return `Kettu/${version} (${platform}; ${arch})`
+  return `Mori/${version} (${platform}; ${arch})`
 }
 
 /** A check that no source could answer; `githubUnreachable` when GitHub, the only one, did not. */

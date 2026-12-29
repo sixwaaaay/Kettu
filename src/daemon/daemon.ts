@@ -3,6 +3,7 @@
 // settings, so a change from the CLI comes through the control socket and applies at once.
 
 import { resolveCliAgentsSettings } from '@shared/cli-agents'
+import { APP_UPDATES_ENABLED } from '@shared/product'
 import {
   isOwnRelaySyncBackendId,
   parseOwnRelaySyncBackendId,
@@ -1686,6 +1687,7 @@ export async function startDaemon(options: DaemonOptions): Promise<RunningDaemon
         configSyncLog.warn(`Daemon config sync init failed: ${String(error)}`)
       })
     const updater = new DaemonUpdater({
+      enabled: APP_UPDATES_ENABLED,
       version: options.version,
       bundleDir: options.bundleDir,
       service: options.env[SERVICE_ENV] === '1',

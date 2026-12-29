@@ -126,11 +126,11 @@
     "hookFailed": "Hook failed",
     "hookName": "{{event}} hook",
     "hookNameMatcher": "{{event}} hook ({{matcher}})",
-    "hookOrigin": "This hook comes from the agent’s own settings, not from Kettu."
+    "hookOrigin": "This hook comes from the agent’s own settings, not from Mori."
   },
   "kettuTool": {
-    "read_kettu_guide": "Read Kettu guide",
-    "call_kettu_tool": "Look up Kettu tool",
+    "read_kettu_guide": "Read Mori guide",
+    "call_kettu_tool": "Look up Mori tool",
     "create_artifact": "Create artifact",
     "read_artifact": "Read artifact",
     "update_artifact": "Update artifact",
@@ -229,7 +229,7 @@
     "update_memory": "Update memory",
     "forget_memory": "Forget memory",
     "marketplace_check": "Check before publishing",
-    "marketplace_convert": "Convert to a Kettu plugin",
+    "marketplace_convert": "Convert to a Mori plugin",
     "marketplace_publish": "Publish to Marketplace",
     "marketplace_mine": "List published",
     "marketplace_unlist": "Unlist from Marketplace",
@@ -491,9 +491,9 @@
   "projectMcp": {
     "where": "Declared in the project’s .mcp.json. Once used, they run on this computer as you.",
     "whereFiles": "From the project’s {{files}}. Once used, they run on this computer as you; until then this session works without them.",
-    "selfRunSingle": "{{agent}} runs {{names}} itself once used, so Kettu shows no calls or tool changes for it.",
-    "selfRun_one": "{{agent}} runs {{names}} itself once used, so Kettu shows no calls or tool changes for it.",
-    "selfRun_other": "{{agent}} runs {{names}} itself once used, so Kettu shows no calls or tool changes for them.",
+    "selfRunSingle": "{{agent}} runs {{names}} itself once used, so Mori shows no calls or tool changes for it.",
+    "selfRun_one": "{{agent}} runs {{names}} itself once used, so Mori shows no calls or tool changes for it.",
+    "selfRun_other": "{{agent}} runs {{names}} itself once used, so Mori shows no calls or tool changes for them.",
     "everything": "What this project runs or changes",
     "kind": {
       "server": "MCP server",
@@ -579,14 +579,14 @@
     }
   },
   "problemReport": {
-    "action": "send a problem report to Kettu",
-    "send": "Send to Kettu",
+    "action": "send a problem report to Mori",
+    "send": "Send to Mori",
     "save": "Save locally",
     "skip": "Don’t send",
     "edit": "Edit…",
     "attached": {
       "title": "Sent with it",
-      "about": "Kettu’s version and your system",
+      "about": "Mori’s version and your system",
       "logs": "Logs and steps of the last hour",
       "ids": "This session and agent"
     },
@@ -672,9 +672,9 @@
     "noWindowHint": "Its window shows here as soon as it reads or uses one.",
     "starting": "Showing the window…",
     "hiddenHint": "It is minimized, hidden or on another desktop. Show it to see it here.",
-    "failed": "Kettu could not show this window",
-    "noPermission": "Kettu needs Screen Recording to show the window",
-    "noPermissionHint": "Allow it in System Settings, then quit and reopen Kettu.",
+    "failed": "Mori could not show this window",
+    "noPermission": "Mori needs Screen Recording to show the window",
+    "noPermissionHint": "Allow it in System Settings, then quit and reopen Mori.",
     "allow": "Open System Settings",
     "retry": "Try again",
     "elsewhere": "The window shows only on the computer whose apps the agent uses.",
@@ -702,12 +702,12 @@
     },
     "accessibility": {
       "title": "Allow Accessibility",
-      "body": "Kettu reads windows and clicks and types through it. System Settings opens Accessibility: turn on the switch next to Kettu, then come back here.",
+      "body": "Mori reads windows and clicks and types through it. System Settings opens Accessibility: turn on the switch next to Mori, then come back here.",
       "pane": "Accessibility"
     },
     "screen-recording": {
       "title": "Allow Screen Recording",
-      "body": "Kettu sees what is in a window through its screenshots. System Settings opens Screen Recording: turn on the switch next to Kettu, then come back here.",
+      "body": "Mori sees what is in a window through its screenshots. System Settings opens Screen Recording: turn on the switch next to Mori, then come back here.",
       "pane": "Screen Recording"
     },
     "open": "Open System Settings",
@@ -716,7 +716,7 @@
     "goesOn": "Goes on by itself once it is done.",
     "notNow": "Not now",
     "elsewhere": "Finish setting up on {{host}}",
-    "elsewhereBody": "The switch and the permissions can only be set in Kettu on that computer. {{agent}} goes on by itself once they are.",
+    "elsewhereBody": "The switch and the permissions can only be set in Mori on that computer. {{agent}} goes on by itself once they are.",
     "thatComputer": "the computer it runs on",
     "fromWorkSession": "Requested by task “{{title}}”",
     "outcome": {
@@ -755,42 +755,42 @@
     },
     "morePaths_one": "and {{count}} more",
     "morePaths_other": "and {{count}} more",
-    "whyWithMode": "This is macOS privacy, not {{agent}}’s permission mode: <b>{{mode}}</b> is what Kettu lets {{agent}} do; macOS decides which files Kettu can open.",
-    "whyGeneric": "This is macOS privacy, not {{agent}}’s permission mode: macOS decides which files Kettu can open.",
+    "whyWithMode": "This is macOS privacy, not {{agent}}’s permission mode: <b>{{mode}}</b> is what Mori lets {{agent}} do; macOS decides which files Mori can open.",
+    "whyGeneric": "This is macOS privacy, not {{agent}}’s permission mode: macOS decides which files Mori can open.",
     "option": {
       "fdaTitle": "Turn on Full Disk Access",
       "recommended": "Recommended",
-      "fdaSummary": "Once, in System Settings. Every agent and terminal in Kettu can then open files like this.",
+      "fdaSummary": "Once, in System Settings. Every agent and terminal in Mori can then open files like this.",
       "singleTitle": "Allow only this file",
-      "singleSummary": "Pick it in Finder. Kettu copies it into this session for {{agent}} to read; edits don’t go back to the original."
+      "singleSummary": "Pick it in Finder. Mori copies it into this session for {{agent}} to read; edits don’t go back to the original."
     },
     "fdaRequiredNote": "Writing files or reading folders requires Full Disk Access.",
     "step1": {
       "pane": "Full Disk Access",
       "waitingInSettings": "Waiting for you in System Settings",
-      "title": "Turn on Kettu in Full Disk Access",
-      "body": "System Settings opens at <b>Privacy & Security › Full Disk Access</b>. Turn on Kettu. Not in the list? Drag this icon in.",
-      "pickLaterNote": "If macOS asks to quit and reopen, pick “Later” — Kettu checks automatically.",
+      "title": "Turn on Mori in Full Disk Access",
+      "body": "System Settings opens at <b>Privacy & Security › Full Disk Access</b>. Turn on Mori. Not in the list? Drag this icon in.",
+      "pickLaterNote": "If macOS asks to quit and reopen, pick “Later” — Mori checks automatically.",
       "dragIntoList": "Drag into the list",
-      "dragTitle": "Drag Kettu into the Full Disk Access list"
+      "dragTitle": "Drag Mori into the Full Disk Access list"
     },
     "step2": {
-      "title": "Turned Kettu on? Reopen Kettu to finish",
-      "body": "macOS gives Kettu Full Disk Access after it reopens. This task picks up where it left off.",
-      "bodyWithOther_one": "macOS gives Kettu Full Disk Access after it reopens. This task picks up where it left off; {{count}} other running session resumes too.",
-      "bodyWithOther_other": "macOS gives Kettu Full Disk Access after it reopens. This task picks up where it left off; {{count}} other running sessions resume too."
+      "title": "Turned Mori on? Reopen Mori to finish",
+      "body": "macOS gives Mori Full Disk Access after it reopens. This task picks up where it left off.",
+      "bodyWithOther_one": "macOS gives Mori Full Disk Access after it reopens. This task picks up where it left off; {{count}} other running session resumes too.",
+      "bodyWithOther_other": "macOS gives Mori Full Disk Access after it reopens. This task picks up where it left off; {{count}} other running sessions resume too."
     },
     "actions": {
       "continue": "Continue",
       "openSettings": "Open System Settings",
       "openAgain": "Open again",
-      "reopen": "Reopen Kettu",
+      "reopen": "Reopen Mori",
       "notNow": "Not now",
       "later": "Later"
     },
     "done": {
       "fdaOn": "Full Disk Access on",
-      "fdaReopened": "Full Disk Access on · Kettu reopened",
+      "fdaReopened": "Full Disk Access on · Mori reopened",
       "copied": "Copied {{name}} · read-only copy",
       "fileFallback": "file",
       "declined": "Not allowed",
@@ -921,7 +921,7 @@
   },
   "userEntry": {
     "device": "Sent from {{device}}",
-    "kettu": "Kettu",
+    "kettu": "Mori",
     "commandFrom": "From {{source}}",
     "commandFromYours": "From Yours",
     "showSent": "Show what was sent",
@@ -943,7 +943,7 @@
       "timeout": "the plugin took too long to answer",
       "unavailable": "plugins weren’t running",
       "failed": "the plugin couldn’t give it",
-      "invalid": "the plugin sent something Kettu can’t use",
+      "invalid": "the plugin sent something Mori can’t use",
       "too_large": "the message already holds as much as plugins may add"
     }
   },
@@ -967,17 +967,17 @@
     "workStall_one": "is still running, with no activity for {{count}} minute",
     "workStall_other": "is still running, with no activity for {{count}} minutes",
     "resumed": {
-      "cut": "The computer was cut off; Kettu asked this work to continue from where it stopped",
-      "background": "The computer was cut off while background work ran; Kettu asked this work to check it and continue",
-      "released": "Started again; Kettu asked this work to continue from where it stopped"
+      "cut": "The computer was cut off; Mori asked this work to continue from where it stopped",
+      "background": "The computer was cut off while background work ran; Mori asked this work to check it and continue",
+      "released": "Started again; Mori asked this work to continue from where it stopped"
     },
     "resumeDivider": {
       "label": "{{prefix}} · {{suffix}}",
       "prefix": {
-        "update": "Kettu updated to {{version}}",
-        "updateBare": "Kettu restarted for an update",
-        "restart": "Kettu restarted",
-        "crash": "Kettu quit unexpectedly",
+        "update": "Mori updated to {{version}}",
+        "updateBare": "Mori restarted for an update",
+        "restart": "Mori restarted",
+        "crash": "Mori quit unexpectedly",
         "retry": "Retrying"
       },
       "suffix": {
@@ -1002,7 +1002,7 @@
       "withNote": "Replied from Overview: {{note}}",
       "bare": "Replied from Overview"
     },
-    "fileAccessReopened": "Kettu reopened with Full Disk Access · continuing the task",
+    "fileAccessReopened": "Mori reopened with Full Disk Access · continuing the task",
     "fileAccessAllowed": "Allowed reading {{label}}, continue the task"
   },
   "sessionReport": {
@@ -1311,7 +1311,7 @@
     "attachment": "Attachment",
     "from": "From {{device}}",
     "fromSession": "From {{title}}",
-    "fromKettu": "From Kettu",
+    "fromKettu": "From Mori",
     "attachments_one": "{{count}} attachment",
     "attachments_other": "{{count}} attachments",
     "sendNow": "Send now",
@@ -1362,9 +1362,9 @@
     "reportProblem": "Report a problem",
     "install": "Install…",
     "installing": "Installing…",
-    "accessStale": "macOS file access for Kettu went stale. Restart Kettu to restore it.",
-    "restartKettu": "Restart Kettu",
-    "accessMissing": "macOS blocked this location. Turn on Full Disk Access for Kettu, then retry.",
+    "accessStale": "macOS file access for Mori went stale. Restart Mori to restore it.",
+    "restartKettu": "Restart Mori",
+    "accessMissing": "macOS blocked this location. Turn on Full Disk Access for Mori, then retry.",
     "openPrivacySettings": "Open Privacy Settings"
   },
   "pending": {
@@ -1417,7 +1417,7 @@
         "back": "Welcome back"
       },
       "named": "{{hello}}, {{name}}",
-      "first": "Hi, I’m Kettu",
+      "first": "Hi, I’m Mori",
       "lines": {
         "morning": ["Where shall we start?", "What’s first?"],
         "afternoon": ["What’s next?", "Time for the hard part"],
@@ -1450,7 +1450,7 @@
       "windowResets": "{{limit}} {{value}} · {{reset}}",
       "valueUsed": "{{percent}}% used",
       "valueLeft": "{{percent}}% left",
-      "setsUpLong": "{{agent}} sets up on first use: Kettu installs its adapter, which runs your {{command}}.",
+      "setsUpLong": "{{agent}} sets up on first use: Mori installs its adapter, which runs your {{command}}.",
       "updateOnHost": "Update {{agent}} on {{host}} to use it.",
       "updateTo": "Update to {{version}}",
       "updating": "Updating…",
@@ -1470,21 +1470,21 @@
       "noMatch": "No matching agents or models",
       "checking": "Checking {{agent}}'s models…",
       "prepareFailed": "{{agent}} could not open a session: {{error}}",
-      "versionBroken": "Kettu's checks found your {{command}} {{version}} does not work with it.",
-      "versionUnsupported": "Your {{command}} {{version}} is outside the versions Kettu works with ({{supported}}).",
-      "versionOnHost": "Change {{agent}} on {{host}} to a version Kettu works with.",
+      "versionBroken": "Mori's checks found your {{command}} {{version}} does not work with it.",
+      "versionUnsupported": "Your {{command}} {{version}} is outside the versions Mori works with ({{supported}}).",
+      "versionOnHost": "Change {{agent}} on {{host}} to a version Mori works with.",
       "howToChange": "How to change…"
     },
     "startNotice": {
       "model": {
         "not_offered": "{{agent}} no longer offers {{wanted}}, so it starts with {{actual}}.",
         "refused": "{{agent}} did not accept {{wanted}}, so it starts with {{actual}}.",
-        "replaced": "{{agent}}'s default changed to {{actual}} outside Kettu, so it starts with that instead of {{wanted}}."
+        "replaced": "{{agent}}'s default changed to {{actual}} outside Mori, so it starts with that instead of {{wanted}}."
       },
       "option": {
         "not_offered": "{{agent}} no longer offers {{option}} {{wanted}}, so it starts with {{actual}}.",
         "refused": "{{agent}} did not accept {{option}} {{wanted}}, so it starts with {{actual}}.",
-        "replaced": "{{agent}}'s default {{option}} changed to {{actual}} outside Kettu, so it starts with that instead of {{wanted}}."
+        "replaced": "{{agent}}'s default {{option}} changed to {{actual}} outside Mori, so it starts with that instead of {{wanted}}."
       },
       "noOption": "{{agent}} does not support {{option}} for the current selection, so {{wanted}} is ignored.",
       "noSwitch": "{{agent}} does not support {{option}} for the current selection, so it cannot be turned on.",
@@ -1582,8 +1582,8 @@
       "failed": "Failed to start",
       "needsUpdate": "{{problem}} · click to update",
       "needsFix": "{{problem}} · click to fix",
-      "versionBroken": "{{version}} does not work with Kettu",
-      "versionUnsupported": "{{version}} is outside the versions Kettu works with",
+      "versionBroken": "{{version}} does not work with Mori",
+      "versionUnsupported": "{{version}} is outside the versions Mori works with",
       "limitUsed": "{{percent}}% of {{limit}} limit",
       "limitLeft": "{{percent}}% of {{limit}} limit left",
       "limitReached": "{{limit}} limit reached",
@@ -1647,7 +1647,7 @@
         "pi": "A small, extensible terminal agent."
       },
       "found": "Found on this computer",
-      "outdated": "Your {{name}} {{current}} is older than Kettu needs; update it to use it.",
+      "outdated": "Your {{name}} {{current}} is older than Mori needs; update it to use it.",
       "redetect": "Re-detect"
     },
     "workflow": {
@@ -1665,7 +1665,7 @@
       "findMore": "Find more workflows in the Marketplace…",
       "addFromMarketplace": "Add a workflow from the Marketplace",
       "worktreeHint": "A task works in a worktree and on a branch of its own.",
-      "worktreeNote": "A task works in its own worktree, on a new branch cut from <base>{{base}}</base>. Kettu names it when you send.",
+      "worktreeNote": "A task works in its own worktree, on a new branch cut from <base>{{base}}</base>. Mori names it when you send.",
       "textOnly": "A task takes text only: remove the attachments to send it.",
       "attachmentsDisabled": "Workflow launch takes text only and does not accept file or image attachments.",
       "stepAgents": "Choose an enabled agent to run workflow steps.",
@@ -1710,8 +1710,8 @@
       "pinnedStepTooltip": "Pinned to a dedicated agent & model",
       "inspectorStepTitle": "Step {{index}} · {{title}}",
       "speedNotOffered": "This model or account doesn’t offer {{speed}}. The step runs at Standard speed.",
-      "speedOlderFast": "Kettu on that computer is too old for {{speed}} in a workflow. The step runs at Fast speed.",
-      "speedOlderStandard": "Kettu on that computer is too old for {{speed}} in a workflow. The step runs at Standard speed.",
+      "speedOlderFast": "Mori on that computer is too old for {{speed}} in a workflow. The step runs at Fast speed.",
+      "speedOlderStandard": "Mori on that computer is too old for {{speed}} in a workflow. The step runs at Standard speed.",
       "stepFollowOption": "Follow task",
       "stepPinOption": "Pin specific",
       "stepFollowCurrentLabel": "Follows the current task model:",
@@ -1800,7 +1800,7 @@
         "unchecked": "Can’t confirm the roles on {{host}}",
         "why": {
           "offline": "It is offline.",
-          "unsupported": "Its version of Kettu is too old to check.",
+          "unsupported": "Its version of Mori is too old to check.",
           "failed": "It couldn’t be reached."
         },
         "startAnyway": "You can still start: press Start again."
@@ -1810,8 +1810,8 @@
   "signIn": {
     "title": "Sign in to {{agent}}",
     "providerTitle": "Add a model provider for {{agent}}",
-    "description": "{{agent}} needs you to sign in before it can start. Kettu never sees your credentials.",
-    "providerDescription": "{{agent}} needs a model provider before it can start. Kettu never sees your credentials.",
+    "description": "{{agent}} needs you to sign in before it can start. Mori never sees your credentials.",
+    "providerDescription": "{{agent}} needs a model provider before it can start. Mori never sees your credentials.",
     "descriptionWithKey": "{{agent}} needs you to sign in before it can start.",
     "noMethods": "{{agent}} did not say how to sign in. Sign in with its own command line, then retry.",
     "apiKey": "API key",
@@ -1884,7 +1884,7 @@
     "interrupted": {
       "titleUpdate": "Interrupted by update restart",
       "titleRestart": "Interrupted by restart",
-      "titleCrash": "Interrupted when Kettu exited unexpectedly",
+      "titleCrash": "Interrupted when Mori exited unexpectedly",
       "note": "Review where it left off, then continue",
       "noteWaiting": "It was waiting for your input",
       "noteScheduled": "Its loop or timer is paused until you continue",
@@ -1984,7 +1984,7 @@
     "continuePrompt": "Continue",
     "emptyReply": {
       "title": "The agent returned nothing.",
-      "hostTooOld": "Kettu on that computer is too old to send it again. Update it there."
+      "hostTooOld": "Mori on that computer is too old to send it again. Update it there."
     },
     "outOfCredit": {
       "details": "Details",
@@ -2094,7 +2094,7 @@
     "copyMarkdown": "Copy as Markdown",
     "copyReference": "Copy reference",
     "firstVisit": "First visit",
-    "firstVisitNote": "You haven’t opened this site from Kettu before. Its icon shows once the session browser opens it.",
+    "firstVisitNote": "You haven’t opened this site from Mori before. Its icon shows once the session browser opens it.",
     "defaultBrowser": "Default browser",
     "yourBrowser": "your default browser",
     "sessionBrowser": "Session browser",
@@ -2275,7 +2275,7 @@
     "secret": "Hidden",
     "ended": {
       "cancelled": "You cancelled this question",
-      "interrupted": "Interrupted: the agent or Kettu stopped before an answer",
+      "interrupted": "Interrupted: the agent or Mori stopped before an answer",
       "replaced": "Replaced by a new message"
     },
     "secretHint": "Hidden as you type, and not kept in the conversation",
@@ -2367,7 +2367,7 @@
     "sentTo": "Sent to {{server}}",
     "decline": "Decline",
     "submit": "Submit",
-    "opensInBrowser": "Opens in your browser. Kettu doesn't see what you enter there.",
+    "opensInBrowser": "Opens in your browser. Mori doesn't see what you enter there.",
     "open": "Open {{site}}",
     "finishIn": "Finish in your browser on {{site}}",
     "opened": "Opened {{site}}",
@@ -2438,8 +2438,8 @@
     "sameBranch": "Same branch",
     "plainFolderShareHint": "Files outside repositories are shared via links across sessions.",
     "selectAtLeastOneRepo": "Select at least one repository to start in a worktree.",
-    "noteMultiAuto_one": "Starts a task folder for {{count}} repository on a new branch. Kettu names it when you send.",
-    "noteMultiAuto_other": "Starts a task folder for {{count}} repositories on the same new branch. Kettu names it when you send.",
+    "noteMultiAuto_one": "Starts a task folder for {{count}} repository on a new branch. Mori names it when you send.",
+    "noteMultiAuto_other": "Starts a task folder for {{count}} repositories on the same new branch. Mori names it when you send.",
     "noteMultiNamed_one": "Starts a task folder for {{count}} repository on <branch/>.",
     "noteMultiNamed_other": "Starts a task folder for {{count}} repositories on <branch/>.",
     "localWorks": "Works on <name>{{branch}}</name> in the project folder",
@@ -2476,7 +2476,7 @@
     "prefixSaveFailed": "Couldn't save the branch prefix: {{message}}",
     "prefixForbidden": "Only the owner of this computer can change the branch prefix unless paired devices are allowed to use the terminal.",
     "namedForYou": "named for you",
-    "nameHelp": "Optional. Leave it empty and Kettu names the branch from your first message, in English, such as <code>{{example}}</code>.",
+    "nameHelp": "Optional. Leave it empty and Mori names the branch from your first message, in English, such as <code>{{example}}</code>.",
     "branchInvalid": "Git can't take this as a branch name: no spaces, no .., none of ~ ^ : ? * [ \\, and no - at the start.",
     "templateReading": "Reading the project's branch template…",
     "templateFailed": "Couldn't read the project's branch template: {{message}}",
@@ -2484,8 +2484,8 @@
     "probeFailedWithReason": "Couldn't check Git status before starting a worktree: {{message}}",
     "fallbackNotRepo": "Started in the project folder because this folder isn't a Git repository.",
     "fallbackUnborn": "Started in the project folder because this repository has no commits yet.",
-    "noteAuto": "Starts on a new branch, cut from <base/>. Kettu names it when you send.",
-    "noteAutoAt": "Starts on a new branch, cut from <base/> at <oid/>. Kettu names it when you send.",
+    "noteAuto": "Starts on a new branch, cut from <base/>. Mori names it when you send.",
+    "noteAutoAt": "Starts on a new branch, cut from <base/> at <oid/>. Mori names it when you send.",
     "noteNamed": "Starts on <branch/>, cut from <base/>.",
     "noteNamedAt": "Starts on <branch/>, cut from <base/> at <oid/>.",
     "branch": "Branch",
@@ -2505,7 +2505,7 @@
     "failedWaits": "Your first message waits until the worktree is ready.",
     "retry": "Retry",
     "skip": "Skip and continue",
-    "missingTitle": "The worktree folder was deleted outside Kettu",
+    "missingTitle": "The worktree folder was deleted outside Mori",
     "removedTitle": "The worktree folder was removed",
     "recreate": "Your next message recreates it from <branch/>",
     "goneTitle": "Worktree and branch removed",
@@ -2687,7 +2687,7 @@
         "save": "Saved as your workflow “{{name}}”"
       },
       "publisher": "Publisher",
-      "official": "Kettu official",
+      "official": "Mori official",
       "installs_one": "{{value}} add",
       "installs_other": "{{value}} adds",
       "mayLabel": "Lets agents",
@@ -2794,7 +2794,7 @@
         "person_one": "{{steps}} waits for you.",
         "person_other": "{{steps}} wait for you."
       },
-      "showDetails": "What Kettu said",
+      "showDetails": "What Mori said",
       "hideDetails": "Hide"
     },
     "delivery": {
@@ -2824,7 +2824,7 @@
       "title": "Ready — take a look",
       "version": "{{name}} {{version}} is ready — take a look",
       "text": "The agent filled in the listing. Open its publish page to see it as everyone will, change what you like, and publish it from there.",
-      "old": "This card is from an older version of Kettu. Find it in Marketplace › Publish.",
+      "old": "This card is from an older version of Mori. Find it in Marketplace › Publish.",
       "look": "Take a look"
     },
     "kind": {
@@ -2843,7 +2843,7 @@
       "unlisted": "Unlisted"
     },
     "visibilityHint": {
-      "public": "Listed in the Marketplace for anyone signed in to Kettu.",
+      "public": "Listed in the Marketplace for anyone signed in to Mori.",
       "private": "Not listed. Installs on the computers signed in to your account."
     },
     "harness": {
@@ -2892,9 +2892,9 @@
     "runsNothing": "Runs nothing on install",
     "withinLimits": "Within the limits",
     "title": {
-      "new": "Publish to the Kettu Marketplace?",
+      "new": "Publish to the upstream extension catalog?",
       "version": "Publish version {{version}} of {{name}}?",
-      "unlist": "Unlist {{name}} from the Kettu Marketplace?",
+      "unlist": "Unlist {{name}} from the upstream extension catalog?",
       "delete": "Delete private listing {{name}}?"
     },
     "description": {
@@ -2940,7 +2940,7 @@
       "deleteLater": "Not deleted",
       "expired": "No answer in time",
       "ended": "The turn ended first",
-      "interrupted": "Kettu stopped before the Marketplace answered"
+      "interrupted": "Mori stopped before the Marketplace answered"
     },
     "fromTask": {
       "label": "What changed",
@@ -3010,10 +3010,10 @@
       "codexTools": "Can read files and run read-only commands; changes nothing and asks for no approval",
       "claudeCost": "Uses this session's plan and its prompt cache; Claude Code does not report side chat usage, so the Usage page leaves it out",
       "codexCost": "Uses this session's plan and shares its prompt cache",
-      "forkHow": "{{agent}} forks this session to answer, and Kettu removes the fork after",
+      "forkHow": "{{agent}} forks this session to answer, and Mori removes the fork after",
       "forkSees": "Sees the whole conversation so far; a tool call still running may be missing",
       "forkCost": "Shares part of the session's prompt cache; the fork takes a few seconds to open",
-      "hiddenHow": "{{agent}} has no side question or fork of its own: Kettu opens a temporary session to answer and removes it after",
+      "hiddenHow": "{{agent}} has no side question or fork of its own: Mori opens a temporary session to answer and removes it after",
       "hiddenCarried": "It gets the whole conversation when it fits the model's window, else the first request and the latest turns, and says which",
       "hiddenCost": "It shares no cache with the session: the first question pays for that conversation in full and takes a few seconds; follow-ups get cheaper"
     },
@@ -3197,9 +3197,9 @@
   "settingsChange": {
     "title_one": "Change {{count}} setting",
     "title_other": "Change {{count}} settings",
-    "whoMac": "{{agent}} wants to change Kettu’s settings on this Mac",
-    "whoComputer": "{{agent}} wants to change Kettu’s settings on this computer",
-    "whoOther": "{{agent}} wants to change Kettu’s settings on {{computer}}",
+    "whoMac": "{{agent}} wants to change Mori’s settings on this Mac",
+    "whoComputer": "{{agent}} wants to change Mori’s settings on this computer",
+    "whoOther": "{{agent}} wants to change Mori’s settings on {{computer}}",
     "rows": "What changes",
     "alwaysAsks": "This widens what agents, devices or the network can do, so non-Full-access sessions ask first.",
     "view": "View in Settings",
@@ -3223,7 +3223,7 @@
     "row": "{{what}}: {{from}} → {{to}}"
   },
   "routineChange": {
-    "outside": "This request came from outside Kettu.",
+    "outside": "This request came from outside Mori.",
     "held_read": "Its runs may only read, whatever the permissions above say.",
     "held_write": "Its runs may read and edit files, and no more.",
     "held_commands": "Its runs may read, edit and run commands, and no more.",
@@ -3296,11 +3296,11 @@
     "command": "Command",
     "address": "Address",
     "runs": "Runs",
-    "runsCommand": "Kettu starts it on this computer, in each session’s folder",
+    "runsCommand": "Mori starts it on this computer, in each session’s folder",
     "runsRemote_streamable-http": "Remote, over HTTP",
     "runsRemote_sse": "Remote, over SSE",
     "signIn": "Sign-in",
-    "signInOAuth": "Kettu signs in with OAuth",
+    "signInOAuth": "Mori signs in with OAuth",
     "signInHeaders": "With the headers below",
     "signInNone": "None",
     "signInUnknown": "Not known until it is checked",
@@ -3405,7 +3405,7 @@
     "mcpPermissionsNote": "Its MCP servers run with your own permissions.",
     "nativeNote": "Native plugins run native code outside the script sandbox.",
     "externalSourceNote": "Installed from an unreviewed external source; review before installing.",
-    "hooksNote": "This plugin’s portable hooks do not run in Kettu.",
+    "hooksNote": "This plugin’s portable hooks do not run in Mori.",
     "kind_plugin": "Plugin",
     "kind_skill": "Skill",
     "kind_theme": "Theme",
@@ -3631,7 +3631,7 @@
     "audience": "Everyone in the group can see it · Sent as “{{name}}”",
     "audienceNoName": "Everyone in the group can see it",
     "editNote": "You are changing only the copy that goes out; {{name}}’s chat stays as it is",
-    "keep": "Keep in Kettu",
+    "keep": "Keep in Mori",
     "edit": "Edit",
     "send": "Send",
     "cancel": "Cancel",
@@ -3641,7 +3641,7 @@
     "sentGroup": "Sent to <b>{{place}}</b> · {{time}}",
     "sentOwner": "Sent to <b>{{place}}</b> · You sent it at {{time}}",
     "sentEdited": "Sent to <b>{{place}}</b> · You changed and sent it at {{time}}",
-    "kept": "Kept in Kettu, not sent to <b>{{place}}</b>",
+    "kept": "Kept in Mori, not sent to <b>{{place}}</b>",
     "keptEmpty": "The agent returned nothing, so nothing was sent to <b>{{place}}</b>",
     "failed": "Could not send it to <b>{{place}}</b>",
     "files_one": "with {{count}} file",

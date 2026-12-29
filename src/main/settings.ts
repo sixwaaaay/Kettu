@@ -312,7 +312,7 @@ export class SettingsStore {
           rawAppearance.codeSize !== settings.appearance.codeSize))
     if (read.kind === 'failed') {
       log.error(
-        `Could not read ${path}: ${read.reason}; it stays as it is, and Kettu runs with the ` +
+        `Could not read ${path}: ${read.reason}; it stays as it is, and Mori runs with the ` +
           'default settings and saves no change of them until it reads',
       )
       const store = new SettingsStore(settings, null, userDataPath, savedListen, profile)

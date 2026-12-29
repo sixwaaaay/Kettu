@@ -88,7 +88,7 @@ const MOBILE_TABLET_UA =
 
 const EXTERNAL_UNAVAILABLE =
   'External Chrome is not connected. Open Chrome 144+, enable remote debugging at ' +
-  'chrome://inspect/#remote-debugging, or switch this session back to Kettu built-in browser.'
+  'chrome://inspect/#remote-debugging, or switch this session back to Mori built-in browser.'
 
 const EXTENSION_UNAVAILABLE =
   'Mori browser connector is not connected. It must use the io.github.sixwaaaay.mori native host ' +
@@ -302,7 +302,7 @@ export function builtinBrowserTarget(online: boolean): BrowserCurrentTarget {
   return {
     id: 'builtin',
     engine: 'builtin',
-    name: 'Kettu built-in browser',
+    name: 'Mori built-in browser',
     profileName: null,
     browserId: null,
     browserName: null,
@@ -327,7 +327,7 @@ export function formatBrowserTargetsText(data: {
   ]
   if (data.isolated) {
     lines.push(
-      'Session policy: isolated Bot work session — locked to Kettu built-in browser; external desktop browser targets are unavailable.',
+      'Session policy: isolated Bot work session — locked to Mori built-in browser; external desktop browser targets are unavailable.',
     )
     return lines.join('\n')
   }
@@ -819,7 +819,7 @@ export class ExternalBrowserManager {
         const currentTarget = builtinBrowserTarget(options.builtinOnline)
         return {
           result: {
-            text: 'This isolated Bot work session is already locked to Kettu built-in browser.',
+            text: 'This isolated Bot work session is already locked to Mori built-in browser.',
             value: {
               switched: false,
               engine: 'builtin',
@@ -833,7 +833,7 @@ export class ExternalBrowserManager {
         error: {
           code: 'not_allowed',
           message:
-            'Isolated Bot work sessions are restricted to Kettu built-in browser and cannot switch to an external desktop browser.',
+            'Isolated Bot work sessions are restricted to Mori built-in browser and cannot switch to an external desktop browser.',
         },
       }
     }
@@ -845,7 +845,7 @@ export class ExternalBrowserManager {
       if (prevEngine === 'builtin') {
         return {
           result: {
-            text: 'This session is already bound to Kettu built-in browser.',
+            text: 'This session is already bound to Mori built-in browser.',
             value: {
               switched: false,
               engine: 'builtin',
@@ -862,7 +862,7 @@ export class ExternalBrowserManager {
       }).teardown
       return {
         result: {
-          text: 'Switched this session to Kettu built-in browser. Subsequent browser_* calls will use the built-in browser.',
+          text: 'Switched this session to Mori built-in browser. Subsequent browser_* calls will use the built-in browser.',
           value: {
             switched: true,
             engine: 'builtin',
@@ -3455,9 +3455,9 @@ export class ExternalBrowserManager {
           : null
     const agentName =
       sid && this.focusedSession?.sessionId === sid
-        ? (this.focusedSession.agentName ?? this.deps.agentLabel?.(sid) ?? 'Kettu Agent')
+        ? (this.focusedSession.agentName ?? this.deps.agentLabel?.(sid) ?? 'Mori Agent')
         : sid
-          ? (this.deps.agentLabel?.(sid) ?? 'Kettu Agent')
+          ? (this.deps.agentLabel?.(sid) ?? 'Mori Agent')
           : null
 
     const tabControls: ExtensionTabControlPayload[] = []
@@ -3482,8 +3482,8 @@ export class ExternalBrowserManager {
         this.focusedSession?.sessionId === candidate.sessionId
           ? (this.focusedSession.agentName ??
             this.deps.agentLabel?.(candidate.sessionId) ??
-            'Kettu Agent')
-          : (this.deps.agentLabel?.(candidate.sessionId) ?? 'Kettu Agent')
+            'Mori Agent')
+          : (this.deps.agentLabel?.(candidate.sessionId) ?? 'Mori Agent')
       tabControls.push({
         tabId: parsed.tabId,
         sessionId: candidate.sessionId,
@@ -4118,7 +4118,7 @@ export class ExternalBrowserManager {
         {
           kind: control.kind,
           agentName:
-            control.kind === 'idle' ? '' : this.deps.agentLabel?.(sessionId) || 'Kettu Agent',
+            control.kind === 'idle' ? '' : this.deps.agentLabel?.(sessionId) || 'Mori Agent',
           reason: control.kind === 'asks' ? control.ask.reason : null,
           locale,
         },
@@ -4144,7 +4144,7 @@ export class ExternalBrowserManager {
 
     const script = buildExternalOverlayScript({
       kind: control.kind,
-      agentName: this.deps.agentLabel?.(sessionId) || 'Kettu Agent',
+      agentName: this.deps.agentLabel?.(sessionId) || 'Mori Agent',
       reason: control.kind === 'asks' ? control.ask.reason : null,
       locale,
       theme,
@@ -5389,7 +5389,7 @@ export class ExternalBrowserManager {
       extId,
       {
         kind: control.kind,
-        agentName: this.deps.agentLabel?.(session.sessionId) || 'Kettu Agent',
+        agentName: this.deps.agentLabel?.(session.sessionId) || 'Mori Agent',
         reason: control.kind === 'asks' ? control.ask.reason : null,
         locale: this.overlayLocale(),
       },
@@ -5799,7 +5799,7 @@ export class ExternalBrowserManager {
         error: {
           code: 'unavailable',
           message:
-            'No external desktop browser target is currently connected. Call browser_targets to inspect available targets, or connect the Kettu Browser Extension first.',
+            'No external desktop browser target is currently connected. Call browser_targets to inspect available targets, or connect the Mori Browser Extension first.',
         },
       }
     }

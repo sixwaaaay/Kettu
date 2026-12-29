@@ -2248,13 +2248,13 @@ export class FilesService {
     const there = await lstat(target).catch(() => null)
     if (there?.isDirectory()) throw invalidParams(t('files.folderInTheWay', { path: relative }))
     if (checkExpected && !(await checkExpected())) {
-      throw new HostError('conflict', `${relative} changed outside Kettu since it was opened`)
+      throw new HostError('conflict', `${relative} changed outside Mori since it was opened`)
     }
     const temp = this.paths.join(parent, `.kettu-${randomBytes(6).toString('hex')}.tmp`)
     await make(temp)
     try {
       if (checkExpected && !(await checkExpected())) {
-        throw new HostError('conflict', `${relative} changed outside Kettu since it was opened`)
+        throw new HostError('conflict', `${relative} changed outside Mori since it was opened`)
       }
       await rename(temp, target)
     } catch (error) {

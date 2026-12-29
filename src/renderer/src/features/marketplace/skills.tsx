@@ -271,7 +271,7 @@ function BuiltinSkillListing({
             {disabledByGroup && <span className="k-v2-tag">{t('skills.disabledByMcp')}</span>}
           </span>
           <span className="k-mkt-head__pub">
-            <PublisherField name="Kettu" verified size={14} />
+            <PublisherField name="Mori" verified size={14} />
           </span>
           {item?.description && <span className="k-mkt-head__line">{item.description}</span>}
         </span>

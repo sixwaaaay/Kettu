@@ -310,7 +310,7 @@ function agentStoppedFailure(): RemoteComputerCallResult {
 
 const EMPTY_U8 = new Uint8Array(0)
 
-const NO_PROGRAM_MESSAGE = 'This build of Kettu cannot share this computer’s screen'
+const NO_PROGRAM_MESSAGE = 'This build of Mori cannot share this computer’s screen'
 
 const SILENT_LOG: NativePluginLogger = {
   info: () => {},

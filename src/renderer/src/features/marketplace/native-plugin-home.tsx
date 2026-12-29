@@ -464,13 +464,7 @@ export function NativePluginHome({
     },
     {
       label: t('nativePlugins.side.publisher'),
-      value: (
-        <PublisherField
-          name={manifest.official ? 'Kettu' : manifest.publisher}
-          verified={manifest.official}
-          size={13}
-        />
-      ),
+      value: <PublisherField name={manifest.publisher} verified={manifest.official} size={13} />,
     },
     {
       label: t('nativePlugins.side.version'),
@@ -657,7 +651,7 @@ export function NativePluginHome({
         kind="plugin"
         kindName={t('kind.plugin')}
         name={title}
-        publisher={manifest.official ? 'Kettu' : manifest.publisher}
+        publisher={manifest.publisher}
         verified={manifest.official}
         description={summary}
         version={plugin.installedVersion ?? manifest.version}
@@ -673,11 +667,7 @@ export function NativePluginHome({
               <KindTag kind="plugin" />
             </span>
             <span className="k-native-meta">
-              <PublisherField
-                name={manifest.official ? 'Kettu' : manifest.publisher}
-                verified={manifest.official}
-                size={13}
-              />
+              <PublisherField name={manifest.publisher} verified={manifest.official} size={13} />
               <span className="k-native-meta__sep">·</span>
               <span className="k-mkt-mono">v{plugin.installedVersion ?? manifest.version}</span>
               <span className="k-native-meta__sep">·</span>

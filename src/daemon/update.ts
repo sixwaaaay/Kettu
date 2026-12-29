@@ -86,7 +86,7 @@ export function checksumForFile(checksums: string, fileName: string): string | n
 
 /** What `mori update`'s requests say they are, which tells the service an update from a download. */
 export function daemonUserAgent(version: string, platform: string, arch: string): string {
-  return `Kettu-daemon/${version} (${platform}; ${arch})`
+  return `Mori-daemon/${version} (${platform}; ${arch})`
 }
 
 /**

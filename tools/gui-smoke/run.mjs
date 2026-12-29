@@ -201,7 +201,11 @@ async function walkOnboarding() {
   await step('onboarding: choose', async () => {
     await page.getByTestId('onboarding-start').click()
     await page.locator('[data-onboarding-step="choose"]').waitFor()
-    await page.getByTestId('onboarding-choice-self-hosted').click()
+    await page.getByTestId('onboarding-continue').click()
+    await page.locator('[data-add-host-dialog]').waitFor()
+    await page.keyboard.press('Escape')
+    await page.locator('[data-add-host-dialog]').waitFor({ state: 'detached' })
+    await page.getByTestId('onboarding-choice-local').click()
     await page.getByTestId('onboarding-continue').click()
   })
   await step('onboarding: agents', async () => {

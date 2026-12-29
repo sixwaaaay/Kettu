@@ -160,7 +160,7 @@ const SETTINGS: Record<string, object> = {
     type: ['string', 'null'],
     maxLength: PATH_CHARS,
     description:
-      "The folder of one of Kettu's projects on this computer, where its runs work; null for " +
+      "The folder of one of Mori's projects on this computer, where its runs work; null for " +
       "the Routine's own empty folder (or the owning Bot's workspace when bound to a Bot). " +
       "Without it on create, your session's project.",
   },
@@ -240,9 +240,9 @@ const WAITS =
 export const ROUTINE_TOOLS: Tool[] = [
   {
     name: LIST_ROUTINES,
-    title: "List Kettu's Routines",
+    title: "List Mori's Routines",
     description:
-      "Lists the Routines of the computer this session runs on, Kettu's prompts that run on a " +
+      "Lists the Routines of the computer this session runs on, Mori's prompts that run on a " +
       'schedule, each in a session of its own: their ids, names, schedules and next runs, ' +
       'whether each is on, its owning Bot (if any), agent and model, project, permissions and ' +
       'time limit, and its latest run. Pass bot (Bot id, @handle, or null for standalone) to ' +
@@ -267,7 +267,7 @@ export const ROUTINE_TOOLS: Tool[] = [
     title: 'Create a Routine',
     description:
       'Creates a Routine on this computer, only when the user asked for something to run ' +
-      `regularly or later: a prompt Kettu sends on a schedule, each run a session of its own. ${WAITS}`,
+      `regularly or later: a prompt Mori sends on a schedule, each run a session of its own. ${WAITS}`,
     inputSchema: {
       type: 'object',
       properties: SETTINGS,
@@ -848,7 +848,7 @@ export class RoutineTools {
       }
     }
     const note = problem
-      ? ` Kettu could not read the Routines file (${problem.reason}), so the list may be incomplete.`
+      ? ` Mori could not read the Routines file (${problem.reason}), so the list may be incomplete.`
       : ''
     if (routines.length === 0) {
       return reply(`There are no Routines${scopeLabel} on this computer.${note}`, { routines: [] })
@@ -994,7 +994,7 @@ export class RoutineTools {
     }
     if (harnessOf(status.id) === 'pi' && status.capabilities?.mcpHttp === false) {
       throw new Refusal(
-        `Nothing was done: ${status.name} requires Pi 1.0.0 or later so Kettu can enforce a ` +
+        `Nothing was done: ${status.name} requires Pi 1.0.0 or later so Mori can enforce a ` +
           `Routine's permissions. ${this.eligibleText()}`,
       )
     }
@@ -1041,7 +1041,7 @@ export class RoutineTools {
       } catch (error) {
         if (!this.deps.agentOptions(agentId)) {
           throw new Refusal(
-            `Kettu could not read the models of ${name}: ${(error as Error).message.replace(/\.$/, '')}. ` +
+            `Mori could not read the models of ${name}: ${(error as Error).message.replace(/\.$/, '')}. ` +
               'Leave model and effort out, or try again.',
           )
         }
@@ -1050,7 +1050,7 @@ export class RoutineTools {
     const options = this.deps.agentOptions(agentId)
     if (!options) {
       throw new Refusal(
-        `Kettu has not read the models of ${name} yet; it may need the user to sign in. ` +
+        `Mori has not read the models of ${name} yet; it may need the user to sign in. ` +
           'Leave model and effort out.',
       )
     }
@@ -1177,7 +1177,7 @@ export class RoutineTools {
     const found = await this.deps.project(value)
     if (found === null) {
       throw new Refusal(
-        `Nothing was done: ${value} is not one of Kettu's projects on this computer. Name a ` +
+        `Nothing was done: ${value} is not one of Mori's projects on this computer. Name a ` +
           "project's folder as the sidebar lists it, or null for the Routine's own folder.",
       )
     }
@@ -1640,7 +1640,7 @@ export class RoutineTools {
     } catch (error) {
       const message = (error as Error).message
       this.deps.recordApplied?.(sessionId, plan.ask, { kind: 'failed', message })
-      throw new Refusal(`Kettu could not complete it: ${message}`)
+      throw new Refusal(`Mori could not complete it: ${message}`)
     }
   }
 
@@ -1688,7 +1688,7 @@ export class RoutineTools {
     } catch (error) {
       const message = (error as Error).message
       this.deps.settle(sessionId, entryId, { kind: 'failed', message })
-      throw new Refusal(`The user pressed ${words.button}, but Kettu could not do it: ${message}`)
+      throw new Refusal(`The user pressed ${words.button}, but Mori could not do it: ${message}`)
     }
   }
 
@@ -1740,7 +1740,7 @@ function stillWaiting(job: CardJob): CallToolResult {
   const words = ACTION_WORDS[job.action]
   const tool = words.tool
   const text = job.confirmed
-    ? `The user pressed ${words.button} and Kettu is doing it. Call ${tool} again with the same arguments for the outcome.`
+    ? `The user pressed ${words.button} and Mori is doing it. Call ${tool} again with the same arguments for the outcome.`
     : `The user has not answered the card to ${words.verb} the Routine "${job.name}" yet, and nothing was done. Call ${tool} again with the same arguments to keep waiting on the same card; it shows no second one.`
   return reply(text, { waiting: true, confirmed: job.confirmed })
 }

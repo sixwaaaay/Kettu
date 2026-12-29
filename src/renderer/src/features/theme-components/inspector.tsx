@@ -26,7 +26,8 @@ import { readStarters } from './runtime'
 import { setInspecting } from './sync'
 import './inspector.css'
 
-const REFERENCE = 'https://github.com/KettuAI/Kettu/blob/main/docs/theme-components.md'
+const REFERENCE =
+  'https://github.com/sixwaaaay/Kettu/blob/feat/ssh-containers/docs/theme-components.md'
 const OWN = '[data-kc-inspector]'
 const PART = '[data-kc]'
 /** What theme.css can reach by a public name where there is no component. */
@@ -172,7 +173,7 @@ function Details({ of, onPick }: { of: Element; onPick: (element: Element) => vo
       <p className="kc-inspect__by">
         <code>{id}</code>
         {t('inspect.drawnBy', {
-          name: installed.find((item) => item.id === by)?.theme.name ?? 'Kettu',
+          name: installed.find((item) => item.id === by)?.theme.name ?? 'Mori',
         })}
       </p>
       {around.length > 0 && (
@@ -198,7 +199,7 @@ function Details({ of, onPick }: { of: Element; onPick: (element: Element) => vo
           onClick={() =>
             copy(({ html, css }) =>
               [
-                `A part of Kettu's interface, for a theme. How templates work: ${REFERENCE}`,
+                `A part of Mori's interface, for a theme. How templates work: ${REFERENCE}`,
                 componentSection(id, spec, html),
                 `Its style, \`components/${id}.css\`:`,
                 `\`\`\`css\n${css.trim()}\n\`\`\``,

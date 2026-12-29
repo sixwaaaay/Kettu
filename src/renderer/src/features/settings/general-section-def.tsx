@@ -4,7 +4,7 @@ import { Settings02Icon } from '@hugeicons/core-free-icons'
 import { useTranslation } from 'react-i18next'
 import { isMac, isWeb, isWindows } from '@renderer/lib/platform'
 import { useSettingsStore } from '@renderer/stores/settings'
-import { CloudSwitchRow, MarketplaceCatalogRow, OtherConnections } from './cloud-section'
+import { MarketplaceCatalogRow, OtherConnections } from './cloud-section'
 import { GroupNote } from './rows'
 import { useLoginItemStatus } from './use-login-item'
 import { sendKeyDescription } from './send-key-text'
@@ -59,10 +59,7 @@ export function useGeneralSection(): SectionDef {
         ? 'general.trayIcon.nameWindows'
         : 'general.trayIcon.nameLinux',
   )
-  const cloud = group('cloud', t('general.groups.cloud'), {
-    note: <GroupNote>{t('general.cloud.note')}</GroupNote>,
-  })
-  const cloudOn = useSettingsStore((s) => s.settings.cloud.enabled)
+  const cloud = group('cloud', t('general.groups.cloud'), {})
   const security = group('security', t('general.groups.security'))
   const webLockAvailable = useWebLockStore((s) => s.available)
   const webLockEnabled = useWebLockStore((s) => s.enabled)
@@ -232,23 +229,12 @@ export function useGeneralSection(): SectionDef {
         render: () => <GeneralSwitch field="trayIcon" label={trayIconLabel} />,
       },
       {
-        id: 'cloud',
-        setting: 'general.cloud',
+        id: 'marketplace-catalog',
+        setting: 'general.marketplace-catalog',
         group: cloud,
         layout: 'custom',
-        render: () => <CloudSwitchRow />,
+        render: () => <MarketplaceCatalogRow />,
       },
-      ...(!cloudOn
-        ? ([
-            {
-              id: 'marketplace-catalog',
-              setting: 'general.marketplace-catalog',
-              group: cloud,
-              layout: 'custom',
-              render: () => <MarketplaceCatalogRow />,
-            },
-          ] as const)
-        : []),
       {
         id: 'other-connections',
         setting: 'general.other-connections',

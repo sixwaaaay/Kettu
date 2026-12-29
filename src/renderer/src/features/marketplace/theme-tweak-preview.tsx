@@ -324,7 +324,7 @@ export function ThemeTweakPreview({
                       <div>
                         <span className="mx-tweak-mock__tok-kw">&quot;name&quot;</span>:{' '}
                         <span className="mx-tweak-mock__tok-str">
-                          &quot;{effectiveTheme?.name ?? 'Kettu'}&quot;
+                          &quot;{effectiveTheme?.name ?? 'Mori'}&quot;
                         </span>
                       </div>
                       <div className="mx-tweak-mock__tok-comment">{'// Live syntax tokens'}</div>

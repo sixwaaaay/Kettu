@@ -276,7 +276,7 @@ export async function askProvider(request: AskProviderRequest): Promise<ModelRep
     'content-type': 'application/json',
     accept: 'text/event-stream',
     'accept-encoding': 'identity',
-    'user-agent': 'Kettu',
+    'user-agent': 'Mori',
   }
 
   let body = requestBody(protocol, model, question)

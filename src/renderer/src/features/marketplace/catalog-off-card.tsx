@@ -45,7 +45,7 @@ export function LocalCatalogOffCard({
             <Button
               size="md"
               variant="secondary"
-              onClick={() => openSettingsRow('account', null, 'marketplace-catalog')}
+              onClick={() => openSettingsRow('general', null, 'marketplace-catalog')}
             >
               {t('localCatalog.openSettings')}
             </Button>

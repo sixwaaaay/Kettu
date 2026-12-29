@@ -315,12 +315,12 @@ export function useInstalledSearchMatches(query: string): InstalledSearchMatches
     }
 
     // Installed themes
-    if (scope.hostId === null && matchesText(['Kettu', 'default'], q)) {
+    if (scope.hostId === null && matchesText(['Mori', 'default'], q)) {
       const active = chosenThemeId === BUILTIN_THEME_ID
       items.push({
         key: `theme:${BUILTIN_THEME_ID}`,
         kind: 'themes',
-        name: 'Kettu',
+        name: 'Mori',
         tile: <ThemePreview compact className="size-8 rounded-[9px]" />,
         off: false,
         status: (

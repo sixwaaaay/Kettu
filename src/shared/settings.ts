@@ -606,7 +606,7 @@ export function isRemotePreventSleep(value: unknown): value is RemotePreventSlee
 }
 
 /** 主机收件箱默认子目录名（位于用户 Downloads 目录下）。 */
-export const DEFAULT_INBOX_DIR_NAME = 'Kettu Drop'
+export const DEFAULT_INBOX_DIR_NAME = 'Mori Drop'
 
 /** 主机收件箱默认磁盘最小可用空间预留（512 MiB）。 */
 export const DEFAULT_INBOX_MIN_FREE_BYTES = 512 * 1024 * 1024
@@ -1491,7 +1491,7 @@ export const DEFAULT_SETTINGS: SettingsFile = {
   remoteDesktop: { ...DEFAULT_REMOTE_DESKTOP_SETTINGS },
   shortcuts: { overrides: {}, toggleWindow: '', captureArea: '', captureAreaGlobal: false },
   hostWorkspaces: [],
-  cloud: { enabled: true, marketplaceCatalog: false },
+  cloud: { enabled: false, marketplaceCatalog: false },
   onboarding: { done: false, step: 'welcome' },
 }
 

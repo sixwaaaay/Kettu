@@ -298,7 +298,7 @@ export function InstalledAvatarPackCard({
   const official = pack.source.kind === 'marketplace' && pack.source.handle === 'kettu-labs'
   const author =
     pack.source.kind === 'marketplace' && pack.source.handle
-      ? formatPublisherLabel(pack.source.handle, official)
+      ? formatPublisherLabel(pack.source.handle)
       : pack.source.kind === 'github'
         ? pack.source.repo
         : null
@@ -435,7 +435,7 @@ export function CommunityAvatarPackCard({
       kind="avatarPack"
       kindName={null}
       name={displayName}
-      publisher={formatPublisherLabel(item.handle, item.official)}
+      publisher={formatPublisherLabel(item.handle)}
       verified={item.official}
       description={displayDescription || null}
       fact={facts}
@@ -463,7 +463,7 @@ export function CommunityAvatarPackCard({
           <div className="mx-ap-card__meta">
             <span>
               <PublisherField
-                name={formatPublisherLabel(item.handle, item.official)}
+                name={formatPublisherLabel(item.handle)}
                 verified={item.official}
                 size={12}
               />

@@ -73,7 +73,7 @@ async function ask(address: string, fetcher: typeof fetch, signal: AbortSignal):
     const response = await fetcher(url.href, {
       signal,
       redirect: 'manual',
-      headers: { accept: 'application/octet-stream', 'user-agent': 'Kettu' },
+      headers: { accept: 'application/octet-stream', 'user-agent': 'Mori' },
     })
     if (!REDIRECTS.has(response.status)) {
       if (response.ok && response.body) return response

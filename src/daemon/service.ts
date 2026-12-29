@@ -177,7 +177,7 @@ export function systemdUnit(command: ServiceCommand): string {
     .join(' ')
   return `[Unit]
 Description=Mori daemon
-Documentation=https://github.com/KettuAI/Kettu
+Documentation=https://github.com/sixwaaaay/Kettu
 
 [Service]
 Type=simple

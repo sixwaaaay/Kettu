@@ -91,7 +91,7 @@ export default function kettu(pi) {
             : [],
         })
       } catch (error) {
-        console.error('Kettu could not register provider ' + provider.providerKey + ': ' + error)
+        console.error('Mori could not register provider ' + provider.providerKey + ': ' + error)
       }
     }
   }

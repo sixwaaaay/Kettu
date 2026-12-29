@@ -62,7 +62,7 @@
   "general": {
     "language": {
       "name": "语言",
-      "description": "菜单、设置和 Kettu 自身的提示。智能体仍用你写给它的语言回复。",
+      "description": "菜单、设置和 Mori 自身的提示。智能体仍用你写给它的语言回复。",
       "keywords": "语言 中文 英文 翻译 language locale chinese english",
       "systemNamed": "跟随系统（{{name}}）"
     },
@@ -180,20 +180,20 @@
     },
     "closeWindow": {
       "name": "关闭窗口时",
-      "description": "只要不退出 Kettu，会话和定时任务就会继续运行。",
-      "quit": "退出 Kettu",
+      "description": "只要不退出 Mori，会话和定时任务就会继续运行。",
+      "quit": "退出 Mori",
       "hide": "隐藏到通知区域",
       "hideLinux": "隐藏到系统托盘",
       "minimize": "最小化到任务栏",
-      "remoteNote": "远程访问开启时，关闭窗口不能退出 Kettu，因为只有 Kettu 运行时，你的设备才能连接这台电脑。",
+      "remoteNote": "远程访问开启时，关闭窗口不能退出 Mori，因为只有 Mori 运行时，你的设备才能连接这台电脑。",
       "trayNote": "在“外观”中打开通知区域图标后，才能隐藏到通知区域。",
       "trayNoteLinux": "在“外观”中打开系统托盘图标后，才能隐藏到系统托盘。",
       "keywords": "关闭 窗口 退出 隐藏 最小化 任务栏 托盘 通知区域 后台 继续运行 close window quit minimize taskbar tray background"
     },
     "openAtLogin": {
       "name": "开机自启动",
-      "description": "登录系统时自动启动 Kettu，让定时任务和远程访问等后台功能保持运行。",
-      "approval": "请在“系统设置”>“通用”>“登录项”中允许 Kettu。",
+      "description": "登录系统时自动启动 Mori，让定时任务和远程访问等后台功能保持运行。",
+      "approval": "请在“系统设置”>“通用”>“登录项”中允许 Mori。",
       "unavailable": "仅在已安装的应用中可用。",
       "keywords": "开机自启动 开机启动 自动启动 自动打开 登录时打开 登录时启动 登录项 定时任务 autostart auto-start launch startup boot login routine"
     },
@@ -201,9 +201,9 @@
       "nameMac": "显示菜单栏图标",
       "nameWindows": "显示通知区域图标",
       "nameLinux": "显示系统托盘图标",
-      "descriptionMac": "在系统菜单栏中显示 Kettu 图标和快捷面板。关闭后会移除图标，仍可从程序坞打开 Kettu。",
-      "descriptionWindows": "在通知区域中显示 Kettu 图标。关闭后会移除图标；关闭窗口时原本会隐藏到这里的，改为最小化到任务栏。",
-      "descriptionLinux": "在系统托盘中显示 Kettu 图标。关闭后会移除图标；关闭窗口时原本会隐藏到这里的，改为最小化到任务栏。",
+      "descriptionMac": "在系统菜单栏中显示 Mori 图标和快捷面板。关闭后会移除图标，仍可从程序坞打开 Mori。",
+      "descriptionWindows": "在通知区域中显示 Mori 图标。关闭后会移除图标；关闭窗口时原本会隐藏到这里的，改为最小化到任务栏。",
+      "descriptionLinux": "在系统托盘中显示 Mori 图标。关闭后会移除图标；关闭窗口时原本会隐藏到这里的，改为最小化到任务栏。",
       "keywords": "菜单栏 托盘 系统托盘 通知区域 状态栏 图标 隐藏 移除 显示 menu bar tray icon"
     },
     "outlineSummaries": {
@@ -251,29 +251,29 @@
       "keywords": "网页 链接 预览 自动 卡片 封面 元数据 隐私 web link preview previews open graph og card"
     },
     "cloud": {
-      "name": "使用 Kettu 云服务",
-      "note": "Kettu 运行的服务，用一个免费的 Kettu 账号：在任何地方连回这台电脑的中继、iPhone 通知、网页版、发布到 Kettu 和问题报告。",
-      "keywords": "Kettu 云服务 账号 登录 中继 推送 通知 网页版 分享 发布 问题报告 本地 自建 kettu cloud account relay push web sharing local self-hosted",
+      "name": "上游云服务（不提供）",
+      "note": "Mori 通过 SSH 直连工作服务器，不使用应用账号、中继或上游云服务。",
+      "keywords": "上游云服务 账号 登录 中继 推送 通知 网页版 分享 发布 问题报告 本地 自建 kettu cloud account relay push web sharing local self-hosted",
       "signedIn": "已登录 {{email}}。",
       "signedOut": "还没登录。",
-      "off": "已关闭：除非在下方另行允许，否则不连 Kettu 的服务器。设备经你自己的网络连这台电脑，产物发布到你自己的 Cloudflare。",
-      "offTitle": "关闭 Kettu 云服务？",
+      "off": "已关闭上游服务。设备经你自己的网络连接这台电脑，产物可发布到你自己的 Cloudflare。",
+      "offTitle": "关闭 上游云服务？",
       "offBody": "其他功能都照常，只是设备只能经 Wi-Fi、Tailscale 或 SSH 连这台电脑。",
       "offSignOut": "这台电脑上的登录 {{email}}",
       "offDevices": "设备只能经你自己的网络连这台电脑：Wi-Fi、Tailscale 或 SSH。",
-      "offSharing": "新的产物不再发布到 Kettu，已经发布的页面留在线上，到 kettu.sh 取消发布。",
+      "offSharing": "新的产物不再发布到上游服务，已经发布的页面留在线上，到原服务网站 取消发布。",
       "offConfirm": "关闭",
-      "offNewSharing": "把新产物发布到 Kettu",
-      "offPublishedStays": "已发布的页面，到 kettu.sh 取消发布"
+      "offNewSharing": "把新产物发布到上游服务",
+      "offPublishedStays": "已发布的页面，到原服务网站 取消发布"
     },
     "marketplaceCatalog": {
       "name": "市场目录",
-      "description": "无需登录即可浏览和安装 Kettu 上发布的项目。请求不携带账号，也不包含这台电脑的任何标识。关闭后，市场仅显示 GitHub 和 MCP Registry。",
+      "description": "可选择匿名浏览和安装上游 Kettu 公开目录中的项目。请求不携带账号或电脑标识。关闭后，市场仅显示 GitHub 和 MCP Registry。",
       "keywords": "市场目录 本地模式 匿名 公开 只读 浏览 安装 工作流 主题 头像包 marketplace catalog"
     },
     "others": {
       "name": "其他连接",
-      "description": "不归 Kettu 云服务管，开关都照常：",
+      "description": "不归 上游云服务管，开关都照常：",
       "keywords": "网络 连接 更新 主题 安装 网站图标 API network connections github npm google updates themes",
       "items": {
         "updates": {
@@ -313,7 +313,7 @@
       "menuBar": "菜单栏",
       "notificationArea": "通知区域",
       "systemTray": "系统托盘",
-      "cloud": "Kettu 云服务",
+      "cloud": "上游云服务",
       "language": "语言",
       "window": "窗口"
     }
@@ -401,8 +401,8 @@
       "waiting": "已在另一台电脑上设为 {{days}} 天。你在这台电脑上查看会归档多少个会话并确认之前，这里不会归档。",
       "review": "查看",
       "dialogTitle": "归档超过 {{days}} 天不活跃的会话？",
-      "dialogCount_other": "稍后会归档 {{count}} 个会话，它们的子会话一起归档。之后会话闲置到这个天数时，Kettu 会自动归档。只归档不删除，工作树会保留，随时可以恢复。",
-      "dialogNone": "目前没有闲置这么久、可以归档的会话。之后会话闲置到这个天数时，Kettu 会自动归档。只归档不删除，工作树会保留，随时可以恢复。",
+      "dialogCount_other": "稍后会归档 {{count}} 个会话，它们的子会话一起归档。之后会话闲置到这个天数时，Mori 会自动归档。只归档不删除，工作树会保留，随时可以恢复。",
+      "dialogNone": "目前没有闲置这么久、可以归档的会话。之后会话闲置到这个天数时，Mori 会自动归档。只归档不删除，工作树会保留，随时可以恢复。",
       "confirm": "开启"
     }
   },
@@ -422,7 +422,7 @@
       "install": "安装文件…",
       "installFolder": "安装文件夹…",
       "moreThemes": "更多主题",
-      "moreDescription": "来自 Kettu 主题库、.json 文件、.zip 主题包或文件夹。",
+      "moreDescription": "来自 Mori 主题库、.json 文件、.zip 主题包或文件夹。",
       "lowContrast": "对比度不足",
       "contrastPair": "{{mode}}：{{fg}} 在 {{bg}} 上，{{ratio}}:1",
       "contrastMore": "另有 {{count}} 处",
@@ -435,25 +435,25 @@
       "replaceDescription": "会用「{{name}}」的文件替换已安装的这个主题。",
       "replace": "替换",
       "removeTitle": "卸载主题 {{name}}？",
-      "removeDescription": "已安装的文件会删掉；正在用它的话，换回 Kettu 主题。",
+      "removeDescription": "已安装的文件会删掉；正在用它的话，换回 Mori 主题。",
       "removeConfirm": "卸载",
       "removed": "已卸载主题 {{name}}",
       "loadFailed": "主题“{{id}}”无法加载",
-      "loadFailedDescription": "已改用 Kettu 主题：{{reason}}。",
+      "loadFailedDescription": "已改用 Mori 主题：{{reason}}。",
       "pluginLoadFailed": "来自 {{plugin}} 的插件主题“{{id}}”无法加载",
       "pluginLoadFailedDescription": "已跳过该主题：{{reason}}。",
-      "useBuiltIn": "使用 Kettu",
+      "useBuiltIn": "使用 Mori",
       "restoreDefaultTitle": "已启用自定义主题",
-      "restoreDefaultDescription": "可随时切换回 Kettu 内置主题。",
+      "restoreDefaultDescription": "可随时切换回 Mori 内置主题。",
       "restoreDefault": "恢复默认外观",
       "errors": {
         "too-large": "超过体积上限",
         "file-too-large": "包含超过单文件体积上限的文件",
         "not-json": "不是 JSON 文件",
-        "not-theme": "不是 Kettu 主题",
+        "not-theme": "不是 Mori 主题",
         "not-package": "不是有效的主题包",
-        "newer-format": "需要更新版本的 Kettu",
-        "newer-kettu": "需要 Kettu {{version}} 或更新的版本",
+        "newer-format": "需要更新版本的 Mori",
+        "newer-kettu": "需要 Mori {{version}} 或更新的版本",
         "reserved-name": "名称与内置主题相同",
         "missing-variant": "缺少 {{variant}} 变体",
         "invalid-field": "{{path}} 无效",
@@ -473,13 +473,13 @@
         "missing": "文件已不存在",
         "unreachable": "无法下载",
         "mismatch": "下载的文件与市场列表不一致",
-        "cloud-off": "已关闭 Kettu 云服务",
+        "cloud-off": "已关闭 上游云服务",
         "not-found": "找不到该主题列表",
         "taken-down": "该主题已下架",
         "signed-out": "需要登录才能访问该主题"
       },
       "manageInMarketplace": "在市场中选择、安装或混搭主题",
-      "loadFailedShort": "无法加载“{{id}}”，已改用 Kettu",
+      "loadFailedShort": "无法加载“{{id}}”，已改用 Mori",
       "installErrorTitle": "无法安装主题"
     },
     "colorMode": {
@@ -491,57 +491,57 @@
     },
     "appIcon": {
       "name": "应用图标",
-      "description": "显示在程序坞和 Kettu 应用内。默认不修改 .app 应用包以保持严格签名完整，可按需开启下方访达同步。",
-      "descriptionWindows": "显示在任务栏、窗口和 Kettu 应用内。",
-      "descriptionLinux": "显示在 Dock、任务栏、窗口和 Kettu 应用内。部分 Linux 桌面环境的 Dock 图标可能需要重启应用后刷新。",
+      "description": "显示在程序坞和 Mori 应用内。默认不修改 .app 应用包以保持严格签名完整，可按需开启下方访达同步。",
+      "descriptionWindows": "显示在任务栏、窗口和 Mori 应用内。",
+      "descriptionLinux": "显示在 Dock、任务栏、窗口和 Mori 应用内。部分 Linux 桌面环境的 Dock 图标可能需要重启应用后刷新。",
       "syncBundleTitle": "同时同步到访达与应用中心",
-      "syncBundleDescription": "向 Kettu.app 写入自定义图标元数据，使访达、应用中心、聚焦搜索和系统通知也显示所选图标。会影响严格签名校验（codesign --strict），自动更新后将在下次启动时自动补刷；关闭或切回默认图标时还原。系统图标缓存可能略有延迟。",
+      "syncBundleDescription": "向 Mori.app 写入自定义图标元数据，使访达、应用中心、聚焦搜索和系统通知也显示所选图标。会影响严格签名校验（codesign --strict），自动更新后将在下次启动时自动补刷；关闭或切回默认图标时还原。系统图标缓存可能略有延迟。",
       "syncBundleKeywords": "访达 应用中心 启动台 应用程序 安装包 图标 同步 finder applications launchpad spotlight app bundle icon",
       "bundleUnwritableTitle": "无法写入应用包图标，当前仅在程序坞生效",
-      "bundleUnwritableHint": "Kettu.app 所在目录没有写入权限或位于只读卷（如直接从磁盘映像启动）。请将 Kettu 移至可写的「应用程序」目录后重试。",
+      "bundleUnwritableHint": "Mori.app 所在目录没有写入权限或位于只读卷（如直接从磁盘映像启动）。请将 Mori 移至可写的「应用程序」目录后重试。",
       "bundleFailedTitle": "未能更新应用包图标，当前仅在程序坞生效",
-      "bundleFailedHint": "系统未接受本次应用包图标写入，可尝试重新切换开关或重启 Kettu 后再试。",
+      "bundleFailedHint": "系统未接受本次应用包图标写入，可尝试重新切换开关或重启 Mori 后再试。",
       "legacyDockPinTitle": "退出后若恢复默认图标，请重新固定到程序坞",
-      "legacyDockPinHint": "当前程序坞固定项来自旧版本，系统未启用图标插件。右键程序坞中的 Kettu → 选项 → 取消勾选「在程序坞中保留」，再重新固定即可生效。",
+      "legacyDockPinHint": "当前程序坞固定项来自旧版本，系统未启用图标插件。右键程序坞中的 Mori → 选项 → 取消勾选「在程序坞中保留」，再重新固定即可生效。",
       "recheckDockPin": "重新检测",
-      "keywords": "应用图标 图标 程序坞 任务栏 窗口 标志 app icon dock taskbar kettu 墨黑 素纸 扁平橙 叠纸黑 叠纸白 折纸 origami 暖杏 雪夜 松青 靛蓝 玫红 卷尾狐 curled 暖橙 夜橙 白狐 墨狐",
+      "keywords": "应用图标 程序坞 任务栏 窗口 标志 Mori 森林 树 切面 徽章 墨色 纸张 暖色 夜色 鼠尾草 靛蓝 玫瑰 雪",
       "groups": {
         "classic": "经典",
-        "origami": "折纸",
-        "curled": "卷尾狐"
+        "origami": "切面",
+        "curled": "徽章"
       },
       "options": {
-        "kettu": "Kettu",
+        "kettu": "Mori",
         "ink": "墨黑",
         "paper": "素纸",
         "orange-flat": "扁平橙",
         "ink-sheets": "叠纸黑",
         "paper-sheets": "叠纸白",
-        "origami-kettu": "折纸橙",
-        "origami-warm": "折纸暖杏",
-        "origami-orange": "折纸白狐",
-        "origami-ink": "折纸墨黑",
-        "origami-paper": "折纸素纸",
-        "origami-night": "折纸雪夜",
-        "origami-sage": "折纸松青",
-        "origami-indigo": "折纸靛蓝",
-        "origami-rose": "折纸玫红",
-        "curled-warm": "卷尾暖橙",
-        "curled-night": "卷尾夜橙",
-        "curled-snow": "卷尾白狐",
-        "curled-ink": "卷尾墨狐"
+        "origami-kettu": "切面 Mori",
+        "origami-warm": "切面暖杏",
+        "origami-orange": "切面暖橙",
+        "origami-ink": "切面墨黑",
+        "origami-paper": "切面素纸",
+        "origami-night": "切面雪夜",
+        "origami-sage": "切面松青",
+        "origami-indigo": "切面靛蓝",
+        "origami-rose": "切面玫红",
+        "curled-warm": "徽章暖橙",
+        "curled-night": "徽章夜色",
+        "curled-snow": "徽章雪白",
+        "curled-ink": "徽章墨黑"
       }
     },
     "trayIcon": {
       "nameMac": "菜单栏图标",
       "nameWindows": "通知区域图标",
       "nameLinux": "系统托盘图标",
-      "descriptionMac": "显示在系统顶部菜单栏。默认由系统随壁纸着色，也可切换彩色狐狸或自定义颜色。",
+      "descriptionMac": "显示在 macOS 菜单栏。默认跟随壁纸，也可以选择森林标志或自定义颜色。",
       "descriptionWindows": "显示在任务栏右下角通知区域。可按任务栏背景自由切换样式或自定义配色。",
       "descriptionLinux": "显示在系统托盘中。可按桌面面板背景切换样式或自定义配色。",
       "colorName": "托盘图标颜色",
       "colorDescription": "当菜单栏或托盘图标样式设为「自定义颜色」时使用的十六进制颜色。",
-      "keywords": "菜单栏 托盘 通知区域 图标 颜色 调色 换色 单色 纯白 纯黑 彩色狐狸 跟随应用图标 menu bar tray icon color",
+      "keywords": "菜单栏 托盘 通知区域 图标 颜色 色调 单色 森林 Mori 跟随应用图标",
       "colorKeywords": "菜单栏 托盘 图标 颜色 十六进制 调色 color hex",
       "previewGroup": "预览背景",
       "defaultBadge": "默认",
@@ -550,7 +550,7 @@
         "default": "系统默认",
         "auto": "自动单色",
         "autoMac": "自动（模板）",
-        "brand": "彩色狐狸",
+        "brand": "森林标志",
         "app-icon": "跟随应用图标",
         "white": "纯白",
         "black": "纯黑",
@@ -579,7 +579,7 @@
       },
       "swatches": {
         "label": "精选配色",
-        "fox": "狐狸橙",
+        "fox": "森林绿",
         "blue": "控件蓝",
         "mint": "松青绿",
         "violet": "紫罗兰",
@@ -591,7 +591,7 @@
       "contrast": {
         "low": "对比度偏低",
         "warning": "当前颜色 {{color}} 与此背景对比度仅 {{ratio}}:1，可能不易看清。",
-        "suggestFox": "改用狐狸橙",
+        "suggestFox": "使用森林绿",
         "suggestWhite": "改用纯白",
         "suggestBlack": "改用纯黑"
       },
@@ -634,7 +634,7 @@
     },
     "effortTranslated": {
       "name": "思考强度档位显示中文",
-      "description": "默认显示智能体自己的档位名，如 Low、High、Max。打开后显示为低、高、最高，Kettu 不认识的档位仍用原名。",
+      "description": "默认显示智能体自己的档位名，如 Low、High、Max。打开后显示为低、高、最高，Mori 不认识的档位仍用原名。",
       "keywords": "思考强度 推理强度 档位 名称 中文 英文 原名 翻译 语言 effort level Low High Xhigh Max"
     },
     "uiSize": {
@@ -698,13 +698,13 @@
       "keywords": "动画 动效 失焦 后台 暂停 性能 省电 显卡 animation focus blur background performance battery"
     },
     "trustInKettuLook": {
-      "name": "审批和登录一直用 Kettu 的样子",
-      "description": "关闭时，主题也会改变审批、登录、安装和删除这些界面的样子。上面的文字和按钮始终由 Kettu 给出。",
+      "name": "审批和登录一直用 Mori 的样子",
+      "description": "关闭时，主题也会改变审批、登录、安装和删除这些界面的样子。上面的文字和按钮始终由 Mori 给出。",
       "keywords": "主题 审批 权限 登录 弹窗 安全 信任 默认样式 theme approval sign in dialog"
     },
     "alwaysOnTop": {
       "name": "窗口置顶",
-      "description": "让 Kettu 主窗口始终悬浮在其他应用之上。按 {{shortcut}} 可随时切换。",
+      "description": "让 Mori 主窗口始终悬浮在其他应用之上。按 {{shortcut}} 可随时切换。",
       "keywords": "窗口置顶 置顶 悬浮 固定 顶层 图钉 always on top pin float window topmost"
     },
     "sidebarStyle": {
@@ -844,7 +844,7 @@
         "proseLabel": "回复",
         "prose": "The quick fox 2026 — 回复正文与 English 123 混排效果。",
         "codeLabel": "代码",
-        "code": "const font = \"Kettu\"; // 代码注释 0123 !== => {}"
+        "code": "const font = \"Mori\"; // 代码注释 0123 !== => {}"
       },
       "ui": {
         "name": "界面字体",
@@ -991,7 +991,7 @@
       "keywords": "bot 工作会话 后台 静默 静音 子会话 bot_work"
     },
     "updates": {
-      "name": "Kettu 更新",
+      "name": "Mori 更新",
       "description": "新版本下载好了，或者要你动手更新。每个版本只提醒一次。",
       "keywords": "更新 版本 升级 update"
     },
@@ -1013,9 +1013,9 @@
       "how": "“{{kind}}”怎么显示",
       "when": {
         "always": "始终",
-        "alwaysHint": "Kettu 窗口位于前台时也显示。",
+        "alwaysHint": "Mori 窗口位于前台时也显示。",
         "background": "仅后台",
-        "backgroundHint": "仅在没有 Kettu 窗口位于前台时显示。"
+        "backgroundHint": "仅在没有 Mori 窗口位于前台时显示。"
       },
       "sound": "提示音",
       "sameSound": "与“回合完成”相同"
@@ -1028,9 +1028,9 @@
         "name": "提示音触发时机",
         "description": "默认仅在后台时播放，也可设为始终播放。",
         "background": "仅后台时触发",
-        "backgroundHint": "仅在没有 Kettu 窗口位于前台时播放。",
+        "backgroundHint": "仅在没有 Mori 窗口位于前台时播放。",
         "always": "始终播放",
-        "alwaysHint": "Kettu 位于前台时也播放提示音。"
+        "alwaysHint": "Mori 位于前台时也播放提示音。"
       },
       "scenarios": {
         "approval": "需要审批 / 弹窗确认",
@@ -1083,7 +1083,7 @@
       },
       "failed": {
         "crashed": "灵动岛一分钟内连续退出了三次，已经停下。系统通知照旧。",
-        "protocol": "这个版本的灵动岛和 Kettu 对不上。系统通知照旧。",
+        "protocol": "这个版本的灵动岛和 Mori 对不上。系统通知照旧。",
         "missing": "这个版本没有带灵动岛。系统通知照旧。",
         "untrusted": "灵动岛二进制签名校验未通过，已拒绝运行。系统通知照旧。"
       }
@@ -1096,7 +1096,7 @@
       "mismatchBadge": "包含系统已关闭项",
       "mismatchNote": "仍会发送系统通知已关闭的：{{kinds}}。"
     },
-    "footer": "只在没有 Kettu 窗口位于前台时显示。窗口在前台时，你没在看的会话结束一轮或需要你时，在窗口里提示。",
+    "footer": "只在没有 Mori 窗口位于前台时显示。窗口在前台时，你没在看的会话结束一轮或需要你时，在窗口里提示。",
     "groups": {
       "preview": "预览",
       "when": "提醒我",
@@ -1108,16 +1108,16 @@
     "testUnsupported": "这个系统不显示通知",
     "sent": "已发送",
     "previewTitle": "Claude Code 需要授权",
-    "previewBody": "kettu · 运行 {{command}}",
+    "previewBody": "Mori · 运行 {{command}}",
     "previewTime": "现在",
     "footerWeb": "只在这个页面不在前台时显示。页面在前台时，你没在看的会话结束一轮或需要你时，在页面里提示。"
   },
   "account": {
-    "name": "Kettu 账号",
+    "name": "上游账号",
     "description": "未登录。登录会打开浏览器。",
     "keywords": "账号 登录 退出登录 注销 kettu 云服务 个人资料 邮箱",
     "signIn": "登录",
-    "signInOnHost": "这个网页无法登录 Kettu 账号，需要在主机上登录：在主机的 Kettu 桌面端登录，或在主机上运行 kettu login。",
+    "signInOnHost": "这个网页无法登录上游账号，需要在主机上登录：在主机的 Mori 桌面端登录，或在主机上运行 mori login。",
     "signOut": "退出登录",
     "cancel": "取消",
     "manage": "管理账号",
@@ -1133,19 +1133,19 @@
     },
     "reasons": {
       "account-page": "这台电脑已在账号页面上被退出登录。",
-      "admin": "Kettu 支持团队结束了这台电脑上的登录。",
-      "disabled": "你的 Kettu 账号已被停用。如需帮助，请联系 hello@kettu.sh。",
-      "reused": "登录凭据被使用了两次，为保护你的账号，Kettu 已退出登录。",
+      "admin": "上游服务管理员结束了这台电脑上的登录。",
+      "disabled": "你的上游账号已被停用。如需帮助，请联系原服务管理员。",
+      "reused": "登录凭据被使用了两次，为保护你的账号，Mori 已退出登录。",
       "expired": "登录已过期，请重新登录。",
       "invalid": "登录已失效，比如账号已被删除。"
     },
     "failures": {
       "timeout": "10 分钟内没有在浏览器中完成登录。",
-      "network": "Kettu 连不上账号服务。请检查网络或代理后重试。",
+      "network": "Mori 连不上账号服务。请检查网络或代理后重试。",
       "service": "账号服务没能完成登录，请重试。",
-      "disabled": "这个 Kettu 账号已被停用。如需帮助，请联系 hello@kettu.sh。",
+      "disabled": "这个上游账号已被停用。如需帮助，请联系原服务管理员。",
       "device-limit": "这个账号的设备已满。请先在官网登出一台，再重新登录。",
-      "local": "Kettu 没能在浏览器中打开登录页面。"
+      "local": "Mori 没能在浏览器中打开登录页面。"
     },
     "plainText": "此系统没有钥匙串，登录信息会以不加密的方式保存。",
     "devices": {
@@ -1157,7 +1157,7 @@
     },
     "storage": {
       "name": "云端存储",
-      "description": "账号放在 Kettu 上的东西，比如发布的产物。",
+      "description": "账号保存在上游服务中的内容，例如已发布的产物。",
       "keywords": "存储 空间 容量 云端 产物 artifact 发布",
       "used": "{{used}} / {{limit}}"
     },
@@ -1179,11 +1179,11 @@
       "paused": "已暂停",
       "canceled": "已结束"
     },
-    "note": "会话、智能体以及在你自己网络上的远程访问都无需账号。登录后可以用 Kettu 的云服务：中继、把产物发布到 Kettu、提交问题报告。",
+    "note": "Mori 无需应用账号。编码智能体的模型服务商账号，请在运行智能体的电脑或服务器上单独登录。",
     "clear": {
       "button": "退出并清除…",
       "title": "退出并清除这个浏览器？",
-      "body": "连着的电脑会先移除这个浏览器，再退出登录；以后在这里用 Kettu 要重新配对。",
+      "body": "连着的电脑会先移除这个浏览器，再退出登录；以后在这里用 Mori 要重新配对。",
       "confirm": "退出并清除",
       "sub": "在不是自己的电脑上用时选这个。",
       "goesKey": "设备密钥",
@@ -1199,20 +1199,20 @@
       "defaultName": "默认浏览器",
       "defaultDescription": "新建会话默认内置浏览器，会话内可随时切至桌面浏览器。",
       "connectionName": "桌面浏览器连接",
-      "connectionDescription": "通过官方 Kettu 桌面浏览器扩展（Native Messaging）或 Chrome 144+ 免插件远程调试直连。",
+      "connectionDescription": "使用 Mori 的独立内置浏览器，或 Chrome 144+ 的直连远程调试。扩展模式需要单独适配的连接器。",
       "keywords": "浏览器 引擎 外部 chrome edge brave arc 扩展 下载 安装 官网 直连 远程调试 cdp native messaging",
-      "warning": "允许新会话中的智能体直接操作你的桌面浏览器，而非隔离的 Kettu 内置浏览器。",
+      "warning": "允许新会话中的智能体直接操作你的桌面浏览器，而非隔离的 Mori 内置浏览器。",
       "modes": {
-        "builtin": "Kettu 内置",
+        "builtin": "Mori 内置",
         "extension": "桌面扩展",
         "autoconnect": "Chrome 直连"
       },
-      "extensionDownloadTitle": "Kettu 浏览器扩展",
-      "extensionDownloadHint": "前往官网下载 Chrome / Edge 官方扩展包并查看安装步骤。",
-      "extensionDownloadConnectedHint": "前往官网获取最新扩展包、在其他浏览器安装或查看使用指南。",
-      "extensionDownloadAutoconnectHint": "需要橙色 Kettu 标签组或 Edge 支持？前往官网下载官方扩展包并查看安装步骤。",
+      "extensionDownloadTitle": "浏览器连接器兼容性",
+      "extensionDownloadHint": "Mori 暂未分发浏览器扩展。上游扩展连接的是另一个应用，请使用内置浏览器或 Chrome 直连模式。",
+      "extensionDownloadConnectedHint": "连接器须指向 Mori 的原生消息主机。安装和升级由连接器单独管理，此处不会下载上游扩展包。",
+      "extensionDownloadAutoconnectHint": "Edge 等其他 Chromium 浏览器需要适配 Mori 的连接器。请查看配置指南了解兼容性。",
       "extensionUpdateAvailableHint": "有新版本可用 · 下载解压覆盖原目录，在浏览器扩展页刷新即生效。",
-      "extensionUpdateNavHint": "Kettu 浏览器扩展有新版本 v{{version}}",
+      "extensionUpdateNavHint": "Mori 浏览器扩展有新版本 v{{version}}",
       "inlineUpdateTo": "可更新至 v{{version}}",
       "updateToVersion": "更新至 v{{version}}",
       "extensionUpToDateVersion": "v{{version}} · 已是最新",
@@ -1229,7 +1229,7 @@
       "nativeHostMissing": "尚未注册 Native Messaging 宿主",
       "registerHost": "注册宿主",
       "registeringHost": "正在注册…",
-      "extensionNotConnected": "在 Chrome 或 Edge 中启用 Kettu 浏览器扩展即可自动连接。",
+      "extensionNotConnected": "请连接适配 Mori 的浏览器连接器，或改用内置浏览器、Chrome 直连模式。",
       "unpackedHint": "开发调试：可在 chrome://extensions 或 edge://extensions 开启开发者模式并加载 browser-extension/dist 目录。",
       "notOpen": "未连接",
       "registeredWaiting": "Native Messaging 已注册 · 扩展未连接",
@@ -1256,21 +1256,21 @@
         "protocolError": "Chrome 远程调试握手失败。请确认已升级至 Chrome 144+ 并重新开启远程调试。",
         "unknown": "无法连接到 Chrome：{{detail}}"
       },
-      "extensionComingSoon": "官方 Chrome / Edge 扩展（Native Messaging + 橙色 Kettu 标签组）即将上线；现在可直接使用上方 Chrome 免插件直连。",
+      "extensionComingSoon": "Mori 暂未分发浏览器连接器。请使用内置浏览器或 Chrome 直连模式。",
       "detectedBrowsers": "检测到的本机 Chromium 浏览器",
       "portReady": "远程调试已开启",
       "installed": "已安装",
       "notInstalled": "未检测到",
       "chromiumNote": "仅支持 Chrome、Edge、Brave、Arc、Dia、Vivaldi 等 Chromium 系浏览器；Firefox 与 Safari 可继续使用内置浏览器或下方“带来登录”。",
       "modeDescriptions": {
-        "builtin": "Kettu 独立内置浏览器窗口，Cookie 与登录态与日常浏览器隔离。",
-        "extension": "通过 Kettu 浏览器扩展直接操作你日常使用的 Chromium 浏览器标签页。",
+        "builtin": "Mori 独立内置浏览器窗口，Cookie 与登录态与日常浏览器隔离。",
+        "extension": "需要单独适配、指向 Mori 原生消息主机的连接器。",
         "autoconnect": "通过内置远程调试通道直接连接 Chrome 144+。"
       }
     },
     "externalSafety": {
       "isolateTabs": {
-        "name": "仅访问 Kettu 标签组与我共享的标签",
+        "name": "仅访问 Mori 标签组与我共享的标签",
         "description": "默认不向智能体列出或读取你桌面浏览器中的其他私人标签与网址。",
         "keywords": "外部浏览器 标签 隐私 隔离 共享 私人 chrome",
         "warning": "允许智能体列出你桌面 Chrome 中打开的全部标签（操作前仍会询问许可）。"
@@ -1292,14 +1292,14 @@
       "button": "带来登录…",
       "from": "来自 {{browser}} · {{profile}} · {{date}}",
       "remove": "移除",
-      "removed": "Kettu 的浏览器已退出 {{site}}",
+      "removed": "Mori 的浏览器已退出 {{site}}",
       "removeFailed": "无法移除 {{site}}：{{reason}}",
       "showAll": "显示全部 {{count}} 个网站",
       "showFewer": "收起"
     },
     "clearData": {
       "name": "清除浏览数据",
-      "description": "Kettu 浏览器的登录、cookie、存储和缓存，包括从其他浏览器带来的。",
+      "description": "Mori 浏览器的登录、cookie、存储和缓存，包括从其他浏览器带来的。",
       "keywords": "browser cookies cache storage site data privacy 浏览器 Cookie 缓存 数据",
       "button": "清除…",
       "dialogTitle": "清除浏览数据？",
@@ -1318,8 +1318,8 @@
     },
     "proxy": {
       "name": "内置浏览器代理",
-      "description": "仅作用于 Kettu 内置浏览器，不影响智能体、npx 和更新。",
-      "catalogDescription": "独立设置 Kettu 内置浏览器代理，不影响智能体、npx 与更新。可设为 \"follow\"（跟随全局）、\"direct\"（不使用代理）或自定义代理 URL（如 http://127.0.0.1:8899）。",
+      "description": "仅作用于 Mori 内置浏览器，不影响智能体、npx 和更新。",
+      "catalogDescription": "独立设置 Mori 内置浏览器代理，不影响智能体、npx 与更新。可设为 \"follow\"（跟随全局）、\"direct\"（不使用代理）或自定义代理 URL（如 http://127.0.0.1:8899）。",
       "keywords": "代理 网络 浏览器 内置浏览器 抓包 直连 whistle charles mitmproxy proxy http https socks5 network direct bypass",
       "follow": "跟随全局",
       "direct": "不使用代理",
@@ -1397,7 +1397,7 @@
       },
       "readOnlyHostLine": "由主机 {{host}} 本机控制，当前状态：{{state}}",
       "readOnlyGenericLine": "由对应主机本机控制，当前状态：{{state}}",
-      "readOnlyBanner": "更新该主机上的 Kettu 后，即可在此直接远程管理端口隧道与文件收件箱。",
+      "readOnlyBanner": "更新该主机上的 Mori 后，即可在此直接远程管理端口隧道与文件收件箱。",
       "active": {
         "name": "当前活跃隧道",
         "empty": "当前无活跃端口隧道",
@@ -1461,13 +1461,13 @@
     },
     "none": {
       "title": "Computer use 需要桌面应用",
-      "body": "操作桌面应用由 Kettu 桌面应用来做，而 {{host}} 上运行的 Kettu 不带桌面应用。",
-      "bodyGeneric": "操作桌面应用由 Kettu 桌面应用来做，而这台主机上运行的 Kettu 不带桌面应用。"
+      "body": "操作桌面应用由 Mori 桌面应用来做，而 {{host}} 上运行的 Mori 不带桌面应用。",
+      "bodyGeneric": "操作桌面应用由 Mori 桌面应用来做，而这台主机上运行的 Mori 不带桌面应用。"
     },
     "older": {
       "title": "无法查看 Computer use 状态",
-      "body": "更新 {{host}} 上的 Kettu 后，就可以在这里查看它的 Computer use 状态、权限和始终允许的应用。",
-      "bodyGeneric": "更新这台主机上的 Kettu 后，就可以在这里查看它的 Computer use 状态、权限和始终允许的应用。"
+      "body": "更新 {{host}} 上的 Mori 后，就可以在这里查看它的 Computer use 状态、权限和始终允许的应用。",
+      "bodyGeneric": "更新这台主机上的 Mori 后，就可以在这里查看它的 Computer use 状态、权限和始终允许的应用。"
     },
     "enabled": {
       "name": "允许智能体使用这台电脑",
@@ -1490,7 +1490,7 @@
     },
     "stopShortcut": {
       "name": "在任何地方停止",
-      "description": "在任何应用里停止使用电脑，Kettu 在后台时也行，那时屏幕顶部会显示一枚标签。",
+      "description": "在任何应用里停止使用电脑，Mori 在后台时也行，那时屏幕顶部会显示一枚标签。",
       "keywords": "快捷键 全局 停止 电脑 computer use shortcut",
       "change": "更改快捷键",
       "recording": "按下新的快捷键",
@@ -1498,15 +1498,15 @@
       "invalidMac": "用 Control、Option、Command、Shift 中的两个或更多，加一个键。",
       "invalid": "用 Ctrl、Alt、Shift 中的两个或更多，加一个键。"
     },
-    "blocked": "密码管理器、终端、系统设置、浏览器和 Kettu 自己永远不会被使用。网页请在 Kettu 的浏览器里打开。",
+    "blocked": "密码管理器、终端、系统设置、浏览器和 Mori 自己永远不会被使用。网页请在 Mori 的浏览器里打开。",
     "noDriver": "这个版本没有带 Cua Driver，智能体无法使用电脑。在开发目录里运行 pnpm fetch:cua-driver。",
     "accessibility": {
       "name": "辅助功能",
-      "description": "让 Kettu 读取应用的窗口，并在里面点击和输入。"
+      "description": "让 Mori 读取应用的窗口，并在里面点击和输入。"
     },
     "screenRecording": {
       "name": "屏幕录制",
-      "description": "让 Kettu 截取应用窗口的画面。"
+      "description": "让 Mori 截取应用窗口的画面。"
     },
     "permission": {
       "granted": "已允许",
@@ -1518,7 +1518,7 @@
       "none": "无需授权",
       "unavailable": "未能读取 {{host}} 的权限状态。",
       "unavailableGeneric": "未能读取这台主机的权限状态。",
-      "note": "这两项权限由 macOS 授予 Kettu。允许屏幕录制后如果截图仍然失败，请退出并重新打开 Kettu。"
+      "note": "这两项权限由 macOS 授予 Mori。允许屏幕录制后如果截图仍然失败，请退出并重新打开 Mori。"
     },
     "windows": {
       "name": "Windows",
@@ -1531,7 +1531,7 @@
       "gnome": "{{desktop}}（Wayland）：截图前会先问你，输入需要 Cua 的 GNOME 辅助程序。",
       "kde": "{{desktop}}（Wayland）：目前只能读取应用，不能操作。",
       "wayland": "{{desktop}}（Wayland）：截图前会先问你，部分输入可能无效。",
-      "none": "没有找到 Kettu 可用的图形桌面。"
+      "none": "没有找到 Mori 可用的图形桌面。"
     },
     "allowedApps": {
       "none": "还没有应用",
@@ -1552,7 +1552,7 @@
       "wrongRanges": "以下网段写法有误，不会生效：{{entries}}",
       "applyToBrowser": {
         "name": "应用到内置浏览器",
-        "description": "让 Kettu 内置浏览器也使用此代理及绕过规则，本地开发服务器仍保持直连。如需单独配置，请使用下方的<link>内置浏览器代理</link>。",
+        "description": "让 Mori 内置浏览器也使用此代理及绕过规则，本地开发服务器仍保持直连。如需单独配置，请使用下方的<link>内置浏览器代理</link>。",
         "overriddenDirect": "内置浏览器当前已单独设为「不使用代理」，此开关暂不生效。可在下方的<link>内置浏览器代理</link>中调整。",
         "overriddenCustom": "内置浏览器当前已使用独立自定义代理（{{url}}），此开关暂不生效。可在下方的<link>内置浏览器代理</link>中调整。"
       },
@@ -1594,7 +1594,7 @@
     },
     "logs": {
       "name": "日志",
-      "description": "Kettu 做过什么，保留 14 天，密钥已隐去，不含对话内容。",
+      "description": "Mori 做过什么，保留 14 天，密钥已隐去，不含对话内容。",
       "keywords": "日志 排查 调试 log debug"
     },
     "detailedRecords": {
@@ -1607,26 +1607,26 @@
     },
     "hardwareAcceleration": {
       "name": "硬件加速",
-      "description": "用显卡绘制 Kettu 的界面。如果窗口闪烁、变成空白，或 Kettu 自己退出，可以关闭它。重启后生效。",
+      "description": "用显卡绘制 Mori 的界面。如果窗口闪烁、变成空白，或 Mori 自己退出，可以关闭它。重启后生效。",
       "keywords": "gpu 显卡 图形 硬件加速 闪烁 白屏 黑屏 崩溃 渲染 hardware acceleration graphics",
       "restart": "重启"
     },
     "debugMode": {
       "name": "调试模式",
-      "description": "只在一次运行里打开这台电脑上的调试端口，方便开发者查看 Kettu 运行时的情况。",
+      "description": "只在一次运行里打开这台电脑上的调试端口，方便开发者查看 Mori 运行时的情况。",
       "descriptionOn": "下次重启前一直开着。这些端口也写在日志文件夹的 debug-ports.json 里。",
       "keywords": "调试 开发者工具 devtools inspector cdp 端口",
       "restart": "以调试模式重启…",
       "restartNormally": "正常重启",
       "restarting": "正在重启…",
       "restarted": "正在正常重启 {{host}}…",
-      "restartedGeneric": "正在正常重启 Kettu…",
+      "restartedGeneric": "正在正常重启 Mori…",
       "off": "已关闭",
       "on": "已打开",
       "localOnly": "调试模式只能在 {{host}} 上打开。",
       "localOnlyGeneric": "调试模式只能在这台电脑本机上打开。",
-      "restartOnHost": "请在 {{host}} 上重启 Kettu 以关闭调试模式。",
-      "restartOnHostGeneric": "请在该电脑上重启 Kettu 以关闭调试模式。",
+      "restartOnHost": "请在 {{host}} 上重启 Mori 以关闭调试模式。",
+      "restartOnHostGeneric": "请在该电脑上重启 Mori 以关闭调试模式。",
       "cdp": "DevTools Protocol",
       "pipe": "经管道",
       "cdpFailed": "没有打开，端口可能被占用",
@@ -1634,9 +1634,9 @@
       "copy": "复制 {{name}}",
       "confirm": {
         "title": "以调试模式重启？",
-        "body": "Kettu 会打开没有任何认证的调试端口，直到下次重启。",
+        "body": "Mori 会打开没有任何认证的调试端口，直到下次重启。",
         "action": "重启",
-        "warning": "本机任何程序（包括会话里的智能体）都能操控 Kettu、替你回答授权请求，也能连上内置浏览器里已登录的网站。"
+        "warning": "本机任何程序（包括会话里的智能体）都能操控 Mori、替你回答授权请求，也能连上内置浏览器里已登录的网站。"
       }
     },
     "scratchRoot": {
@@ -1706,13 +1706,13 @@
       }
     },
     "removeSessions": {
-      "name": "从 Kettu 中移除所有会话",
+      "name": "从 Mori 中移除所有会话",
       "description": "清空列表。智能体自己的对话记录会保留。",
       "keywords": "删除 清除 清空 delete clear",
       "button": "移除所有会话…",
       "dialogTitle_other": "移除全部 {{count}} 个会话？",
       "dialogDescription": "侧边栏会变空；智能体各自的对话记录还在，之后可以在侧边栏项目菜单里重新导入。",
-      "removed": "已从 Kettu 中移除所有会话",
+      "removed": "已从 Mori 中移除所有会话",
       "confirm_other": "移除 {{count}} 个会话"
     },
     "groups": {
@@ -1746,7 +1746,7 @@
       "pending": "正在读取你的环境…",
       "loginShell": "{{ago}}从登录 Shell（{{shell}}）读取，耗时 {{ms}} ms。",
       "loginShellPlain": "已从登录 Shell 读取。",
-      "inherited": "继承自 Kettu 的启动方式。",
+      "inherited": "继承自 Mori 的启动方式。",
       "fallback": "正在使用备用 PATH。",
       "reload": "重新加载环境",
       "reloaded": "已重新加载环境",
@@ -1773,9 +1773,9 @@
     },
     "commandsAndRoles": {
       "commandsName": "自定义命令",
-      "commandsDescription": "来自本机 Kettu 命令文件夹的 Markdown 斜杠命令。插件提供的命令展示在对应插件的市场详情页中。",
+      "commandsDescription": "来自本机 Mori 命令文件夹的 Markdown 斜杠命令。插件提供的命令展示在对应插件的市场详情页中。",
       "rolesName": "自定义角色",
-      "rolesDescription": "来自本机 Kettu 角色文件夹的可复用会话角色。插件提供的角色展示在对应插件的市场详情页中。",
+      "rolesDescription": "来自本机 Mori 角色文件夹的可复用会话角色。插件提供的角色展示在对应插件的市场详情页中。",
       "keywords": "命令 角色 斜杠 提示词 markdown 文件夹 自定义 commands roles",
       "commandsCount_other": "{{count}} 条命令",
       "rolesCount_other": "{{count}} 个角色",
@@ -1796,7 +1796,7 @@
       "harness-does-not-offer": "此智能体未提供套餐用量读取方式。",
       "administrator-managed": "套餐用量由管理员管理。",
       "model-provider-managed": "套餐用量由你的模型服务商 管理。",
-      "not-yet-supported": "Kettu 暂时还不能读取这个智能体的套餐用量。",
+      "not-yet-supported": "Mori 暂时还不能读取这个智能体的套餐用量。",
       "console-managed": "用这种方式登录时，用量在 Google AI Studio 或 Google Cloud 里查看。",
       "region-unavailable": "当前地区不可用。"
     },
@@ -1832,12 +1832,12 @@
       "keywords": "常用模型 模型菜单 首页 更多模型 顺序 排序 置顶 自定义 自动",
       "reset": "恢复自动",
       "full": "最多 {{count}} 个，先关掉一个再选。",
-      "fullOldHost": "最多 {{count}} 个，先关掉一个再选。这台电脑的 Kettu 版本较旧，更新后最多可选 {{max}} 个。",
+      "fullOldHost": "最多 {{count}} 个，先关掉一个再选。这台电脑的 Mori 版本较旧，更新后最多可选 {{max}} 个。",
       "move": "移动{{name}}"
     },
     "piPermissionModes": {
       "name": "注入权限模式",
-      "description": "默认关闭，保持原生纯净的 Pi，不注入权限模式与工具拦截。开启后，Kettu 会为交互会话注入权限模式（默认、接受编辑、自动、计划、完全访问）。",
+      "description": "默认关闭，保持原生纯净的 Pi，不注入权限模式与工具拦截。开启后，Mori 会为交互会话注入权限模式（默认、接受编辑、自动、计划、完全访问）。",
       "keywords": "pi 权限 模式 原生 纯净 注入 计划 工具 拦截 开关"
     },
     "startMode": {
@@ -1858,8 +1858,8 @@
     },
     "proxy": {
       "name": "代理",
-      "description": "仅作用于这个智能体，包括它的安装和更新，不影响 Kettu、其他智能体和 npx。",
-      "catalogDescription": "单独设置这个智能体的代理，包括它的安装和更新，不影响 Kettu、其他智能体与 npx。可设为 \"follow\"（跟随全局）、\"direct\"（不使用代理）或自定义代理 URL（如 http://proxy.example.com:8080）。",
+      "description": "仅作用于这个智能体，包括它的安装和更新，不影响 Mori、其他智能体和 npx。",
+      "catalogDescription": "单独设置这个智能体的代理，包括它的安装和更新，不影响 Mori、其他智能体与 npx。可设为 \"follow\"（跟随全局）、\"direct\"（不使用代理）或自定义代理 URL（如 http://proxy.example.com:8080）。",
       "keywords": "代理 网络 智能体 直连 绕过 proxy http https socks5 network direct bypass",
       "follow": "跟随全局",
       "direct": "不使用代理",
@@ -1952,7 +1952,7 @@
     "usageUpdated": "{{ago}}读取",
     "refreshUsage": "重新读取套餐用量",
     "versionGroup": "版本",
-    "ownInstaller": "由它自己的安装程序更新，不经过 Kettu。",
+    "ownInstaller": "由它自己的安装程序更新，不经过 Mori。",
     "update": {
       "mark": "{{names}} 有可用更新",
       "check": "检查更新",
@@ -2001,11 +2001,11 @@
       "installing": "正在安装…",
       "cancel": "取消安装",
       "failed": "安装失败，重试",
-      "missingLineAdapter": "尚未安装。点“安装”，Kettu 会把它的适配器装进自己的数据目录。",
-      "missingLineSdk": "尚未安装。点“安装”，Kettu 会把它的 SDK 装进自己的数据目录。",
+      "missingLineAdapter": "尚未安装。点“安装”，Mori 会把它的适配器装进自己的数据目录。",
+      "missingLineSdk": "尚未安装。点“安装”，Mori 会把它的 SDK 装进自己的数据目录。",
       "title": "安装 {{name}}",
-      "body": "Kettu 在后台装好它，装完这一页会直接变成已安装的状态。",
-      "adapterBody": "Kettu 会把 {{package}} 装进自己的数据目录，用你的 Node.js 运行。",
+      "body": "Mori 在后台装好它，装完这一页会直接变成已安装的状态。",
+      "adapterBody": "Mori 会把 {{package}} 装进自己的数据目录，用你的 Node.js 运行。",
       "notFound": "未找到",
       "progressTitle": "正在安装 {{name}}",
       "failedTitle": "安装失败",
@@ -2016,23 +2016,23 @@
     "default": "默认",
     "footerBefore": "要用别的程序，先到 ",
     "footerAfter": " 里安装。",
-    "registrationNote": "首次启动时找到的 Harness，以及你在 Kettu 里安装的 Harness，Kettu 会各添加一个智能体。别的，比如之后在终端里装的程序，请在这里自己添加。移除的智能体不会自己加回来。",
+    "registrationNote": "首次启动时找到的 Harness，以及你在 Mori 里安装的 Harness，Mori 会各添加一个智能体。别的，比如之后在终端里装的程序，请在这里自己添加。移除的智能体不会自己加回来。",
     "onHarness": "运行于 {{harness}}",
     "openHarness": "到 Harness 里打开 {{harness}}",
     "mcpServers": {
       "limit": {
-        "copy": "{{agent}} 可能还会运行自己配置里的服务器，Kettu 关不掉：如果那里也有同一个服务器，你在市场里关掉的工具仍能从那一份用到。",
-        "alias": "如果 {{agent}} 自己的配置里用别的名字也配了同一个服务器，Kettu 关不掉那一份，你在市场里关掉的工具仍能从那里用到。",
-        "extension": "如果 {{agent}} 装了别的 MCP 扩展，Kettu 关不掉它自己配置里的服务器，你在市场里关掉的工具仍能从那一份用到。"
+        "copy": "{{agent}} 可能还会运行自己配置里的服务器，Mori 关不掉：如果那里也有同一个服务器，你在市场里关掉的工具仍能从那一份用到。",
+        "alias": "如果 {{agent}} 自己的配置里用别的名字也配了同一个服务器，Mori 关不掉那一份，你在市场里关掉的工具仍能从那里用到。",
+        "extension": "如果 {{agent}} 装了别的 MCP 扩展，Mori 关不掉它自己配置里的服务器，你在市场里关掉的工具仍能从那一份用到。"
       },
       "name": "MCP 服务器",
-      "description": "Kettu 自带的服务器，以及你安装的服务器。在市场中管理。",
+      "description": "Mori 自带的服务器，以及你安装的服务器。在市场中管理。",
       "open": "打开市场"
     },
     "openHarnessButton": "打开",
     "harness": "Harness",
     "signInRow": "登录",
-    "signInRowHint": "由 Harness 自己在终端里登录，Kettu 不经手凭据。",
+    "signInRowHint": "由 Harness 自己在终端里登录，Mori 不经手凭据。",
     "signInAgain": "在终端中重新登录",
     "antigravity": {
       "addDescription": "每个智能体拥有专属隔离目录、登录态与额度，互不串扰。",
@@ -2105,7 +2105,7 @@
     },
     "empty": {
       "title": "还没有智能体",
-      "description": "添加第一个智能体开始使用。如果它的 Harness 还没安装，Kettu 会先帮你安装。",
+      "description": "添加第一个智能体开始使用。如果它的 Harness 还没安装，Mori 会先帮你安装。",
       "installed": "已经有可用的 Harness。选择一个，沿用现有的配置，或创建独立的配置。",
       "keywords": "空 首次 设置 Harness 安装 添加"
     },
@@ -2116,7 +2116,7 @@
       "title": "移除 {{name}}？",
       "body": "移除后不能再用它开新会话，也不能继续它的会话。",
       "trash": "同时把它的配置目录移到废纸篓",
-      "trashHint": "目录是 Kettu 建的，里面有它的登录凭据和会话记录，可以从废纸篓放回。",
+      "trashHint": "目录是 Mori 建的，里面有它的登录凭据和会话记录，可以从废纸篓放回。",
       "keepsFolder": "它的配置目录是你选的，原样保留。",
       "keepsDefault": "它使用终端里 {{name}} 的配置，这不会改动；Harness 也不会被卸载。",
       "buttonEllipsis": "移除…",
@@ -2157,7 +2157,7 @@
       "folderDefault": "沿用现有的配置",
       "folderDefaultHint": "终端里的 {{name}} 也使用这个目录，账号和设置是同一份。",
       "folderNew": "新建一个",
-      "folderNewHint": "Kettu 在你的主目录下的 .kettu/agents 里新建，加好后登录。",
+      "folderNewHint": "Mori 在你的主目录下的 .mori/agents 里新建，加好后登录。",
       "folderExisting": "用已有的",
       "folderExistingHint": "选择一个，与它共用设置和登录。",
       "choose": "选择…",
@@ -2217,22 +2217,22 @@
       "key": "API key",
       "model": "模型",
       "modelPlaceholder": "可选，留空用 {{name}} 的默认",
-      "noteClaude": "key 交给 Claude Code，存进这个智能体配置目录里的 settings.json；Kettu 不留副本，也不读回。终端里用这个目录运行 {{command}} 也能用。",
-      "noteCodex": "key 经 Codex 自己的 codex login 保存；Kettu 不留副本。要接别的 API，在这个目录的 config.toml 里自己配。",
-      "noteCodebuddy": "key 交给 Codebuddy Code，存进这个智能体配置目录里的 settings.json；Kettu 不留副本，也不读回。要在这个智能体用的站点上创建 key：国际站在 codebuddy.ai/profile/keys，国内站在 copilot.tencent.com/profile。",
-      "noteDeepSeek": "key 交给 DeepSeek Harness 保存在它自己的配置目录里；Kettu 不留副本，也不读回。",
-      "noteGlm": "key 交给 GLM Agent，存进它配置目录里的 credentials.json；Kettu 不留副本，也不读回。在 z.ai/manage-apikey/apikey-list 创建 Coding Plan API key；环境里的 Z_AI_API_KEY 会优先于它。",
+      "noteClaude": "key 交给 Claude Code，存进这个智能体配置目录里的 settings.json；Mori 不留副本，也不读回。终端里用这个目录运行 {{command}} 也能用。",
+      "noteCodex": "key 经 Codex 自己的 codex login 保存；Mori 不留副本。要接别的 API，在这个目录的 config.toml 里自己配。",
+      "noteCodebuddy": "key 交给 Codebuddy Code，存进这个智能体配置目录里的 settings.json；Mori 不留副本，也不读回。要在这个智能体用的站点上创建 key：国际站在 codebuddy.ai/profile/keys，国内站在 copilot.tencent.com/profile。",
+      "noteDeepSeek": "key 交给 DeepSeek Harness 保存在它自己的配置目录里；Mori 不留副本，也不读回。",
+      "noteGlm": "key 交给 GLM Agent，存进它配置目录里的 credentials.json；Mori 不留副本，也不读回。在 z.ai/manage-apikey/apikey-list 创建 Coding Plan API key；环境里的 Z_AI_API_KEY 会优先于它。",
       "baseUrlOptional": "Base URL（可选）",
       "modelOptional": "模型（可选）",
-      "envSet": "已设置。Kettu 保存它，只在 {{name}} 启动时交给它。"
+      "envSet": "已设置。Mori 保存它，只在 {{name}} 启动时交给它。"
     },
     "needsSignInLine": "需要你登录",
     "needsProviderLine": "未配置模型服务商",
     "signInPill": "登录",
     "addProviderPill": "配置服务商",
     "notCreatedLine": "尚未创建。",
-    "createdByKettu": "由 Kettu 创建",
-    "chosenInKettu": "在 Kettu 中选定",
+    "createdByKettu": "由 Mori 创建",
+    "chosenInKettu": "在 Mori 中选定",
     "setByLine": "由 {{env}} 设定",
     "color": {
       "name": "颜色",
@@ -2278,7 +2278,7 @@
       "noMatches": "没有匹配的厂商。",
       "key": {
         "title": "{{name}} 的 API key",
-        "description": "key 由 OpenCode 保存。Kettu 仅用它向对应厂商查询用量。",
+        "description": "key 由 OpenCode 保存。Mori 仅用它向对应厂商查询用量。",
         "label": "API key",
         "save": "保存 key"
       },
@@ -2307,7 +2307,7 @@
       "stopped": "登录还没结束，终端就停止了。",
       "copied": "没能打开终端，已复制登录命令。{{reason}}",
       "copyFailed": "没能打开终端，也没能复制登录命令。{{reason}}",
-      "hostTooOld": "请先更新那台电脑上的 Kettu，再从这里登录。"
+      "hostTooOld": "请先更新那台电脑上的 Mori，再从这里登录。"
     },
     "idle": {
       "group": "空闲会话",
@@ -2489,7 +2489,7 @@
     "modelProviders": {
       "models_other": "{{count}} 个模型",
       "unread": "{{name}} 启动过一次后显示。",
-      "hint": "{{name}} 自己登录每个厂商：点添加厂商会在终端里打开 {{name}}，在里面用 /login 登录订阅或设好 API key。Kettu 看不到这些凭据。",
+      "hint": "{{name}} 自己登录每个厂商：点添加厂商会在终端里打开 {{name}}，在里面用 /login 登录订阅或设好 API key。Mori 看不到这些凭据。",
       "title": "模型服务商",
       "sectionSubtitle": "打开后，它的模型就出现在 {{agent}} 的模型菜单里",
       "pickButton": "选 API",
@@ -2525,7 +2525,7 @@
       "setApiKey": "填写 API Key",
       "replaceApiKey": "更换 API Key",
       "convertedBadge": "经转换",
-      "conversionFootnote": "经转换：接口和 {{agent}} 不一样，由 Kettu 在本机转换后使用。",
+      "conversionFootnote": "经转换：接口和 {{agent}} 不一样，由 Mori 在本机转换后使用。",
       "bridge": {
         "downloading": "正在下载协议转换组件… {{percent}}%",
         "verifying": "正在校验协议转换组件…",
@@ -2535,13 +2535,13 @@
           "network": "无法连接下载服务器。请检查网络或代理后重试。",
           "integrity": "下载的文件与签名校验值不一致，未安装。",
           "untrusted": "下载内容的签名校验未通过，未安装。",
-          "not_found": "此版本的 Kettu 没有适用于这台电脑的协议转换组件。",
+          "not_found": "此版本的 Mori 没有适用于这台电脑的协议转换组件。",
           "invalid": "协议转换组件不支持这台电脑。",
           "io": "无法保存协议转换组件。请检查磁盘空间后重试。",
           "unknown": "下载时出错，请稍后重试。"
         }
       },
-      "convertToggleLabel": "接口对不上时由 Kettu 转换",
+      "convertToggleLabel": "接口对不上时由 Mori 转换",
       "convertToggleHint": "{{agent}} 使用 {{agentProto}}，{{provider}} 使用 {{providerProto}}。关掉后，这个服务商在 {{agent}} 里不可用。",
       "incompatNoEndpoint": "{{name}} 需要 {{needs}} 协议，这个 API 还没填地址。",
       "incompatProtocol": "{{name}} 只接 {{needs}}，这个 API 只有 {{has}} 地址。",
@@ -2554,18 +2554,18 @@
       "followSessionModel": "跟随会话所选模型",
       "contextAuto": "跟随模型默认",
       "save": "保存",
-      "bindingDescription": "Kettu 中的会话将按 {{protocol}} 协议直连该 API 接口。",
+      "bindingDescription": "Mori 中的会话将按 {{protocol}} 协议直连该 API 接口。",
       "bindingDescriptionGeneric": "设置这个 API 在该智能体里的模型、上下文长度与终端配置。",
       "terminalTitle": "也写进终端配置",
       "terminalWriteLabel": "写进终端配置",
       "terminalWriteInlineHint": "在终端里直接跑 {{cmd}} 时也生效（写入前先加密备份原文件）",
       "terminalDescBefore": "把配置同步写进",
       "terminalDescAfter": "，在终端里直接运行这个智能体时也生效；每次改动前都会加密备份原文件。",
-      "terminalDirectHint": "直接将 API 地址与凭据写入该配置文件，关闭 Kettu 后在终端里也能继续使用。写入前 Kettu 会自动加密备份原文件，关闭开关或断开时自动恢复。",
+      "terminalDirectHint": "直接将 API 地址与凭据写入该配置文件，关闭 Mori 后在终端里也能继续使用。写入前 Mori 会自动加密备份原文件，关闭开关或断开时自动恢复。",
       "disconnect": "从 {{name}} 断开",
       "factProtocol": "协议",
       "importLocalNoKey": "本机反代（免密钥）",
-      "importMatchedTitle": "已与 Kettu 里的「{{name}}」匹配",
+      "importMatchedTitle": "已与 Mori 里的「{{name}}」匹配",
       "importMatchedHint": "导入后直接用这个服务商，不会重复创建。",
       "officialRow": {
         "officialTitle": "官方账号",
@@ -2587,7 +2587,7 @@
       "reading": "正在读取模型服务商…",
       "readFailed": {
         "title": "无法读取模型服务商",
-        "tooOld": "那台电脑上的 Kettu 版本太旧，无法在这里显示。请先在那台电脑上更新。"
+        "tooOld": "那台电脑上的 Mori 版本太旧，无法在这里显示。请先在那台电脑上更新。"
       },
       "expandAccount": "展开管理",
       "collapseAccount": "收起",
@@ -2608,7 +2608,7 @@
       },
       "reason": {
         "upstream": "上游限制",
-        "kettu": "Kettu 尚未接入"
+        "kettu": "Mori 尚未接入"
       },
       "items": {
         "steering": "运行中插入消息",
@@ -2632,7 +2632,7 @@
         "agyForkHistoryFallback": "支持原生整会话分叉（agy 1.5.23+）；历史消息点分叉自动降级为上下文延续",
         "agyForkMinVersion": "需要 Antigravity CLI 1.5.23 或更高版本",
         "agyRewindMinVersion": "需要 Antigravity CLI 1.5.28 或更高版本（通过原生按轮次分叉实现）",
-        "agyRewindViaFork": "通过原生按轮次会话分叉实现（需 agy 1.5.28+）；文件改动仍由 Kettu 撤销本轮处理",
+        "agyRewindViaFork": "通过原生按轮次会话分叉实现（需 agy 1.5.28+）；文件改动仍由 Mori 撤销本轮处理",
         "clineModelRequestsOnly": "支持单会话模型请求记录；用量页历史统计尚未接入",
         "clineSdkOnly": "仅在 Cline SDK 模式下可用（ACP 回退或已压缩会话不支持）",
         "codexEstimatesOnly": "仅估算 Skills 与 MCP 定义占用，无完整分类构成",
@@ -2642,10 +2642,10 @@
         "limitsAdministratorManaged": "套餐用量由管理员统一管理",
         "limitsHarnessDoesNotOffer": "上游未提供套餐用量读取接口",
         "limitsModelProviderManaged": "套餐用量由各模型服务商 自行管理",
-        "limitsNotYetSupported": "Kettu 尚未接入该智能体的套餐用量读取",
+        "limitsNotYetSupported": "Mori 尚未接入该智能体的套餐用量读取",
         "limitsVendorDisallows": "厂商不允许第三方应用读取套餐用量",
         "noSilentSessionDelete": "上游不支持静默删除临时侧边会话",
-        "piExtensionRequired": "通过 Kettu 的 Pi 扩展接入（需 Pi 1.0 及以上）",
+        "piExtensionRequired": "通过 Mori 的 Pi 扩展接入（需 Pi 1.0 及以上）",
         "sideChatHiddenCopyOnly": "通过隐藏会话携带对话摘要副本回答",
         "zcodeMcpMinVersion": "需要 ZCode CLI 0.16.9 或更高版本"
       },
@@ -2676,13 +2676,13 @@
   },
   "about": {
     "version": {
-      "description": "面向 Claude Code、Codex、opencode 和 Pi 的桌面工作台。",
+      "description": "在本机和 SSH 服务器上使用编码智能体的桌面工作台。",
       "line": "版本 {{version}} · {{system}}",
       "webLine": "网页客户端 {{version}} · {{mode}}",
       "hostLine": "主机 · 版本 {{version}} · {{system}}",
       "hostLineNamed": "{{host}} · 版本 {{version}} · {{system}}",
       "modes": {
-        "hosted": "Kettu 托管",
+        "hosted": "Mori 托管",
         "relay": "自建中继",
         "direct": "直连"
       }
@@ -2709,14 +2709,14 @@
       "downloadProgress": "下载进度",
       "ready": "{{version}} 已下载，可以安装",
       "available": "{{version}} 已发布",
-      "movesFirst": "Kettu 无法在当前位置更新，「更新」会先把它移到“应用程序”文件夹。",
-      "movesFirstDisk": "Kettu 不在这台 Mac 的启动磁盘上，直接更新一旦失败，应用可能会丢失。「更新」会先把它移到“应用程序”文件夹。",
-      "moving": "正在把 Kettu 移到“应用程序”…",
+      "movesFirst": "Mori 无法在当前位置更新，「更新」会先把它移到“应用程序”文件夹。",
+      "movesFirstDisk": "Mori 不在这台 Mac 的启动磁盘上，直接更新一旦失败，应用可能会丢失。「更新」会先把它移到“应用程序”文件夹。",
+      "moving": "正在把 Mori 移到“应用程序”…",
       "failed": "无法检查更新",
       "githubUnreachable": "连不上 GitHub",
-      "githubUnreachableDetail": "现在只从 GitHub 检查更新。把下载来源改回「自动」，就能同时使用 Kettu 的下载服务。",
+      "githubUnreachableDetail": "现在只从 GitHub 检查更新。把下载来源改回「自动」，就能同时使用 Mori 的下载服务。",
       "githubUnreachableLocal": "本地模式下只从 GitHub 检查更新。",
-      "moveFailed": "无法把 Kettu 移到“应用程序”",
+      "moveFailed": "无法把 Mori 移到“应用程序”",
       "offDevelopment": "开发版本中不提供更新",
       "offPackageManager": "更新由你的包管理器安装",
       "check": "检查更新",
@@ -2724,12 +2724,12 @@
       "restart": "重启以更新",
       "update": "更新",
       "download": "下载",
-      "downloadDetail": "Kettu 会下载安装程序并打开它，把 Kettu 拖到“应用程序”即可更新。",
+      "downloadDetail": "Mori 会下载安装程序并打开它，把 Mori 拖到“应用程序”即可更新。",
       "whatsNew": "更新内容",
-      "none": "这台电脑上的 Kettu 不在这里更新",
-      "none_web": "{{host}} 上的 Kettu 不在这里更新",
-      "noneDetail": "这台电脑上的 Kettu 按安装它的方式更新。",
-      "noneDetail_web": "{{host}} 上的 Kettu 按安装它的方式更新。",
+      "none": "这台电脑上的 Mori 不在这里更新",
+      "none_web": "{{host}} 上的 Mori 不在这里更新",
+      "noneDetail": "这台电脑上的 Mori 按安装它的方式更新。",
+      "noneDetail_web": "{{host}} 上的 Mori 按安装它的方式更新。",
       "readyDetail": "重启后完成更新。你的会话会回来。",
       "readyWaiting_other": "{{count}} 个会话完成后会自己重启。",
       "readyWaitingSoon": "马上会自己重启。",
@@ -2740,7 +2740,7 @@
       "stopSkipping": "取消跳过",
       "skippedNote": "已跳过，有更新的版本时再提醒",
       "skippedVersion": "已跳过 {{version}}",
-      "skippedInstalls": "已跳过，但系统已准备好这个更新，退出 Kettu 时仍会安装"
+      "skippedInstalls": "已跳过，但系统已准备好这个更新，退出 Mori 时仍会安装"
     },
     "channel": {
       "name": "更新模式",
@@ -2771,8 +2771,8 @@
       "auto": "自动",
       "github": "仅 GitHub",
       "autoDetail": "按最快的线路下载，连不上时退回 GitHub。下载服务会记录版本、系统、地区和 IP，用来统计下载量。",
-      "githubDetail": "只从 GitHub 检查和下载，不连 Kettu 的下载服务。连不上 GitHub 时收不到更新。",
-      "local": "本地模式下只从 GitHub 检查和下载更新，不连 Kettu 的服务。"
+      "githubDetail": "只从 GitHub 检查和下载，不连 Mori 的下载服务。连不上 GitHub 时收不到更新。",
+      "local": "Mori 应用通过手动安装更新，已停用上游应用更新下载。"
     },
     "autoUpdateSafeExtensions": {
       "name": "自动更新安全扩展",
@@ -2792,13 +2792,13 @@
     },
     "email": {
       "name": "邮箱",
-      "description": "hello@kettu.sh",
+      "description": "请通过二开仓库的 GitHub Issues 反馈问题。",
       "keywords": "邮箱 邮件 联系 地址 反馈 email mail contact",
       "copy": "复制邮箱地址"
     },
     "x": {
       "name": "X",
-      "description": "@KettuAI",
+      "description": "Mori 的开发进展见二开仓库。",
       "keywords": "推特 关注 动态 联系 x twitter follow",
       "open": "关注"
     },
@@ -2813,36 +2813,37 @@
       "updates": "更新",
       "preferences": "更新偏好",
       "contact": "联系我们"
-    }
+    },
+    "attribution": "基于 Kettu 独立开发，原作者为 KettuAI 及其贡献者。遵循 AGPL-3.0，随附第三方许可声明。"
   },
   "pages": {
-    "general": "界面语言、Kettu 怎么启动，以及窗口的行为。",
+    "general": "界面语言、Mori 怎么启动，以及窗口的行为。",
     "conversation": "输入框、消息怎么显示、会话标题、看板和问答。",
     "appearance": "主题、颜色模式、缩放和文字大小。改动立即生效。",
     "shortcuts": "自定义高频核心操作的快捷键。录制时自动暂停全局热键，并在内置终端与输入框内严格隔离，防止劫持常规输入。",
     "notifications": "什么时候提醒你、怎么提醒，以及会话里的提醒横幅。",
     "notifications_web": "{{host}} 上的智能体需要你或完成时，这个页面如何通知你。",
-    "account": "你的 Kettu 账号、云端存储、Kettu 云服务和云同步。",
-    "sync": "经官方 Kettu 云、自建中继或存储插件，以端到端加密方式同步全量工作环境；主密钥仅保存在你自己的设备上。",
-    "agents": "智能体用一个 Harness 和一份账号配置运行。首次启动时找到的 Harness，以及你在 Kettu 里安装的 Harness，Kettu 会各添加一个智能体；其他的，你需要哪个就添加哪个。",
-    "agents_web": "{{host}} 上的智能体用那里的一个 Harness 和一份账号配置运行。{{host}} 首次启动时找到的 Harness，以及你在它上面安装的 Harness，Kettu 会各添加一个智能体；其他的，你需要哪个就添加哪个。",
+    "account": "Mori 无需应用账号。智能体使用的模型服务商账号，在运行智能体的电脑或服务器上单独配置。",
+    "sync": "会话保存在工作服务器上，连接该服务器的各台控制端通过 SSH 发现并接管会话。",
+    "agents": "智能体用一个 Harness 和一份账号配置运行。首次启动时找到的 Harness，以及你在 Mori 里安装的 Harness，Mori 会各添加一个智能体；其他的，你需要哪个就添加哪个。",
+    "agents_web": "{{host}} 上的智能体用那里的一个 Harness 和一份账号配置运行。{{host}} 首次启动时找到的 Harness，以及你在它上面安装的 Harness，Mori 会各添加一个智能体；其他的，你需要哪个就添加哪个。",
     "roles": "可复用的角色身份配置，包含专属指令、推荐智能体/模型以及可选依赖的 Skills 与 MCP。",
     "roles_web": "{{host}} 上可复用的角色身份配置，包含专属指令、推荐智能体/模型以及可选依赖的 Skills 与 MCP。",
     "terminal": "侧边面板的终端运行哪个 shell，以及它的外观。",
     "git": "顶栏的分支与更改、PR 和它的检查结果；检查没过时，AutoFix 会自己修。",
     "advanced": "网络代理和诊断。",
     "advanced_web": "{{host}} 的网络代理和诊断。",
-    "updates": "管理本机与已配对电脑的 Kettu 及智能体 Harness 更新，以及自动更新偏好。",
-    "updates_web": "查看 {{host}} 的 Kettu 版本与更新状态。",
+    "updates": "管理本机与已配对电脑的 Mori 及智能体 Harness 更新，以及自动更新偏好。",
+    "updates_web": "查看 {{host}} 的 Mori 版本与更新状态。",
     "about": "Mori 的版本、代码仓库和项目信息。",
     "archived": "从侧边栏移走但仍保留。恢复项目、工作流或会话即可放回原处。",
     "artifacts": "页面要读取项目文件或向你的智能体提问时会先问你。只保存自己数据的页面不会问。",
-    "sharing": "把产物发布为链接，发布到 Kettu 或你自己的 Cloudflare 账号；发布到 Kettu 的可以选择谁能打开。",
+    "sharing": "通过你自己的 Cloudflare 账号把产物发布为链接，并管理已发布的页面。",
     "remote": "管理已连接的控制端、SSH 端口隧道和文件收件箱。",
     "remote_web": "让手机和其他电脑连到 {{host}}：设备、中继、直连、端口隧道和文件收件箱。",
     "browser": "内置浏览器、桌面浏览器连接、登录状态、链接怎么打开和网站数据。",
     "browserWeb": "智能体回复中的链接会在新标签页中打开。",
-    "harnesses": "智能体跑在上面的程序：Claude Code、Codex 等。Kettu 先用你电脑上装好的，没有时再替你装一份。",
+    "harnesses": "智能体跑在上面的程序：Claude Code、Codex 等。Mori 先用你电脑上装好的，没有时再替你装一份。",
     "providers": "第三方 API 和本机反代都在这里。选好用在哪些智能体里，它的模型就出现在它们的模型菜单里。",
     "providers_web": "{{host}} 上的第三方 API 和本机反代。选好用在哪些智能体里，它的模型就出现在它们的模型菜单里。API key 加密保存在 {{host}} 上。",
     "memory": "智能体记下的关于你和各个项目的事，存在这台电脑上，交给每个智能体。",
@@ -2854,8 +2855,8 @@
     "ssh-servers": "供智能体调用的 SSH 工具。要在服务器上运行项目和会话，请将其连接为工作电脑。",
     "computer-use": "让智能体读取并操作这台电脑上的桌面应用，同一时间只用一个应用、只给一个会话。",
     "computer-use_web": "让智能体读取并操作 {{host}} 上的桌面应用，同一时间只用一个应用、只给一个会话。",
-    "system-permissions": "macOS 允许 Kettu 在这台 Mac 上使用的系统权限，Kettu 里的智能体和终端会继承这些权限。",
-    "system-permissions_web": "macOS 允许 Kettu 在 {{host}} 上使用的系统权限，Kettu 里的智能体和终端会继承这些权限。",
+    "system-permissions": "macOS 允许 Mori 在这台 Mac 上使用的系统权限，Mori 里的智能体和终端会继承这些权限。",
+    "system-permissions_web": "macOS 允许 Mori 在 {{host}} 上使用的系统权限，Mori 里的智能体和终端会继承这些权限。",
     "project-config": "各项目目录的项目级配置、技能、Hook 与 MCP 服务器授权决定，可随时切换允许或重置。",
     "project-config_web": "{{host}} 上各项目目录的项目级配置、技能、Hook 与 MCP 服务器授权决定，可随时切换允许或重置。",
     "workflows": "让智能体按步骤把一件事做完。Bot 的几项设置也在这里。",
@@ -2864,12 +2865,12 @@
     "bots_web": "{{host}} 上的 Bot，以及它们开的工作会话。",
     "devtools": "智能体用到的 Git、工作树和终端。",
     "devtools_web": "{{host}} 上智能体用到的 Git、工作树和终端。",
-    "permissions": "Kettu 和智能体在这台电脑上能做什么，以及哪些不用先问就能用。",
-    "permissions_web": "Kettu 和智能体在 {{host}} 上能做什么，以及哪些不用先问就能用。",
+    "permissions": "Mori 和智能体在这台电脑上能做什么，以及哪些不用先问就能用。",
+    "permissions_web": "Mori 和智能体在 {{host}} 上能做什么，以及哪些不用先问就能用。",
     "migration": "外部迁移器按需下载（~30 KB 纯脚本，经 SHA-256 校验），仅只读扫描、绝不迁凭据，用完即可清缓存。",
     "migration_web": "{{host}} 上的外部迁移器按需下载（~30 KB 纯脚本，经 SHA-256 校验），仅只读扫描、绝不迁凭据，用完即可清缓存。",
-    "storage": "Kettu 在这台电脑上记下和占用的东西：会话、导入、用量记录、磁盘空间和数据文件夹。",
-    "storage_web": "Kettu 在 {{host}} 上记下和占用的东西：会话、导入、用量记录、磁盘空间和数据文件夹。",
+    "storage": "Mori 在这台电脑上记下和占用的东西：会话、导入、用量记录、磁盘空间和数据文件夹。",
+    "storage_web": "Mori 在 {{host}} 上记下和占用的东西：会话、导入、用量记录、磁盘空间和数据文件夹。",
     "artifactsSection": "智能体写进项目的文档，以及发布成链接的页面。",
     "layout": "侧边栏和顶栏怎么摆：样式、页面、按钮和它们怎么动。改动立即生效。"
   },
@@ -2985,7 +2986,7 @@
     "builtinMcp": {
       "group": "内置能力",
       "name": "在智能体中启用产物",
-      "description": "在「Kettu 内置能力」中统一管理产物 MCP 工具。关闭「产物」能力组会同步停用内置 kettu-artifacts 技能与引导词，对新建会话生效。",
+      "description": "在「Mori 内置能力」中统一管理产物 MCP 工具。关闭「产物」能力组会同步停用内置 kettu-artifacts 技能与引导词，对新建会话生效。",
       "keywords": "关闭产物 禁用 产物 mcp 工具 技能 kettu-artifacts 内置能力 开关 精简编码 disable artifacts builtin",
       "enabled": "已开启",
       "disabled": "已关闭",
@@ -3020,24 +3021,24 @@
   },
   "sharing": {
     "groups": {
-      "kettu": "Kettu",
+      "kettu": "上游服务",
       "published": "已发布",
       "account": "自己的 Cloudflare 账号"
     },
     "auto": {
       "name": "默认私有发布",
-      "description": "打开后，新建的产物会以私有方式发布到 Kettu，发布到 Kettu 的每个页面都会跟着产物的最新版本更新。私有页面只有你登录自己的 Kettu 账号才能打开。",
+      "description": "原服务启用此功能后，会私有发布新产物，并让已发布页面跟随产物更新。私有页面仅其上游账号可打开。Mori 不提供此服务。",
       "keywords": "分享 发布 自动 私有 默认 同步 最新版本 kettu",
       "blockedFull_other": "有 {{count}} 个产物没有发布：云端存储已满。",
       "blockedLarge_other": "有 {{count}} 个产物没有发布：太大了。"
     },
     "kettu": {
-      "name": "Kettu 账号",
-      "description": "用这台电脑登录的 Kettu 账号把产物发布到 Kettu。",
-      "description_web": "用 {{host}} 登录的 Kettu 账号把产物发布到 Kettu。",
+      "name": "上游账号",
+      "description": "用这台电脑登录的上游账号把产物发布到上游服务。",
+      "description_web": "用 {{host}} 登录的上游账号把产物发布到上游服务。",
       "keywords": "分享 发布 链接 kettu 账号 云端存储",
-      "signedOut": "登录 Kettu 账号后即可把产物发布到 Kettu。",
-      "signedOut_web": "在 {{host}} 上登录 Kettu 账号后即可把产物发布到 Kettu。",
+      "signedOut": "登录上游账号后即可把产物发布到上游服务。",
+      "signedOut_web": "在 {{host}} 上登录上游账号后即可把产物发布到上游服务。",
       "signIn": "登录",
       "signedIn": "已登录",
       "storage": "云端存储",
@@ -3048,7 +3049,7 @@
     },
     "account": {
       "name": "Cloudflare 账号",
-      "description": "通过你自己的 Cloudflare 账号发布产物。粘贴 API token 后，Kettu 会找到它能访问的账号。",
+      "description": "通过你自己的 Cloudflare 账号发布产物。粘贴 API token 后，Mori 会找到它能访问的账号。",
       "keywords": "分享 发布 链接 cloudflare workers token 账号",
       "token": "API token",
       "tokenPlaceholder": "粘贴 token",
@@ -3065,7 +3066,7 @@
       "connected": "已连接",
       "remove": "移除",
       "removeTitle": "移除 Cloudflare 账号？",
-      "removeBody": "Kettu 会删掉保存的 API token；已发布的页面仍在线，要取消发布得重新连上这个账号。",
+      "removeBody": "Mori 会删掉保存的 API token；已发布的页面仍在线，要取消发布得重新连上这个账号。",
       "removed": "已移除 Cloudflare 账号",
       "plainText": "此系统没有钥匙串，token 会以不加密的方式保存。",
       "dashboard": "在 Cloudflare 中选择子域名",
@@ -3083,24 +3084,24 @@
       "copyLink": "复制链接",
       "copied": "链接已复制",
       "where": {
-        "kettu": "Kettu",
+        "kettu": "Mori",
         "cloudflare": "Cloudflare"
       },
       "otherKettu": "用 {{email}} 发布。用该账号登录后才能修改。",
-      "otherKettuUnnamed": "用另一个 Kettu 账号发布。用该账号登录后才能修改。",
-      "signedOut": "用发布它的 Kettu 账号登录后才能修改。",
-      "cloudOff": "这台电脑关闭了 Kettu 云服务，到 kettu.sh 取消发布这个页面。",
+      "otherKettuUnnamed": "用另一个上游账号发布。用该账号登录后才能修改。",
+      "signedOut": "用发布它的上游账号登录后才能修改。",
+      "cloudOff": "这台电脑关闭了 上游云服务，到原服务网站 取消发布这个页面。",
       "otherAccountBadge": "其他账号",
       "unanswered": "还没有确认发布成功的页面。有一次发布没有得到回应，请在那个产物的分享面板里检查。"
     },
     "none": {
       "title": "分享要用桌面应用",
-      "body": "发布产物由 Kettu 桌面应用来做，而 {{host}} 上运行的 Kettu 不带桌面应用。"
+      "body": "发布产物由 Mori 桌面应用来做，而 {{host}} 上运行的 Mori 不带桌面应用。"
     },
     "unlinked": {
       "title": "没有关联到产物",
-      "description": "你的 Kettu 账号里，不属于这台电脑上任何产物的页面。可能来自别的电脑，或以前的版本。",
-      "description_web": "你的 Kettu 账号里，不属于 {{host}} 上任何产物的页面。可能来自别的电脑，或以前的版本。",
+      "description": "你的上游账号里，不属于这台电脑上任何产物的页面。可能来自别的电脑，或以前的版本。",
+      "description_web": "你的上游账号里，不属于 {{host}} 上任何产物的页面。可能来自别的电脑，或以前的版本。",
       "published": "发布于{{ago}}",
       "open": "打开",
       "stopBody": "所有人都将无法再打开这个链接，即使页面是从别的电脑发布的。此操作无法撤销。"
@@ -3113,7 +3114,7 @@
     "connectPhone": {
       "button": "连接手机…",
       "title": "连接手机",
-      "description": "开启这台电脑的远程访问后，即可直接生成二维码供手机端 Kettu 扫码连接。",
+      "description": "开启这台电脑的远程访问后，即可直接生成二维码供手机端 Mori 扫码连接。",
       "enableAction": "开启并显示二维码",
       "starting": "正在开启远程访问…",
       "failed": "未能启动远程访问，请前往「远程控制」设置检查或重试。",
@@ -3134,7 +3135,7 @@
       "placeholder": "主机名：{{hostname}}"
     },
     "hostname": "主机名：{{hostname}}",
-    "version": "Kettu {{version}}",
+    "version": "Mori {{version}}",
     "via": {
       "direct": "直连",
       "directAt": "直连 · {{address}}",
@@ -3146,15 +3147,15 @@
       "sshAt": "SSH · {{target}}",
       "wsl": "WSL",
       "wslAt": "WSL · {{distro}}",
-      "relay": "Kettu 中继",
-      "relayAt": "Kettu 中继 · {{region}}",
+      "relay": "上游中继",
+      "relayAt": "上游中继 · {{region}}",
       "officialRelay": "优质中继池",
       "officialAt": "优质中继池 · {{region}}",
       "officialShort": "优质池 · {{region}}",
       "ownRelay": "自建中继",
       "ownRelayAt": "自建中继 · {{host}}",
-      "bothRelays": "Kettu 中继与自建中继",
-      "bothRelaysAt": "Kettu 中继与 {{host}}",
+      "bothRelays": "上游中继与自建中继",
+      "bothRelaysAt": "上游中继与 {{host}}",
       "dualRelayBadge": "双中继",
       "noRelay": "无中继 · 仅直连",
       "communityRelay": "赞助中继池",
@@ -3166,8 +3167,8 @@
     "relayNodes": {
       "group": "连接其他电脑的区域节点",
       "groupWeb": "偏好区域节点",
-      "description": "仅用于本机连接其他电脑时固定 Kettu 云中继的区域节点，不影响本机被连接时的中继组合。局域网直连始终优先，单台电脑的自建中继请在对应电脑详情页设置。",
-      "descriptionWeb": "仅用于当前浏览器连接这台电脑时固定 Kettu 云中继的区域节点，不影响主机自身的中继组合。",
+      "description": "仅用于本机连接其他电脑时固定 上游中继的区域节点，不影响本机被连接时的中继组合。局域网直连始终优先，单台电脑的自建中继请在对应电脑详情页设置。",
+      "descriptionWeb": "仅用于当前浏览器连接这台电脑时固定 上游中继的区域节点，不影响主机自身的中继组合。",
       "keywords": "中继 节点 区域 偏好 出向 连接其他电脑 延迟 测速 自动 优质 赞助 路由 relay node region preference outbound latency quality sponsor routing",
       "note": "局域网直连可用时始终优先于中继。",
       "ownLabel": "自建中继",
@@ -3177,15 +3178,15 @@
       "recommended": "推荐",
       "manualMode": "固定区域",
       "modalTitle": "偏好区域节点",
-      "modalDescription": "仅用于在连接其他电脑、且经 Kettu 云中继转发时优先指定区域节点，不影响本机被连接时的中继组合，也不混入自建中继或暴露底层域名与 IP。",
-      "modalDescriptionWeb": "仅用于当前浏览器经 Kettu 云中继连接主机时优先指定区域节点，不影响主机自身的中继组合，也不混入自建中继或暴露底层域名与 IP。",
+      "modalDescription": "仅用于在连接其他电脑、且经 上游中继转发时优先指定区域节点，不影响本机被连接时的中继组合，也不混入自建中继或暴露底层域名与 IP。",
+      "modalDescriptionWeb": "仅用于当前浏览器经 上游中继连接主机时优先指定区域节点，不影响主机自身的中继组合，也不混入自建中继或暴露底层域名与 IP。",
       "modalPerHostNote": "若某台电脑配置了自建中继，请进入该电脑详情页设置中继偏好。",
       "unavailableNote": "原选区域当前不在可用清单中，暂按自动选择区域连接；恢复可用后会自动切回。",
       "auto": {
         "name": "自动",
         "summaryTitle": "自动选择区域",
-        "description": "按实测延迟自动选择最快的 Kettu 中继区域",
-        "descriptionBoth": "按实测延迟自动选择最快的 Kettu 中继区域"
+        "description": "按实测延迟自动选择最快的上游中继区域",
+        "descriptionBoth": "按实测延迟自动选择最快的上游中继区域"
       },
       "state": {
         "inUse": "使用中",
@@ -3235,8 +3236,8 @@
     "sshUpdates": {
       "group": "SSH 守护进程",
       "autoUpdate": {
-        "name": "随 Kettu 桌面版自动更新远程 SSH 守护进程",
-        "description": "Kettu 桌面版更新后自动同步已连接的 SSH 电脑。有会话或终端在运行时会等它们结束后再重启。",
+        "name": "随 Mori 桌面版自动更新远程 SSH 守护进程",
+        "description": "Mori 桌面版更新后自动同步已连接的 SSH 电脑。有会话或终端在运行时会等它们结束后再重启。",
         "keywords": "ssh 守护进程 自动更新 同步 远程 电脑 版本"
       }
     },
@@ -3251,11 +3252,11 @@
       "offlineSince": "离线 · {{ago}}",
       "disconnected": "已手动断开",
       "removed": "已被移除",
-      "update_client": "要更新这台电脑的 Kettu",
-      "update_host": "要更新它上面的 Kettu",
+      "update_client": "要更新这台电脑的 Mori",
+      "update_host": "要更新它上面的 Mori",
       "other_account": "另一个账号",
       "relay": {
-        "unreachable": "离线 · 连不上 Kettu 中继",
+        "unreachable": "离线 · 连不上 上游中继",
         "wrong_account": "离线 · 要用那台电脑主人的账号登录",
         "signed_out": "离线 · 登录后在哪都连得上"
       },
@@ -3269,35 +3270,35 @@
     "plainTextKey": "这台电脑连别的电脑用的密钥存在只有当前用户能读的文件里，因为系统没有钥匙串。",
     "otherAccount": {
       "title_other": "另一个账号的 {{count}} 台电脑",
-      "body_other": "它们属于另一个 Kettu 账号，不是这里登录的这个。用那个账号登录后就会回来。"
+      "body_other": "它们属于另一个上游账号，不是这里登录的这个。用那个账号登录后就会回来。"
     },
     "keyFailed": "系统没能解开这台电脑连别的电脑用的密钥，所以连不了别的电脑。",
     "add": {
       "button": "添加电脑…",
       "title": "添加电脑",
-      "hint": "在那台电脑的 Kettu 里打开 设置 › 远程控制 › 添加设备，或在 Linux 服务器上运行 <code>kettu pair</code>，把显示的链接粘贴到这里，也可以填在那边生成的 8 位配对码（<code>kettu pair --code</code>）。",
+      "hint": "在那台电脑的 Mori 里打开 设置 › 远程控制 › 添加设备，或在 Linux 服务器上运行 <code>mori pair</code>，把显示的链接粘贴到这里，也可以填在那边生成的 8 位配对码（<code>mori pair --code</code>）。",
       "label": "配对链接或 8 位配对码",
-      "placeholder": "K7M9-P4X2 或 https://kettu.sh/pair#…",
+      "placeholder": "K7M9-P4X2 或 mori://pair#…",
       "add": "添加",
       "connecting": "正在连接…",
       "waiting": "等那台电脑确认…",
       "confirmTitle": "在那台电脑上确认",
       "confirmBody": "已连上，正在等那台电脑上点添加。确认之后才算添加，别人拿到这个链接也连不进来。",
       "confirmBodyCode": "确认那台电脑上显示相同的 6 位验证码后再点击添加。在那之前不会完成添加。",
-      "invalid": "请输入有效的 8 位配对码（如 K7M9-P4X2）或完整的 Kettu 配对链接。",
-      "code_not_found": "这个配对码无效、已过期或已被使用。请在对方电脑的“添加设备”里重新生成，或运行 kettu pair --code。",
+      "invalid": "请输入有效的 8 位配对码（如 K7M9-P4X2）或完整的 Mori 配对链接。",
+      "code_not_found": "这个配对码无效、已过期或已被使用。请在对方电脑的“添加设备”里重新生成，或运行 mori pair --code。",
       "code_rate_limited": "配对码尝试次数过多，请稍后再试。",
       "void": "这个配对码已经失效：过期了、用过了，或者那台电脑换了新码。在那台电脑上点添加设备，换一个新码再粘贴。",
       "rejected": "那台电脑没有添加这台电脑。",
       "unreachable": "15 秒内没连上那台电脑。确认两台电脑在同一网络或同一个 VPN 里、那台电脑开着远程访问；用的是你给它加的地址时，确认端口转发还在。",
-      "wrong_account": "Kettu 中继只把登录着同一个账号的电脑接到那台电脑上。在这里登录那台电脑所用的账号后再试。",
-      "other_account": "这台电脑属于另一个 Kettu 账号，用那个账号登录后才能用。",
-      "signed_out": "这个配对码要经 Kettu 中继连那台电脑，需要 Kettu 账号。先在设置 › 账号里登录，再试一次。",
+      "wrong_account": "上游中继只把登录着同一个账号的电脑接到那台电脑上。在这里登录那台电脑所用的账号后再试。",
+      "other_account": "这台电脑属于另一个上游账号，用那个账号登录后才能用。",
+      "signed_out": "这个配对码要经 上游中继连那台电脑，需要 上游账号。先在设置 › 账号里登录，再试一次。",
       "self": "这是本机自己的配对码。要让别的设备连这台电脑，在那台设备上扫码或粘贴。",
       "other_host": "这个配对链接属于另一台电脑，不是 {{name}}。请在 {{name}} 上打开添加设备，粘贴那里的链接。",
       "device_limit": "这个账号的设备数已达上限。请先登出一台不再使用的设备，然后再试。",
-      "update_client": "这台电脑的 Kettu 太旧，连不了那台电脑。更新 Kettu 后再试。",
-      "update_host": "那台电脑上的 Kettu 太旧，这台电脑连不了。在那台电脑上更新 Kettu 后再试。",
+      "update_client": "这台电脑的 Mori 太旧，连不了那台电脑。更新 Mori 后再试。",
+      "update_host": "那台电脑上的 Mori 太旧，这台电脑连不了。在那台电脑上更新 Mori 后再试。",
       "retry": "重试",
       "newLink": "粘贴新链接",
       "added": "已添加 {{name}}",
@@ -3323,8 +3324,8 @@
         "steps": {
           "label": "进度",
           "connecting": "经 SSH 登录",
-          "installing": "安装 Kettu {{version}}",
-          "updating": "把 Kettu 从 {{from}} 更新到 {{to}}",
+          "installing": "安装 Mori {{version}}",
+          "updating": "把 Mori 从 {{from}} 更新到 {{to}}",
           "adding": "添加这台电脑",
           "opening": "打开加密通道",
           "done": "已完成",
@@ -3335,14 +3336,14 @@
         "errors": {
           "missing": "这台电脑上没有 ssh 程序。装上 OpenSSH 客户端后再试。",
           "unreachable": "连不上 {{target}}。检查地址，并确认这台电脑能连到那台机器，比如 VPN 已经连上。",
-          "auth": "{{target}} 没有接受登录。Kettu 用你的 ssh-agent、SSH 配置里给这台主机指定的密钥或你选的密钥文件登录，不能输入密码，也不能输入密钥的口令：带口令的密钥要先用 <code>ssh-add</code> 放进 ssh-agent。在终端里确认 <code>{{command}}</code> 不用密码就能登录。",
+          "auth": "{{target}} 没有接受登录。Mori 用你的 ssh-agent、SSH 配置里给这台主机指定的密钥或你选的密钥文件登录，不能输入密码，也不能输入密钥的口令：带口令的密钥要先用 <code>ssh-add</code> 放进 ssh-agent。在终端里确认 <code>{{command}}</code> 不用密码就能登录。",
           "host_unknown": "这台电脑还不认识 {{target}} 的主机密钥。先在终端里用 <code>{{command}}</code> 连一次，核对指纹并接受，再回来重试。",
           "host_changed": "{{target}} 的主机密钥和这台电脑记下的不一样：可能有人在截取连接，也可能那台机器重装过。先问清楚，在终端里改好 known_hosts 再试。",
-          "forwarding": "{{target}} 的 SSH 服务器不转发连接，而 Kettu 需要它。在那台机器的服务器配置里用 <code>AllowTcpForwarding</code> 允许后再试。",
-          "unsupported": "{{target}} 运行的是 {{system}}，Kettu 没有它的 daemon。daemon 支持 x64 和 arm64 的 Linux，以及 Apple 芯片的 Mac。",
-          "noShell": "{{target}} 上没有 POSIX shell，装不了 Kettu。daemon 支持 x64 和 arm64 的 Linux，以及 Apple 芯片的 Mac。",
-          "install": "在 {{target}} 上安装 Kettu 失败。",
-          "not_running": "{{target}} 上装了 Kettu，但它的 daemon 没在运行。在那台机器上运行 <code>kettu service install</code> 或 <code>kettu run</code> 后再试。",
+          "forwarding": "{{target}} 的 SSH 服务器不转发连接，而 Mori 需要它。在那台机器的服务器配置里用 <code>AllowTcpForwarding</code> 允许后再试。",
+          "unsupported": "{{target}} 运行的是 {{system}}，Mori 没有它的 daemon。daemon 支持 x64 和 arm64 的 Linux，以及 Apple 芯片的 Mac。",
+          "noShell": "{{target}} 上没有 POSIX shell，装不了 Mori。daemon 支持 x64 和 arm64 的 Linux，以及 Apple 芯片的 Mac。",
+          "install": "在 {{target}} 上安装 Mori 失败。",
+          "not_running": "{{target}} 上已安装 Mori，但后台进程已停止。重新连接即可自动启动。手动管理时，请使用相同的服务器 ID 和已安装的 Mori 命令运行 status 或 restart。",
           "failed": "没能添加 {{target}}。"
         },
         "config": {
@@ -3398,8 +3399,8 @@
         "steps": {
           "waking": "正在唤醒 WSL 发行版…",
           "connecting": "正在检测 WSL 环境…",
-          "installing": "安装 Kettu {{version}}",
-          "updating": "把 Kettu 从 {{from}} 更新到 {{to}}",
+          "installing": "安装 Mori {{version}}",
+          "updating": "把 Mori 从 {{from}} 更新到 {{to}}",
           "adding": "关联这台电脑",
           "opening": "打开加密通道"
         },
@@ -3423,9 +3424,9 @@
           "missing": "这台电脑尚未安装 WSL。请在 PowerShell 运行 <code>wsl --install</code> 安装后再试。",
           "wsl1Inline": "需要 WSL 2。请在 PowerShell 运行 <code>wsl --set-version {{distro}} 2</code> 升级。",
           "uninitialized": "{{distro}} 尚未完成首次初始化。请先在终端里打开它创建 Linux 用户名后再试。",
-          "unsupported": "{{distro}} 暂不支持 Kettu daemon（需要 x64/arm64 Linux 且 glibc 2.28+，暂不支持 Alpine 等 musl 系统）。",
-          "install": "在 {{distro}} 中安装 Kettu 失败。",
-          "notRunning": "{{distro}} 中已安装 Kettu，但 daemon 未能启动。请在 WSL 中运行 <code>kettu status</code> 查看日志。",
+          "unsupported": "{{distro}} 暂不支持 Mori daemon（需要 x64/arm64 Linux 且 glibc 2.28+，暂不支持 Alpine 等 musl 系统）。",
+          "install": "在 {{distro}} 中安装 Mori 失败。",
+          "notRunning": "{{distro}} 中已安装 Mori，但 daemon 未能启动。请在 WSL 中运行 <code>mori status</code> 查看日志。",
           "failed": "未能添加 {{distro}}。"
         }
       },
@@ -3436,21 +3437,21 @@
     "page": {
       "added": "{{date}} 添加",
       "gone": "这台电脑已经不在列表里了。",
-      "connection": "连接与中继",
+      "connection": "连接",
       "route": "当前连接路径",
       "notConnected": "未连接",
       "relay": "已同步的中继通道",
-      "channelOfficial": "Kettu 中继 · 自动区域",
+      "channelOfficial": "上游中继 · 自动区域",
       "channelOwn": "自建中继 · {{host}}",
       "channelOwnPinned": "自建中继 · {{host}}（证书固定）",
       "relayPreference": {
         "name": "中继偏好",
-        "description": "该电脑同时配置了 Kettu 中继与自建中继，可按需指定默认连接方式",
+        "description": "该电脑同时配置了 上游中继与自建中继，可按需指定默认连接方式",
         "auto": "自动择优",
-        "official": "仅 Kettu 中继",
-        "noteAuto": "直连优先；无直连时在 Kettu 中继与自建中继间按实测延迟自动择优并无缝热备。",
-        "noteOwn": "优先使用 {{name}} 的自建中继；自建节点不可达时自动回退至 Kettu 中继（局域网直连始终优先）。",
-        "noteOfficial": "仅通过 Kettu 中继连接此电脑，跳过其自建中继（遵循「远程控制 › 连接其他电脑的区域节点」的区域偏好）。",
+        "official": "仅 上游中继",
+        "noteAuto": "直连优先；无直连时在 上游中继与自建中继间按实测延迟自动择优并无缝热备。",
+        "noteOwn": "优先使用 {{name}} 的自建中继；自建节点不可达时自动回退至 上游中继（局域网直连始终优先）。",
+        "noteOfficial": "仅通过 上游中继连接此电脑，跳过其自建中继（遵循「远程控制 › 连接其他电脑的区域节点」的区域偏好）。",
         "descriptionMulti": "这台电脑配置了多个中继。可选择遵循宿主机优先级、自动择优，或为本机指定偏好的中继。",
         "follow": "跟随宿主机",
         "prefer": "指定偏好",
@@ -3458,7 +3459,7 @@
         "noteFollow": "严格遵循 {{name}} 上设定的中继优先级与自动故障切换顺序（局域网直连始终优先）。",
         "notePrefer": "连接 {{name}} 时优先走「{{target}}」，不可用时自动故障切换到其他已配置中继（局域网直连始终优先）。"
       },
-      "dualRelayNote": "若全局关闭 Kettu 中继，本机的自建中继通道仍会独立保持连接，不会被误断开。",
+      "dualRelayNote": "若全局关闭 上游中继，本机的自建中继通道仍会独立保持连接，不会被误断开。",
       "addresses": "局域网直连地址",
       "noAddresses": "无",
       "edit": "编辑…",
@@ -3466,37 +3467,37 @@
       "updateRelay": {
         "button": "更新中继…",
         "title": "更新 {{name}} 的中继",
-        "hint": "在 {{name}} 的 Kettu 里打开 设置 › 远程控制 › 添加设备，或在上面运行 <code>kettu pair</code>，把显示的链接粘贴到这里。这会更新 {{name}} 的中继和地址，不用先移除。",
+        "hint": "在 {{name}} 的 Mori 里打开 设置 › 远程控制 › 添加设备，或在上面运行 <code>mori pair</code>，把显示的链接粘贴到这里。这会更新 {{name}} 的中继和地址，不用先移除。",
         "submit": "更新"
       },
       "sshTarget": "SSH 地址",
-      "sshNote": "Kettu 用你自己的 SSH 配置和 agent 连 {{name}}，和在终端里运行 ssh {{target}} 一样。",
+      "sshNote": "Mori 用你自己的 SSH 配置和 agent 连 {{name}}，和在终端里运行 ssh {{target}} 一样。",
       "wsl": {
         "distro": "WSL 发行版",
         "modeSystemd": "systemd 服务守护",
-        "modeDirect": "由 Kettu 直接托管（无 systemd）",
+        "modeDirect": "由 Mori 直接托管（无 systemd）",
         "wake": "唤醒并连接",
         "disconnect": "断开",
         "updating": "正在 WSL 中更新到 {{version}}…",
-        "otherHost": "{{distro}} 中的 Kettu daemon 主机密钥与 {{name}} 不一致。",
-        "note": "Kettu 通过本地 wsl.exe 加密桥接连接 {{distro}} 并在运行期间保持在线。完全退出 Kettu 或点击「断开」仅释放 Kettu 自身保活句柄，绝不执行 wsl --shutdown，不影响其他正在使用 WSL 的任务。",
+        "otherHost": "{{distro}} 中的 Mori daemon 主机密钥与 {{name}} 不一致。",
+        "note": "Mori 通过本地 wsl.exe 加密桥接连接 {{distro}} 并在运行期间保持在线。完全退出 Mori 或点击「断开」仅释放 Mori 自身保活句柄，绝不执行 wsl --shutdown，不影响其他正在使用 WSL 的任务。",
         "startup": {
           "name": "启动方式",
-          "on_launch": "随 Kettu 启动",
+          "on_launch": "随 Mori 启动",
           "on_demand": "连接时唤醒",
           "manual": "仅手动",
           "hint": {
-            "on_launch": "打开 Kettu 时自动唤醒并连接，关闭所有 WSL 终端后仍保持在线。",
+            "on_launch": "打开 Mori 时自动唤醒并连接，关闭所有 WSL 终端后仍保持在线。",
             "on_demand": "启动时不唤醒以节省内存；切换到该主机或点击唤醒后自动拉起并保活。",
             "manual": "不自动唤醒；始终保持待机，直到手动点击「唤醒并连接」。"
           }
         },
         "failed": {
-          "update": "没能在 {{distro}} 中更新 Kettu。",
+          "update": "没能在 {{distro}} 中更新 Mori。",
           "wake": "没能唤醒并连接 {{distro}}。",
           "disconnect": "没能断开 {{distro}}。",
           "startup": "没能保存 {{distro}} 的启动方式。",
-          "uninstall": "没能从 {{distro}} 卸载 Kettu。"
+          "uninstall": "没能从 {{distro}} 卸载 Mori。"
         }
       },
       "self": "这台电脑在 {{name}} 上",
@@ -3538,27 +3539,27 @@
         "action": "再次添加…"
       },
       "update_client": {
-        "title": "要更新这台电脑的 Kettu",
-        "body": "{{name}} 上的 Kettu 不再接受这台电脑的版本。这台电脑的 Kettu 更新后会自动重连。"
+        "title": "要更新这台电脑的 Mori",
+        "body": "{{name}} 上的 Mori 不再接受这台电脑的版本。这台电脑的 Mori 更新后会自动重连。"
       },
       "update_host": {
-        "title": "要更新 {{name}} 上的 Kettu",
-        "body": "{{name}} 上的 Kettu 太旧，读不懂这台电脑说的。在它上面更新 Kettu 后会自动连上。"
+        "title": "要更新 {{name}} 上的 Mori",
+        "body": "{{name}} 上的 Mori 太旧，读不懂这台电脑说的。在它上面更新 Mori 后会自动连上。"
       },
       "other_account": {
         "title": "{{name}} 属于另一个账号",
-        "body": "这台电脑属于另一个 Kettu 账号，用那个账号登录后才能用。"
+        "body": "这台电脑属于另一个上游账号，用那个账号登录后才能用。"
       },
       "kettu": {
-        "name": "Kettu",
+        "name": "Mori",
         "older": "{{version}}，比这台电脑旧",
         "update": "更新到 {{version}}",
         "updating": "正在经 SSH 更新到 {{version}}…",
         "waitingIdle": "正在等待活跃会话与终端结束后更新到 {{version}}",
-        "failedTitle": "没能把 {{name}} 上的 Kettu 更新到 {{version}}",
-        "foreground": "{{name}} 上的 Kettu 正在前台运行且未安装服务，无法经 SSH 自动重启。请在那台机器上运行 <code>kettu update</code> 后重启 <code>kettu run</code>，或先停掉它再运行 <code>kettu service install</code>。",
-        "confirmTitle": "更新 {{name}} 上的 Kettu？",
-        "confirmBody": "更新到 {{version}} 要重启那里的 Kettu，下面这些会被停掉：",
+        "failedTitle": "没能把 {{name}} 上的 Mori 更新到 {{version}}",
+        "foreground": "{{name}} 上的 Mori 需要处理。重新连接以启动独立后台进程，或先停止活跃工作，再手动部署匹配的 Mori 服务端安装包。无需系统服务。",
+        "confirmTitle": "更新 {{name}} 上的 Mori？",
+        "confirmBody": "更新到 {{version}} 要重启那里的 Mori，下面这些会被停掉：",
         "confirmBackgroundWarning": "内置终端启动的后台进程也会一起终止。",
         "confirmCgroupWarning": "重启会立即终止这些进程，含 nohup / setsid 启动的。",
         "confirm": "更新",
@@ -3569,15 +3570,15 @@
         "change": "修改…",
         "targetPort": "{{target}} · 端口 {{port}}",
         "changeTitle": "{{name}} 的 SSH 地址",
-        "changeBody": "Kettu 会先经新地址登录，确认那里是 {{name}} 上的 Kettu 才换。",
-        "pickBody": "从你的 SSH 配置里挑一台；保存时 Kettu 会确认它连到的是 {{name}}。",
+        "changeBody": "Mori 会先经新地址登录，确认那里是 {{name}} 上的 Mori 才换。",
+        "pickBody": "从你的 SSH 配置里挑一台；保存时 Mori 会确认它连到的是 {{name}}。",
         "fromConfig": "从 SSH 配置里挑…",
         "backToForm": "回到地址",
         "use": "用这台",
         "useAlias": "用 {{alias}}",
         "current": "现在用的",
         "checking": "正在登录 {{target}}，确认它连到的是 {{name}}…",
-        "otherAddress": "{{target}} 连到的是另一台机器，不是 {{name}}：那里的 Kettu 是另一个身份，或者根本没装。地址没有改；要用那台机器，请从添加电脑加它。",
+        "otherAddress": "{{target}} 连到的是另一台机器，不是 {{name}}：那里的 Mori 是另一个身份，或者根本没装。地址没有改；要用那台机器，请从添加电脑加它。",
         "otherHost": "{{target}} 现在连到的是另一台机器，不是 {{name}}，所以那里什么都没动。如果 {{name}} 换了地址，先修改它的 SSH 地址。",
         "busy": "{{name}} 上正在做别的改动，等它做完再试。",
         "terminal": "{{command}}，在 {{project}} 的终端里",
@@ -3586,18 +3587,18 @@
         "backgroundProcessPid": "{{command}}（PID {{pid}}，后台进程）",
         "backgroundProcessProject": "{{command}}（PID {{pid}}，{{project}} 后台进程）",
         "failed": {
-          "update": "没能更新 {{name}} 上的 Kettu。",
+          "update": "没能更新 {{name}} 上的 Mori。",
           "address": "没能登录 {{target}}，地址没有改。",
           "reconnect": "连不上 {{name}}。",
-          "uninstall": "没能从 {{name}} 卸载 Kettu。"
+          "uninstall": "没能从 {{name}} 卸载 Mori。"
         }
       },
       "uninstall": {
-        "option": "同时从 {{name}} 卸载 Kettu",
+        "option": "同时从 {{name}} 卸载 Mori",
         "optionHint": "停掉并移除它的服务，删掉程序；智能体自己的登录（比如 ~/.claude）和你的项目都不动。",
         "data": "同时删掉它的会话和设置",
-        "dataHint": "删掉 {{name}} 上的 {{folder}} 和日志，也就是那里 Kettu 的会话、设置和身份。",
-        "body": "会从 {{name}} 卸载 Kettu，这台电脑也不再记着它；和它配对的其他设备也连不上它了。",
+        "dataHint": "删掉 {{name}} 上的 {{folder}} 和日志，也就是那里 Mori 的会话、设置和身份。",
+        "body": "会从 {{name}} 卸载 Mori，这台电脑也不再记着它；和它配对的其他设备也连不上它了。",
         "turnsSingle": "这一轮正在 {{name}} 上运行，会被停掉：",
         "turns_other": "这些轮次正在 {{name}} 上运行，会被停掉：",
         "activeWork": "以下正在 {{name}} 上运行的会话、内置终端或后台进程会被停掉：",
@@ -3607,9 +3608,9 @@
         "confirm": "卸载并移除",
         "working": "正在卸载…",
         "removeOnly": "只移除，不卸载",
-        "foreign": "{{name}} 上的 {{path}} 不是 Kettu 的安装脚本装的，所以那里的 Kettu 没有动。",
-        "running": "{{name}} 上还有一个 Kettu daemon 在服务之外运行，比如用 kettu run 起的。它的服务已经移除；在那台机器上停掉这个 daemon 后再试。",
-        "failed": "没能从 {{name}} 卸载 Kettu。",
+        "foreign": "{{name}} 上的 {{path}} 不是 Mori 的安装脚本装的，所以那里的 Mori 没有动。",
+        "running": "{{name}} 上还有一个 Mori daemon 在服务之外运行，比如用 mori run 起的。它的服务已经移除；在那台机器上停掉这个 daemon 后再试。",
+        "failed": "没能从 {{name}} 卸载 Mori。",
         "title": "卸载并移除 {{name}}？",
         "retry": "重试卸载"
       },
@@ -3636,7 +3637,7 @@
       "outdated": {
         "state": "要刷新这个页面",
         "title": "要刷新这个页面",
-        "body": "{{name}} 上的 Kettu 不再接受这个页面的版本。刷新页面即可用上最新版。",
+        "body": "{{name}} 上的 Mori 不再接受这个页面的版本。刷新页面即可用上最新版。",
         "action": "刷新"
       },
       "forget": {
@@ -3662,18 +3663,18 @@
     },
     "account": {
       "group": "同账号下的其他电脑",
-      "description": "登录同一个 Kettu 账号的其他电脑，点一下就能连接。",
+      "description": "登录同一个上游账号的其他电脑，点一下就能连接。",
       "keywords": "账号 发现 电脑 连接 配对 验证码 中继 account discover",
       "note": "点击「连接」后两台设备会显示 6 位验证码，可在目标电脑或已配对手机上批准。",
       "connect": "连接",
       "connectTo": "连接 {{name}}",
       "available": "可连接",
-      "discoveredViaOfficial": "经 Kettu 中继区域节点发现",
+      "discoveredViaOfficial": "经 上游中继区域节点发现",
       "discoveredViaOwn": "经自建中继 {{relay}} 发现",
       "computer": {
         "added": "已添加",
         "addedOtherAccount": "已添加，登录的是其他账号",
-        "addedOtherAccountHint": "它现在登录的是另一个 Kettu 账号，所以不在上面的列表里。在那台电脑上登录这个账号后就会回来。",
+        "addedOtherAccountHint": "它现在登录的是另一个上游账号，所以不在上面的列表里。在那台电脑上登录这个账号后就会回来。",
         "remoteOff": "未开启远程访问",
         "remoteOffHint": "这台电脑可能未打开远程访问、未开启账号发现，或仅使用了自建中继。请在那台电脑的设置 › 远程控制里检查。",
         "lastSeen": "上次在线 {{ago}}"
@@ -3685,14 +3686,14 @@
       "codeLabel": "验证码 {{code}}",
       "empty": {
         "title": "还没有其他电脑",
-        "body": "其他电脑登录同一个 Kettu 账号，并开启中继和“让账号下的设备找到这台电脑”后，会显示在这里。"
+        "body": "其他电脑登录同一个上游账号，并开启中继和“让账号下的设备找到这台电脑”后，会显示在这里。"
       },
       "signedOut": {
         "title": "未登录",
-        "body": "登录 Kettu 账号后，这里会列出你的其他电脑。"
+        "body": "登录上游账号后，这里会列出你的其他电脑。"
       },
       "unavailable": {
-        "title": "连不上 Kettu 中继",
+        "title": "连不上 上游中继",
         "body": "中继恢复后，你的其他电脑会显示在这里。"
       },
       "pair": {
@@ -3703,20 +3704,20 @@
         "check": "确认 {{name}} 或已配对的手机、桌面端上显示的是同一个验证码。",
         "differs": "不一致就取消：可能是别的电脑在应答。",
         "matched": "验证码一致。请在 {{name}} 或已配对的手机、桌面端上批准连接这台电脑。",
-        "daemonHint": "如果是无桌面服务器且尚未配对其他设备，请在服务器终端运行 kettu requests 核对验证码，再运行 kettu requests add。",
+        "daemonHint": "如果是无桌面服务器且尚未配对其他设备，请在服务器终端运行 mori requests 核对验证码，再运行 mori requests add。",
         "match": "验证码一致"
       },
       "failed": {
         "void": "{{name}} 添加之前请求就结束了：已过期，或在那边被关掉了。再试一次。",
         "rejected": "{{name}} 没有添加这台电脑。",
-        "unreachable": "经 Kettu 中继连不上 {{name}}。确认它开着机并已登录，再试一次。"
+        "unreachable": "经 上游中继连不上 {{name}}。确认它开着机并已登录，再试一次。"
       },
       "connectAll": "全部连接",
       "connectAllLabel": "连接全部 {{count}} 台电脑",
       "reverse": "也让 {{name}} 用这台电脑",
       "reverseAdded": "{{name}} 也能用这台电脑了。",
       "reverseFailed": "没能让 {{name}} 用这台电脑。还想这样的话，在设置 › 电脑里添加它。",
-      "reverseUnsupported": "{{name}} 上的 Kettu 没有窗口，用不了别的电脑。",
+      "reverseUnsupported": "{{name}} 上的 Mori 没有窗口，用不了别的电脑。",
       "pairAll": {
         "title": "连接 {{count}} 台电脑",
         "intro": "稍后这里和每台电脑上会显示一个验证码。",
@@ -3780,8 +3781,8 @@
       "batteryPowerCharging": "电池充电 {{watts}}",
       "batteryPowerDischarging": "电池放电 {{watts}}",
       "batteryPowerIdle": "电池功率 {{watts}}",
-      "old": "更新 {{name}} 上的 Kettu 后，这里才能显示它的负载。",
-      "note": "只读这几项总数：CPU、内存、磁盘、网络、功耗和电池，而且只在你看着时读。它们只在 {{name}} 和你自己的设备之间端到端加密地传，不留存，Kettu 的服务器也收不到。"
+      "old": "更新 {{name}} 上的 Mori 后，这里才能显示它的负载。",
+      "note": "只读这几项总数：CPU、内存、磁盘、网络、功耗和电池，而且只在你看着时读。它们只在 {{name}} 和你自己的设备之间端到端加密地传，不留存，Mori 的服务器也收不到。"
     },
     "workspace": {
       "title": "远程项目与会话",
@@ -3819,7 +3820,7 @@
       },
       "readOnlyHostLine": "由主机 {{host}} 本机控制，当前状态：{{state}}",
       "readOnlyGenericLine": "由对应主机本机控制，当前状态：{{state}}",
-      "readOnlyBanner": "更新该主机上的 Kettu 后，即可在此直接远程管理端口隧道与文件收件箱。",
+      "readOnlyBanner": "更新该主机上的 Mori 后，即可在此直接远程管理端口隧道与文件收件箱。",
       "active": {
         "name": "当前活跃隧道",
         "empty": "当前无活跃端口隧道",
@@ -3867,7 +3868,7 @@
       "confirm": {
         "name": "接收前弹窗确认",
         "description": "每次有设备发来文件前弹窗显示文件名、大小与来源设备，确认后才落盘。",
-        "noApp": "这台电脑上的 Kettu 没有应用界面，没人能回答：开启后会拒绝所有文件。"
+        "noApp": "这台电脑上的 Mori 没有应用界面，没人能回答：开启后会拒绝所有文件。"
       },
       "minFree": {
         "name": "最低剩余磁盘空间保护",
@@ -3883,24 +3884,24 @@
     "readOnly": {
       "note": "远程访问设置、设备配对和设备管理只能在 {{host}} 上更改。",
       "noteGeneric": "远程访问设置、设备配对和设备管理只能在那台电脑上更改。",
-      "noteDaemon": "远程访问设置、设备配对和设备管理只能在 {{host}} 上操作（例如运行 kettu pair）。",
-      "noteDaemonGeneric": "远程访问设置、设备配对和设备管理只能在该主机上操作（例如运行 kettu pair）。",
+      "noteDaemon": "远程访问设置、设备配对和设备管理只能在 {{host}} 上操作（例如运行 mori pair）。",
+      "noteDaemonGeneric": "远程访问设置、设备配对和设备管理只能在该主机上操作（例如运行 mori pair）。",
       "noteDaemonPairable": "你可以直接在这里为 {{host}} 添加新设备；其他远程访问设置和移除其他设备仍需在 {{host}} 上操作。",
       "noteDaemonPairableGeneric": "你可以直接在这里为该服务器添加新设备；其他远程访问设置和移除其他设备仍需在该主机上操作。",
       "noteDaemonWebAdmin": "已授权通过网页端管理 {{host}} 的中继、设备发现开关和添加设备；直连端口、移除其他设备和重置远程访问仍需在 {{host}} 本机操作。",
       "noteDaemonWebAdminGeneric": "已授权通过网页端管理该主机的中继、设备发现开关和添加设备；直连端口、移除其他设备和重置远程访问仍需在主机本机操作。",
-      "noteDaemonWebLocked": "网页端默认保持安全只读。在 {{host}} 上运行 kettu web-admin on（或设置环境变量 KETTU_WEB_REMOTE_ADMIN=1）后，即可直接在这里管理中继、设备发现与添加设备。",
-      "noteDaemonWebLockedGeneric": "网页端默认保持安全只读。在该主机上运行 kettu web-admin on（或设置环境变量 KETTU_WEB_REMOTE_ADMIN=1）后，即可直接在这里管理中继、设备发现与添加设备。",
+      "noteDaemonWebLocked": "网页端默认保持安全只读。在 {{host}} 上运行 mori web-admin on（或设置环境变量 KETTU_WEB_REMOTE_ADMIN=1）后，即可直接在这里管理中继、设备发现与添加设备。",
+      "noteDaemonWebLockedGeneric": "网页端默认保持安全只读。在该主机上运行 mori web-admin on（或设置环境变量 KETTU_WEB_REMOTE_ADMIN=1）后，即可直接在这里管理中继、设备发现与添加设备。",
       "devicesNote": "要添加或移除其他设备，请在 {{host}} 上打开 设置 › 远程控制。",
       "devicesNoteGeneric": "要添加或移除其他设备，请在那台电脑上打开 设置 › 远程控制。",
-      "devicesNoteDaemon": "要添加或移除其他设备，请在 {{host}} 上运行 kettu pair 或直接管理设备。",
-      "devicesNoteDaemonGeneric": "要添加或移除其他设备，请在该主机上运行 kettu pair 或直接管理设备。",
+      "devicesNoteDaemon": "要添加或移除其他设备，请在 {{host}} 上运行 mori pair 或直接管理设备。",
+      "devicesNoteDaemonGeneric": "要添加或移除其他设备，请在该主机上运行 mori pair 或直接管理设备。",
       "devicesNoteDaemonPairable": "你可以直接在这里为 {{host}} 配对新设备；要移除其他设备，请在 {{host}} 上使用 kettu 命令行。",
       "devicesNoteDaemonPairableGeneric": "你可以直接在这里为该服务器配对新设备；要移除其他设备，请在该主机上使用 kettu 命令行。",
       "emptyHint": "请在 {{host}} 上配对新设备。",
       "emptyHintGeneric": "请在那台电脑上配对新设备。",
-      "emptyHintDaemon": "在 {{host}} 上运行 kettu pair 来添加设备。",
-      "emptyHintDaemonGeneric": "在该主机上运行 kettu pair 来添加设备。",
+      "emptyHintDaemon": "在 {{host}} 上运行 mori pair 来添加设备。",
+      "emptyHintDaemonGeneric": "在该主机上运行 mori pair 来添加设备。",
       "removeOther": "只能在 {{host}} 上移除其他设备。",
       "removeOtherGeneric": "只能在那台电脑上移除其他设备。",
       "removeOtherDaemon": "请在 {{host}} 上使用 kettu 命令行管理或移除其他设备。",
@@ -3917,18 +3918,18 @@
       "relayDaemonGeneric": "中继配置需在该主机本机终端更改，可复制以下命令：",
       "relayDesktop": "桌面主机的中继配置保持安全只读，请在 {{host}} 桌面端打开「设置 › 远程控制」修改。",
       "relayDesktopGeneric": "桌面主机的中继配置保持安全只读，请在该桌面端打开「设置 › 远程控制」修改。",
-      "pairWeb": "当前未授权网页端添加设备。可在 {{host}} 终端运行 kettu pair 配对，或先授权网页端管理：",
-      "pairWebGeneric": "当前未授权网页端添加设备。可在该主机终端运行 kettu pair 配对，或先授权网页端管理：",
-      "pairDaemon": "请在 {{host}} 终端运行 kettu pair 添加新设备：",
-      "pairDaemonGeneric": "请在该主机终端运行 kettu pair 添加新设备：",
-      "discoverableWeb": "在 {{host}} 上运行 kettu web-admin on 后，即可直接在这里切换设备发现开关。",
-      "discoverableWebGeneric": "在该主机上运行 kettu web-admin on 后，即可直接在这里切换设备发现开关。",
+      "pairWeb": "当前未授权网页端添加设备。可在 {{host}} 终端运行 mori pair 配对，或先授权网页端管理：",
+      "pairWebGeneric": "当前未授权网页端添加设备。可在该主机终端运行 mori pair 配对，或先授权网页端管理：",
+      "pairDaemon": "请在 {{host}} 终端运行 mori pair 添加新设备：",
+      "pairDaemonGeneric": "请在该主机终端运行 mori pair 添加新设备：",
+      "discoverableWeb": "在 {{host}} 上运行 mori web-admin on 后，即可直接在这里切换设备发现开关。",
+      "discoverableWebGeneric": "在该主机上运行 mori web-admin on 后，即可直接在这里切换设备发现开关。",
       "discoverableHost": "设备发现开关只能在 {{host}} 本机更改。",
       "discoverableHostGeneric": "设备发现开关只能在该主机本机更改。",
       "cmdWebAdmin": "授权网页端管理中继、设备发现与添加设备",
       "cmdRelayUse": "配置或更换自建中继地址与密钥",
-      "cmdRelayKettuOn": "开启 Kettu 中继",
-      "cmdRelayKettuOff": "关闭 Kettu 中继",
+      "cmdRelayKettuOn": "开启 上游中继",
+      "cmdRelayKettuOff": "关闭 上游中继",
       "cmdRelayOwnOn": "开启已保存的自建中继",
       "cmdRelayOwnOff": "关闭已保存的自建中继",
       "cmdPair": "在主机终端生成配对二维码与链接",
@@ -3952,7 +3953,7 @@
       "cannotListenHint": {
         "port_in_use": "这个端口被别的程序占用了。换个端口，或者关掉那个程序再重试。",
         "not_permitted": "系统不让在这个端口监听。换个端口，或者再重试。",
-        "other": "这台电脑上有东西挡住了 Kettu 在这个端口监听。换个端口，或者再重试。",
+        "other": "这台电脑上有东西挡住了 Mori 在这个端口监听。换个端口，或者再重试。",
         "address_missing": "这台电脑上现在没有：{{targets}}。恢复后会自动开始监听，不会改成监听全部地址。",
         "nothing_picked": "没有选要监听的网卡或地址。"
       },
@@ -3966,9 +3967,9 @@
       "firewall": "已配对的控制端通过各自的 SSH 连接访问这台服务器。",
       "relay": "在哪都连得上",
       "ownRelay": "经 {{host}}",
-      "relaysBoth": "经 Kettu 中继与 {{host}}",
+      "relaysBoth": "经 上游中继与 {{host}}",
       "ownRelaysMany": "经 {{count}} 个自建中继",
-      "relaysBothMany": "经 Kettu 中继与 {{count}} 个自建中继"
+      "relaysBothMany": "经 上游中继与 {{count}} 个自建中继"
     },
     "hostName": {
       "name": "这台电脑的名字",
@@ -3982,16 +3983,16 @@
       "keywords": "远程桌面 远控 投屏 屏幕 共享 控制 手机 remote desktop screen",
       "connected_other": "现在有 {{count}} 台设备连着。",
       "stop": "在任何地方停止：",
-      "noProgram": "这个版本的 Kettu 不能共享这台电脑的屏幕。",
+      "noProgram": "这个版本的 Mori 不能共享这台电脑的屏幕。",
       "needsRemote": "远程访问还没打开，你的设备暂时连不上这台电脑。",
       "screenRecording": {
         "name": "屏幕录制",
-        "description": "让你的设备看到这台电脑的屏幕，由 macOS 授予 Kettu。",
+        "description": "让你的设备看到这台电脑的屏幕，由 macOS 授予 Mori。",
         "keywords": "远程桌面 权限 屏幕录制 隐私 macos"
       },
       "accessibility": {
         "name": "辅助功能",
-        "description": "让你的设备移动指针和输入文字，由 macOS 授予 Kettu。",
+        "description": "让你的设备移动指针和输入文字，由 macOS 授予 Mori。",
         "keywords": "远程桌面 权限 辅助功能 隐私 键盘 鼠标 macos"
       },
       "quality": {
@@ -4125,22 +4126,22 @@
     "pair": {
       "title": "添加设备",
       "titleFor": "为 {{host}} 添加设备",
-      "scan": "用 iPhone、iPad、Android 手机或鸿蒙设备上的 Kettu 扫这个码。",
+      "scan": "用 iPhone、iPad、Android 手机或鸿蒙设备上的 Mori 扫这个码。",
       "otherComputer": "也可以在手机 App 或另一台电脑的 设置 › 电脑 › 添加电脑 中粘贴链接或输入 8 位配对码。",
       "shortCodeLabel": "8 位短配对码 {{code}}",
       "copyCode": "复制短码",
       "shortCodeMake": "生成 8 位配对码",
       "shortCodeFailed": "没能生成配对码。再试一次，或者用二维码或链接。",
       "linkPrivacy": "# 后面的内容只在手机上读取，不会发给网站。",
-      "linkPrivacyCode": "# 后面的内容只在手机上读取，不会发给网站；生成 8 位配对码时，会把链接临时交给 Kettu 账号服务。",
+      "linkPrivacyCode": "# 后面的内容只在手机上读取，不会发给网站；生成 8 位配对码时，会把链接临时交给 上游账号服务。",
       "target": "打开方式",
       "targets": {
         "app": "App",
         "browser": "浏览器"
       },
-      "browserScan": "用设备的相机扫这个码，在它的浏览器里打开 Kettu。",
+      "browserScan": "用设备的相机扫这个码，在它的浏览器里打开 Mori。",
       "browserHint": "也可以在同一网络或 VPN 里的设备上用浏览器打开这个链接。",
-      "browserHintHosted": "也可以在任何网络里用浏览器打开这个链接，登录这台电脑用的 Kettu 账号。",
+      "browserHintHosted": "也可以在任何网络里用浏览器打开这个链接，登录这台电脑用的上游账号。",
       "address": "地址",
       "copy": "复制",
       "copied": "已复制",
@@ -4203,11 +4204,11 @@
       "facts": "设备信息",
       "joined": "加入",
       "joinedScan": "{{date}}，扫码添加",
-      "joinedAccount": "{{date}}，通过 Kettu 账号添加",
+      "joinedAccount": "{{date}}，通过 上游账号添加",
       "joinedLink": "{{date}}，粘贴链接添加",
       "lastConnected": "上次连接",
-      "otherAccount": "它上次连接时登录的 Kettu 账号和这台电脑的不同，所以连不上。这台电脑登录回那个账号后它照旧能用，也可以移除它。",
-      "otherAccount_web": "它上次连接时登录的 Kettu 账号和 {{host}} 的不同，所以连不上。{{host}} 登录回那个账号后它照旧能用，也可以移除它。",
+      "otherAccount": "它上次连接时登录的上游账号和这台电脑的不同，所以连不上。这台电脑登录回那个账号后它照旧能用，也可以移除它。",
+      "otherAccount_web": "它上次连接时登录的上游账号和 {{host}} 的不同，所以连不上。{{host}} 登录回那个账号后它照旧能用，也可以移除它。",
       "onlineSince": "现在在线，{{time}} 连上",
       "never": "还没连接过",
       "activity": "活动记录",
@@ -4224,8 +4225,8 @@
         "paired_web": "扫码添加，加入 {{host}}",
         "pairedLink": "粘贴链接添加，加入这台电脑",
         "pairedLink_web": "粘贴链接添加，加入 {{host}}",
-        "pairedAccount": "通过 Kettu 账号添加，加入这台电脑",
-        "pairedAccount_web": "通过 Kettu 账号添加，加入 {{host}}",
+        "pairedAccount": "通过 上游账号添加，加入这台电脑",
+        "pairedAccount_web": "通过 上游账号添加，加入 {{host}}",
         "connected": "连接",
         "renamed": "改名：{{from}} → {{to}}",
         "renamedOnDevice": "在设备上改名：{{from}} → {{to}}",
@@ -4273,7 +4274,7 @@
       "resetBody": "这个浏览器也在其中，所以这个页面会回到配对页。",
       "portBody": "这个页面用的是旧端口，会断开；浏览器按地址分别保存配对，所以要在新端口上重新添加这个浏览器。",
       "removeTitle": "移除这个浏览器？",
-      "removeBody": "这个页面会马上断开，回到配对页；要在这里再用 Kettu，得在「添加设备」里重新添加。"
+      "removeBody": "这个页面会马上断开，回到配对页；要在这里再用 Mori，得在「添加设备」里重新添加。"
     },
     "other": {
       "offBody": "所有设备马上断开，这台电脑也一样。要等 {{host}} 上再打开远程访问才会重新连上。",
@@ -4312,54 +4313,54 @@
         "busy": "连接太多",
         "unreachable": "连不上"
       },
-      "connecting": "正在连接 Kettu 中继…",
-      "failed": "连不上 Kettu 中继",
+      "connecting": "正在连接 上游中继…",
+      "failed": "连不上 上游中继",
       "authFailed": {
-        "socks-proxy-auth": "连不上 Kettu 中继（代理配置不受支持）",
-        "proxy": "连不上 Kettu 中继（代理连接失败）",
-        "keychain": "连不上 Kettu 中继（安全存储未解锁）"
+        "socks-proxy-auth": "连不上 上游中继（代理配置不受支持）",
+        "proxy": "连不上 上游中继（代理连接失败）",
+        "keychain": "连不上 上游中继（安全存储未解锁）"
       },
       "authFailedHint": {
-        "socks-proxy-auth": "Electron 不支持带用户名密码的 SOCKS 代理，导致账号凭证无法刷新、Kettu 中继断连。请前往 设置 › 高级 › 代理 改用「跟随环境与系统」、HTTP/HTTPS 代理，或本地无认证 SOCKS 桥接。",
-        "proxy": "无法通过当前代理刷新账号凭证，Kettu 中继已断连。请检查 设置 › 高级 › 代理；同一网络里的设备仍可直连。",
-        "keychain": "系统安全存储暂时无法解密已保存的登录凭据，导致账号凭证无法刷新、Kettu 中继断连。请解锁系统钥匙串后重试，或在 设置 › 账号 中重新登录。"
+        "socks-proxy-auth": "Electron 不支持带用户名密码的 SOCKS 代理，导致账号凭证无法刷新、上游中继断连。请前往 设置 › 高级 › 代理 改用「跟随环境与系统」、HTTP/HTTPS 代理，或本地无认证 SOCKS 桥接。",
+        "proxy": "无法通过当前代理刷新账号凭证，上游中继已断连。请检查 设置 › 高级 › 代理；同一网络里的设备仍可直连。",
+        "keychain": "系统安全存储暂时无法解密已保存的登录凭据，导致账号凭证无法刷新、上游中继断连。请解锁系统钥匙串后重试，或在 设置 › 账号 中重新登录。"
       },
-      "conflict": "另一份 Kettu 在用这个身份",
-      "conflictHint": "另一份 Kettu 正以这台电脑的身份登录中继，比如用复制来的数据文件夹启动的那份。退出它之后再重试。",
-      "conflictHint_web": "另一份 Kettu 正以 {{host}} 的身份登录中继，比如用复制来的数据文件夹启动的那份。退出它之后再重试。",
+      "conflict": "另一份 Mori 在用这个身份",
+      "conflictHint": "另一份 Mori 正以这台电脑的身份登录中继，比如用复制来的数据文件夹启动的那份。退出它之后再重试。",
+      "conflictHint_web": "另一份 Mori 正以 {{host}} 的身份登录中继，比如用复制来的数据文件夹启动的那份。退出它之后再重试。",
       "errorHint": {
-        "unreachable": "自己网络里的设备仍可直连。Kettu 会继续重试。",
-        "refused": "中继拒绝了登录。Kettu 稍后会再试；退出账号再登录也行。",
-        "busy": "现在连接太多。Kettu 稍后会再试。"
+        "unreachable": "自己网络里的设备仍可直连。Mori 会继续重试。",
+        "refused": "中继拒绝了登录。Mori 稍后会再试；退出账号再登录也行。",
+        "busy": "现在连接太多。Mori 稍后会再试。"
       },
-      "signInHint": "登录 Kettu 账号后，在哪都连得上这台电脑。直连照样能用。",
-      "signInHint_web": "在 {{host}} 上登录 Kettu 账号后，在哪都连得上它。直连照样能用。",
+      "signInHint": "登录上游账号后，在哪都连得上这台电脑。直连照样能用。",
+      "signInHint_web": "在 {{host}} 上登录上游账号后，在哪都连得上它。直连照样能用。",
       "group": "中继",
       "directOnly": "只使用直连，不经过任何中继。",
       "turnedOn": "开着的中继：{{relays}}。",
-      "groupDescription": "设备在别的网络怎么连到这台电脑：Kettu 中继、自建中继，或者两个同时开启自动择优。",
-      "groupDescription_web": "设备在别的网络怎么连到 {{host}}：Kettu 中继、自建中继，或者两个同时开启自动择优。",
-      "onlyKettu": "只在开启 Kettu 中继时可用。",
-      "needAnyRelay": "开启 Kettu 中继或自建中继后，设备才能发现这台电脑。",
+      "groupDescription": "设备在别的网络怎么连到这台电脑：上游中继、自建中继，或者两个同时开启自动择优。",
+      "groupDescription_web": "设备在别的网络怎么连到 {{host}}：上游中继、自建中继，或者两个同时开启自动择优。",
+      "onlyKettu": "只在开启 上游中继时可用。",
+      "needAnyRelay": "开启 上游中继或自建中继后，设备才能发现这台电脑。",
       "official": {
-        "name": "使用 Kettu 中继",
-        "description": "由 Kettu 运行，使用你的 Kettu 账号；与自建中继同时开启时会自动择优切换。",
-        "description_web": "由 Kettu 运行，使用 {{host}} 登录的 Kettu 账号；可与自建中继同时开启自动择优。",
-        "descriptionLocal": "本地模式下不可用。在「通用」里开启 Kettu 云服务后才能使用云中继。"
+        "name": "使用 上游中继",
+        "description": "由上游服务提供，使用你的上游账号；与自建中继同时开启时会自动择优切换。",
+        "description_web": "由上游服务提供，使用 {{host}} 登录的上游账号；可与自建中继同时开启自动择优。",
+        "descriptionLocal": "本地模式下不可用。在「通用」里开启 上游云服务后才能使用云中继。"
       },
       "choice": {
         "kettu": {
-          "name": "Kettu 中继",
-          "short": "Kettu 中继",
-          "description": "由 Kettu 运行。这台电脑和你的设备登录同一个 Kettu 账号。",
-          "description_web": "由 Kettu 运行。{{host}} 和你的设备登录同一个 Kettu 账号。"
+          "name": "上游中继",
+          "short": "上游中继",
+          "description": "由上游服务提供。这台电脑和你的设备登录同一个上游账号。",
+          "description_web": "由上游服务提供。{{host}} 和你的设备登录同一个上游账号。"
         },
         "own": {
           "name": "自己的中继",
           "short": "自己的中继",
-          "description": "在你自己的服务器上运行的中继，不需要 Kettu 账号。",
-          "descriptionLocal": "在你自己的服务器上运行的中继，什么都不发给 Kettu。",
-          "older": "把这台电脑上的 Kettu 更新后才能用自己的中继。"
+          "description": "在你自己的服务器上运行的中继，不需要 上游账号。",
+          "descriptionLocal": "在你自己的服务器上运行的中继，什么都不发给 Mori。",
+          "older": "把这台电脑上的 Mori 更新后才能用自己的中继。"
         },
         "off": {
           "name": "不用中继",
@@ -4368,14 +4369,14 @@
         }
       },
       "note": {
-        "switch": "Kettu 先检查中继和密钥，过了才启用。现在在线的设备马上同步过去；不在线的设备下次在内网连到这台电脑时更新，或在设备上粘贴新的配对链接更新。",
-        "own": "自建中继可以单独使用，也可以与 Kettu 中继同时开启。你的 Kettu 账号照旧把这台电脑的通知发到 iPhone。",
-        "dual": "双中继同时开启时，生成的二维码与配对链接会自动同时携带 Kettu 中继与自建中继信息。",
-        "dual_web": "{{host}} 同时开启双中继时，生成的二维码与配对链接会自动同时携带 Kettu 中继与自建中继信息。",
-        "pinned": "电脑、iPhone、iPad 和 Android 手机上的 Kettu 应用都能连。浏览器没法按指纹认证书，要用有域名的中继。",
-        "local": "本地模式下 Kettu 不向自己的服务发送任何东西。中继是你自己的，所以照用。",
-        "switch_web": "Kettu 先检查中继和密钥，过了才启用。现在在线的设备马上同步过去；不在线的设备下次在内网连到 {{host}} 时更新，或在设备上粘贴新的配对链接更新。",
-        "own_web": "自建中继可以单独使用，也可以与 Kettu 中继同时开启。你的 Kettu 账号照旧把 {{host}} 的通知发到 iPhone。",
+        "switch": "Mori 先检查中继和密钥，过了才启用。现在在线的设备马上同步过去；不在线的设备下次在内网连到这台电脑时更新，或在设备上粘贴新的配对链接更新。",
+        "own": "自建中继可以单独使用，也可以与 上游中继同时开启。你的上游账号照旧把这台电脑的通知发到 iPhone。",
+        "dual": "双中继同时开启时，生成的二维码与配对链接会自动同时携带 上游中继与自建中继信息。",
+        "dual_web": "{{host}} 同时开启双中继时，生成的二维码与配对链接会自动同时携带 上游中继与自建中继信息。",
+        "pinned": "电脑、iPhone、iPad 和 Android 手机上的 Mori 应用都能连。浏览器没法按指纹认证书，要用有域名的中继。",
+        "local": "本地模式下 Mori 不向自己的服务发送任何东西。中继是你自己的，所以照用。",
+        "switch_web": "Mori 先检查中继和密钥，过了才启用。现在在线的设备马上同步过去；不在线的设备下次在内网连到 {{host}} 时更新，或在设备上粘贴新的配对链接更新。",
+        "own_web": "自建中继可以单独使用，也可以与 上游中继同时开启。你的上游账号照旧把 {{host}} 的通知发到 iPhone。",
         "multi": "同一局域网内的设备始终优先直连。在线设备会立刻同步最新中继组合；离线设备在下次重连时自动更新。",
         "multi_web": "与 {{host}} 同一局域网内的设备始终优先直连。在线设备会立刻同步最新中继组合；离线设备在下次重连时自动更新。"
       },
@@ -4385,17 +4386,17 @@
         "offBody_web_other": "这是最后一个启用的中继，之后已配对的 {{count}} 台设备只能在同一网络、经 VPN 或 SSH 直连 {{host}}。",
         "offConfirm": "关闭",
         "kettuTitle": "关闭自建中继？",
-        "kettuBody_other": "Kettu 中继仍开着；不在线的 {{names}} 若只记着自建中继，重新联网同步或更新配对链接前可能连不回这台电脑。",
-        "kettuBody_web_other": "Kettu 中继仍开着；不在线的 {{names}} 若只记着自建中继，重新联网同步或更新配对链接前可能连不回 {{host}}。",
+        "kettuBody_other": "上游中继仍开着；不在线的 {{names}} 若只记着自建中继，重新联网同步或更新配对链接前可能连不回这台电脑。",
+        "kettuBody_web_other": "上游中继仍开着；不在线的 {{names}} 若只记着自建中继，重新联网同步或更新配对链接前可能连不回 {{host}}。",
         "kettuConfirm": "关闭",
-        "ownOnlyTitle": "关闭 Kettu 中继？",
+        "ownOnlyTitle": "关闭 上游中继？",
         "ownOnlyBody_other": "自建中继仍开着；不在线的 {{names}} 在重新联网同步或更新配对链接前，可能连不回这台电脑。",
         "ownOnlyBody_web_other": "自建中继仍开着；不在线的 {{names}} 在重新联网同步或更新配对链接前，可能连不回 {{host}}。",
         "ownOnlyConfirm": "关闭",
         "ownOffTitle": "关闭自建中继？",
         "offlineNamed_other": "当前有 {{count}} 台已配对设备（{{names}}）处于离线状态。",
         "dualOffWarningOfficial": "虽然自建中继仍保持开启，但离线设备在重新联网同步或更新配对链接前，可能暂时无法连回这台电脑。",
-        "dualOffWarningOwn": "虽然 Kettu 中继仍保持开启，但仅记录自建中继的离线设备在重新联网同步或更新配对链接前，可能暂时无法连回这台电脑。",
+        "dualOffWarningOwn": "虽然 上游中继仍保持开启，但仅记录自建中继的离线设备在重新联网同步或更新配对链接前，可能暂时无法连回这台电脑。",
         "offlineTitle_other": "{{count}} 台离线设备不会自动跟随",
         "offlineBody_other": "只有现在在线的设备会马上收到新中继。不在线的设备之后需要在同一网络直连这台电脑，或在设备上粘贴新的配对链接来更新中继。",
         "offlineBody_web_other": "只有现在在线的设备会马上收到新中继。不在线的设备之后需要在同一网络直连 {{host}}，或在设备上粘贴新的配对链接来更新中继。",
@@ -4404,8 +4405,8 @@
       },
       "own": {
         "toggleName": "使用自建中继",
-        "toggleDescription": "运行在你自己服务器上的中继。无需 Kettu 账号，可与 Kettu 中继同时开启。",
-        "toggleDescriptionLocal": "运行在你自己服务器上的中继，什么都不发给 Kettu。",
+        "toggleDescription": "运行在你自己服务器上的中继。无需 上游账号，可与 上游中继同时开启。",
+        "toggleDescriptionLocal": "运行在你自己服务器上的中继，什么都不发给 Mori。",
         "savedAt": "已保存：{{host}}，打开开关即可启用。",
         "address": "地址",
         "addressHint": "粘贴中继启动时打印的链接，密钥会一起填上。",
@@ -4415,7 +4416,7 @@
         "keyKept": "留空就继续用结尾是 {{end}} 的密钥。",
         "noKey": "没有保存",
         "docs": "怎么运行中继",
-        "docsUrl": "https://github.com/KettuAI/relay/blob/main/docs/deploy.zh-CN.md",
+        "docsUrl": "https://github.com/sixwaaaay/Kettu/blob/feat/ssh-containers/docs/ssh-containers.md",
         "cancel": "取消",
         "use": "使用这个中继",
         "checking": "正在检查…",
@@ -4438,14 +4439,14 @@
         },
         "problem": {
           "address": "填中继的地址，比如 https://relay.example.com。",
-          "kettu": "这是 Kettu 中继。要用它请选上面的“Kettu 中继”。",
+          "kettu": "这是 上游中继。要用它请选上面的“上游中继”。",
           "http": "请用 https。只有就在这台电脑上的中继才能用 http。",
           "key": "填中继打印的访问密钥。",
           "unreachable": "连不上 {{host}}。看看中继是否在运行，{{port}} 端口是否对外开放。",
           "certificate": "{{host}} 的证书无效。只有 IP 地址的中继会打印带证书指纹的链接。",
           "certificatePinned": "它的证书和指纹对不上。粘贴中继现在打印的链接。",
-          "not_kettu": "这个地址不像 Kettu 的中继。",
-          "protocol": "这个中继的协议版本不同。请更新中继或 Kettu。",
+          "not_kettu": "这个地址不像 上游中继。",
+          "protocol": "这个中继的协议版本不同。请更新中继或 Mori。",
           "no_access_key": "这个中继不收访问密钥。请在服务器上更新 kettu-relay。",
           "key_refused": "中继拒绝了这个密钥。在中继上运行",
           "key_refusedEnd": "会打印带当前密钥的链接。",
@@ -4477,12 +4478,12 @@
         "officialShort": "优质池",
         "officialDesc": "有品质保障 · 支持远程桌面兜底转发",
         "officialProNote": "有品质保障，支持远程桌面兜底 · 可通过积分兑换或优质赞助节点晋级解锁",
-        "officialSignedOut": "登录 Kettu 账号后即可使用优质中继池。",
+        "officialSignedOut": "登录上游账号后即可使用优质中继池。",
         "communityName": "赞助中继池",
         "communityShort": "赞助池",
         "communityDesc": "登录账号免费使用，不保证连接品质 · 不承载远程桌面视频流",
-        "communityLocal": "本地模式下不可用。可在「通用」中重新开启 Kettu 云服务。",
-        "communitySignedOut": "登录 Kettu 账号后即可使用赞助中继池。",
+        "communityLocal": "本地模式下不可用。可在「通用」中重新开启 上游云服务。",
+        "communitySignedOut": "登录上游账号后即可使用赞助中继池。",
         "proBadge": "品质保障",
         "freeBadge": "免费",
         "freeUnlimitedBadge": "免费",
@@ -4546,8 +4547,8 @@
     },
     "discoverable": {
       "name": "让账号下的设备找到这台电脑",
-      "description": "登录同一个 Kettu 账号或使用同一自建中继链接的设备能看到这台电脑并请求连接，每一台仍要你在这里同意。",
-      "description_web": "登录同一个 Kettu 账号或使用同一自建中继链接的设备能看到 {{host}} 并请求连接，每一台仍要在 {{host}} 上同意。",
+      "description": "登录同一个上游账号或使用同一自建中继链接的设备能看到这台电脑并请求连接，每一台仍要你在这里同意。",
+      "description_web": "登录同一个上游账号或使用同一自建中继链接的设备能看到 {{host}} 并请求连接，每一台仍要在 {{host}} 上同意。",
       "ownDescription": "使用同一自建中继链接的设备可免账号发现这台电脑并请求连接，每一台仍要你在这里同意。",
       "ownDescription_web": "使用同一自建中继链接的设备可免账号发现 {{host}} 并请求连接，每一台仍要在 {{host}} 上同意。",
       "keywords": "发现 找到 账号 设备 连接 配对 discover"
@@ -4563,7 +4564,7 @@
     },
     "discovery": {
       "title": "要添加这台设备吗？",
-      "body": "{{name}} 想连接这台电脑。它登录着你的 Kettu 账号，只有是你自己在设置它时才添加。",
+      "body": "{{name}} 想连接这台电脑。它登录着你的上游账号，只有是你自己在设置它时才添加。",
       "known": "添加过",
       "check": "确认 {{name}} 上显示的是同一个验证码。",
       "reject": "不添加",
@@ -4578,14 +4579,14 @@
         "expired": "{{name}} 的连接请求已过期",
         "stopped": "远程访问已停止，{{name}} 的连接请求随之结束"
       },
-      "bodyOn": "{{name}} 想连接 {{host}}。它登录着你的 Kettu 账号，只有是你自己在设置它时才添加。",
+      "bodyOn": "{{name}} 想连接 {{host}}。它登录着你的上游账号，只有是你自己在设置它时才添加。",
       "answeredOn": {
         "added": "{{name}} 已在 {{place}} 上添加",
         "rejected": "{{name}} 已在 {{place}} 上被拒绝"
       },
       "gone": "{{name}} 的请求已在别处答复，或已结束",
       "groupTitle": "要把这台设备加到 {{count}} 台电脑吗？",
-      "groupBody": "{{name}} 想连接 {{hosts}}。它登录着你的 Kettu 账号，只有是你自己在设置它时才添加。",
+      "groupBody": "{{name}} 想连接 {{hosts}}。它登录着你的上游账号，只有是你自己在设置它时才添加。",
       "groupCheck": "确认 {{name}} 上为这几台电脑显示的是同一个验证码。"
     },
     "joined": {
@@ -4696,7 +4697,7 @@
         "p2p": "两边不在一个网络，打通 NAT 后点对点直连；中继只传了几条信令。",
         "ssh": "用你的 SSH 配置连过去，里面照常是端到端加密通道。",
         "own": "经你自己部署的中继转发，中继只看得到密文。",
-        "official": "经 Kettu 优质中继池转发，有品质保障，中继只看得到密文。",
+        "official": "经 上游中继池转发，有品质保障，中继只看得到密文。",
         "community": "经社区赞助节点转发，免费、不保证品质，中继只看得到密文。",
         "main": "经保底主中继转发，别的路都连不上时兜底，它只看得到密文。"
       },
@@ -4727,13 +4728,13 @@
         "official": "有品质保障；远程桌面可以走。",
         "community": "免费、不保证品质；不承载远程桌面画面。",
         "main": "别的都连不上时兜底的保底中继；不承载远程桌面画面。",
-        "own": "你自己的服务器，用访问密钥登录，不需要 Kettu 账号；远程桌面和大流量都能走。",
+        "own": "你自己的服务器，用访问密钥登录，不需要 上游账号；远程桌面和大流量都能走。",
         "ciphertext": "{{rule}}中继只转发端到端加密后的密文。"
       },
       "signIn": {
-        "official": "Kettu 账号",
-        "community": "Kettu 账号",
-        "main": "Kettu 账号",
+        "official": "上游账号",
+        "community": "上游账号",
+        "main": "上游账号",
         "own": "访问密钥"
       },
       "inspector": {
@@ -4817,19 +4818,19 @@
         "deviceTitle": "断开「{{name}}」？",
         "deviceBody": "它和这台电脑的所有连接会马上断开。配对还在，大约 30 秒后可以再连上，开着的 App 会自己连回来。要彻底不让它连，请在 设置 › 远程控制 里移除它。",
         "computerTitle": "断开和 {{name}} 的连接？",
-        "computerBody": "这台电脑会一直和 {{name}} 断开，直到你在这里重新连接，或重启 Kettu。{{name}} 上已经在跑的工作会继续。要彻底移除，请到 设置 › 电脑。",
+        "computerBody": "这台电脑会一直和 {{name}} 断开，直到你在这里重新连接，或重启 Mori。{{name}} 上已经在跑的工作会继续。要彻底移除，请到 设置 › 电脑。",
         "computerAlso": "它连到这台电脑的连接也会断开，大约 30 秒后可以再连上。要彻底不让它连，请在 设置 › 远程控制 里移除它。",
         "self": "你正在用这一台，不能在这里断开。",
         "elsewhere": "只有在 {{name}} 上才能断开这台设备。",
-        "old": "只有在 {{name}} 上才能断开这台设备，而且那边的 Kettu 要先更新到 {{version}} 或更高版本。",
+        "old": "只有在 {{name}} 上才能断开这台设备，而且那边的 Mori 要先更新到 {{version}} 或更高版本。",
         "failed": "没能断开，请稍后再试。",
         "deviceDone": "你断开了它。大约 30 秒后可以再连上，开着的 App 会自己连回来。",
-        "computerDone": "你断开了它。重新连接或重启 Kettu 后，这台电脑才会再连它。"
+        "computerDone": "你断开了它。重新连接或重启 Mori 后，这台电脑才会再连它。"
       }
     }
   },
   "usage": {
-    "cleared": "已清除 Kettu 的记录"
+    "cleared": "已清除 Mori 的记录"
   },
   "harnesses": {
     "broken": {
@@ -4862,26 +4863,26 @@
     "missingLine": "未安装。点“安装”查看 {{name}} 官方文档里的安装方式。",
     "install": {
       "title": "安装 {{name}}",
-      "body": "Kettu 不自带 {{name}}，用的是你电脑上装的那份。选一种 {{vendor}} 文档里的安装方式，Kettu 会在后台运行它，装好后重新检测 {{name}}。",
-      "bodyPlain": "选一种文档里的安装方式，Kettu 会在后台运行它，装好后重新检测 {{name}}。",
-      "bodyOne": "Kettu 不自带 {{name}}，用的是你电脑上装的那份。Kettu 会按 {{vendor}} 文档里的方式在后台安装它，装好后重新检测 {{name}}。",
-      "bodyOnePlain": "Kettu 会按文档里的方式在后台安装 {{name}}，装好后重新检测它。",
+      "body": "Mori 不自带 {{name}}，用的是你电脑上装的那份。选一种 {{vendor}} 文档里的安装方式，Mori 会在后台运行它，装好后重新检测 {{name}}。",
+      "bodyPlain": "选一种文档里的安装方式，Mori 会在后台运行它，装好后重新检测 {{name}}。",
+      "bodyOne": "Mori 不自带 {{name}}，用的是你电脑上装的那份。Mori 会按 {{vendor}} 文档里的方式在后台安装它，装好后重新检测 {{name}}。",
+      "bodyOnePlain": "Mori 会按文档里的方式在后台安装 {{name}}，装好后重新检测它。",
       "setupBody": "按下面的要求安装 {{name}}，完成后重新加载环境以检测它。",
       "guide": "安装指南",
       "method": "装法",
       "recommended": "推荐",
       "runs": "要运行的",
       "downloads": "要下载的",
-      "downloadBody": "Kettu 会为这台电脑下载并安装这个文件。",
+      "downloadBody": "Mori 会为这台电脑下载并安装这个文件。",
       "copy": "复制命令",
       "ownTerminal": "也能复制到你自己的终端里运行，装好后回来点“重新加载环境”。",
       "open": "安装…",
-      "cliBody": "Kettu 只用你自己装的 {{command}}，不带一份。按厂商文档里的一种方式装上它。",
-      "bodyCopy": "Kettu 替你装一份 {{name}}，用你的 Node.js 运行。你自己装了 {{command}} 时，Kettu 会先用你的。",
-      "bodyCopyPlain": "Kettu 替你装一份 {{name}}，用你的 Node.js 运行。",
-      "bodyUvx": "Kettu 会用 uv 把 {{name}} 下载到 uv 缓存里，装好后就能运行。",
-      "copyRoute": "Kettu 替你装一份",
-      "usesYours": "装的是你自己的 {{command}}，装好后 Kettu 先用它",
+      "cliBody": "Mori 只用你自己装的 {{command}}，不带一份。按厂商文档里的一种方式装上它。",
+      "bodyCopy": "Mori 替你装一份 {{name}}，用你的 Node.js 运行。你自己装了 {{command}} 时，Mori 会先用你的。",
+      "bodyCopyPlain": "Mori 替你装一份 {{name}}，用你的 Node.js 运行。",
+      "bodyUvx": "Mori 会用 uv 把 {{name}} 下载到 uv 缓存里，装好后就能运行。",
+      "copyRoute": "Mori 替你装一份",
+      "usesYours": "装的是你自己的 {{command}}，装好后 Mori 先用它",
       "needsFirst": "先装好它需要的，再重新加载环境。",
       "factWhat": "安装",
       "factVersion": "版本",
@@ -4901,36 +4902,36 @@
       "needsUv": "uv {{version}} 或以上",
       "foundVersion": "找到的是 {{version}}"
     },
-    "cliOutdated": "你的 {{name}} {{current}} 比 Kettu 要的旧，更新后才能用。",
-    "cliOutdatedManual": "你的 {{name}} {{current}} 比 Kettu 要的旧（至少 {{minimum}}）。按你装它的方式更新，然后点“再检查一次”。",
+    "cliOutdated": "你的 {{name}} {{current}} 比 Mori 要的旧，更新后才能用。",
+    "cliOutdatedManual": "你的 {{name}} {{current}} 比 Mori 要的旧（至少 {{minimum}}）。按你装它的方式更新，然后点“再检查一次”。",
     "startFailedTitle": "{{name}} 没能启动",
     "recheck": "再检查一次",
     "sdkOnFirstUse": "SDK 首次使用时安装",
     "cliUpdateBody": "你装的是 {{current}}。更新按你装 {{name}} 的方式运行，命令在下面。",
     "cliUpdateBodySdk": "你装的是 {{current}}。更新按你装 {{name}} 的方式运行，Claude Agent SDK 一并换成对应的版本；命令在下面。",
     "reinstall": "{{name}}",
-    "reinstallBody": "删掉 Kettu 装的这一份，重新安装。",
+    "reinstallBody": "删掉 Mori 装的这一份，重新安装。",
     "programName": "{{command}}",
     "installedWith": "你自己装的 · {{method}}",
     "programSdk": "你自己装的，由 SDK 运行。",
-    "programOwn": "你自己装的，由 Kettu 运行。",
-    "programKettu": "Kettu 装的，在 Kettu 的数据目录里。",
-    "programChosen": "你选的，由 Kettu 运行。",
-    "programUnused": "你自己装的，Kettu 没有用它。",
-    "programKettuCopy": "运行的是 Kettu 装的那份。",
+    "programOwn": "你自己装的，由 Mori 运行。",
+    "programKettu": "Mori 装的，在 Mori 的数据目录里。",
+    "programChosen": "你选的，由 Mori 运行。",
+    "programUnused": "你自己装的，Mori 没有用它。",
+    "programKettuCopy": "运行的是 Mori 装的那份。",
     "unused": {
-      "range": "你的 {{command}} {{version}} 超出 Kettu 支持的 {{range}}。",
-      "manifest": "Kettu 的检查表明你的 {{command}} {{version}} 用不了。",
+      "range": "你的 {{command}} {{version}} 超出 Mori 支持的 {{range}}。",
+      "manifest": "Mori 的检查表明你的 {{command}} {{version}} 用不了。",
       "from": "{{version}} 及以上",
-      "kettuRuns": "正在用 Kettu 装的 {{version}}。",
-      "install": "安装 Kettu 的那份就能用 {{name}}。"
+      "kettuRuns": "正在用 Mori 装的 {{version}}。",
+      "install": "安装 Mori 的那份就能用 {{name}}。"
     },
-    "packageGroup": "Kettu 装的包",
-    "sdkLine": "{{version}} · 装在 Kettu 的数据目录，不含 CLI",
-    "adapterLine": "{{version}} · 装在 Kettu 的数据目录",
-    "sdkNote": "Kettu 不带 {{name}}，只装驱动它的 SDK；更新只在 {{range}} 之内。",
-    "adapterNote": "Kettu 经这个适配器运行 {{name}}，用你的 Node.js。",
-    "programNote": "就是 {{name}} 本身，Kettu 用你的 Node.js 运行它。",
+    "packageGroup": "Mori 装的包",
+    "sdkLine": "{{version}} · 装在 Mori 的数据目录，不含 CLI",
+    "adapterLine": "{{version}} · 装在 Mori 的数据目录",
+    "sdkNote": "Mori 不带 {{name}}，只装驱动它的 SDK；更新只在 {{range}} 之内。",
+    "adapterNote": "Mori 经这个适配器运行 {{name}}，用你的 Node.js。",
+    "programNote": "就是 {{name}} 本身，Mori 用你的 Node.js 运行它。",
     "usedBy": "在用它的",
     "listSeparator": "、",
     "manageAgents": "在智能体里管理",
@@ -4941,13 +4942,13 @@
       "off": "停在当前版本，ACP Registry 列出新版本时提示更新。",
       "updated": "{{ago}}从 {{from}} 更新到 {{to}}",
       "wentBack": "{{ago}}从 {{from}} 换回 {{to}}：ACP Registry 撤回了 {{from}}",
-      "onKettu": "在后台安装 Kettu 检查后推荐的版本。正在运行的会话不受影响，下次启动时使用新版本。",
-      "offKettu": "停在当前版本，Kettu 检查后推荐新版本时提示更新。",
-      "onSdk": "在后台安装 Kettu 检查后推荐的 SDK 版本，不会修改你自己的 {{command}} 程序。正在运行的会话不受影响，下次启动时使用新版本。",
-      "offSdk": "停在当前 SDK 版本，Kettu 检查后推荐新版本时提示更新。你自己的 {{command}} 程序需单独更新。",
-      "wentBackBroken": "{{ago}}从 {{from}} 换回 {{to}}：Kettu 检查发现 {{from}} 和这个版本的 Kettu 不能一起用",
-      "wentBackManifest": "{{ago}}从 {{from}} 换回 {{to}}：Kettu 检查后推荐 {{to}}",
-      "wentBackBundled": "{{ago}}从 {{from}} 换回 {{to}}：这个版本的 Kettu 自带的是 {{to}}",
+      "onKettu": "在后台安装 Mori 检查后推荐的版本。正在运行的会话不受影响，下次启动时使用新版本。",
+      "offKettu": "停在当前版本，Mori 检查后推荐新版本时提示更新。",
+      "onSdk": "在后台安装 Mori 检查后推荐的 SDK 版本，不会修改你自己的 {{command}} 程序。正在运行的会话不受影响，下次启动时使用新版本。",
+      "offSdk": "停在当前 SDK 版本，Mori 检查后推荐新版本时提示更新。你自己的 {{command}} 程序需单独更新。",
+      "wentBackBroken": "{{ago}}从 {{from}} 换回 {{to}}：Mori 检查发现 {{from}} 和这个版本的 Mori 不能一起用",
+      "wentBackManifest": "{{ago}}从 {{from}} 换回 {{to}}：Mori 检查后推荐 {{to}}",
+      "wentBackBundled": "{{ago}}从 {{from}} 换回 {{to}}：这个版本的 Mori 自带的是 {{to}}",
       "noChecksum": "这个版本没有校验值，不能自动更新。手动更新时不做这项校验，照常安装。"
     },
     "switchBack": {
@@ -4955,23 +4956,23 @@
       "title": "ACP Registry 撤回了 {{name}} {{current}}",
       "body": "它现在列出的是 {{version}}。换回时，如果没留着这个版本，就装在当前版本旁边：正在运行的会话不受影响，{{name}} 下次启动时使用它。",
       "button": "换回 {{version}}",
-      "lineBroken": "Kettu 检查后推荐用 {{version}} 替换这个版本",
-      "lineManifest": "Kettu 检查后现在推荐 {{version}}",
-      "lineBundled": "这个版本的 Kettu 自带的是 {{version}}",
-      "titleBroken": "{{name}} {{current}} 和这个版本的 Kettu 不能一起用",
-      "titleKettu": "Kettu 撤回了 {{name}} {{current}}",
-      "bodyKettu": "Kettu 现在推荐 {{version}}。换回时，如果没留着这个版本，就装在当前版本旁边：正在运行的会话不受影响，{{name}} 下次启动时使用它。"
+      "lineBroken": "Mori 检查后推荐用 {{version}} 替换这个版本",
+      "lineManifest": "Mori 检查后现在推荐 {{version}}",
+      "lineBundled": "这个版本的 Mori 自带的是 {{version}}",
+      "titleBroken": "{{name}} {{current}} 和这个版本的 Mori 不能一起用",
+      "titleKettu": "Mori 撤回了 {{name}} {{current}}",
+      "bodyKettu": "Mori 现在推荐 {{version}}。换回时，如果没留着这个版本，就装在当前版本旁边：正在运行的会话不受影响，{{name}} 下次启动时使用它。"
     },
     "failedVersion": {
       "title": "{{name}} {{version}} 没能启动",
-      "body": "Kettu 已退回 {{runs}}，不会再自动安装 {{version}}。",
-      "bodyNone": "Kettu 不会再自动安装 {{version}}。"
+      "body": "Mori 已退回 {{runs}}，不会再自动安装 {{version}}。",
+      "bodyNone": "Mori 不会再自动安装 {{version}}。"
     },
     "versionWarning": {
-      "brokenTitle": "{{name}} {{version}} 和 Kettu 不能一起用",
-      "unsupportedTitle": "{{name}} {{version}} 不在 Kettu 能用的版本里（{{supported}}）",
-      "bodyUpdate": "Kettu 检查发现这个版本有问题，更新到 {{update}} 就能解决。",
-      "bodyRecommended": "Kettu 检查通过的是 {{recommended}}。按你安装 {{name}} 的方式装这个版本，再检查一次。",
+      "brokenTitle": "{{name}} {{version}} 和 Mori 不能一起用",
+      "unsupportedTitle": "{{name}} {{version}} 不在 Mori 能用的版本里（{{supported}}）",
+      "bodyUpdate": "Mori 检查发现这个版本有问题，更新到 {{update}} 就能解决。",
+      "bodyRecommended": "Mori 检查通过的是 {{recommended}}。按你安装 {{name}} 的方式装这个版本，再检查一次。",
       "bodyOther": "按你安装 {{name}} 的方式换一个版本，再检查一次。",
       "pillBroken": "不能用",
       "pillUnsupported": "版本不支持"
@@ -4983,10 +4984,10 @@
     },
     "uninstall": {
       "name": "卸载 {{name}}",
-      "description": "删除 Kettu 为它安装的包；你自己的程序、登录和配置都保留。",
+      "description": "删除 Mori 为它安装的包；你自己的程序、登录和配置都保留。",
       "button": "卸载…",
       "title": "卸载 {{name}}？",
-      "body": "Kettu 会删掉为它装的包，并移除你在这里添加的智能体；正在运行的回合会停掉。",
+      "body": "Mori 会删掉为它装的包，并移除你在这里添加的智能体；正在运行的回合会停掉。",
       "program": "同时用这条命令卸载程序",
       "confirm": "卸载",
       "keepsSessions": "这些智能体的会话，仍可查看",
@@ -4997,7 +4998,7 @@
     "updateAvailableGeneric": "有新版本",
     "checkUpdates": {
       "name": "检查智能体的更新",
-      "description": "Kettu 每天查一次智能体有没有新版本，有就提醒你。关掉后不检查、不提醒、不显示角标，Kettu 自己装的那几份也停在当前版本。仍可在 Harness 页手动检查。",
+      "description": "Mori 每天查一次智能体有没有新版本，有就提醒你。关掉后不检查、不提醒、不显示角标，Mori 自己装的那几份也停在当前版本。仍可在 Harness 页手动检查。",
       "keywords": "更新 版本 检查 提醒 角标 红点 harness 智能体"
     }
   },
@@ -5006,7 +5007,7 @@
     "forgotten_other": "{{plugin}} 删除了 {{count}} 条记忆",
     "switch": {
       "name": "使用记忆",
-      "on": "打开时，每个智能体开会话都会拿到记忆，也能往里记。在 Kettu 的会话里，Harness 自己的记忆会关掉。",
+      "on": "打开时，每个智能体开会话都会拿到记忆，也能往里记。在 Mori 的会话里，Harness 自己的记忆会关掉。",
       "off": "已关上：各智能体回到自己原来的记忆，由各自的 Harness 保存。",
       "offBotOn": "已关上：普通会话回到各 Harness 自己的记忆；下方 Bot 记忆仍保持开启。",
       "keywords": "记忆 打开 关闭 自动记忆 memory auto memory"
@@ -5021,18 +5022,18 @@
     "providers": {
       "keywords": "记忆 后端 存储 路由 插件 内置 memory backend provider routing",
       "rowName": "记忆提供方",
-      "noPluginsDesc": "当前使用 Kettu 内置（Markdown 文件）。安装插件可接入外部记忆服务。",
+      "noPluginsDesc": "当前使用 Mori 内置（Markdown 文件）。安装插件可接入外部记忆服务。",
       "browsePlugins": "浏览记忆插件",
       "builtin": "内置（本地 Markdown）",
-      "builtinOption": "Kettu 内置（Markdown）",
+      "builtinOption": "Mori 内置（Markdown）",
       "inherit": "跟随默认后端",
       "followDefault": "跟随默认（{{name}}）",
       "configurePlugin": "配置插件",
       "morePlugins": "更多插件",
       "supportsLayers": "支持 {{layers}}",
       "routedPartialToast": "{{name}} 仅支持{{layers}}，已自动设为按层覆盖；其余层继续使用 {{defaultName}}。",
-      "syncBoundaryNote": "由 {{provider}} 托管。该记忆层不参与 Kettu 端到端加密云同步。",
-      "syncBoundaryShort": "{{provider}} 会收到这层记忆的全文；不参与 Kettu 端到端加密云同步。",
+      "syncBoundaryNote": "由 {{provider}} 托管。该记忆层不参与 云同步。",
+      "syncBoundaryShort": "{{provider}} 会收到这层记忆的全文；不参与 云同步。",
       "warning": "切换记忆后端会改变记忆数据的读写去向。",
       "states": {
         "needsSetup": "需要设置",
@@ -5078,16 +5079,16 @@
     },
     "degraded": {
       "needsSetupTitle": "{{provider}} 需要先完成设置",
-      "needsSetupBody": "请先完成该插件的必填配置，Kettu 才能读写这一层记忆。你的本地 Markdown 文件保持完好。",
+      "needsSetupBody": "请先完成该插件的必填配置，Mori 才能读写这一层记忆。你的本地 Markdown 文件保持完好。",
       "disabledTitle": "{{provider}} 已停用",
-      "disabledBody": "请在市场中重新启用该插件，或将这一层切回 Kettu 内置存储。你的本地 Markdown 文件保持完好。",
+      "disabledBody": "请在市场中重新启用该插件，或将这一层切回 Mori 内置存储。你的本地 Markdown 文件保持完好。",
       "missingTitle": "{{provider}} 尚未安装",
-      "missingBody": "安装该插件即可恢复访问这一层记忆，或将其切回 Kettu 内置存储。你的本地 Markdown 文件保持完好。",
+      "missingBody": "安装该插件即可恢复访问这一层记忆，或将其切回 Mori 内置存储。你的本地 Markdown 文件保持完好。",
       "errorTitle": "{{provider}} 暂时不可用",
-      "errorBody": "请检查该插件的运行状态与配置，或将这一层切回 Kettu 内置存储。你的本地 Markdown 文件保持完好。",
+      "errorBody": "请检查该插件的运行状态与配置，或将这一层切回 Mori 内置存储。你的本地 Markdown 文件保持完好。",
       "openPluginSettings": "前往插件设置",
-      "switchToBuiltin": "切回 Kettu 内置",
-      "switchedBuiltinToast": "已将{{layer}}切回 Kettu 内置"
+      "switchToBuiltin": "切回 Mori 内置",
+      "switchedBuiltinToast": "已将{{layer}}切回 Mori 内置"
     },
     "global": {
       "group": "全局"
@@ -5122,10 +5123,10 @@
       "agents_other": "{{count}} 个智能体",
       "found_other": "在 {{agents}} 里找到 {{count}} 条记忆",
       "foundSome_other": "在智能体自己的记忆里找到 {{count}} 条",
-      "hint": "把它们导入 Kettu 的记忆，每个智能体都能用上。原来的记忆保持不变。",
+      "hint": "把它们导入 Mori 的记忆，每个智能体都能用上。原来的记忆保持不变。",
       "button": "导入…",
       "title": "导入智能体的记忆",
-      "body": "这些是各智能体自己记下的、关于 Kettu 里已有项目的事。每条会放进它所属项目的记忆，原来的保持不变。",
+      "body": "这些是各智能体自己记下的、关于 Mori 里已有项目的事。每条会放进它所属项目的记忆，原来的保持不变。",
       "sources": "按智能体和项目",
       "source": "{{agent}} · {{project}}",
       "entries_other": "{{count}} 条",
@@ -5154,7 +5155,7 @@
       "remove": {
         "button": "删除…",
         "title": "删除「{{title}}」？",
-        "body": "它会从 Kettu 的记忆里删掉，智能体之后不会再拿到它。",
+        "body": "它会从 Mori 的记忆里删掉，智能体之后不会再拿到它。",
         "confirm": "删除",
         "done": "已删除"
       },
@@ -5218,7 +5219,7 @@
     "agent": {
       "account": "登录",
       "followAgent": "跟随智能体",
-      "kettuMcp": "Kettu 的 MCP 服务"
+      "kettuMcp": "Mori 的 MCP 服务"
     },
     "harness": {
       "program": "程序",
@@ -5229,26 +5230,26 @@
       "memory": "记忆条目"
     },
     "warning": {
-      "cloud": "Kettu 的账号、中继、推送、分享到 Kettu 和问题报告会跟着开或关。",
+      "cloud": "上游账号、中继、推送、分享到 Mori 和问题报告会跟着开或关。",
       "computer": "智能体将能读取并操作这台电脑上的应用。",
       "passwords": "智能体将可以在终端、网页和设备里输入密码和验证码。",
-      "strictPermissions": "会改变 Kettu 是否对非危险操作放行或弹出确认卡片。",
+      "strictPermissions": "会改变 Mori 是否对非危险操作放行或弹出确认卡片。",
       "agentOff": "停用的智能体会停下正在运行的对话，也不再开始新会话。",
       "startMode": "这个智能体的新会话会直接以这个模式开始。",
-      "piPermissionModes": "会改变 Kettu 是否为 Pi 的交互会话注入权限模式与工具拦截。",
-      "kettuMcp": "关掉后，这个智能体就没有 Kettu 的工具和随附的说明了。",
+      "piPermissionModes": "会改变 Mori 是否为 Pi 的交互会话注入权限模式与工具拦截。",
+      "kettuMcp": "关掉后，这个智能体就没有 Mori 的工具和随附的说明了。",
       "remote": "配对的设备将能连接这台电脑、使用它的会话。",
       "direct": "同一网络、VPN 或转发的端口上的设备将能直接连到这台电脑。",
       "directWeb": "将在直连端口上通过无 HTTPS 保护的明文 HTTP 提供网页客户端。",
       "terminal": "配对的设备将能在这台电脑上运行任何命令。",
-      "discoverable": "登录同一个 Kettu 账号的设备将能找到这台电脑并请求添加。",
+      "discoverable": "登录同一个上游账号的设备将能找到这台电脑并请求添加。",
       "relay": "会改变设备从别的网络经哪个中继连到这台电脑。",
       "proxy": "智能体、npx 和更新都会经过这个代理。",
       "agentProxy": "这个智能体的网络请求会按此代理策略路由。",
-      "browserProxy": "Kettu 内置浏览器的网络请求会按此代理策略路由。",
-      "source": "会改变 Kettu 下载更新的来源。",
+      "browserProxy": "Mori 内置浏览器的网络请求会按此代理策略路由。",
+      "source": "会改变 Mori 下载更新的来源。",
       "startedLimits": "智能体将能开更多会话，也会多用你的套餐。",
-      "idleCompact": "Kettu 会自动压缩空闲的会话，会用掉一些额度，早期细节会变成摘要。"
+      "idleCompact": "Mori 会自动压缩空闲的会话，会用掉一些额度，早期细节会变成摘要。"
     }
   },
   "fonts": {
@@ -5320,8 +5321,8 @@
     "edit": {
       "hostKeyUnchecked": "尚未检测。",
       "trustedInKnownHosts": "已在 {{path}} 中信任。",
-      "trustedInKettuKnownHosts": "已在 Kettu 的 known_hosts 中信任。",
-      "trustedInKettu": "已在 Kettu 中固定。"
+      "trustedInKettuKnownHosts": "已在 Mori 的 known_hosts 中信任。",
+      "trustedInKettu": "已在 Mori 中固定。"
     },
     "time": {
       "justNow": "刚刚",
@@ -5635,9 +5636,9 @@
     },
     "catalog": {
       "searchPlaceholder": "搜索 {{count}} 个服务商或模型名（如 deepseek、claude、gemini）",
-      "groupPartners": "合作伙伴",
-      "groupPartnersHint": "赞助 · 多模型统一接口",
-      "becomePartner": "成为合作伙伴",
+      "groupPartners": "其他服务商",
+      "groupPartnersHint": "第三方接口，账号和计费由服务商提供。",
+      "becomePartner": "建议添加服务商",
       "groupCommon": "常用",
       "groupCodingPlans": "编程套餐",
       "groupCodingPlansHint": "包月套餐 · 无余额查询接口",
@@ -5671,7 +5672,7 @@
       "timeoutTitle": "连接超时",
       "timeoutDetail": "10 秒内没有响应。检查网络或代理设置；公司网关可能需要先连 VPN。",
       "notRunningTitle": "{{name}} 未运行",
-      "notRunningDetail": "本机地址拒绝连接。先启动 {{name}}，Kettu 会在它起来后自动连上。",
+      "notRunningDetail": "本机地址拒绝连接。先启动 {{name}}，Mori 会在它起来后自动连上。",
       "genericTitle": "连接失败",
       "genericDetail": "服务器返回 {{status}}。",
       "actionRetry": "重新测试",
@@ -5756,10 +5757,10 @@
       "group": "在配置文件里发现",
       "stripLead": "在 {{agents}} 配置中发现",
       "stripCount": "{{names}}（{{count}} 个）。",
-      "stripTail": "Kettu 不会改动这些文件。",
+      "stripTail": "Mori 不会改动这些文件。",
       "agentStrip": "在配置文件里发现 {{count}} 个服务商（{{names}}）。",
       "importButton": "导入…",
-      "description": "你自己或别的工具写进智能体配置的服务商。Kettu 不改这些文件；导入以后由 Kettu 保管，可以在模型菜单里和别的一起用。",
+      "description": "你自己或别的工具写进智能体配置的服务商。Mori 不改这些文件；导入以后由 Mori 保管，可以在模型菜单里和别的一起用。",
       "keywords": "导入 配置文件 settings.json config.toml env model_providers",
       "fieldInFile": "{{path}} 的 {{field}}",
       "recognized": "认出是{{preset}}",
@@ -5777,7 +5778,7 @@
         "model": "模型",
         "modelWithField": "{{model}}（{{field}}）",
         "nameLabel": "名称",
-        "readOnlyNote": "Kettu 不改这些文件；导入以后由 Kettu 保管，可以在模型菜单里和别的服务商一起用。",
+        "readOnlyNote": "Mori 不改这些文件；导入以后由 Mori 保管，可以在模型菜单里和别的服务商一起用。",
         "confirm": "导入"
       }
     },
@@ -5817,7 +5818,7 @@
         "noResponsesForCodex": "{{name}} 没有这种接口，Codex 接不了。",
         "notConfigured": "—",
         "followPreset": "跟随预设更新",
-        "followPresetDesc": "地址、推荐模型和价格随 Kettu 的预设清单更新；你改过的不会被盖掉。"
+        "followPresetDesc": "地址、推荐模型和价格随 Mori 的预设清单更新；你改过的不会被盖掉。"
       },
       "balance": {
         "group": "余额",
@@ -5909,7 +5910,7 @@
       "balancePathPlaceholder": "data.balance",
       "balanceScaleLabel": "换算除数（可选）",
       "quotaLabel": "套餐额度查询",
-      "quotaHint": "通过只读 GET 接口读取符合 Kettu 外部额度 v1 协议的账号与窗口额度。",
+      "quotaHint": "通过只读 GET 接口读取符合 Mori 外部额度 v1 协议的账号与窗口额度。",
       "quotaAutoHint": "将复用此服务商的鉴权与请求头查询 {{url}}。",
       "quotaModeOff": "关闭",
       "quotaModeAuto": "标准协议（/v1/kettu/quotas）",
@@ -5940,8 +5941,8 @@
         "bannerTitlePreset": "内置预设一键导入",
         "bannerDesc": "请核对以下目标域名，确认无误后再点「连接」。",
         "bannerDescNoHost": "请核对下方接口地址，确认无误后再点「连接」。",
-        "bannerDescPartner": "已匹配 Kettu 合作伙伴签名预设，接口地址已校验。",
-        "bannerDescPreset": "已匹配 Kettu 签名清单预设，接口地址已校验。",
+        "bannerDescPartner": "已匹配服务商目录中的预设，请核对接口地址后添加。",
+        "bannerDescPreset": "已匹配服务商目录中的预设，请核对接口地址后添加。",
         "bannerTargetHost": "目标域名",
         "bannerKeyPrefilled": "已预填 API key（掩码保护）",
         "bannerCustomHeadersHint": "链接附带了自定义请求头，已在下方「高级」中展开，保存前可按需核对。",
@@ -5951,7 +5952,7 @@
         "errorEndpoint": "导入链接中的接口地址无效（仅支持 http / https 且不能含账号密码）。",
         "errorMissingTarget": "导入链接缺少预设 ID 或接口地址。",
         "errorTooLong": "导入链接过长，无法解析。",
-        "errorUnknownPreset": "未找到预设「{{preset}}」，请更新 Kettu 或使用自定义地址添加。"
+        "errorUnknownPreset": "未找到预设「{{preset}}」，请更新 Mori 或使用自定义地址添加。"
       },
       "stepOf": "第 {{step}} 步，共 {{total}} 步",
       "pickTitle": "添加 API",
@@ -5976,7 +5977,7 @@
       "balanceFactSupported": "能查，显示在 API 页和模型菜单里",
       "balanceFactUnsupported": "这个 API 不提供余额查询接口",
       "customStepTitle": "添加自定义 API",
-      "customStepDesc": "本机反代（Magpie / CLIProxy / Ollama）、自建服务或公司网关。填一个基础地址，Kettu 会自动探测它支持哪些接口。",
+      "customStepDesc": "本机反代（Magpie / CLIProxy / Ollama）、自建服务或公司网关。填一个基础地址，Mori 会自动探测它支持哪些接口。",
       "nameLabel": "名称",
       "namePlaceholder": "Magpie / 公司网关",
       "endpointsLabel": "接口",
@@ -5984,7 +5985,7 @@
       "endpointPlaceholder": "https://api.example.com/v1",
       "removeEndpoint": "去掉",
       "addEndpoint": "再加一种接口",
-      "endpointsHint": "地址写到版本号为止，比如 /v1，路径由 Kettu 按接口补。",
+      "endpointsHint": "地址写到版本号为止，比如 /v1，路径由 Mori 按接口补。",
       "endpointsLocalHint": "127.0.0.1、localhost 这类本机地址按本机反代处理：API key 可选（若反代校验令牌请照常填写），不查余额，服务未运行时会直接提示。",
       "localKeyPlaceholder": "可选（若本机反代需要令牌请填写）",
       "authModeLabel": "认证方式",
@@ -6274,7 +6275,7 @@
       "ownRelayStorageDesc": "将端到端加密密文直接存到你自己的自建 kettu-relay，无需登录官方账号，完全本地自主。",
       "manageRelay": "中继设置",
       "pluginStorageDesc": "使用已选第三方存储后端插件保存端到端加密密文，不依赖官方云端存储。",
-      "officialOption": "Kettu Cloud（官方）",
+      "officialOption": "上游云服务（官方）",
       "ownRelayOption": "自建 Relay",
       "ownRelayMissingKey": "缺少访问密钥，请在中继设置中填写",
       "ownRelayUnsupported": "当前自建中继不支持同步，请升级 kettu-relay",
@@ -6315,7 +6316,7 @@
       "syncedItem4": "MCP 定义、Workflows、插件清单、SSH 书签与模板",
       "localOnlyTitle": "永远留在本机，绝不上云",
       "localOnlyItem1": "主机 Ed25519/X25519 身份私钥与设备配对私钥",
-      "localOnlyItem2": "Kettu 账号 OAuth 会话令牌与本地备份密钥",
+      "localOnlyItem2": "上游账号 OAuth 会话令牌与本地备份密钥",
       "localOnlyItem3": "本地绝对项目路径、窗口坐标与本机直连端口",
       "localOnlyItem4": "全部完整对话副本、搜索索引与本地开发插件",
       "howKeyGroup": "新设备如何拿密钥",
@@ -6328,9 +6329,9 @@
     },
     "free": {
       "heroGroup": "登录或选择存储后端",
-      "signedOutTitle": "登录免费启用 Kettu Cloud 云同步，或选用自建存储后端",
-      "signedOutDesc": "配置同步需要先启用存储后端：登录 Kettu 账号即可免费使用 Kettu Cloud 端到端加密云同步，或在本地模式下配置自建 Relay、第三方存储后端插件（Git / WebDAV / S3）。",
-      "signInAction": "登录 Kettu 账号",
+      "signedOutTitle": "登录免费启用 上游云服务 云同步，或选用自建存储后端",
+      "signedOutDesc": "配置同步需要先启用存储后端：登录上游账号即可免费使用 上游云服务 端到端加密云同步，或在本地模式下配置自建 Relay、第三方存储后端插件（Git / WebDAV / S3）。",
+      "signInAction": "登录上游账号",
       "useOwnRelay": "使用自建 Relay 同步",
       "upgradePro": "管理存储空间",
       "browsePlugins": "浏览第三方同步后端插件",
@@ -6346,7 +6347,7 @@
       "cancel": "取消",
       "gate": {
         "title": "确认来自其他电脑的可执行配置",
-        "description": "这 {{count}} 项涉及在本机运行外部命令、原生程序或自动化流程，Kettu 不会自动激活它们。勾选信任的条目后才会在这台电脑启用。",
+        "description": "这 {{count}} 项涉及在本机运行外部命令、原生程序或自动化流程，Mori 不会自动激活它们。勾选信任的条目后才会在这台电脑启用。",
         "empty": "当前没有待本机确认的可执行配置。",
         "kindMcp": "本地 MCP 命令",
         "kindPlugin": "插件",
@@ -6368,7 +6369,7 @@
         "copyCode": "复制恢复码",
         "copied": "已复制",
         "loadingCode": "正在从本机系统钥匙串读取恢复码…",
-        "zeroKnowledgeWarn": "请保存到你的密码管理器。Kettu 服务端只保存密文，绝无法为你找回此恢复码；若所有已开启同步的设备丢失且忘记恢复码，只能重置云端加密库。",
+        "zeroKnowledgeWarn": "请把旧上游加密库的恢复码保存到密码管理器；原服务无法为你找回。Mori 不提供云端同步。",
         "replaceWithRecoveryCode": "使用其他恢复码替换本机密钥",
         "replaceLabel": "使用其他恢复码替换本机主密钥",
         "replaceWarn": "如果其他设备重置了云端加密库并生成了新密钥，在此输入新的 256-bit 恢复码即可替换本机旧密钥并重新同步；不会删除本机现有配置。",
@@ -6494,8 +6495,8 @@
     },
     "items": {
       "toggleWindow": {
-        "name": "呼出或隐藏 Kettu",
-        "description": "在任意应用中将 Kettu 主窗口呼出到最前；窗口已聚焦时再次按下可快速隐藏。",
+        "name": "呼出或隐藏 Mori",
+        "description": "在任意应用中将 Mori 主窗口呼出到最前；窗口已聚焦时再次按下可快速隐藏。",
         "keywords": "全局 快捷键 热键 呼出 唤起 隐藏 切换 主窗口 global shortcut toggle window"
       },
       "captureArea": {
@@ -6505,7 +6506,7 @@
       },
       "captureAreaGlobal": {
         "name": "在后台时也生效",
-        "description": "其他应用在前台时也能按下快捷键，截完会带着截图回到 Kettu。"
+        "description": "其他应用在前台时也能按下快捷键，截完会带着截图回到 Mori。"
       },
       "newSession": {
         "name": "新建会话",
@@ -6525,7 +6526,7 @@
       },
       "settings": {
         "name": "打开设置",
-        "description": "打开 Kettu 设置窗口。"
+        "description": "打开 Mori 设置窗口。"
       },
       "toggleSidebar": {
         "name": "显示或隐藏侧边栏",
@@ -6605,7 +6606,7 @@
       "conflictCustom": "与“{{name}}”冲突，请先修改该项或改用其他按键。",
       "conflictBuiltin": "与内置快捷键“{{name}}”冲突，请改用其他按键。",
       "conflictStopShortcut": "与 Computer use 紧急停止快捷键冲突，请改用其他按键。",
-      "conflictToggleWindow": "与全局“呼出或隐藏 Kettu”快捷键冲突，请改用其他按键。",
+      "conflictToggleWindow": "与全局“呼出或隐藏 Mori”快捷键冲突，请改用其他按键。",
       "conflictCaptureArea": "与“截取区域到输入框”快捷键冲突。"
     },
     "filterPlaceholder": "筛选快捷键…",
@@ -6688,8 +6689,8 @@
     "checkFailed": "无法确认迁移功能是否可用。",
     "unavailable": {
       "pill": "暂未开放",
-      "source": "这个版本的 Kettu 还不能从 {{tool}} 迁移。",
-      "source_web": "{{host}} 上的 Kettu 版本还不能从 {{tool}} 迁移。",
+      "source": "这个版本的 Mori 还不能从 {{tool}} 迁移。",
+      "source_web": "{{host}} 上的 Mori 版本还不能从 {{tool}} 迁移。",
       "instead": "从其他工具迁移的功能暂未开放。现在可以从侧边栏打开项目文件夹，或在这里导入标准迁移目录、Bot 导出包和本机 CLI 会话。",
       "instead_web": "{{host}} 上从其他工具迁移的功能暂未开放。现在可以从侧边栏打开项目文件夹，或在这里导入标准迁移目录、Bot 导出包和 CLI 会话。"
     },
@@ -6709,7 +6710,7 @@
     },
     "offline": {
       "name": "导入标准迁移目录或 Bot 导出包",
-      "description": "支持 Kettu Bot 导出 .zip、kettu-migration.json 标准目录或含 ROLE.md / SOUL.md 的文件夹。",
+      "description": "支持 Mori Bot 导出 .zip、kettu-migration.json 标准目录或含 ROLE.md / SOUL.md 的文件夹。",
       "chooseFileButton": "选择文件…",
       "chooseArchiveItem": "选择 .zip 或 JSON 文件…",
       "chooseFolderItem": "选择标准迁移目录或 Bot 文件夹…"
@@ -6727,6 +6728,7 @@
     },
     "cache": {
       "catalogName": "按需迁移器缓存",
+      "version": "迁移工具 v{{version}}（{{size}}）",
       "sha256Verified": "SHA-256 已校验",
       "cachedDescription": "按需下载并在执行前经 SHA-256 严格校验，迁移完成后自动清理。",
       "emptyTitle": "暂无本地缓存",
@@ -6740,8 +6742,8 @@
       "offlineBadge": "离线迁移包",
       "preparingTitle": "准备从 {{tool}} 迁移",
       "preparingSubtitle": "正按需获取轻量只读脚本，主程序本身不内置第三方解析代码。",
-      "stepDownload": "正在下载 kettu-migrate.mjs…",
-      "stepDownloadDone": "已下载 kettu-migrate.mjs v{{version}}（{{size}}）",
+      "stepDownload": "正在下载迁移工具…",
+      "stepDownloadDone": "已下载迁移工具 v{{version}}（{{size}}）",
       "stepVerify": "正在校验 SHA-256 摘要…",
       "stepVerifyDone": "SHA-256 校验通过（{{hash}}…）",
       "stepScan": "正在隔离 Node 只读子进程中扫描 {{tool}} 数据与 Bot 目录…",
@@ -6762,7 +6764,7 @@
       "sessionsNativePill": "{{count}} 原生热接续",
       "sessionsReplicaPill": "{{count}} 副本续聊",
       "sessionsAlreadyImported": "（{{count}} 条已导入，将跳过）",
-      "sessionsDesc": "保留原始执行目录用于续接，绝不纳入 Kettu 自动清理范围",
+      "sessionsDesc": "保留原始执行目录用于续接，绝不纳入 Mori 自动清理范围",
       "sessionsToggleLabel": "迁移历史会话",
       "botsCount": "{{count}} 个 Bot：{{names}}",
       "botsRoutinesPausedPill": "{{count}} 条定时默认暂停",
@@ -6779,8 +6781,8 @@
       "confirmMigration": "确认迁移",
       "applyFailedTitle": "写入迁移数据失败",
       "doneTitle": "已完成从 {{tool}} 迁移",
-      "doneSubtitle": "所有已选数据已幂等写入 Kettu。",
-      "doneSubtitleCacheCleared": "所有数据已幂等写入 Kettu，并已自动清理本地迁移器缓存。",
+      "doneSubtitle": "所有已选数据已幂等写入 Mori。",
+      "doneSubtitleCacheCleared": "所有数据已幂等写入 Mori，并已自动清理本地迁移器缓存。",
       "receiptProjects": "新增项目",
       "receiptSessions": "导入历史会话",
       "receiptSessionsDetail": "{{count}} 条（{{native}} 热接续 · {{replica}} 副本）",
@@ -6792,7 +6794,7 @@
       "receiptSkippedValue": "{{count}} 项（凭据与疑似密钥记忆）",
       "receiptCount": "{{count}} 个",
       "receiptNotImported": "{{count}} 个未导入",
-      "receiptExisting": "{{count}} 个已在 Kettu 中",
+      "receiptExisting": "{{count}} 个已在 Mori 中",
       "receiptRepeated_other": "{{count}} 个在这次迁移中重复",
       "skipReasons": {
         "credential": "包含或指向登录凭据，未导入。",

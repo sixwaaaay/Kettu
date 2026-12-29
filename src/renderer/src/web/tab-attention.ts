@@ -6,7 +6,7 @@
 import { attentionSetting, attentionTarget } from '@shared/attention'
 import type { HostAttention } from '@shared/remote/host-admin'
 import type { SettingsFile } from '@shared/settings'
-import icon from '@renderer/assets/kettu-icon.svg'
+import icon from '@renderer/assets/mori-icon.svg'
 
 const TITLE = 'Mori'
 const ICON_SIZE = 64

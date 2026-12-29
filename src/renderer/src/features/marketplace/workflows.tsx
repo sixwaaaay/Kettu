@@ -58,7 +58,7 @@ export function WorkflowByline({ entry }: { entry: WireWorkflowEntry }) {
   if (kettu) {
     return (
       <>
-        <span className="k-workflow-by">Kettu</span>
+        <span className="k-workflow-by">{kettu}</span>
         <KettuMark />
       </>
     )

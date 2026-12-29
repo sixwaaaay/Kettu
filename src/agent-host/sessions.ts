@@ -3706,7 +3706,7 @@ export class SessionManager {
     const owner = await this.resolveOwnerProjectForRepo(resolution.mainRepoPath, caller)
     if (owner === null) {
       throw invalidParams(
-        `"${canonicalTarget}" is a linked Git worktree of "${resolution.mainRepoPath}", which is not a registered project in Kettu. Register "${resolution.mainRepoPath}" as a project first, pass a registered project path, or open "${canonicalTarget}" explicitly as its own project.`,
+        `"${canonicalTarget}" is a linked Git worktree of "${resolution.mainRepoPath}", which is not a registered project in Mori. Register "${resolution.mainRepoPath}" as a project first, pass a registered project path, or open "${canonicalTarget}" explicitly as its own project.`,
       )
     }
     if (requestedNewWorktree) {
@@ -3728,7 +3728,7 @@ export class SessionManager {
     const branch = resolution.branch ?? (resolution.headOid ? resolution.headOid.slice(0, 8) : '')
     if (branch === '' || !WORKTREE_COMMIT_OID_RE.test(baseOid)) {
       throw invalidParams(
-        `Existing Git worktree "${canonicalTarget}" does not have a committed HEAD or branch that Kettu can bind safely. Commit or check out a branch there first, or pass project "${owner.projectPath}".`,
+        `Existing Git worktree "${canonicalTarget}" does not have a committed HEAD or branch that Mori can bind safely. Commit or check out a branch there first, or pass project "${owner.projectPath}".`,
       )
     }
 
@@ -9509,7 +9509,7 @@ export class SessionManager {
     const promptText =
       options.mode === 'copied' && copied?.[0]
         ? `Allowed reading ${primaryName}. Read the read-only copy at "${copied[0].copiedPath}" (edits do not affect the original) and continue the previous task.`
-        : `Full Disk Access is now enabled for Kettu. Retry accessing ${entry.paths.join(', ')} and continue the previous task.`
+        : `Full Disk Access is now enabled for Mori. Retry accessing ${entry.paths.join(', ')} and continue the previous task.`
 
     const queued = await this.queue(
       sessionId,
@@ -9553,7 +9553,7 @@ export class SessionManager {
         this.clearInterrupted(item.sessionId, { save: false, touch: false })
         this.persist(live)
         const pathList = item.paths.join(', ')
-        const promptText = `Kettu reopened with Full Disk Access enabled. Retry accessing ${pathList} and continue the previous task.`
+        const promptText = `Mori reopened with Full Disk Access enabled. Retry accessing ${pathList} and continue the previous task.`
         await this.queue(
           item.sessionId,
           [{ type: 'text', text: promptText }],
@@ -12042,7 +12042,7 @@ export class SessionManager {
     } catch (error) {
       this.deps.diagnostics.log(
         'warn',
-        `Could not read Kettu's memory for ${sessionId}: ${(error as Error).message}`,
+        `Could not read Mori's memory for ${sessionId}: ${(error as Error).message}`,
       )
       return null
     }
@@ -14040,7 +14040,7 @@ export class SessionManager {
         await this.followOutside(id, entered.has(id)).catch((error: unknown) => {
           this.deps.diagnostics.log(
             'warn',
-            `Could not follow session ${id} outside Kettu: ${(error as Error).message}`,
+            `Could not follow session ${id} outside Mori: ${(error as Error).message}`,
           )
         })
       }
@@ -25402,7 +25402,7 @@ export class SessionManager {
           .map((text) => parseContextReport(text, now))
           .findLast((report) => report !== null) ?? null
       if (!breakdown) {
-        log(`${agent}: /context gave no report Kettu can read`)
+        log(`${agent}: /context gave no report Mori can read`)
         throw new HostError(
           'agent_error',
           t('agent.unreadableReport', { agent, command: CONTEXT_REPORT.command }),
@@ -32205,7 +32205,7 @@ export class SessionManager {
     } catch (error) {
       this.deps.diagnostics.log(
         'warn',
-        `Session ${live.id} kept Kettu message queued while waking interruptible wait: ${String(error)}`,
+        `Session ${live.id} kept Mori message queued while waking interruptible wait: ${String(error)}`,
       )
       return live.thread.session.queue.some((item) => item.id === itemId) ? 'queued' : 'sent'
     } finally {
@@ -43485,7 +43485,7 @@ export class SessionManager {
     if (plan === null) {
       throw new HostError(
         'restricted',
-        `Kettu cannot hold ${this.deps.agents.name(record.agentId)} to this Bot's level in this session, since its mode goes further than the Bot may. The user can lower the session's mode or widen the Bot's grant.`,
+        `Mori cannot hold ${this.deps.agents.name(record.agentId)} to this Bot's level in this session, since its mode goes further than the Bot may. The user can lower the session's mode or widen the Bot's grant.`,
         { botGrantTooNarrow: true },
       )
     }

@@ -51,7 +51,7 @@ function release(version: string, extra: Partial<FakeRelease> = {}): FakeRelease
     draft: false,
     prerelease: false,
     published_at: '2026-12-01T00:00:00Z',
-    html_url: `https://github.com/KettuAI/Kettu/releases/tag/v${version}`,
+    html_url: `https://github.com/sixwaaaay/Kettu/releases/tag/v${version}`,
     body: `Notes of ${version}`,
     assets: [{ name: `Kettu-${version}.zip`, url: 'x'.repeat(RELEASE_BYTES) }],
     ...extra,
@@ -137,6 +137,7 @@ describe('release notes across versions (#10062)', () => {
       } as unknown as AppStateStore,
       settings: () => ({
         ...DEFAULT_SETTINGS,
+        cloud: { ...DEFAULT_SETTINGS.cloud, enabled: true },
         updates: { ...DEFAULT_SETTINGS.updates, source },
       }),
       platform: 'darwin',

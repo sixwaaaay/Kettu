@@ -68,7 +68,7 @@ import {
   WslKettuUpdateFailure,
   WslStartupRow,
 } from './host-wsl-manage'
-import { openHostSettings } from './host-sections'
+import { openComputerSettings, openHostSettings } from './host-sections'
 import {
   changeHost,
   hostChainItemLabel,
@@ -139,7 +139,7 @@ export function HostPage({ id }: { id: string }) {
           if (!open) setAgain(null)
         }}
         ssh={again?.ssh}
-        onAdded={(added) => openSettingsItem('hosts', added.id)}
+        onAdded={(added) => openComputerSettings(added.id)}
       />
     </>
   )

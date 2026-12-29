@@ -88,7 +88,7 @@ export function ThemeDiscoverCard({
 }) {
   const { t } = useTranslation('marketplace')
   const { name, description } = useListingText(item)
-  const publisher = formatPublisherLabel(item.handle, item.official)
+  const publisher = formatPublisherLabel(item.handle)
   const open = () => openMarketplace({ item: itemKey({ kind: 'community', id: item.id }), tab })
 
   // A theme follows the account to every computer, so it has no picker of computers.

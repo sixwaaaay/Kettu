@@ -25,7 +25,7 @@ import { fileURLToPath } from 'node:url'
 
 const MARKS_DIR = 'src/renderer/src/components/agents/marks'
 const TOKENS = 'src/renderer/src/styles/tokens.css'
-const BRAND_FOX = 'src/renderer/src/assets/kettu-fox.svg'
+const BRAND_MARK = 'src/renderer/src/assets/mori-mark.svg'
 const TEXT_COLOR = '#f2f2f7'
 const AGENT_DOTS = ['teal', 'violet', 'amber', 'rose', 'green', 'slate']
 const TOKENS_USED = [
@@ -237,7 +237,7 @@ async function main() {
     .sort(([a], [b]) => a.localeCompare(b))
   const drawn = rasterize(kettuRoot, {
     ...Object.fromEntries(needsPng),
-    [FOX_KEY]: readFileSync(join(kettuRoot, BRAND_FOX), 'utf8'),
+    [FOX_KEY]: readFileSync(join(kettuRoot, BRAND_MARK), 'utf8'),
   })
   const { [FOX_KEY]: foxBase64, ...pngs } = drawn
 

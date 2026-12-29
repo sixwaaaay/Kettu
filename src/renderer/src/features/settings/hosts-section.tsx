@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { Trans } from '@renderer/components/trans'
 import { isActionableManualSkipReason } from '@shared/fleet-updates'
 import { hostDisplayName, type HostStatus, type HostsStatus } from '@shared/remote/hosts'
-import { DEFAULT_SETTINGS, type ThisComputerName } from '@shared/settings'
+import type { ThisComputerName } from '@shared/settings'
 import { Icon } from '@renderer/components/affect/app-shell'
 import { TurnDots } from '@renderer/features/session/turn-dots'
 import { errorMessage } from '@renderer/lib/host'
@@ -17,7 +17,7 @@ import { nextLocalHostName, useHostsStore } from '@renderer/stores/hosts'
 import { useRemoteStore } from '@renderer/stores/remote'
 import { useSettingsStore } from '@renderer/stores/settings'
 import { openSettings, openSettingsItem } from '@renderer/stores/view'
-import { openFleetUpdatesSettings } from './host-sections'
+import { openComputerSettings, openFleetUpdatesSettings } from './host-sections'
 import { useApply } from './use-apply'
 import { AddHostDialog } from './host-add'
 import {
@@ -31,7 +31,7 @@ import { LoadColumns } from './host-load'
 import { OnBattery } from './host-menu-load'
 import { relayLatencyTier } from './relay-latency'
 import { DeviceTile, HostIcon } from './remote-parts'
-import { ControlError, IconAction, Pill, Segmented, SetButton, SettingSwitch } from './controls'
+import { ControlError, IconAction, Pill, Segmented, SetButton } from './controls'
 import { GroupNote, ItemLine, ItemRow, PendingItemRow, Thing } from './rows'
 
 const isComposing = (event: KeyboardEvent<HTMLInputElement>): boolean =>
@@ -210,7 +210,7 @@ export function AddHostButton({ label }: { label?: string } = {}) {
         open={open}
         onOpenChange={setOpen}
         finalFocus={trigger}
-        onAdded={(host) => openSettingsItem('hosts', host.id)}
+        onAdded={(host) => openComputerSettings(host.id)}
       />
     </>
   )
@@ -511,26 +511,6 @@ export function OtherAccountHosts({ count }: { count: number }) {
 /** In place of the hosts while the remote host has not reported them. */
 export function HostsLoading() {
   return <PendingItemRow nameWidth={148} detailWidth={96} />
-}
-
-/** Desktop toggle under Settings › Computers to automatically sync connected SSH host daemons. */
-export function AutoUpdateSshDaemonsSwitch({ label }: { label: string }) {
-  const checked = useSettingsStore(
-    (s) => s.settings.remote.autoUpdateSshDaemons ?? DEFAULT_SETTINGS.remote.autoUpdateSshDaemons,
-  )
-  const [error, setError] = useState<string | null>(null)
-  const toggle = (next: boolean): void => {
-    setError(null)
-    window.kettu.settings
-      .update({ remote: { autoUpdateSshDaemons: next } })
-      .catch((err: unknown) => setError(errorMessage(err)))
-  }
-  return (
-    <>
-      <ControlError error={error} />
-      <SettingSwitch label={label} checked={checked} onChange={toggle} />
-    </>
-  )
 }
 
 /**

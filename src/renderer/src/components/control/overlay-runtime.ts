@@ -189,7 +189,7 @@ function resolveOverlayTheme(state: ThemesState): Theme | null {
   const pinned = themePinnedMode(base)
   const merged: Theme = {
     format: THEME_FORMAT,
-    name: base?.name ?? 'Kettu',
+    name: base?.name ?? 'Mori',
   }
   if (base?.fonts || tweak.fonts) {
     merged.fonts = { ...(base?.fonts ?? {}), ...(tweak.fonts ?? {}) }

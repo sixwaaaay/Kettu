@@ -1203,7 +1203,7 @@ export class AgentHost {
     answer: (answer: RuntimeAnswer) => void,
   ): () => void {
     const gone = (): void =>
-      answer(errorAnswer(messageHeader(message), 'failed', 'Kettu cannot answer right now.'))
+      answer(errorAnswer(messageHeader(message), 'failed', 'Mori cannot answer right now.'))
     if (this.host.state !== 'ready') {
       gone()
       return () => {}
@@ -1793,7 +1793,7 @@ export class AgentHost {
                   code: 'unavailable',
                   status: null,
                   message: call
-                    ? 'This build reaches no Kettu Marketplace.'
+                    ? 'This build reaches no public extension catalog.'
                     : 'Not a Marketplace call.',
                 },
               })
@@ -1997,7 +1997,7 @@ export class AgentHost {
         if (isRuntimeAnswer(message.answer)) deliver(message.answer)
         else {
           log.warn('The host answered a page with something that is not an answer')
-          deliver(errorAnswer({ v: 1, id: '' }, 'failed', 'Kettu could not answer.'))
+          deliver(errorAnswer({ v: 1, id: '' }, 'failed', 'Mori could not answer.'))
         }
         break
       }
@@ -2194,7 +2194,7 @@ export class AgentHost {
     for (const resolve of this.listRequests.values()) resolve(null)
     this.listRequests.clear()
     for (const deliver of [...this.runtimeRequests.values()]) {
-      deliver(errorAnswer({ v: 1, id: '' }, 'failed', 'Kettu stopped before it answered.'))
+      deliver(errorAnswer({ v: 1, id: '' }, 'failed', 'Mori stopped before it answered.'))
     }
     this.runtimeRequests.clear()
     this.deps.onMediaRevoke(null)

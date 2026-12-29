@@ -403,7 +403,7 @@ export class Sharing {
       if (await this.listKettu()) changed = true
       if (await this.listOnceSettled()) changed = true
     } catch (error) {
-      log.warn(`Could not list the pages published to Kettu: ${(error as Error).message}`)
+      log.warn(`Could not list the pages published to Mori: ${(error as Error).message}`)
     }
     if (this.kettuUnreached !== unreached) changed = true
     const cloudflare = this.owner('cloudflare')
@@ -1093,7 +1093,7 @@ export class Sharing {
       await this.listKettu(activeArtifactId, true)
       return true
     } catch (error) {
-      log.warn(`Could not list the pages published to Kettu: ${(error as Error).message}`)
+      log.warn(`Could not list the pages published to Mori: ${(error as Error).message}`)
       return false
     }
   }
@@ -1390,7 +1390,7 @@ export class Sharing {
     try {
       await this.listKettu(page.id, true)
     } catch (listing) {
-      log.warn(`Could not list the pages published to Kettu: ${(listing as Error).message}`)
+      log.warn(`Could not list the pages published to Mori: ${(listing as Error).message}`)
     }
     const now = this.store.page(page.id)
     if (!now || !samePublishedPage(now, page)) return 'gone'
@@ -1507,7 +1507,7 @@ export class Sharing {
     try {
       if (await this.listKettu()) changed = true
     } catch (error) {
-      log.warn(`Could not list the pages published to Kettu: ${(error as Error).message}`)
+      log.warn(`Could not list the pages published to Mori: ${(error as Error).message}`)
     }
     const cloudflare = this.owner('cloudflare')
     const kept = cloudflare
@@ -1800,7 +1800,7 @@ export class Sharing {
     const owner = this.owner(target)
     if (!owner) {
       throw target === 'kettu'
-        ? new SharingError('signed_out', 'Not signed in to a Kettu account.')
+        ? new SharingError('signed_out', 'Not signed in to an upstream application account.')
         : new SharingError('no_account', 'No Cloudflare account is connected.')
     }
     if (owner.id !== accountId) {
@@ -1822,7 +1822,7 @@ export class Sharing {
       try {
         await this.listKettu(activeArtifactId)
       } catch (error) {
-        log.warn(`Could not list the pages published to Kettu: ${(error as Error).message}`)
+        log.warn(`Could not list the pages published to Mori: ${(error as Error).message}`)
       }
     }
     return this.report()

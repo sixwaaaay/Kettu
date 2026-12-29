@@ -100,9 +100,9 @@ const WAITS =
 export const EXTENSION_TOOLS: Tool[] = [
   {
     name: SEARCH_MARKETPLACE,
-    title: 'Search the Kettu Marketplace',
+    title: 'Search the public extension catalog',
     description:
-      'Searches Kettu Marketplace listings (plugins, skills, themes, and MCP servers) and the ' +
+      'Searches public extension catalog listings (plugins, skills, themes, and MCP servers) and the ' +
       'built-in Skill repositories. Read-only; never asks. Returns item ids, publishers, trust ' +
       'badges, installed state, and risk summaries, `unknown` where a listing does not say what it ' +
       'runs. Falls back to built-in/cached catalogs when ' +
@@ -141,7 +141,7 @@ export const EXTENSION_TOOLS: Tool[] = [
     name: LIST_EXTENSIONS,
     title: 'List installed extensions',
     description:
-      'Lists Kettu Plugins, Skills (including built-in kettu-* skills), and Themes installed on ' +
+      'Lists Mori Plugins, Skills (including built-in kettu-* skills), and Themes installed on ' +
       'this host, with enabled state, runtime tier, source, status, missing required setting keys ' +
       '(never secret values), toolAgents, item counts, and held update flags. Read-only; never asks.',
     inputSchema: {
@@ -161,7 +161,7 @@ export const EXTENSION_TOOLS: Tool[] = [
     name: INSTALL_EXTENSION,
     title: 'Install a Marketplace extension',
     description:
-      'Installs one Kettu Plugin, Skill, or Theme per call. ' +
+      'Installs one Mori Plugin, Skill, or Theme per call. ' +
       `${PROMPT_INJECTION_GUARD} ` +
       'Low-risk Marketplace items (themes, skills from a trusted source without allowed-tools, and ' +
       'content-only Tier 1 plugins that let agents do nothing without asking) install directly with inline Undo in interactive sessions when ' +
@@ -217,7 +217,7 @@ export const EXTENSION_TOOLS: Tool[] = [
     title: 'Switch or configure installed extensions',
     description:
       'Atomically turns installed plugins or skills on/off, changes their target agents, or ' +
-      'switches the active Kettu color theme (1 to 20 changes per call). ' +
+      'switches the active Mori color theme (1 to 20 changes per call). ' +
       `${PROMPT_INJECTION_GUARD} ` +
       'Applies directly with inline Undo in interactive sessions when Strict permissions is off; ' +
       'otherwise waits for a confirmation card. Enabling a plugin never applies a held permission ' +
@@ -507,15 +507,15 @@ function agentsEqual(a: 'all' | readonly AgentId[], b: 'all' | readonly AgentId[
 function formatThemeInstallError(code: string): string {
   switch (code) {
     case 'cloud-off':
-      return 'Kettu’s Marketplace catalog is turned off in Local mode, so Marketplace themes cannot be downloaded.'
+      return 'public extension catalog is turned off in Local mode, so Marketplace themes cannot be downloaded.'
     case 'signed-out':
-      return 'Sign in to a Kettu account to install this Marketplace theme.'
+      return 'This theme requires an upstream account and cannot be installed by this Mori build. Use a public theme or a local theme package.'
     case 'not-found':
-      return 'Theme listing was not found on the Kettu Marketplace.'
+      return 'Theme listing was not found on the public extension catalog.'
     case 'taken-down':
-      return 'This theme listing has been taken down from the Kettu Marketplace.'
+      return 'This theme listing has been taken down from the public extension catalog.'
     case 'unreachable':
-      return 'Could not reach the Kettu Marketplace to download this theme.'
+      return 'Could not reach the public extension catalog to download this theme.'
     case 'mismatch':
       return 'Downloaded theme files failed integrity verification.'
     default:
@@ -932,7 +932,7 @@ export class ExtensionTools {
 
     for (const dir of communityResults) {
       if (dir.error) {
-        notes.push(`Kettu Marketplace directory unavailable: ${dir.error}`)
+        notes.push(`public extension catalog directory unavailable: ${dir.error}`)
       }
       const pool: CommunityItem[] = source === 'mine' ? dir.yours : [...dir.yours, ...dir.items]
       for (const entry of pool) {
@@ -1283,7 +1283,7 @@ export class ExtensionTools {
       const extracted = extractListingId(id)
       if (!extracted) {
         throw new Refusal(
-          `Not a Kettu Marketplace plugin listing id: ${id}. Use search_marketplace to find its id, ` +
+          `Not a public extension catalog plugin listing id: ${id}. Use search_marketplace to find its id, ` +
             'or pass a GitHub URL / local folder path in source.',
         )
       }
@@ -1292,7 +1292,7 @@ export class ExtensionTools {
         throw new Refusal(
           found.state === 'taken-down'
             ? `Plugin listing ${extracted} has been taken down.`
-            : `Plugin listing ${extracted} was not found on the Kettu Marketplace.`,
+            : `Plugin listing ${extracted} was not found on the public extension catalog.`,
         )
       }
       if (found.listing.kind !== 'agent-plugin') {
@@ -1328,7 +1328,7 @@ export class ExtensionTools {
     if (plan.recall) {
       this.deps.discardPlugin(plan.token)
       throw new Refusal(
-        `Kettu recalled plugin "${plan.contents.title}": ${plan.recall.reason.en} ` +
+        `Mori recalled plugin "${plan.contents.title}": ${plan.recall.reason.en} ` +
           'Only the user can install it, from the Marketplace. Do not try another source for it.',
       )
     }
@@ -1586,7 +1586,7 @@ export class ExtensionTools {
           throw new Refusal(
             found.state === 'taken-down'
               ? `Skill listing ${listingId} has been taken down.`
-              : `Skill listing ${listingId} was not found on the Kettu Marketplace.`,
+              : `Skill listing ${listingId} was not found on the public extension catalog.`,
           )
         }
         if (found.listing.kind !== 'skill') {
@@ -1687,7 +1687,7 @@ export class ExtensionTools {
     if (alwaysAsk && pluginOfCaller(sessionId) !== null) {
       discard?.()
       throw new Refusal(
-        'Nothing was done: Kettu asks the user before it adds this skill, and a plugin has no ' +
+        'Nothing was done: Mori asks the user before it adds this skill, and a plugin has no ' +
           'session to ask them in. Only they add it, in the Marketplace.',
       )
     }
@@ -1809,13 +1809,13 @@ export class ExtensionTools {
   ): Promise<Plan> {
     if (source !== undefined) {
       throw new Refusal(
-        'Themes can only be installed from the Kettu Marketplace by listing id (use id, not source).',
+        'Themes can only be installed from the public extension catalog by listing id (use id, not source).',
       )
     }
     const listingId = extractListingId(id!)
     if (!listingId) {
       throw new Refusal(
-        `Not a Kettu Marketplace theme listing id: ${id}. Use ${SEARCH_MARKETPLACE} with kind "theme".`,
+        `Not a public extension catalog theme listing id: ${id}. Use ${SEARCH_MARKETPLACE} with kind "theme".`,
       )
     }
     const themeState = await this.deps.listThemes()
@@ -1832,7 +1832,7 @@ export class ExtensionTools {
       throw new Refusal(
         found.state === 'taken-down'
           ? `Theme listing ${listingId} has been taken down.`
-          : `Theme listing ${listingId} was not found on the Kettu Marketplace.`,
+          : `Theme listing ${listingId} was not found on the public extension catalog.`,
       )
     }
     if (found.listing.kind !== 'theme') {
@@ -2070,7 +2070,7 @@ export class ExtensionTools {
           }
           if (builtin.disabledByGroup) {
             throw new Refusal(
-              `Built-in skill "${builtin.name}" is disabled because its Kettu built-in MCP group is turned off.`,
+              `Built-in skill "${builtin.name}" is disabled because its Mori built-in MCP group is turned off.`,
             )
           }
           const dedup = `builtin_skill:${builtin.name}:enabled`

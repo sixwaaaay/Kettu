@@ -864,7 +864,7 @@ export type DeviceReport =
  * which clients treat as legacy daemons that only accept manual `kettu update`.
  */
 export type HostUpdatesUnavailableReason =
-  'container' | 'foreground' | 'development' | 'package_manager'
+  'disabled' | 'container' | 'foreground' | 'development' | 'package_manager'
 
 /** The host's own facts, and what it can do beyond its sessions. */
 export interface HostInfo extends AppInfo {

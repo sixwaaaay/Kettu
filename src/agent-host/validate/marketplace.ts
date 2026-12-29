@@ -175,7 +175,7 @@ export function marketServerId(o: Fields): string {
     !/^manual:[0-9a-f-]{36}$/.test(id) &&
     !(id.startsWith('kettu:') && LISTING_ID.test(id.slice('kettu:'.length)))
   ) {
-    throw invalidParams('serverId is not a server Kettu keeps')
+    throw invalidParams('serverId is not a server Mori keeps')
   }
   return id
 }
@@ -225,7 +225,8 @@ export function probeHeaders(raw: unknown): { name: string; value: string }[] {
 /** A listing of the Kettu Marketplace, by its opaque id. */
 export function listingId(o: Fields): string {
   const id = string(o, 'id', ID_CHARS)
-  if (!LISTING_ID.test(id)) throw invalidParams('id is not a listing of the Kettu Marketplace')
+  if (!LISTING_ID.test(id))
+    throw invalidParams('id is not a listing of the public extension catalog')
   return id
 }
 

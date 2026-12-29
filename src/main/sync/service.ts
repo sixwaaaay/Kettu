@@ -821,7 +821,7 @@ export class ConfigSyncService {
       if (this.config.backendId === OFFICIAL_BACKEND_ID && plan === 'signedOut') {
         throw new Error(
           this.deps.officialUnavailable ??
-            'Sign in to your Kettu account or choose a self-hosted / plugin sync backend',
+            'Sign in to your upstream application account or choose a self-hosted / plugin sync backend',
         )
       }
       if (await this.keyStore.hasKey(this.storageAccountId())) {
@@ -906,7 +906,9 @@ export class ConfigSyncService {
     await this.ensureLoaded()
     const accountId = this.storageAccountId()
     if (this.config.backendId === OFFICIAL_BACKEND_ID && accountId === LOCAL_ACCOUNT_FALLBACK) {
-      throw new Error('Sign in to your Kettu account before requesting a key handoff')
+      throw new Error(
+        'Sign in to your upstream application account before requesting a key handoff',
+      )
     }
     const unavailable = this.resolveConfiguredBackendUnavailableError()
     if (unavailable) {
@@ -1383,7 +1385,7 @@ export class ConfigSyncService {
   private listAvailableBackends(): ConfigSyncBackendOption[] {
     const official: ConfigSyncBackendOption = {
       id: OFFICIAL_BACKEND_ID,
-      name: 'Kettu Cloud',
+      name: 'Mori Cloud',
       kind: 'official',
       requiresPro: false,
       ...(this.deps.officialUnavailable !== undefined ? { disabled: true } : {}),

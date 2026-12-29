@@ -10,15 +10,7 @@ import { artifactListShown, useArtifactsStore } from '@renderer/stores/artifacts
 import { useHostScope } from '@renderer/stores/host-scope'
 import { useViewStore } from '@renderer/stores/view'
 import { useCloudOffHere } from './use-cloud-off-here'
-import {
-  AutoPublishSwitch,
-  KettuSharingAccount,
-  KettuStorage,
-  NoSharing,
-  PublishedRow,
-  SharingAccount,
-  SharingPending,
-} from './sharing-section'
+import { NoSharing, PublishedRow, SharingAccount, SharingPending } from './sharing-section'
 import type { RowDef, SectionDef } from './model'
 import { UnlinkedRow } from './unlinked-pages'
 import { group } from './section-group'
@@ -44,13 +36,10 @@ export function useSharingSection(): SectionDef {
   const { hostId, sharing } = useHostScope()
   const { useSharingStore } = sharing
   const account = useSharingStore((s) => s.status?.cloudflare ?? null)
-  const kettu = useSharingStore((s) => s.status?.kettu.account ?? null)
   const pages = useSharingStore(useShallow((s) => s.status?.published ?? []))
   const unlinked = useSharingStore(useShallow((s) => s.status?.unlinked ?? []))
   const unanswered = useSharingStore((s) => (s.status?.unanswered?.length ?? 0) > 0)
   const onHost = useHostContext()
-  const blocked = useSharingStore(useShallow((s) => s.status?.auto.blocked ?? []))
-  // 仅在分享设置页激活时请求产物标题列表。
   const titles = usePublishedTitles(active && hostId === null && pages.length > 0)
   const shares = useHostHas('sharing')
   const cloudOff = useCloudOffHere()
@@ -77,42 +66,6 @@ export function useSharingSection(): SectionDef {
     }
   }
   const rows: RowDef[] = []
-  // Self-hosted, nothing publishes to Kettu, so only the own Cloudflare account and the pages show.
-  if (!cloudOff) {
-    const kettuGroup = group('kettu', t('sharing.groups.kettu'))
-    const full = blocked.filter((entry) => entry.reason === 'storage_full').length
-    const large = blocked.length - full
-    rows.push(
-      {
-        id: 'kettu',
-        setting: 'sharing.kettu',
-        // Not the email, which search results would show past Hide account.
-        description: kettu ? null : undefined,
-        group: kettuGroup,
-        layout: 'custom',
-        render: () => <KettuSharingAccount />,
-      },
-      {
-        id: 'auto',
-        setting: 'sharing.auto',
-        description: [
-          t('sharing.auto.description'),
-          ...(full > 0 ? [t('sharing.auto.blockedFull', { count: full })] : []),
-          ...(large > 0 ? [t('sharing.auto.blockedLarge', { count: large })] : []),
-        ].join(' '),
-        group: kettuGroup,
-        render: () => <AutoPublishSwitch />,
-      },
-    )
-    if (kettu) {
-      rows.push({
-        id: 'kettu-storage',
-        setting: 'sharing.kettu-storage',
-        group: kettuGroup,
-        render: () => <KettuStorage />,
-      })
-    }
-  }
   const published: RowDef[] = []
   if (pages.length > 0) {
     const list = group('published', t('sharing.groups.published'), { count: pages.length })

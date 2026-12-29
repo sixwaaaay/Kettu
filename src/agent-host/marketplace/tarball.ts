@@ -85,7 +85,7 @@ export async function branchHead(
       signal: AbortSignal.timeout(HEAD_TIMEOUT_MS),
       headers: {
         accept: 'application/vnd.github.sha',
-        'user-agent': 'Kettu',
+        'user-agent': 'Mori',
         'x-github-api-version': '2022-11-28',
       },
     })

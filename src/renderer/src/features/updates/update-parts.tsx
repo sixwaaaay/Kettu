@@ -3,7 +3,7 @@ import { PuzzleIcon } from '@hugeicons/core-free-icons'
 import { useTranslation } from 'react-i18next'
 import { harnessOf, type AgentId } from '@shared/thread'
 import { AgentMark } from '@renderer/components/agents/agent-mark'
-import { BrandFox } from '@renderer/components/brand'
+import { BrandMark } from '@renderer/components/brand'
 import { Glyph } from '@renderer/features/shell/glyph'
 import { cn } from '@renderer/lib/utils'
 import { hostHarnessCounts, useSessionsStore } from '@renderer/stores/sessions'
@@ -22,12 +22,12 @@ import { appUpdateText, type AppUpdateNotice } from './app-updates'
 import { updateFleetHarnessNow } from './harness-updates'
 import { CARD_BUTTON, runAppAction } from './update-actions'
 
-/** A harness's mark, or Kettu's fox for `null`, drawn bare at `size`, without a tile. */
+/** A harness's mark, or Mori's grove for `null`, drawn bare at `size`, without a tile. */
 export function UpdateMark({ agentId, size }: { agentId: AgentId | null; size: number }) {
   if (agentId === null) {
     return (
       <span aria-hidden style={{ width: size, height: size }} className="flex shrink-0">
-        <BrandFox className="size-full" />
+        <BrandMark className="size-full" />
       </span>
     )
   }

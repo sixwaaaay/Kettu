@@ -212,7 +212,7 @@ export function appBundlePathFromExecPath(execPath: string): string | null {
 function fileUrlToNormalizedPath(rawUrl: unknown): string | null {
   if (typeof rawUrl !== 'string' || !rawUrl.startsWith('file://')) return null
   try {
-    return normalizeAppPath(fileURLToPath(rawUrl))
+    return normalizeAppPath(fileURLToPath(rawUrl, { windows: false }))
   } catch {
     return null
   }

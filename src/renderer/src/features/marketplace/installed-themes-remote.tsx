@@ -97,7 +97,7 @@ function RemoteThemeCard({ item, name }: { item: InstalledTheme; name: string })
           item.plugin
             ? item.plugin.title
             : item.marketplace?.handle
-              ? formatPublisherLabel(item.marketplace.handle, verified)
+              ? formatPublisherLabel(item.marketplace.handle)
               : item.github
                 ? 'GitHub'
                 : t('settings:appearance.theme.file')

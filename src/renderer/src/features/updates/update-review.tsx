@@ -92,7 +92,7 @@ export function UpdateReview({ items, batch }: { items: UpdateItem[]; batch: Bat
         {app?.kind === 'app' && (
           <Row
             agentId={null}
-            name="Kettu"
+            name="Mori"
             versions={appVersions(app.notice, current)}
             note={appUpdateText(app.notice).rowNote}
             action={

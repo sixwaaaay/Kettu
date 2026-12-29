@@ -35,13 +35,13 @@ new package built by the controller when upgrading it.
 
 ## Windows quick start
 
-For the local x64 preview build, run `dist/Mori-0.0.1-x64-setup.exe`. Copy that installer to
+For the local x64 preview build, run `dist/Mori-0.0.2-x64-setup.exe`. Copy that installer to
 another Windows x64 computer to install Mori there; neither Node.js nor pnpm is needed on that
 computer. This preview is unsigned, so Windows may show an unknown-publisher warning. Its
 bundled server archive currently supports Linux x64 with glibc 2.28 or newer; Linux arm64 needs
 a separately built archive.
 
-To run this preview without installing, launch `dist/mori-0.0.1/win-unpacked/Mori.exe`.
+To run this preview without installing, launch `dist/mori-0.0.2/win-unpacked/Mori.exe`.
 Keep the entire `win-unpacked` directory together when moving that version. From source,
 `pnpm dev` builds and runs the development app in its separate `Mori Dev` profile.
 
@@ -63,8 +63,9 @@ See the prerequisites below for the small set of server-side utilities it does n
 1. Install and run Mori, or build this fork's desktop application with a matching fork daemon
    archive available as described below. An upstream desktop release does not contain these changes.
 2. Open Settings > Computers > Add computer, or use New session > computer picker > Connect
-   server. Enter an SSH alias or `user@host`, port/key if needed, and a **Stable server ID**,
-   such as `pro6000x2`.
+   server. For containers with a shared home, choose manual entry and enter an SSH alias or
+   `user@host`, port/key if needed, and a **Stable server ID**, such as `pro6000x2`. The OpenSSH
+   config list uses the server-side ID or hostname unless you switch to manual entry.
 3. On every other controller, enter the same server ID for this server. An SSH alias may differ
    between controllers. Use a different server ID for every container sharing the home.
 4. Select the server in the desktop. Its existing Mori sessions are listed automatically; open
@@ -192,7 +193,7 @@ export MORI_SERVER_ID=pro6000x2
 scope=$(printf %s "$MORI_SERVER_ID" | sha256sum | cut -c1-24)
 export MORI_INSTALL_ROOT="$HOME/.local/share/mori/ssh/$scope"
 export MORI_CHECKSUMS="$(cat mori-daemon-linux-x64.tar.gz.sha256)"
-sh ./install.sh --version 0.0.1 --local-archive "$PWD/mori-daemon-linux-x64.tar.gz" --no-service
+sh ./install.sh --version 0.0.2 --local-archive "$PWD/mori-daemon-linux-x64.tar.gz" --no-service
 "$MORI_INSTALL_ROOT/bin/mori" restart
 "$MORI_INSTALL_ROOT/bin/mori" status
 ```
@@ -213,3 +214,16 @@ inside an SSH connection remains available.
 All GitHub Actions workflows have been removed from this fork, and repository Actions are
 disabled. Checks are run locally; see `CONTRIBUTING.md`. The old release-based Dockerfile and
 upstream install/update scripts are compatibility tooling, not the way to install this fork.
+
+## Browser integration
+
+Mori has its own native browser-host identity. The upstream store extension targets Kettu and
+is not a Mori connector. Use the built-in browser or Chrome direct mode. Extension mode is for
+an independently adapted connector; this preview does not distribute one.
+
+## First launch and application accounts
+
+Setup offers an SSH work server or this computer. No application account is required. Existing
+preview profiles interrupted at the former sign-in step return to work-computer selection.
+Agent-provider and third-party MCP authorizations remain independent and are configured on the
+work computer that runs them. See [the workflow audit](./mori-workflows.md) for the full journey.

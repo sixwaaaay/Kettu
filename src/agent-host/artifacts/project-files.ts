@@ -911,7 +911,7 @@ export class ArtifactProjectFiles {
       const now = await this.deps.stamp(project, link.path)
       if (shouldWrite && !shouldWrite()) return false
       if (!sameStamp(expectedStamp, now)) {
-        throw new HostError('conflict', `${link.path} changed outside Kettu since it was opened`)
+        throw new HostError('conflict', `${link.path} changed outside Mori since it was opened`)
       }
     }
     const csv = link.format === 'csv'
@@ -923,7 +923,7 @@ export class ArtifactProjectFiles {
       const now = await this.deps.stamp(project, link.path)
       if (shouldWrite && !shouldWrite()) return false
       if (!sameStamp(expectedStamp, now)) {
-        throw new HostError('conflict', `${link.path} changed outside Kettu since it was opened`)
+        throw new HostError('conflict', `${link.path} changed outside Mori since it was opened`)
       }
     }
     await this.deps.write(project, link.path, bytes, true, expectedStamp)

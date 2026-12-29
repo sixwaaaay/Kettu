@@ -191,7 +191,7 @@ export function piServers(servers: readonly McpServer[], byExtension = false): P
  * `globalThis` for a `/reload`, which loads the extension again in the same process. Without
  * `registerMcpServer` (pi before 1.0.0) it registers nothing.
  */
-export const PI_EXTENSION_SOURCE = `// Written by Kettu: gives Pi's Kettu sessions Kettu's MCP servers, skill roots, and reports their model scope.
+export const PI_EXTENSION_SOURCE = `// Written by Mori: gives Pi's Mori sessions Mori's MCP servers, skill roots, and reports their model scope.
 import { readFileSync, unlinkSync } from 'node:fs'
 const HELD = Symbol.for('kettu.session')
 const GATE_STATE = Symbol.for(${JSON.stringify(PERMISSION_GATE_SYMBOL_KEY)})
@@ -211,7 +211,7 @@ function readSkillPaths(file) {
     const raw = readFileSync(file, 'utf8')
     return parse(raw).filter((entry) => typeof entry === 'string' && entry !== '')
   } catch (error) {
-    console.error('Kettu could not read skill roots file ' + file + ': ' + error)
+    console.error('Mori could not read skill roots file ' + file + ': ' + error)
     return []
   } finally {
     try {
@@ -425,7 +425,7 @@ export default function kettu(pi) {
           models: Array.isArray(provider.models) ? provider.models : [],
         })
       } catch (error) {
-        console.error('Kettu could not register provider ' + provider.providerKey + ': ' + error)
+        console.error('Mori could not register provider ' + provider.providerKey + ': ' + error)
       }
     }
   }
@@ -539,7 +539,7 @@ export default function kettu(pi) {
         },
       })
     } catch (error) {
-      console.error('Kettu could not register exit_plan_mode: ' + error)
+      console.error('Mori could not register exit_plan_mode: ' + error)
     }
   }
   if (held.permissionGate && held.permissionModes && typeof pi.on === 'function') {
@@ -622,7 +622,7 @@ export default function kettu(pi) {
         return undefined
       }
       if (!held.permissionNonce || !ctx?.hasUI || typeof ctx?.ui?.confirm !== 'function') {
-        return { block: true, reason: 'Tool call blocked: Kettu permission gate is unavailable' }
+        return { block: true, reason: 'Tool call blocked: Mori permission gate is unavailable' }
       }
       try {
         const payload = JSON.stringify({
@@ -638,17 +638,17 @@ export default function kettu(pi) {
           block: true,
           reason: held.planActive
             ? 'Blocked in Plan mode (read-only): do not modify files or run commands. Use read-only tools and call exit_plan_mode with your Markdown plan when ready for approval.'
-            : 'Tool call denied by Kettu permission policy',
+            : 'Tool call denied by Mori permission policy',
         }
       } catch {
-        return { block: true, reason: 'Tool call denied by Kettu permission policy' }
+        return { block: true, reason: 'Tool call denied by Mori permission policy' }
       }
     })
   }
   if (held.treeNav && typeof pi.registerCommand === 'function') {
     try {
       pi.registerCommand(${JSON.stringify(NAVIGATE_COMMAND)}, {
-        description: 'Internal Kettu session tree navigation',
+        description: 'Internal Mori session tree navigation',
         handler: async (args, ctx) => {
           let reqId = ''
           try {
@@ -681,7 +681,7 @@ export default function kettu(pi) {
         },
       })
     } catch (error) {
-      console.error('Kettu could not register tree navigation: ' + error)
+      console.error('Mori could not register tree navigation: ' + error)
     }
   }
   if ((held.scope || held.treeNav) && typeof pi.on === 'function') {
@@ -696,7 +696,7 @@ export default function kettu(pi) {
         try {
           ctx.ui.setStatus(${JSON.stringify(SCOPE_STATUS)}, JSON.stringify({ models }))
         } catch (error) {
-          console.error('Kettu could not pass on the model scope: ' + error)
+          console.error('Mori could not pass on the model scope: ' + error)
         }
       }
       if (held.treeNav && !held.treeNavSent && typeof pi.registerCommand === 'function') {
@@ -704,7 +704,7 @@ export default function kettu(pi) {
         try {
           ctx.ui.setStatus(${JSON.stringify(NAVIGATE_READY_STATUS)}, '1')
         } catch (error) {
-          console.error('Kettu could not report tree navigation readiness: ' + error)
+          console.error('Mori could not report tree navigation readiness: ' + error)
         }
       }
     })
@@ -715,7 +715,7 @@ export default function kettu(pi) {
       pi.registerMcpServer(server.name, server.config)
     } catch (error) {
       // Pi does not start with an extension that throws; the session goes on without the server.
-      console.error('Kettu could not add the MCP server ' + server.name + ': ' + error)
+      console.error('Mori could not add the MCP server ' + server.name + ': ' + error)
     }
   }
 }

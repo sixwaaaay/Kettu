@@ -1429,18 +1429,18 @@ export class Link {
     const name = this.instance.options.serverName
     const offered = sharedMethod(request.method) && request.method !== 'ping'
     if (offered && this.policy.serverOff() && !(request.method in EMPTY_LISTS)) {
-      return `${name} is turned off for this session in Kettu`
+      return `${name} is turned off for this session in Mori`
     }
     if (request.method !== 'tools/call') return null
     const tool = request.params?.name
     if (typeof tool !== 'string') return null
-    if (this.policy.toolOff(tool)) return `The tool ${tool} of ${name} is turned off in Kettu`
+    if (this.policy.toolOff(tool)) return `The tool ${tool} of ${name} is turned off in Mori`
     const held = this.policy.heldCall?.(tool) ?? null
     if (held === 'added') {
-      return `The tool ${tool} of ${name} is new; the user must accept it in Kettu's Marketplace before agents can use it`
+      return `The tool ${tool} of ${name} is new; the user must accept it in Mori's Marketplace before agents can use it`
     }
     if (held === 'changed') {
-      return `The tool ${tool} of ${name} changed since the user accepted it; the user must accept the change in Kettu's Marketplace before agents can use it`
+      return `The tool ${tool} of ${name} changed since the user accepted it; the user must accept the change in Mori's Marketplace before agents can use it`
     }
     return null
   }

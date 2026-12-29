@@ -263,9 +263,8 @@ export function isVerifiedPublisher(entry: DiscoverEntry): boolean {
   }
 }
 
-/** Readable publisher name: Kettu's verified publisher reads "Kettu", community handles read "@handle". */
-export function formatPublisherLabel(handle: string, official: boolean): string {
-  if (official && (handle === 'kettu-labs' || handle === 'kettu')) return 'Kettu'
+/** A verified upstream publisher keeps its handle instead of adopting the fork's identity. */
+export function formatPublisherLabel(handle: string): string {
   return handle.startsWith('@') ? handle : `@${handle}`
 }
 
@@ -277,13 +276,13 @@ export function entryPublisherLabel(entry: DiscoverEntry): string {
     case 'skill':
       return formatCatalogPublisher(entry.skill.publisher)
     case 'workflow':
-      if (kettuPublisher(entry.workflow)) return 'Kettu'
+      if (kettuPublisher(entry.workflow)) return kettuPublisher(entry.workflow)!
       if (entry.workflow.origin?.kind === 'community') {
-        return formatPublisherLabel(entry.workflow.origin.handle, false)
+        return formatPublisherLabel(entry.workflow.origin.handle)
       }
       return ''
     case 'community':
-      return formatPublisherLabel(entry.item.handle, entry.item.official)
+      return formatPublisherLabel(entry.item.handle)
     case 'native':
       return formatCatalogPublisher(entry.plugin.manifest.publisher)
   }
@@ -866,7 +865,7 @@ export function buildThemesGalleryModel(
 
   if (opts.includeBuiltIn) {
     all.push({
-      entry: { kind: 'builtin', key: 'theme:kettu', name: 'Kettu', modes: ['light', 'dark'] },
+      entry: { kind: 'builtin', key: 'theme:kettu', name: 'Mori', modes: ['light', 'dark'] },
       bucket: 'both',
       installs: Number.MAX_SAFE_INTEGER,
       builtIn: true,
@@ -988,7 +987,7 @@ export function buildSkillsPageModel(
         category: item.category,
         tags: item.tags,
       }),
-      publisher: formatPublisherLabel(item.handle, item.official),
+      publisher: formatPublisherLabel(item.handle),
       order: idx++,
     })
   }

@@ -2,10 +2,10 @@
   "name": "mori",
   "productName": "Mori",
   "desktopName": "mori.desktop",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "private": true,
   "description": "A beautifully crafted desktop workbench for terminal coding agents.",
-  "author": "Amigoer",
+  "author": "Mori contributors",
   "license": "AGPL-3.0-only",
   "homepage": "https://github.com/sixwaaaay/Kettu",
   "repository": {

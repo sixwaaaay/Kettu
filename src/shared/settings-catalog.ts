@@ -26,6 +26,7 @@ import type { Platform } from './platform'
 import type { PluginSetting } from './plugin-settings'
 import { pluginSettingEntries } from './settings-catalog-plugins'
 import { remoteDesktopEntries } from './settings-catalog-remote-desktop'
+import { UNAVAILABLE_SETTINGS } from './settings-catalog-policy'
 import {
   hasCredentials,
   normalizeBrowserProxyCatalogValue,
@@ -861,7 +862,7 @@ const ENTRIES = {
     ...flag('cloud', 'enabled', (file) => file.cloud.enabled),
   },
   'general.marketplace-catalog': {
-    section: 'account',
+    section: 'general',
     row: 'marketplace-catalog',
     group: 'general.groups.cloud',
     name: 'general.marketplaceCatalog.name',
@@ -875,7 +876,7 @@ const ENTRIES = {
     ...flag('cloud', 'marketplaceCatalog', (file) => file.cloud.marketplaceCatalog),
   },
   'general.other-connections': {
-    section: 'account',
+    section: 'general',
     row: 'other-connections',
     group: 'general.groups.cloud',
     name: 'general.others.name',
@@ -4217,6 +4218,10 @@ export type SettingId = keyof typeof ENTRIES
 
 export const CATALOG: Readonly<Record<SettingId, CatalogEntry>> = ENTRIES
 
+const unavailableEntries: ReadonlySet<CatalogEntry> = new Set(
+  UNAVAILABLE_SETTINGS.map((id) => CATALOG[id]),
+)
+
 export function isSettingId(value: unknown): value is SettingId {
   return typeof value === 'string' && Object.hasOwn(ENTRIES, value)
 }
@@ -4318,6 +4323,7 @@ export function parseToolId(value: string): { id: SettingId; item: string | null
 
 /** Whether the host has the row: its part applies there, and it is on for its system and item. */
 export function present(entry: CatalogEntry, ctx: CatalogContext, item: string | null): boolean {
+  if (unavailableEntries.has(entry)) return false
   if (entry.part === 'desktop' && !ctx.desktop) return false
   if (!onSystem(entry, ctx.platform)) return false
   return entry.on?.(ctx, item) ?? true

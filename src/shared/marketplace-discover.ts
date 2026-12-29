@@ -126,8 +126,8 @@ const CATALOG_PUBLISHERS: Readonly<Record<string, string>> = {
   'sanity-io': 'Sanity',
   wix: 'Wix',
   mapbox: 'Mapbox',
-  'kettu-labs': 'Kettu',
-  kettu: 'Kettu',
+  'kettu-labs': 'Mori',
+  kettu: 'Mori',
 }
 
 /**

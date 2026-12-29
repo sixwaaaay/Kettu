@@ -174,7 +174,7 @@ export function useEnrichedInstalledSkills(skills: readonly MarketSkill[]): {
         publisherName = formatCatalogPublisher(cat.publisher) || cat.publisher
       } else if (comm) {
         publisherVerified = comm.official === true
-        publisherName = formatPublisherLabel(comm.handle, publisherVerified)
+        publisherName = formatPublisherLabel(comm.handle)
       } else if (skill.source === 'catalog') {
         const parsed = catalogSkillId(skill.id)
         const owner = parsed?.repository.split('/')[0] ?? ''

@@ -102,10 +102,10 @@ export const SSH_TOOLS: Tool[] = [
     name: SSH_LIST_SERVERS,
     title: 'List managed SSH servers',
     description:
-      'Lists remote SSH servers managed by Kettu on this host (display names, aliases, groups, ' +
+      'Lists remote SSH servers managed by Mori on this host (display names, aliases, groups, ' +
       'environment tier, purpose notes, fingerprint verification status, and active session ' +
       'leases). Other SSH tools take a server by its name, alias or address (user@host:port). ' +
-      'Never exposes credentials or private keys. Call this first whenever a server is mentioned: the askpass or SSH setup of this computer does not tell whether Kettu can reach it.',
+      'Never exposes credentials or private keys. Call this first whenever a server is mentioned: the askpass or SSH setup of this computer does not tell whether Mori can reach it.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -134,7 +134,7 @@ export const SSH_TOOLS: Tool[] = [
       'card to the user. If the user has not ' +
       'answered within ~20s, returns status "pending" (not yet approved or denied); call again ' +
       'with the exact same arguments to continue waiting without opening a second card, or end ' +
-      'the turn and Kettu will keep the card open and notify you once the user responds. In a ' +
+      'the turn and Mori will keep the card open and notify you once the user responds. In a ' +
       "Bot's session, asks the user to grant the Bot one server instead, for this session or for good.",
     inputSchema: {
       type: 'object',
@@ -223,10 +223,10 @@ export const SSH_TOOLS: Tool[] = [
       'required and the user has not answered within ~20s, returns status "pending" (the command ' +
       'has NOT executed yet): call again with the exact same arguments to keep waiting without ' +
       'opening a second card, and do not skip ahead assuming it ran; if your turn ends first, ' +
-      'the approval card stays open and Kettu will notify you once the user answers. Once ' +
+      'the approval card stays open and Mori will notify you once the user answers. Once ' +
       'approved, long-running commands honor timeoutSec across turn boundaries and return status ' +
       '"running_in_background" if still executing after ~20s — do not start a duplicate command; ' +
-      'call again with the exact same arguments or wait for Kettu to notify you when it finishes. ' +
+      'call again with the exact same arguments or wait for Mori to notify you when it finishes. ' +
       'If waiting times out (status "timed_out") or the SSH channel drops after launch, check ' +
       'remote process and lock state before retrying.',
     inputSchema: {
@@ -2432,7 +2432,7 @@ export class SshTools {
               `(${elapsedSec}s elapsed${timeoutNote}). The remote command has ALREADY started — ` +
               'do NOT start a duplicate command or retry with different arguments. ' +
               'Call this tool again with the exact same arguments to continue waiting, ' +
-              'or end your turn and Kettu will keep it running and notify you once it completes.',
+              'or end your turn and Mori will keep it running and notify you once it completes.',
             {
               status: 'running_in_background',
               approved: true,
@@ -2448,9 +2448,9 @@ export class SshTools {
         }
         if (job.stage === 'awaiting_rollout') {
           return reply(
-            `Canary execution finished on ${job.canaryAlias ?? 'the canary server'}, and Kettu is waiting for the user to confirm rollout to the remaining server(s). ` +
+            `Canary execution finished on ${job.canaryAlias ?? 'the canary server'}, and Mori is waiting for the user to confirm rollout to the remaining server(s). ` +
               'Do NOT re-run the command. Call this tool again with the exact same arguments to continue waiting, ' +
-              'or end your turn and Kettu will notify you once the user responds.',
+              'or end your turn and Mori will notify you once the user responds.',
             {
               status: 'pending_rollout',
               approved: true,
@@ -2464,7 +2464,7 @@ export class SshTools {
           `Still waiting for the user to answer the ${job.kindLabel} card — this action has NOT been approved or executed yet. ` +
             'Do NOT skip this step or move on to subsequent commands assuming it succeeded or failed. ' +
             'Call this tool again with the exact same arguments to continue waiting without showing a second card. ' +
-            'If your turn ends first, the card stays open and Kettu will notify you once the user responds.',
+            'If your turn ends first, the card stays open and Mori will notify you once the user responds.',
           { status: 'pending', executed: false, actionRequired: 'retry_same_args' },
         )
       }

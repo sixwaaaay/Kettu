@@ -74,7 +74,7 @@ export function SaveThemeDialog({
 }
 
 function defaultExportName(themeId: string, baseTheme: Theme | null): string {
-  if (themeId === BUILTIN_THEME_ID || !baseTheme) return 'My Kettu Theme'
+  if (themeId === BUILTIN_THEME_ID || !baseTheme) return 'My Mori Theme'
   return `${baseTheme.name} Custom`.slice(0, 64)
 }
 

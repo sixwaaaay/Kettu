@@ -21,7 +21,7 @@ export const PLAN_IDLE_TIMEOUT_MS = 90_000
 /** Hard ceiling shared across initial generation and optional validation repair. */
 export const PLAN_TOTAL_TIMEOUT_MS = 300_000
 
-const FORMAT_V2_GUIDE = `Write a valid Kettu workflow YAML file using \`format: 2\`.
+const FORMAT_V2_GUIDE = `Write a valid Mori workflow YAML file using \`format: 2\`.
 
 Schema rules:
 - Top-level fields:

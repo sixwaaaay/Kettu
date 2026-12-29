@@ -74,7 +74,7 @@ export const BRIDGE_AGENT_HEADER = 'kettu-agent'
 /** Sent by a bridge started inside one of Kettu's own sessions from an entry in the agent's file. */
 export const BRIDGE_SESSION_HEADER = 'kettu-session'
 /** On the answer to an upgrade: why the server has no tools, which the bridge prints. */
-const BRIDGE_NOTE_HEADER = 'Kettu-Note'
+const BRIDGE_NOTE_HEADER = 'Mori-Note'
 
 const BODY_BYTES = 16 * 1024 * 1024
 /** HTTP sessions one caller may hold open to one server; an older one closes for a new one. */
@@ -468,7 +468,7 @@ export class McpRouter {
       kettu,
     }
     if (!server && asker) return this.upgradeEmpty(socket, head, name, asker)
-    if (!server) return refuseUpgrade(socket, 404, `Kettu has no MCP server named ${name}`)
+    if (!server) return refuseUpgrade(socket, 404, `Mori has no MCP server named ${name}`)
     if (!caller.servers.has(server.id)) {
       if (asker) return this.upgradeEmpty(socket, head, name, asker)
       return refuseUpgrade(socket, 403, `${name} was not given to this session`)
@@ -1142,7 +1142,7 @@ export class McpRouter {
  * fix it, rather than an HTTP 401 that would send its own client to sign in at Kettu's address.
  */
 function signInNeeded(name: string): string {
-  return `${name} needs sign-in; sign in to it in Kettu's Marketplace`
+  return `${name} needs sign-in; sign in to it in Mori's Marketplace`
 }
 
 /** Whether a caller is, or takes in, the session. */

@@ -24,6 +24,7 @@ import { Icon } from '@renderer/components/affect/app-shell'
 import { Dialog, DialogClose } from '@renderer/components/ui/dialog'
 import { TurnDots } from '@renderer/features/session/turn-dots'
 import { useAccountStore } from '@renderer/stores/account'
+import { useHostsStore } from '@renderer/stores/hosts'
 import { openSettingsItem } from '@renderer/stores/view'
 import { LinkButton, SetButton } from './controls'
 import { PairCode } from './host-account'
@@ -141,8 +142,15 @@ function SshHostFlow({
         <SshListBody
           adding={ssh}
           onOpenHost={(id) => {
-            onDone(null)
-            openSettingsItem('hosts', id)
+            const added = Object.values(ssh.runs).find(
+              (run) => run.kind === 'added' && run.host.id === id,
+            )
+            const host =
+              added?.kind === 'added'
+                ? added.host
+                : useHostsStore.getState().status?.hosts?.find((entry) => entry.id === id)
+            onDone(host ?? null)
+            if (!host) openSettingsItem('hosts', id)
           }}
         />
       )}

@@ -631,7 +631,7 @@ function OtherAppsRail({
     }
   }
 
-  const bridgeCommand = status?.bridgeCommand ?? 'kettu'
+  const bridgeCommand = status?.bridgeCommand ?? 'mori'
   const bridgeArgs = status?.bridgeArgs ?? ['mcp', 'connect', 'kettu']
   const stdioJson = JSON.stringify(
     { mcpServers: { kettu: { command: bridgeCommand, args: bridgeArgs } } },

@@ -768,9 +768,9 @@ function WorkflowDiscoverItem({
   const name = workflowName(entry, i18n.language)
   const kettu = kettuPublisher(entry)
   const publisher = kettu
-    ? 'Kettu'
+    ? kettu
     : entry.origin?.kind === 'community'
-      ? formatPublisherLabel(entry.origin.handle, false)
+      ? formatPublisherLabel(entry.origin.handle)
       : t('workflow.by.you')
   const open = () => openMarketplace({ item: itemKey({ kind: 'workflow', id: entry.id }), tab })
   const { update } = useWorkflowStanding(entry)
@@ -873,7 +873,7 @@ function CommunityThemeDiscoverItem({
 }) {
   const { t } = useTranslation('marketplace')
   const { name, description } = useListingText(item)
-  const publisher = formatPublisherLabel(item.handle, item.official)
+  const publisher = formatPublisherLabel(item.handle)
   // A theme follows the account to every computer, so it has no picker of computers.
   const action = useMarketplaceThemeAction(item.id, name)
   const open = () => openMarketplace({ item: itemKey({ kind: 'community', id: item.id }), tab })
@@ -1004,7 +1004,7 @@ function CommunityNonThemeDiscoverItem({
   const { t } = useTranslation('marketplace')
   const { name, description } = useListingText(item)
   const open = () => openMarketplace({ item: itemKey({ kind: 'community', id: item.id }), tab })
-  const publisher = formatPublisherLabel(item.handle, item.official)
+  const publisher = formatPublisherLabel(item.handle)
   const kindKey = COMMUNITY_KIND_KEY[item.kind]
   const subject = communitySubject(item)
 
@@ -1369,9 +1369,7 @@ function NativePluginDiscoverItem({
         }
         name={text.title}
         verified={plugin.manifest.official}
-        publisher={
-          plugin.manifest.official ? 'Kettu' : formatCatalogPublisher(plugin.manifest.publisher)
-        }
+        publisher={formatCatalogPublisher(plugin.manifest.publisher)}
         kindLabel={hideKind ? null : t('kind.plugin')}
         alsoCount={alsoCount}
         description={text.summary ?? text.description ?? null}

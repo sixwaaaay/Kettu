@@ -4,12 +4,10 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import {
-  ArrowUpRight01Icon,
   BookOpen01Icon,
   Cancel01Icon,
   CheckmarkCircle02Icon,
   Copy01Icon,
-  Download04Icon,
   InformationCircleIcon,
   PuzzleIcon,
   Tick02Icon,
@@ -17,7 +15,6 @@ import {
 import { useTranslation } from 'react-i18next'
 import {
   browserExtensionDocsUrl,
-  browserExtensionDownloadUrl,
   classifyExternalChromeError,
   filterRemainingInstalledBrowsers,
   type BrowserEngineMode,
@@ -223,12 +220,9 @@ function ExtensionProfileRow({
 
 type ExtensionDownloadVariant = 'empty' | 'connected'
 
-/** Official browser extension download, setup guide, and offline in-place update row. */
+/** A separately adapted connector is required; upstream packages target another native host. */
 function ExtensionDownloadRow({
   variant,
-  updateVersion,
-  updateTarget,
-  upToDateVersion,
 }: {
   variant: ExtensionDownloadVariant
   updateVersion?: string | null
@@ -236,39 +230,17 @@ function ExtensionDownloadRow({
   upToDateVersion?: string | null
 }) {
   const { t, i18n } = useTranslation('settings')
-  const downloadUrl = browserExtensionDownloadUrl(i18n.language)
   const docsUrl = browserExtensionDocsUrl(i18n.language)
-  const hasUpdate = variant === 'connected' && Boolean(updateVersion)
-  const hint = hasUpdate
-    ? t('browser.engine.extensionUpdateAvailableHint')
-    : variant === 'connected'
-      ? t('browser.engine.extensionDownloadConnectedHint')
-      : t('browser.engine.extensionDownloadHint')
+  const hint = t(
+    variant === 'connected'
+      ? 'browser.engine.extensionDownloadConnectedHint'
+      : 'browser.engine.extensionDownloadHint',
+  )
   return (
     <div className="ui-sg-row">
       <Thing
-        mark={
-          hasUpdate ? (
-            <span className="k-ext-dl-icon">
-              <Icon icon={PuzzleIcon} size={18} />
-              <span className="k-ext-dl-icon__dot" aria-hidden="true" />
-            </span>
-          ) : (
-            <Icon icon={PuzzleIcon} size={18} />
-          )
-        }
-        name={
-          <span className="k-ext-row-title">
-            <span className="truncate">{t('browser.engine.extensionDownloadTitle')}</span>
-            {hasUpdate && updateVersion ? (
-              <span className="k-ext-pill-badge k-ext-pill-badge--mono">v{updateVersion}</span>
-            ) : variant === 'connected' && upToDateVersion ? (
-              <span className="k-ext-ver-tag">
-                {t('browser.engine.extensionUpToDateVersion', { version: upToDateVersion })}
-              </span>
-            ) : null}
-          </span>
-        }
+        mark={<Icon icon={PuzzleIcon} size={18} />}
+        name={t('browser.engine.extensionDownloadTitle')}
       >
         <ItemLine>{hint}</ItemLine>
       </Thing>
@@ -276,23 +248,6 @@ function ExtensionDownloadRow({
         <LinkButton href={docsUrl} variant="ghost" icon={<Icon icon={BookOpen01Icon} size={14} />}>
           {t('browser.engine.extensionSetupGuide')}
         </LinkButton>
-        {hasUpdate && updateVersion ? (
-          <SetButton
-            variant="primary"
-            icon={<Icon icon={Download04Icon} size={14} />}
-            onClick={() => openBrowserExtensionUpdateDialog(updateTarget)}
-          >
-            {t('browser.engine.updateToVersion', { version: updateVersion })}
-          </SetButton>
-        ) : (
-          <LinkButton
-            href={downloadUrl}
-            variant={variant === 'empty' ? 'primary' : 'secondary'}
-            icon={<Icon icon={ArrowUpRight01Icon} size={14} />}
-          >
-            {t('browser.engine.downloadExtension')}
-          </LinkButton>
-        )}
       </div>
     </div>
   )

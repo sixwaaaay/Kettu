@@ -1,4 +1,5 @@
 import { isUpdateSilenced, isUpdateSkipped, type UpdateStatus } from '@shared/updates'
+import { APP_UPDATES_ENABLED } from '@shared/product'
 import { i18n } from '@renderer/lib/i18n'
 
 /** The app's update notice, shown only when there is something to do. */
@@ -24,7 +25,7 @@ export function appUpdateNotice(
   updatedSeen: boolean,
   isLocalBeta = false,
 ): AppUpdateNotice | null {
-  if (!status) return null
+  if (!APP_UPDATES_ENABLED || !status) return null
   const { state } = status
   const beta = status.channel === 'beta'
   if (state.kind === 'moving') {

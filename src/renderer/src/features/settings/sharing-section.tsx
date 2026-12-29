@@ -1,14 +1,7 @@
-// Settings › Sharing: the Kettu account and its storage, the pages main has published and where
-// each lives, and the user's own Cloudflare account.
+// Settings > Sharing: published pages and the user's own Cloudflare account.
 
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import {
-  ArrowRight01Icon,
-  CloudIcon,
-  LockIcon,
-  ShapesIcon,
-  UserIcon,
-} from '@hugeicons/core-free-icons'
+import { CloudIcon, LockIcon, ShapesIcon } from '@hugeicons/core-free-icons'
 import { useTranslation } from 'react-i18next'
 import {
   CLOUDFLARE_DASHBOARD_URL,
@@ -46,14 +39,11 @@ import { copyOrTell } from '@renderer/lib/clipboard'
 import { mediumAgo } from '@renderer/lib/format'
 import { useHostContext } from '@renderer/lib/host-features'
 import { useHostPlatform } from '@renderer/lib/host-platform'
-import { isWeb } from '@renderer/lib/platform'
 import { useNow } from '@renderer/lib/use-now'
 import { cn } from '@renderer/lib/utils'
-import { signIn, useAccountStore } from '@renderer/stores/account'
 import { useHostScope } from '@renderer/stores/host-scope'
 import { canChange } from '@renderer/stores/sharing'
-import { openSettingsRow } from '@renderer/stores/view'
-import { ControlError, Masked, Pill, SetButton, SetInput, SettingSwitch } from './controls'
+import { ControlError, Masked, Pill, SetButton, SetInput } from './controls'
 import { useCloudOffHere } from './use-cloud-off-here'
 import { BlockLine, EmptyCard, ItemLine, Notice, PendingCard, RowText, Thing } from './rows'
 
@@ -72,91 +62,6 @@ export function NoSharing() {
 /** The account's place while the web client has not heard whether its host publishes. */
 export function SharingPending() {
   return <PendingCard />
-}
-
-/**
- * The Kettu account the host publishes to Kettu with, or Sign in; its pages and storage are read
- * again each time it shows.
- */
-export function KettuSharingAccount() {
-  const { sharing, hostId } = useHostScope()
-  const { t } = useTranslation('settings')
-  const onHost = useHostContext()
-  const account = sharing.useSharingStore((s) => s.status?.kettu.account ?? null)
-  const signingIn = useAccountStore((s) => s.status?.state === 'signing-in')
-  const signedIn = account !== null
-  useEffect(() => {
-    if (signedIn) void sharing.refresh()
-  }, [sharing, signedIn])
-  // Only the desktop app signs in, and only for itself.
-  const maySignIn = hostId === null && !isWeb
-  return (
-    <div className="ui-sg-row">
-      <Thing
-        mark={<Icon icon={UserIcon} size={20} />}
-        name={
-          <>
-            {account ? (
-              <Masked>{account.email}</Masked>
-            ) : (
-              <span className="k-name">{t('sharing.kettu.name')}</span>
-            )}
-            {account && <Pill tone="success">{t('sharing.kettu.signedIn')}</Pill>}
-          </>
-        }
-      >
-        <ItemLine>
-          {account ? t('sharing.kettu.description', onHost) : t('sharing.kettu.signedOut', onHost)}
-        </ItemLine>
-      </Thing>
-      {!account && maySignIn && (
-        <span className="ui-sg-control">
-          <SetButton variant="primary" loading={signingIn} onClick={() => void signIn()}>
-            {t('sharing.kettu.signIn')}
-          </SetButton>
-        </span>
-      )}
-    </div>
-  )
-}
-
-/** The switch for publishing to Kettu on its own, on the host the page shows. */
-export function AutoPublishSwitch() {
-  const { sharing } = useHostScope()
-  const { t } = useTranslation('settings')
-  const enabled = sharing.useSharingStore((s) => s.status?.auto.enabled)
-  const [error, setError] = useState<string | null>(null)
-  return (
-    <>
-      <ControlError error={error} />
-      <SettingSwitch
-        label={t('sharing.auto.name')}
-        checked={enabled === true}
-        disabled={enabled === undefined}
-        onChange={(next) => {
-          setError(null)
-          void sharing.setAuto(next).then((result) => {
-            if ('failed' in result) setError(result.message ?? result.failed)
-          })
-        }}
-      />
-    </>
-  )
-}
-
-/** Link to cloud storage usage in Settings › Account (single home for storage quota). */
-export function KettuStorage() {
-  const { t } = useTranslation('settings')
-  return (
-    <SetButton
-      variant="ghost"
-      size="sm"
-      iconRight={<Icon icon={ArrowRight01Icon} size={13} />}
-      onClick={() => openSettingsRow('account', null, 'storage')}
-    >
-      {t('sharing.kettu.viewInAccount')}
-    </SetButton>
-  )
 }
 
 /** The connected account: its ID, its subdomain, and Remove; the form to connect one without it. */

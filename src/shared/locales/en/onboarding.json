@@ -5,53 +5,27 @@
   "continue": "Continue",
   "welcome": {
     "title": "Welcome to Mori",
-    "lead": "A beautiful home for the coding agents you already use: Claude Code, Codex, OpenCode and Pi, side by side.",
+    "lead": "A workspace for coding agents on this computer and your SSH servers. Your projects and sessions stay where they run.",
     "start": "Get started",
-    "fine": "Free and open source. Your work stays on this computer.",
+    "fine": "No Mori account required. Connect directly to your own machines.",
     "hello": "Hi, I'm Mori",
     "language": "Language"
   },
   "choose": {
-    "title": "How will you use Mori?",
-    "lead": "Everything on this computer works either way. You can change this later in Settings.",
-    "account": {
-      "name": "With a Mori account",
-      "badge": "Free",
-      "desc": "Reach this computer from anywhere.",
-      "network": "From any network",
-      "notifications": "iPhone notifications",
-      "web": "Mori on the web",
-      "share": "Share pages by link",
-      "note": "End-to-end encrypted, even from Mori."
+    "title": "Where will you work?",
+    "lead": "Start on an SSH server or this computer. You can add more computers and projects later.",
+    "connect": "Connect server",
+    "accountFree": "Mori has no cloud account. Agent providers may require their own sign-in.",
+    "remote": {
+      "name": "SSH server",
+      "description": "Connect with your SSH configuration or a key file. Mori starts its server program for you.",
+      "note": "Open or create a project on the server after connecting."
     },
-    "selfHosted": {
-      "name": "Local",
-      "desc": "Nothing goes through Mori's servers.",
-      "network": "Same Wi-Fi or Tailscale",
-      "ssh": "Connect over SSH",
-      "cloudflare": "Your own Cloudflare for pages",
-      "account": "No account needed",
-      "note": "Everything stays on your own network."
+    "local": {
+      "name": "This computer",
+      "description": "Use coding agents installed on this computer.",
+      "note": "Open a local project folder to start a session."
     }
-  },
-  "signIn": {
-    "title": "Sign in to Mori",
-    "lead": "Use email, GitHub, Google or Apple. It's free.",
-    "browser": "Continue in browser",
-    "later": "Sign in later",
-    "fine": "Opens www.kettu.sh in your browser, then brings you back.",
-    "waiting": "Waiting for your browser…",
-    "waitingHint": "Finish signing in at www.kettu.sh, then come back.",
-    "openAgain": "Open again",
-    "cancel": "Cancel",
-    "failed": "Sign-in didn't finish",
-    "retry": "Try again",
-    "doneTitle": "You're signed in",
-    "doneLead": "Mori cloud is on for this computer. Pair your phone or open the web app whenever you like.",
-    "devices": "Devices",
-    "devicesUsed": "{{used}} of {{max}}",
-    "manage": "Manage your account at kettu.sh",
-    "open": "Open"
   },
   "agents": {
     "title": "Your agents are ready",
@@ -63,33 +37,28 @@
     "unstartedHint": "It gave no reason.",
     "lead": "Mori found these on this computer and uses the sign-ins you already have in the terminal.",
     "ready": "Ready",
-    "note": "Add or remove agents any time in Settings › Agents.",
+    "note": "Configure local agents in Settings › Agents. Each SSH server has its own agents and sign-ins.",
     "start": "Start using Mori",
     "noneTitle": "Add your first agent",
-    "noneLead": "Install one here, or install it in your terminal and come back to re-detect.",
+    "noneLead": "Install a local agent here, or enter Mori now and connect an SSH server. Local agents are optional.",
     "failedTitle": "Couldn't read your agents",
     "failedLead": "Try again, or skip for now and check Settings › Agents later.",
     "failed": "Couldn't load the agent list",
     "failedHint": "The local agent service didn't respond.",
     "retry": "Try again",
-    "skip": "Skip for now",
+    "skip": "Set up later",
     "loading": "Looking for agents on this computer…"
   },
   "stage": {
+    "workspace": "Your machines. Your workspace.",
+    "workspaceHint": "Projects, sessions and coding agents run on the computer you choose.",
+    "controller": "Mori desktop",
+    "server": "SSH server",
+    "projects": "Open the same server from another controller to find its Mori sessions.",
     "noModels": "Mori doesn't run models itself",
-    "noModelsHint": "It drives the coding agents you install, signed in with your own accounts.",
-    "phone": "iPhone",
-    "phoneHint": "Sessions, notifications",
-    "browser": "Any browser",
-    "page": "Shared page",
-    "pageHint": "Private by default",
-    "cloud": "Mori cloud",
-    "cloudHint": "Relay, notifications, sharing",
-    "connected": "Connected",
-    "encrypted": "End-to-end encrypted",
-    "thisComputer": "This computer",
-    "thisComputerHint": "This computer · your agents run here",
-    "caption": "Mori passes your sessions along without being able to read them."
+    "noModelsHint": "It drives the coding agents you install and configure on each computer.",
+    "local": "Your local coding agents",
+    "localHint": "Agent sign-ins belong to their providers. Mori itself needs no account."
   },
   "migrationStrip": {
     "conjunction": " and ",

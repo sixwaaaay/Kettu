@@ -4,9 +4,9 @@ Guidance for coding agents working in this repository. `CLAUDE.md` imports this 
 
 ## Project
 
-Kettu is an Electron desktop GUI for terminal coding agents: Claude Code, Codex CLI, opencode and Pi. It is in early development; [README.md](./README.md) has the product vision and features, and [ROADMAP.md](./ROADMAP.md) the plans.
+Mori is an independent fork of Kettu: an Electron desktop GUI for terminal coding agents on this computer and SSH work servers. It is in early development; [README.md](./README.md) has the product vision and features, and [ROADMAP.md](./ROADMAP.md) the plans. Mori uses no application account or upstream relay; [the SSH/container guide](./docs/ssh-containers.md) describes deployment and shared-home isolation.
 
-Kettu is only a GUI: it implements no agent. It drives Claude Code through the Claude Agent SDK, Codex through `codex app-server`, DeepSeek Harness through its SDK interface, Pi through its RPC mode, OpenCode through its own server and Cline through Cline's SDK, the last two with the Agent Client Protocol (ACP) as their fallback, and every other agent over ACP.
+Mori is only a GUI: it implements no agent. It drives Claude Code through the Claude Agent SDK, Codex through `codex app-server`, DeepSeek Harness through its SDK interface, Pi through its RPC mode, OpenCode through its own server and Cline through Cline's SDK, the last two with the Agent Client Protocol (ACP) as their fallback, and every other agent over ACP.
 
 ## Engineering rules
 
@@ -90,7 +90,7 @@ src/
 ├── terminal-host/     Utility process: the terminal's shells through node-pty
 ├── plugin-host/       Utility process: plugins' scripts, each in a QuickJS engine of its own
 ├── remote-host/       Utility process: paired devices' encrypted connections to the agent host
-├── daemon/            The `kettu` CLI: runs the hosts under Node.js on a computer without the app
+├── daemon/            The `mori` CLI: runs the hosts under Node.js on a computer without the app
 ├── renderer/src/      React UI
 │   ├── app/           Bootstrap, actions, shortcuts, menu commands
 │   ├── features/      One folder per area: session, sidebar, settings, git, terminal, ...
@@ -141,7 +141,7 @@ Kettu drives agents that run shell commands, so these are not negotiable:
 | `pnpm package`          | Build an unpacked app into `dist/`                        |
 | `pnpm shadcn add x`     | Add a shadcn/ui component                                 |
 
-`pnpm dev` keeps its data in a folder of its own, `Mori Dev`, so it never touches the installed app's sessions and can run beside it. To run several worktrees at once, give each its own folder and debugging port, such as `MORI_USER_DATA=/tmp/kettu-feature-x REMOTE_DEBUGGING_PORT=9223 pnpm dev` (set the variables as your shell does on Windows). Electron's `--user-data-dir` is not needed.
+`pnpm dev` keeps its data in a folder of its own, `Mori Dev`, so it never touches the installed app's sessions and can run beside it. To run several worktrees at once, give each its own folder and debugging port, such as `MORI_USER_DATA=/tmp/mori-feature-x REMOTE_DEBUGGING_PORT=9223 pnpm dev` (set the variables as your shell does on Windows). Electron's `--user-data-dir` is not needed.
 
 ## Definition of done
 

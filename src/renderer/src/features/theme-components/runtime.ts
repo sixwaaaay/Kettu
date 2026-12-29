@@ -71,7 +71,7 @@ export async function compileComponents(
         try {
           const [wrong] = checkComponent({ ...file, id }, assets)
           if (wrong) {
-            console.warn(`${by}: Kettu draws ${id} itself`, wrong)
+            console.warn(`${by}: Mori draws ${id} itself`, wrong)
             return
           }
           const template = parseTemplate(file.html)
@@ -94,7 +94,7 @@ export async function compileComponents(
           }
           active[id] = { id, by, template, images: urls, View: ComponentView }
         } catch (error) {
-          console.warn(`${by}: ${COMPONENTS_DIR}${id} does not read, so Kettu draws it`, error)
+          console.warn(`${by}: ${COMPONENTS_DIR}${id} does not read, so Mori draws it`, error)
         }
       })
     }),

@@ -105,7 +105,7 @@ export function ThemeListingPage({
   const { name: localizedName, description: localizedDescription } = useListingText(listing, {
     preview,
   })
-  const publisherName = formatPublisherLabel(listing.handle, listing.official)
+  const publisherName = formatPublisherLabel(listing.handle)
   const updated = Date.parse(listing.updatedAt)
 
   const action = useMarketplaceThemeAction(listing.id, localizedName)

@@ -72,7 +72,7 @@ export class PluginSystem {
   /** Answers one call of the host; `value` is not trusted to be one. */
   async run(value: unknown): Promise<PluginSystemAnswer> {
     const call = pluginSystemCall(value)
-    if (!call) return { ok: false, error: 'Kettu refused it: that is not something it does.' }
+    if (!call) return { ok: false, error: 'Mori refused it: that is not something it does.' }
     try {
       return { ok: true, value: await this.answer(call) }
     } catch (error) {
@@ -113,7 +113,7 @@ export class PluginSystem {
         await deps.openFile(call.path, call.root).catch((error: unknown) => {
           log.warn(`Did not open a file for a plugin: ${(error as Error).message}`)
           throw new Error(
-            'Kettu cannot open that: it takes a file that exists inside the folder, and never a ' +
+            'Mori cannot open that: it takes a file that exists inside the folder, and never a ' +
               'program, a script or a folder',
           )
         })
@@ -198,7 +198,7 @@ export class PluginSystem {
       }) !== null ||
       (own.toggleWindow !== '' &&
         shortcutsEquivalentOnPlatform(shortcut, own.toggleWindow, platform))
-    if (conflict) throw new Error(`Kettu uses ${shortcut} itself. Let the user pick another one`)
+    if (conflict) throw new Error(`Mori uses ${shortcut} itself. Let the user pick another one`)
     const accelerator = toElectronAccelerator(shortcut, platform)
     const holder = this.held.get(accelerator)
     if (holder?.pluginId === pluginId) return

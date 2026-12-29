@@ -1,4 +1,4 @@
-import foxUrl from '@renderer/assets/kettu-fox.svg'
+import markUrl from '@renderer/assets/mori-mark.svg'
 import { lockupGeometry, WORDMARK, type LockupLayout } from '@shared/brand'
 import type { AppIcon } from '@shared/settings'
 import { appIconUrl } from '@renderer/lib/app-icons'
@@ -9,10 +9,15 @@ function isWebRuntime(): boolean {
   return typeof window !== 'undefined' && window.kettu?.client === 'web'
 }
 
-/** The icon's shaded fox without its tile; one drawing holds on light and dark grounds. Decorative. */
-export function BrandFox({ className }: { className?: string }) {
+/** Mori's transparent grove mark, decorative on light and dark grounds. */
+export function BrandMark({ className }: { className?: string }) {
   return (
-    <img alt="" src={foxUrl} draggable={false} className={cn('inline-block shrink-0', className)} />
+    <img
+      alt=""
+      src={markUrl}
+      draggable={false}
+      className={cn('inline-block shrink-0', className)}
+    />
   )
 }
 
@@ -59,7 +64,7 @@ export function BrandLockup({
   return (
     <svg
       role="img"
-      aria-label="Kettu"
+      aria-label="Mori"
       viewBox={`0 0 ${g.width} ${g.height}`}
       width={g.width * scale}
       height={g.height * scale}

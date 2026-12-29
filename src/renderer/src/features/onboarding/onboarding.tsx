@@ -1,5 +1,4 @@
-// The first run on a fresh install: Welcome, the choice between a Kettu account and self-hosted,
-// signing in for the account, and the agents found on this computer. Loaded only while it shows.
+// First-run setup uses the controller's SSH connections or its local coding agents.
 
 import './onboarding.css'
 import { useEffect, useState, type ReactNode } from 'react'
@@ -12,32 +11,21 @@ import {
   Alert02Icon,
   ArrowLeft01Icon,
   ArrowRight01Icon,
-  ArrowUpRight01Icon,
-  BrowserIcon,
   CheckmarkCircle02Icon,
-  CloudIcon,
   ComputerTerminal01Icon,
-  Globe02Icon,
-  Home01Icon,
-  InformationCircleIcon,
-  Link01Icon,
-  Notification01Icon,
+  Folder01Icon,
   RefreshIcon,
   SecurityCheckIcon,
-  SquareLock02Icon,
-  UserCircleIcon,
-  Wifi01Icon,
+  ServerStack02Icon,
 } from '@hugeicons/core-free-icons'
 import type { AgentStatus } from '@shared/agent-host'
-import type { AccountStatus } from '@shared/account'
+import type { HostStatus } from '@shared/remote/hosts'
 import type { OnboardingStep } from '@shared/settings'
-import sceneAccountDay from '@renderer/assets/onboarding/scene-account-day.webp'
-import sceneAccountNight from '@renderer/assets/onboarding/scene-account-night.webp'
-import sceneSelfHostedDay from '@renderer/assets/onboarding/scene-self-hosted-day.webp'
-import sceneSelfHostedNight from '@renderer/assets/onboarding/scene-self-hosted-night.webp'
 import { Icon } from '@renderer/components/affect/app-shell'
 import { AgentTile } from '@renderer/components/agents/agent-mark'
 import { BrandIcon } from '@renderer/components/brand'
+import { lazySoon } from '@renderer/components/lazy-part'
+import { PartBoundary } from '@renderer/components/part-boundary'
 import { Button } from '@renderer/components/ui/button'
 import { RingSpinner } from '@renderer/components/ui/spinner'
 import { toast } from '@renderer/components/ui/toast'
@@ -46,14 +34,12 @@ import { useGuideStatuses } from '@renderer/features/session/new-session/guide-s
 import { agentLine } from '@renderer/features/session/new-session/picker'
 import { startAgain } from '@renderer/features/session/new-session/start-again'
 import { agentNeed } from '@renderer/features/session/new-session/start-options'
-import { SelfHostedMark } from '@renderer/features/settings/cloud-section'
 import { Language } from '@renderer/features/settings/general-controls'
+import { openComputerSettings } from '@renderer/features/settings/host-sections'
 import { useLimitView } from '@renderer/hooks/use-limit-view'
 import { errorMessage } from '@renderer/lib/host'
 import { hasCaptionButtons } from '@renderer/lib/platform'
 import { resolveAgentSourceStatus } from '@shared/agent-availability'
-import { cancelSignIn, signIn, useAccountStore } from '@renderer/stores/account'
-import { OnboardingStar } from '@renderer/features/github-star/star-prompts'
 import { OnboardingMigrationStrip } from '@renderer/features/migration/onboarding-migration-strip'
 import { useHostModelProviders } from '@renderer/stores/agent-providers'
 import { useAgentsStore } from '@renderer/stores/agents'
@@ -63,63 +49,61 @@ import {
   resolveOnboardingAgentsStep,
   selectOnboardingAgents,
 } from './agents-step'
-import { AgentsStage, BrowserStage, CloudDiagram, FoxStage, NoAgentsStage } from './stage'
+import { AgentsStage, WelcomeStage, NoAgentsStage } from './stage'
 
-type Choice = 'account' | 'self-hosted'
+const AddHostDialog = lazySoon(() =>
+  import('@renderer/features/settings/host-add').then((module) => ({
+    default: module.AddHostDialog,
+  })),
+)
 
-// --duration-slow and --ease-out-quart, as the launch cover fades.
+type Workspace = 'remote' | 'local'
+type Step = Exclude<OnboardingStep, 'sign-in'>
 const SLOW = 0.3
 const LEAVE_DELAY = 0.14
 const EASE = [0.165, 0.84, 0.44, 1] as const
-// The blur rise a session's blocks enter with.
 const RISE = {
-  initial: { opacity: 0, y: 4, filter: 'blur(4px)' },
-  animate: { opacity: 1, y: 0, filter: 'blur(0px)' },
-  transition: { duration: 0.32, ease: [0.22, 1, 0.36, 1] as const },
-}
-
-function save(patch: Parameters<ReturnType<typeof useSettingsStore.getState>['update']>[0]) {
-  void useSettingsStore
-    .getState()
-    .update(patch)
-    .catch((error: unknown) => toast(errorMessage(error), undefined, { tone: 'warning' }))
+  initial: { opacity: 0, y: 4 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.32, ease: EASE },
 }
 
 export default function Onboarding() {
   const { t } = useTranslation('onboarding')
   const saved = useSettingsStore((s) => s.settings.onboarding.step)
-  const cloud = useSettingsStore((s) => s.settings.cloud.enabled)
-  const [step, setStep] = useState<OnboardingStep>(saved)
-  // An onboarding resumed past the choice keeps the one made; a fresh one has none yet.
-  const [choice, setChoice] = useState<Choice | null>(
-    saved === 'sign-in' || saved === 'agents' ? (cloud ? 'account' : 'self-hosted') : null,
-  )
-
-  const go = (next: OnboardingStep) => {
-    setStep(next)
-    save({ onboarding: { step: next } })
-  }
-  const finish = () => save({ onboarding: { done: true } })
-  const count = choice === 'self-hosted' ? 3 : 4
+  // Previous previews could leave onboarding on the removed upstream account page.
+  const [step, setStep] = useState<Step>(saved === 'sign-in' ? 'choose' : saved)
+  const [workspace, setWorkspace] = useState<Workspace>('remote')
+  const [connecting, setConnecting] = useState<boolean | null>(null)
   const present = useIsPresent()
+  const update = useSettingsStore((s) => s.update)
+  const save = (patch: Parameters<typeof update>[0]) =>
+    update(patch).catch((error: unknown) => {
+      toast(errorMessage(error), undefined, { tone: 'warning' })
+      throw error
+    })
+  const go = (next: Step) => {
+    setStep(next)
+    void save({ onboarding: { step: next } }).catch(() => {})
+  }
+  const finish = () => save({ onboarding: { done: true }, cloud: { enabled: false } })
+  const added = async (host: HostStatus) => {
+    await finish()
+    openComputerSettings(host.id)
+  }
 
   return (
     <motion.div
       data-kettu-region="onboarding"
       className="kob app-region-drag"
-      // Windows and Linux draw their window controls over the page's top band.
       data-band={hasCaptionButtons ? '' : undefined}
       role="dialog"
       aria-modal="true"
       aria-label={t('label')}
-      // Leaving, the content steps aside and the stage's picture of New session grows toward the
-      // real one (onboarding.css), which grows in beneath (kettu-arrive in styles/affect.css); the
-      // page itself fades once they are under way.
       data-leaving={present ? undefined : ''}
       exit={{ opacity: 0 }}
       transition={{ duration: SLOW, ease: EASE, delay: prefersReducedMotion() ? 0 : LEAVE_DELAY }}
     >
-      {/* The steps cross: the next rises in while the last fades, so none waits on the other. */}
       <AnimatePresence initial={false}>
         <motion.div
           key={step}
@@ -131,34 +115,35 @@ export default function Onboarding() {
           {step === 'welcome' && <Welcome onStart={() => go('choose')} />}
           {step === 'choose' && (
             <Choose
-              choice={choice}
-              onChoose={setChoice}
+              workspace={workspace}
+              onChoose={setWorkspace}
               onBack={() => go('welcome')}
-              onContinue={() => {
-                if (!choice) return
-                save({ cloud: { enabled: choice === 'account' } })
-                go(choice === 'account' ? 'sign-in' : 'agents')
-              }}
+              onContinue={() => (workspace === 'remote' ? setConnecting(true) : go('agents'))}
             />
-          )}
-          {step === 'sign-in' && (
-            <SignIn onBack={() => go('choose')} onNext={() => go('agents')} count={count} />
           )}
           {step === 'agents' && (
             <Agents
-              at={count}
-              count={count}
-              onBack={() => go(choice === 'self-hosted' ? 'choose' : 'sign-in')}
-              onFinish={finish}
+              at={3}
+              count={3}
+              onBack={() => go('choose')}
+              onFinish={() => void finish().catch(() => {})}
             />
           )}
         </motion.div>
       </AnimatePresence>
+      {connecting !== null && (
+        <PartBoundary>
+          <AddHostDialog
+            open={connecting}
+            onOpenChange={setConnecting}
+            onAdded={(host) => void added(host).catch(() => {})}
+          />
+        </PartBoundary>
+      )}
     </motion.div>
   )
 }
 
-/** The progress bars of the steps after Welcome, the current one in the control color. */
 function Steps({ at, count }: { at: number; count: number }) {
   const { t } = useTranslation('onboarding')
   return (
@@ -171,7 +156,6 @@ function Steps({ at, count }: { at: number; count: number }) {
   )
 }
 
-/** Content on the left, what it means on the stage at the right. */
 function Split({
   head,
   children,
@@ -185,8 +169,6 @@ function Split({
 }) {
   return (
     <div className="kob-split">
-      {/* Before the content: drag regions apply in page order, and the stage's pictures reach
-          under the left column, where they would turn its buttons back into the drag region. */}
       <aside className="kob-stage" aria-hidden>
         {stage}
       </aside>
@@ -211,13 +193,11 @@ function BackButton({ onClick }: { onClick: () => void }) {
   )
 }
 
-// ---- Welcome
-
 function Welcome({ onStart }: { onStart: () => void }) {
   const { t } = useTranslation('onboarding')
   return (
     <Split
-      stage={<FoxStage />}
+      stage={<WelcomeStage />}
       foot={
         <div className="kob-lang" aria-label={t('welcome.language')}>
           <Language />
@@ -242,348 +222,70 @@ function Welcome({ onStart }: { onStart: () => void }) {
   )
 }
 
-// ---- The choice
-
 function Choose({
-  choice,
+  workspace,
   onChoose,
   onBack,
   onContinue,
 }: {
-  choice: Choice | null
-  onChoose: (choice: Choice) => void
+  workspace: Workspace
+  onChoose: (workspace: Workspace) => void
   onBack: () => void
   onContinue: () => void
 }) {
   const { t } = useTranslation('onboarding')
-  const self = choice === 'self-hosted'
-  return (
-    <div className="kob-desk">
-      <div className="kob-card">
-        <div className="kob-scene" data-choice={self ? 'self-hosted' : 'account'}>
-          <img
-            className="kob-scene__img"
-            data-scene="account"
-            data-time="day"
-            src={sceneAccountDay}
-            alt=""
-          />
-          <img
-            className="kob-scene__img"
-            data-scene="account"
-            data-time="night"
-            src={sceneAccountNight}
-            alt=""
-          />
-          <img
-            className="kob-scene__img"
-            data-scene="self-hosted"
-            data-time="day"
-            src={sceneSelfHostedDay}
-            alt=""
-          />
-          <img
-            className="kob-scene__img"
-            data-scene="self-hosted"
-            data-time="night"
-            src={sceneSelfHostedNight}
-            alt=""
-          />
-        </div>
-        <div className="kob-card__in">
-          <Steps at={2} count={self ? 3 : 4} />
-          <h1 className="kob-title">{t('choose.title')}</h1>
-          <p className="kob-lead">{t('choose.lead')}</p>
-          <RadioGroup
-            className="kob-opts"
-            value={choice}
-            onValueChange={(value) => onChoose(value as Choice)}
-            aria-label={t('choose.title')}
-          >
-            <Option
-              value="account"
-              hero={<BrandIcon size={40} />}
-              name={t('choose.account.name')}
-              badge={t('choose.account.badge')}
-              desc={t('choose.account.desc')}
-              tint="fox"
-              items={[
-                [Globe02Icon, t('choose.account.network')],
-                [Notification01Icon, t('choose.account.notifications')],
-                [BrowserIcon, t('choose.account.web')],
-                [Link01Icon, t('choose.account.share')],
-              ]}
-              note={[SquareLock02Icon, t('choose.account.note')]}
-            />
-            <Option
-              value="self-hosted"
-              hero={<SelfHostedMark size={40} />}
-              name={t('choose.selfHosted.name')}
-              desc={t('choose.selfHosted.desc')}
-              tint="snow"
-              items={[
-                [Wifi01Icon, t('choose.selfHosted.network')],
-                [ComputerTerminal01Icon, t('choose.selfHosted.ssh')],
-                [CloudIcon, t('choose.selfHosted.cloudflare')],
-                [UserCircleIcon, t('choose.selfHosted.account')],
-              ]}
-              note={[Home01Icon, t('choose.selfHosted.note')]}
-            />
-          </RadioGroup>
-        </div>
-        <footer className="kob-card__foot">
-          <BackButton onClick={onBack} />
-          <span className="grow" />
-          <Button
-            size="lg"
-            disabled={choice === null}
-            onClick={onContinue}
-            data-testid="onboarding-continue"
-          >
-            {t('continue')}
-          </Button>
-        </footer>
-      </div>
-    </div>
-  )
-}
-
-type IconData = Parameters<typeof Icon>[0]['icon']
-
-function Option({
-  value,
-  hero,
-  name,
-  badge,
-  desc,
-  tint,
-  items,
-  note,
-}: {
-  value: Choice
-  hero: ReactNode
-  name: string
-  badge?: string
-  desc: string
-  tint: 'fox' | 'snow'
-  items: [IconData, string][]
-  note: [IconData, string]
-}) {
-  return (
-    <Radio.Root
-      value={value}
-      render={<div />}
-      className="kob-opt"
-      data-testid={`onboarding-choice-${value}`}
-    >
-      <span className="kob-opt__dot" aria-hidden />
-      <span className="kob-opt__head">
-        <span className="kob-opt__hero">{hero}</span>
-        <span className="kob-opt__text">
-          <b>
-            {name}
-            {badge && <span className="kob-badge">{badge}</span>}
-          </b>
-          <small>{desc}</small>
-        </span>
-      </span>
-      <ul className="kob-opt__list">
-        {items.map(([icon, text]) => (
-          <li key={text}>
-            <span className="kob-gt" data-tint={tint}>
-              <Icon icon={icon} size={14} />
-            </span>
-            {text}
-          </li>
-        ))}
-      </ul>
-      <span className="kob-opt__note">
-        <Icon icon={note[0]} size={13} />
-        {note[1]}
-      </span>
-    </Radio.Root>
-  )
-}
-
-// ---- Sign in
-
-function SignIn({
-  onBack,
-  onNext,
-  count,
-}: {
-  onBack: () => void
-  onNext: () => void
-  count: number
-}) {
-  const { t } = useTranslation('onboarding')
-  const { t: ts } = useTranslation('settings')
-  const status = useAccountStore((s) => s.status)
-  const state = signInState(status)
-
-  if (status?.state === 'signed-in') {
-    const { account, plan, usage, manageUrl } = status
-    return (
-      <Split
-        head={<Steps at={3} count={count} />}
-        stage={<CloudDiagram signedIn={account.name ?? account.email} />}
-        foot={
-          <>
-            <BackButton onClick={onBack} />
-            <span className="grow" />
-            <Button size="lg" autoFocus onClick={onNext}>
-              {t('continue')}
-            </Button>
-          </>
-        }
-      >
-        <h1 className="kob-title">{t('signIn.doneTitle')}</h1>
-        <p className="kob-lead">{t('signIn.doneLead')}</p>
-        <div className="kob-panel kob-account">
-          <div className="kob-account__top">
-            {account.avatar ? (
-              <img className="kob-avatar" src={account.avatar} alt="" />
-            ) : (
-              <span className="kob-avatar" aria-hidden>
-                {(account.name ?? account.email).slice(0, 1).toUpperCase()}
-              </span>
-            )}
-            <span className="kob-account__who">
-              <b>{account.name ?? account.email}</b>
-              {account.name && <small>{account.email}</small>}
-            </span>
-          </div>
-          {plan && usage && (
-            <div className="kob-account__row">
-              <span className="grow">{t('signIn.devices')}</span>
-              <span>
-                {t('signIn.devicesUsed', {
-                  used: usage.devices,
-                  max: plan.maxDevices === null ? '∞' : plan.maxDevices,
-                })}
-              </span>
-              <span className="kob-meter">
-                <i
-                  style={{
-                    width: `${
-                      plan.maxDevices === null
-                        ? usage.devices > 0
-                          ? 12
-                          : 0
-                        : plan.maxDevices > 0
-                          ? Math.min(100, (usage.devices / plan.maxDevices) * 100)
-                          : usage.devices > 0
-                            ? 100
-                            : 0
-                    }%`,
-                  }}
-                />
-              </span>
-            </div>
-          )}
-          <div className="kob-account__row">
-            <span className="grow">{t('signIn.manage')}</span>
-            <a
-              className="kob-link app-region-no-drag"
-              href={manageUrl}
-              target="_blank"
-              rel="noreferrer"
-            >
-              {t('signIn.open')}
-              <Icon icon={ArrowUpRight01Icon} size={12} />
-            </a>
-          </div>
-        </div>
-      </Split>
-    )
-  }
-
-  const failure = status?.state === 'signed-out' ? status.failure : null
   return (
     <Split
-      head={<Steps at={3} count={count} />}
-      stage={
-        <BrowserStage
-          page={
-            state === 'waiting' ? 'confirm' : failure === 'device-limit' ? 'devices' : 'sign-in'
-          }
-        />
+      head={<Steps at={2} count={3} />}
+      stage={<WelcomeStage />}
+      foot={
+        <>
+          <BackButton onClick={onBack} />
+          <span className="grow" />
+          <Button size="lg" onClick={onContinue} data-testid="onboarding-continue">
+            {t(workspace === 'remote' ? 'choose.connect' : 'continue')}
+            <Icon icon={ArrowRight01Icon} size={14} />
+          </Button>
+        </>
       }
-      foot={<BackButton onClick={onBack} />}
     >
-      <h1 className="kob-title">{t('signIn.title')}</h1>
-      <p className="kob-lead">{t('signIn.lead')}</p>
-      {state === 'waiting' ? (
-        <div className="kob-panel kob-wait" role="status">
-          <div className="kob-wait__row">
-            <RingSpinner />
-            <span>
-              <b>{t('signIn.waiting')}</b>
-              <small>{t('signIn.waitingHint')}</small>
+      <h1 className="kob-title">{t('choose.title')}</h1>
+      <p className="kob-lead">{t('choose.lead')}</p>
+      <RadioGroup
+        className="kob-opts"
+        value={workspace}
+        onValueChange={(next) => onChoose(next as Workspace)}
+        aria-label={t('choose.title')}
+      >
+        {(['remote', 'local'] as const).map((kind) => (
+          <Radio.Root
+            key={kind}
+            value={kind}
+            render={<div />}
+            className="kob-opt"
+            data-testid={`onboarding-choice-${kind}`}
+          >
+            <span className="kob-opt__head">
+              <Icon
+                icon={kind === 'remote' ? ServerStack02Icon : ComputerTerminal01Icon}
+                size={24}
+              />
+              <span>
+                <b>{t(`choose.${kind}.name`)}</b>
+                <small>{t(`choose.${kind}.description`)}</small>
+              </span>
             </span>
-          </div>
-          <div className="kob-wait__actions">
-            <Button variant="outline" size="sm" onClick={() => void reopen()}>
-              <Icon icon={ArrowUpRight01Icon} size={13} />
-              {t('signIn.openAgain')}
-            </Button>
-            <Button variant="ghost" size="sm" onClick={() => void cancelSignIn()}>
-              {t('signIn.cancel')}
-            </Button>
-          </div>
-        </div>
-      ) : failure ? (
-        <>
-          <div className="kob-notice" role="alert">
-            <Icon icon={Alert02Icon} size={16} />
-            <span>
-              <b>{t('signIn.failed')}</b>
-              <p>{ts(`account.failures.${failure}`)}</p>
+            <span className="kob-opt__note">
+              <Icon icon={Folder01Icon} size={14} />
+              {t(`choose.${kind}.note`)}
             </span>
-          </div>
-          <div className="kob-cta">
-            <Button size="lg" onClick={() => void signIn()}>
-              {t('signIn.retry')}
-            </Button>
-            <Button variant="ghost" size="lg" onClick={onNext}>
-              {t('signIn.later')}
-            </Button>
-          </div>
-        </>
-      ) : (
-        <>
-          <div className="kob-cta">
-            <Button size="lg" autoFocus onClick={() => void signIn()}>
-              {t('signIn.browser')}
-              <Icon icon={ArrowUpRight01Icon} size={14} />
-            </Button>
-            <Button variant="ghost" size="lg" onClick={onNext}>
-              {t('signIn.later')}
-            </Button>
-          </div>
-          <p className="kob-fine">
-            <Icon icon={InformationCircleIcon} size={13} />
-            {t('signIn.fine')}
-          </p>
-        </>
-      )}
+          </Radio.Root>
+        ))}
+      </RadioGroup>
+      <p className="kob-fine">{t('choose.accountFree')}</p>
     </Split>
   )
 }
-
-function signInState(status: AccountStatus | null): 'idle' | 'waiting' | 'done' {
-  if (status?.state === 'signing-in') return 'waiting'
-  if (status?.state === 'signed-in') return 'done'
-  return 'idle'
-}
-
-// Opens the sign-in page again: the open one is dropped, as its loopback port closes.
-async function reopen(): Promise<void> {
-  await cancelSignIn()
-  await signIn()
-}
-
-// ---- Agents
 
 function Agents({
   at,
@@ -606,7 +308,7 @@ function Agents({
     })),
   )
   const visibleAgents = useAgentsStore(useShallow(selectOnboardingAgents))
-  const { phase, agents, started, error, canSkip, canStart } = resolveOnboardingAgentsStep(
+  const { phase, agents, started, error, canStart } = resolveOnboardingAgentsStep(
     loaded,
     loadStatus,
     loadError,
@@ -650,11 +352,9 @@ function Agents({
         <>
           <BackButton onClick={onBack} />
           <span className="grow" />
-          {canSkip && (
-            <Button variant="outline" size="lg" onClick={onFinish} data-testid="onboarding-skip">
-              {t('agents.skip')}
-            </Button>
-          )}
+          <Button variant="outline" size="lg" onClick={onFinish} data-testid="onboarding-skip">
+            {t('agents.skip')}
+          </Button>
           <Button size="lg" disabled={!canStart} onClick={onFinish} data-testid="onboarding-finish">
             {t('agents.start')}
             <Icon icon={ArrowRight01Icon} size={14} />
@@ -728,7 +428,6 @@ function Agents({
                 <Icon icon={CheckmarkCircle02Icon} size={13} />
                 {t('agents.note')}
               </p>
-              <OnboardingStar />
             </>
           )}
         </>

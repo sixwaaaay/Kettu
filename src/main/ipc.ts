@@ -1402,7 +1402,7 @@ export function registerIpcHandlers({
         ? {
             filters: [
               {
-                name: 'Kettu Migration / Bot Export (.zip, .json, .md)',
+                name: 'Mori Migration / Bot Export (.zip, .json, .md)',
                 extensions: ['zip', 'json', 'md'],
               },
             ],
@@ -2491,7 +2491,7 @@ export function registerIpcHandlers({
   handle('browser:set-session-engine', 2, (_, id, engine) => {
     const page = sessionId(id)
     if (browserViews.isReadOnly(page) && engine !== 'builtin') {
-      throw new Error('Isolated Bot sessions must use Kettu built-in browser')
+      throw new Error('Isolated Bot sessions must use Mori built-in browser')
     }
     if (!(SESSION_BROWSER_ENGINES as readonly unknown[]).includes(engine)) {
       throw new Error('A session browser engine must be builtin, extension or autoconnect')
@@ -2506,7 +2506,7 @@ export function registerIpcHandlers({
   handle('browser:set-session-extension-instance', 2, (_, id, instanceId) => {
     const page = sessionId(id)
     if (browserViews.isReadOnly(page)) {
-      throw new Error('Isolated Bot sessions must use Kettu built-in browser')
+      throw new Error('Isolated Bot sessions must use Mori built-in browser')
     }
     const state = externalBrowser.setSessionExtensionInstance(page, externalInstanceId(instanceId))
     onLocalBrowserBound?.(page)

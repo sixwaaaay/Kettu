@@ -734,7 +734,7 @@ export function startRemoteHost(
   const clientForwards = new PluginForwardsManager({
     openDataStream,
     isBlockedLocalPort: isBlockedForwardPort,
-    pluginNameOf: () => 'Kettu',
+    pluginNameOf: () => 'Mori',
     viaOfHost: (hostId) => {
       const entry = client?.list().find((host) => host.id === hostId)
       return entry?.connection.state === 'online' && 'address' in entry.connection

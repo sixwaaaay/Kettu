@@ -128,24 +128,24 @@ const WORKFLOW_FIELD = {
   minLength: 1,
   maxLength: WORKFLOW_FILE_BYTES,
   description:
-    'Instead of path, the whole workflow.yaml of a task’s workflow Kettu asked you to publish, ' +
-    'with from_task: Kettu keeps it in that task’s folder, so write no file of your own.',
+    'Instead of path, the whole workflow.yaml of a task’s workflow Mori asked you to publish, ' +
+    'with from_task: Mori keeps it in that task’s folder, so write no file of your own.',
 } as const
 
 const FROM_TASK_FIELD = {
   type: 'string',
   maxLength: TASK_ID_CHARS,
   description:
-    'For a workflow made general from the one a task ran on, that task’s id, as Kettu gave it ' +
+    'For a workflow made general from the one a task ran on, that task’s id, as Mori gave it ' +
     'when it asked you to publish: the card compares the two.',
 } as const
 
 export const MARKET_TOOLS: Tool[] = [
   {
     name: MARKET_CHECK,
-    title: 'Check a folder for the Kettu Marketplace',
+    title: 'Check a folder for the public extension catalog',
     description:
-      'Checks a folder before it is published to the Kettu Marketplace, uploading nothing. It ' +
+      'Checks a folder before it is published to the public extension catalog, uploading nothing. It ' +
       'tells what the folder is (a skill with SKILL.md, a workflow with workflow.yaml and an ' +
       'optional README.md, an MCP server with server.json, an MCP bundle .mcpb file, or a ' +
       'plugin with plugin.json), its name, description and version, the files that would ' +
@@ -160,7 +160,7 @@ export const MARKET_TOOLS: Tool[] = [
       'workflow.yaml the workflow format refuses, too many files or a secret in a file. A ' +
       'Claude Code or Codex plugin is not published as it is: convert it with ' +
       'marketplace_convert. Fix the problems, then check again. Pass path, or for a task’s ' +
-      'workflow Kettu asked you to publish, workflow and from_task.',
+      'workflow Mori asked you to publish, workflow and from_task.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -174,11 +174,11 @@ export const MARKET_TOOLS: Tool[] = [
   },
   {
     name: MARKET_CONVERT,
-    title: 'Convert a Claude Code or Codex plugin to a Kettu plugin',
+    title: 'Convert a Claude Code or Codex plugin to a Mori plugin',
     description:
-      'Turns the Claude Code or Codex plugin in a folder into a Kettu plugin and writes it to a ' +
+      'Turns the Claude Code or Codex plugin in a folder into a Mori plugin and writes it to a ' +
       'new folder next to it, leaving the original as it is. Skills are copied as they are, MCP ' +
-      'servers are written in the standard form, commands become Kettu commands and agents ' +
+      'servers are written in the standard form, commands become Mori commands and agents ' +
       'become roles. Hooks do not come over: the result names each one left out and why, and ' +
       'so it does anything else it could not carry. Then check the new folder with ' +
       'marketplace_check and publish it; the user reviews what was converted in the publish ' +
@@ -200,9 +200,9 @@ export const MARKET_TOOLS: Tool[] = [
   },
   {
     name: MARKET_PUBLISH,
-    title: 'Publish to the Kettu Marketplace',
+    title: 'Publish to the public extension catalog',
     description:
-      'Publishes a folder to the Kettu Marketplace, as a new listing or as a new version of one ' +
+      'Publishes a folder to the public extension catalog, as a new listing or as a new version of one ' +
       'the user published. Check it with marketplace_check first. The user confirms every ' +
       'publish in a card in this session, which waits up to 10 minutes; nothing is uploaded ' +
       'until they press Publish. In Full access it is published at once with no card, and in ' +
@@ -217,7 +217,7 @@ export const MARKET_TOOLS: Tool[] = [
       'user it waits for review, and do not publish it again. An MCP server takes the version ' +
       'in its manifest; a skill or a workflow gets 1.0.0 first, then the next patch version ' +
       'unless you pass one. For a new version, write short notes on what changed. Pass path, or ' +
-      'for a task’s workflow Kettu asked you to publish, workflow and from_task.',
+      'for a task’s workflow Mori asked you to publish, workflow and from_task.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -260,7 +260,7 @@ export const MARKET_TOOLS: Tool[] = [
     name: MARKET_MINE,
     title: 'List what the user published',
     description:
-      'Lists what the user published to the Kettu Marketplace: each listing’s name, kind, who ' +
+      'Lists what the user published to the public extension catalog: each listing’s name, kind, who ' +
       'can see it, versions, installs and whether it was taken down, and the drafts waiting to ' +
       'be published. A version is live, withdrawn, held for review (stored, not listed until it ' +
       'is reviewed, with the matched rules and files) or not approved, with the reason it gave.',
@@ -269,9 +269,9 @@ export const MARKET_TOOLS: Tool[] = [
   },
   {
     name: MARKET_UNLIST,
-    title: 'Unlist from the Kettu Marketplace',
+    title: 'Unlist from the public extension catalog',
     description:
-      'Takes a public listing the user published out of the Kettu Marketplace: it is no longer ' +
+      'Takes a public listing the user published out of the public extension catalog: it is no longer ' +
       'listed and gets no new installs, while people who have it keep it and its updates. For a ' +
       'private listing, use marketplace_delete instead. The user confirms it in a card in this ' +
       'session, which waits up to 10 minutes; in Full access and Auto it is done at once. ' +
@@ -298,7 +298,7 @@ export const MARKET_TOOLS: Tool[] = [
     title: 'Delete a private Marketplace listing',
     description:
       'Permanently deletes a private (visibility: private) listing the user published to the ' +
-      'Kettu Marketplace and frees its cloud storage. Only private listings can be deleted with ' +
+      'public extension catalog and frees its cloud storage. Only private listings can be deleted with ' +
       'this tool; for a public listing, use marketplace_unlist instead. The user confirms it in a ' +
       'card in this session, which waits up to 10 minutes; in Full access it is done at once. ' +
       'This call returns within a minute: if ' +
@@ -475,7 +475,7 @@ function targetOf(o: Record<string, unknown>): Target {
   const given = text(o, 'path', PATH_CHARS, false)
   const fromTask = text(o, 'from_task', TASK_ID_CHARS, false)
   if (fromTask !== null && !TASK_ID.test(fromTask)) {
-    throw invalid('from_task must be a task id as Kettu gave it.')
+    throw invalid('from_task must be a task id as Mori gave it.')
   }
   const workflow = o.workflow
   if (workflow === undefined || workflow === null) {
@@ -489,7 +489,7 @@ function targetOf(o: Record<string, unknown>): Target {
   if (Buffer.byteLength(workflow, 'utf8') > WORKFLOW_FILE_BYTES) {
     throw invalid(`workflow must be at most ${WORKFLOW_FILE_BYTES / 1024} KB.`)
   }
-  if (fromTask === null) throw invalid('workflow needs from_task, the task Kettu asked about.')
+  if (fromTask === null) throw invalid('workflow needs from_task, the task Mori asked about.')
   return { path: null, workflow, fromTask }
 }
 
@@ -655,7 +655,7 @@ export class MarketTools {
       if (!this.deps.account()) {
         throw new Refusal(
           'signed_out',
-          'The Kettu Marketplace needs this computer signed in to a Kettu account with Kettu’s ' +
+          'The public extension catalog needs this computer signed in to an upstream application account with Mori’s ' +
             'cloud services on. Ask the user to sign in in Settings › Account.',
         )
       }
@@ -925,7 +925,7 @@ export class MarketTools {
     if (!folder) {
       throw new Refusal(
         'not_found',
-        `Kettu has no workflow of task ${target.fromTask} to publish. Pass the task id Kettu gave ` +
+        `Mori has no workflow of task ${target.fromTask} to publish. Pass the task id Mori gave ` +
           'when it asked you to publish.',
       )
     }
@@ -1127,7 +1127,7 @@ export class MarketTools {
       } else if (plan.mine) {
         lines.push('It would be a new listing.')
       } else if (plan.mineError) {
-        lines.push(`Kettu could not read the user’s listings: ${plan.mineError}`)
+        lines.push(`Mori could not read the user’s listings: ${plan.mineError}`)
       }
     }
     if (problems.length > 0) {
@@ -1135,7 +1135,7 @@ export class MarketTools {
     }
     if (check.convertible) {
       lines.push(
-        'Call marketplace_convert with this path for a Kettu plugin made from it, written to a ' +
+        'Call marketplace_convert with this path for a Mori plugin made from it, written to a ' +
           'new folder next to this one, which stays as it is. Then check that folder.',
       )
     }
@@ -1228,7 +1228,7 @@ export class MarketTools {
     if (!plan.mine) {
       throw new Refusal(
         'refused',
-        `Nothing was uploaded: ${plan.mineError ?? 'Kettu could not read the user’s listings.'}`,
+        `Nothing was uploaded: ${plan.mineError ?? 'Mori could not read the user’s listings.'}`,
       )
     }
     const prepared = await this.askOf(plan, args.visibility, args.notes, args)
@@ -1303,7 +1303,7 @@ export class MarketTools {
       throw new Refusal(
         'refused',
         [
-          `The Kettu Marketplace refused it, and it is kept as a draft: ${message}`,
+          `The public extension catalog refused it, and it is kept as a draft: ${message}`,
           ...problems.map(problemLine),
         ].join('\n'),
         problems,
@@ -1831,7 +1831,7 @@ export class MarketTools {
     }))
     const lines =
       listings.length === 0
-        ? ['The user has published nothing to the Kettu Marketplace yet.']
+        ? ['The user has published nothing to the public extension catalog yet.']
         : listings.flatMap((l, i) => {
             const raw = mine.listings[i]!
             const head = `${l.listing} (${l.id}): ${l.name}, ${l.kind}, ${l.visibility}, version ${l.current ?? 'none live'}, ${l.installs.total} installs${l.takenDown ? ', taken down' : ''}${reviewText(raw)}`
@@ -1960,7 +1960,7 @@ export class MarketTools {
         message: userText(error.failure),
         problems: [],
       })
-      throw new Refusal('refused', `The Kettu Marketplace did not unlist it: ${message}`)
+      throw new Refusal('refused', `The public extension catalog did not unlist it: ${message}`)
     }
     this.deps.settle(caller.sessionId, entryId, { kind: 'unlisted' })
     this.deps.changed()
@@ -2072,7 +2072,7 @@ export class MarketTools {
         message: userText(error.failure),
         problems: [],
       })
-      throw new Refusal('refused', `The Kettu Marketplace did not delete it: ${message}`)
+      throw new Refusal('refused', `The public extension catalog did not delete it: ${message}`)
     }
     await this.deps.drafts.forget(listing.id)
     this.deps.settle(caller.sessionId, entryId, { kind: 'deleted' })
@@ -2268,7 +2268,7 @@ function stillWaiting(job: CardJob): CallToolResult {
         : `The user has not answered the card to unlist ${job.name} yet, and it stays listed. ${again} to keep waiting on the same card; it shows no second one.`
   return {
     content: [
-      { type: 'text', text: `${text} If your turn ends first, Kettu tells you the outcome.` },
+      { type: 'text', text: `${text} If your turn ends first, Mori tells you the outcome.` },
     ],
     structuredContent: { waiting: true, confirmed: job.confirmed },
   }
@@ -2324,7 +2324,7 @@ function pluginLines(plugin: NonNullable<FolderCheck['plugin']>): string[] {
 
 /** What a conversion made, carried over and left out, for the agent. */
 function convertedLines({ path: folder, name, conversion }: PluginConverted): string[] {
-  const lines = [`Converted to the Kettu plugin "${name}", written to ${folder}.`]
+  const lines = [`Converted to the Mori plugin "${name}", written to ${folder}.`]
   const carried = conversion.carried.map((group) => `${group.items.length} ${group.label}`)
   lines.push(
     carried.length > 0 ? `Carried over: ${carried.join(', ')}.` : 'Nothing was carried over.',
@@ -2405,7 +2405,7 @@ function serviceText(failure: MarketFailure): string {
   switch (failure.code) {
     case 'signed_out':
     case 'unauthorized':
-      return 'This computer is not signed in to a Kettu account, or Kettu’s cloud services are off.'
+      return 'This computer is not signed in to an upstream application account, or Mori’s cloud services are off.'
     case 'storage_full':
       return 'The account’s cloud storage is full, which a listing for only the user counts against.'
     case 'too_many_listings':

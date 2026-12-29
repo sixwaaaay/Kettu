@@ -418,9 +418,9 @@ function WorkflowDiscoverCard({
   const { name } = useInstalledText().workflow(entry)
   const kettu = kettuPublisher(entry)
   const publisher = kettu
-    ? 'Kettu'
+    ? kettu
     : entry.origin?.kind === 'community'
-      ? formatPublisherLabel(entry.origin.handle, false)
+      ? formatPublisherLabel(entry.origin.handle)
       : t('workflow.by.you')
   const open = () => openMarketplace({ item: itemKey({ kind: 'workflow', id: entry.id }), tab })
   const { update } = useWorkflowStanding(entry)
@@ -497,7 +497,7 @@ function CommunityItemCard({
   const { t } = useTranslation('marketplace')
   const { name, description } = useListingText(item)
   const open = () => openMarketplace({ item: itemKey({ kind: 'community', id: item.id }), tab })
-  const publisher = formatPublisherLabel(item.handle, item.official)
+  const publisher = formatPublisherLabel(item.handle)
   const kindKey = COMMUNITY_KIND_KEY[item.kind]
 
   return (
@@ -814,7 +814,7 @@ function NativePluginDiscoverCard({
         tile={<NativePluginIcon id={plugin.id} size="row" />}
         name={text.title}
         verified={plugin.manifest.official}
-        publisher={plugin.manifest.official ? 'Kettu' : plugin.manifest.publisher}
+        publisher={plugin.manifest.publisher}
         kindLabel={hideKind ? null : t('kind.plugin')}
         description={text.summary ?? text.description ?? null}
         onOpen={open}

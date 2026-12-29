@@ -192,7 +192,7 @@ export function betaApprovalPercent(summary: BetaVerificationSummary): number {
 }
 
 export type UpdateState =
-  | { kind: 'off'; reason: 'development' | 'unsupported' }
+  | { kind: 'off'; reason: 'disabled' | 'development' | 'unsupported' }
   | { kind: 'idle'; checkedAt: number | null } // up to date, or not checked yet
   | { kind: 'checking'; manual: boolean }
   | { kind: 'available'; version: string; mode: 'install' | 'link' } // found, not downloading
@@ -840,8 +840,8 @@ export function normalizeReleaseVersion(value: unknown): string | null {
   return RELEASE_VERSION_PATTERN.test(normalized) ? normalized : null
 }
 
-export const RELEASES_URL = 'https://github.com/KettuAI/Kettu/releases'
-export const GITHUB_RELEASES_LIST_API_URL = 'https://api.github.com/repos/KettuAI/Kettu/releases'
+export const RELEASES_URL = 'https://github.com/sixwaaaay/Kettu/releases'
+export const GITHUB_RELEASES_LIST_API_URL = 'https://api.github.com/repos/sixwaaaay/Kettu/releases'
 export const GITHUB_RELEASE_API_URL = `${GITHUB_RELEASES_LIST_API_URL}/tags`
 
 export function releaseUrl(version: string): string {
@@ -853,7 +853,7 @@ export function releaseUrl(version: string): string {
 export function releaseCompareUrl(fromVersion: string, toVersion: string): string {
   const from = normalizeReleaseVersion(fromVersion) ?? fromVersion.replace(/^v/i, '')
   const to = normalizeReleaseVersion(toVersion) ?? toVersion.replace(/^v/i, '')
-  return `https://github.com/KettuAI/Kettu/compare/v${encodeURIComponent(from)}...v${encodeURIComponent(to)}`
+  return `https://github.com/sixwaaaay/Kettu/compare/v${encodeURIComponent(from)}...v${encodeURIComponent(to)}`
 }
 
 export function releaseApiUrl(version: string): string {
@@ -863,7 +863,7 @@ export function releaseApiUrl(version: string): string {
 }
 
 export function releaseIssueUrl(number: number | string): string {
-  return `https://github.com/KettuAI/Kettu/issues/${number}`
+  return `https://github.com/sixwaaaay/Kettu/issues/${number}`
 }
 
 /** Where the in-app release notes modal was opened from, controlling header badges, error copy, and footer CTAs. */
@@ -1194,6 +1194,9 @@ export function deriveAboutUpdatesSummary(input: AboutUpdatesSummaryInput): Abou
         checkedAt: null,
       }
     case 'off':
+      if (state.reason === 'disabled') {
+        return { kind: 'none', showDot: false, highlight: false, checkedAt: null }
+      }
       return {
         kind: state.reason === 'development' ? 'offDevelopment' : 'offPackageManager',
         showDot: false,

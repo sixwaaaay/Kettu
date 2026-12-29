@@ -219,7 +219,7 @@ export function createDaemonAccountAttacher(deps: {
         ...(await sealToken(params.refreshToken, deps.cipher)),
       })
       await deps.account.reload()
-      deps.log.info(`Attached Kettu account ${params.account.id} via paired device`)
+      deps.log.info(`Attached upstream application account ${params.account.id} via paired device`)
       return { status: 'attached', accountId: params.account.id, clientId: null }
     })
     queue = run.then(

@@ -69,7 +69,7 @@
       "quotaHighReset": "{{name}} plan limit at {{percent}}% (resets in {{reset}})",
       "quotaReached": "{{name}} plan limit reached",
       "quotaAction": "View usage",
-      "updateReady": "Kettu {{version}} is ready to install",
+      "updateReady": "Mori {{version}} is ready to install",
       "updateAction": "Install update",
       "dismiss": "Dismiss"
     },

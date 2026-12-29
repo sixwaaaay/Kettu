@@ -11,9 +11,9 @@ import { isAbsolutePath } from '../paths'
 
 /** The app's data folder, a development build's, and the one of Kettu without its app. */
 const APP_FOLDERS = [
-  'Kettu',
-  'Kettu Dev',
-  'Kettu Daemon',
+  'Mori',
+  'Mori Dev',
+  'Mori Daemon',
   'kettu',
   'Mori',
   'Mori Dev',

@@ -3,6 +3,7 @@
 // nonce, automatic light/dark Snowfield palette, and immediate URL query stripping.
 
 import { randomBytes } from 'node:crypto'
+import { MORI_MARK_PATHS, MORI_MARK_COLORS } from '@shared/mori-mark'
 import { currentLocale, t } from '../i18n'
 
 export type OAuthLandingKind = 'success' | 'cancelled' | 'failed' | 'expired'
@@ -22,32 +23,13 @@ export interface OAuthLandingResponse {
   headers: Record<string, string>
 }
 
-// Kettu's shaded fox mark (same geometry as renderer/src/assets/kettu-fox.svg, kept self-contained
-// so both Electron's agent host and headless daemon render identically offline).
-const FOX_SVG =
-  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="300 303 648 648">' +
-  '<defs>' +
-  '<linearGradient id="eb" x1="307" y1="336" x2="539" y2="536" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFFDF2"/><stop offset=".47" stop-color="#FFBD6C"/><stop offset="1" stop-color="#F45F12"/></linearGradient>' +
-  '<linearGradient id="ei" x1="326" y1="360" x2="429" y2="606" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFFFF0"/><stop offset=".72" stop-color="#FFC29C"/><stop offset="1" stop-color="#F7854C"/></linearGradient>' +
-  '<linearGradient id="ebr" x1="921" y1="338" x2="711" y2="531" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFF9E3"/><stop offset=".53" stop-color="#FFAD54"/><stop offset="1" stop-color="#E84E12"/></linearGradient>' +
-  '<linearGradient id="eir" x1="915" y1="346" x2="824" y2="616" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFFDF1"/><stop offset=".7" stop-color="#FFC7AA"/><stop offset="1" stop-color="#F27B4A"/></linearGradient>' +
-  '<radialGradient id="ff" cx="640" cy="715" r="260" gradientUnits="userSpaceOnUse" gradientTransform="translate(640 715) scale(1.25 1) translate(-640 -715)"><stop offset="0" stop-color="#FD5011"/><stop offset=".37" stop-color="#FD6B16"/><stop offset=".68" stop-color="#FC9C31"/><stop offset="1" stop-color="#FFE0A0"/></radialGradient>' +
-  '<linearGradient id="wf" x1="620" y1="770" x2="620" y2="915" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FF7A2E" stop-opacity="0"/><stop offset=".69" stop-color="#FDBC86" stop-opacity=".92"/><stop offset="1" stop-color="#FBBE92"/></linearGradient>' +
-  '<linearGradient id="cl" x1="364" y1="622" x2="607" y2="926" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFFCED"/><stop offset=".53" stop-color="#FFDEC2"/><stop offset="1" stop-color="#FFF9EF"/></linearGradient>' +
-  '<linearGradient id="cr" x1="871" y1="620" x2="633" y2="926" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFF9EB"/><stop offset=".57" stop-color="#FFD7BC"/><stop offset="1" stop-color="#FFFCF1"/></linearGradient>' +
-  '</defs>' +
-  '<g transform="translate(3.5 0)">' +
-  '<path d="M328 324.5C353 323.5 493.8 388.3 559.5 494.5 526 560.5 425 635.5 350.5 638.5 311.5 583.8 292.6 489.2 300 408 307.2 358.1 316.5 325.1 328 324.5Z" fill="url(#eb)"/>' +
-  '<path d="M328 324.5C382 369.5 426 446.5 454.5 540.5 425 580 380 617 350.5 638.5 311.5 583.8 292.6 489.2 300 408 307.2 358.1 316.5 325.1 328 324.5Z" fill="url(#ei)"/>' +
-  '<path d="M912 324.5C887 323.5 746.2 388.3 680.5 494.5 714 560.5 815 635.5 889.5 638.5 928.5 583.8 947.4 489.2 940 408 932.8 358.1 923.5 325.1 912 324.5Z" fill="url(#ebr)"/>' +
-  '<path d="M912 324.5C858 369.5 814 446.5 785.5 540.5 815 580 860 617 889.5 638.5 928.5 583.8 947.4 489.2 940 408 932.8 358.1 923.5 325.1 912 324.5Z" fill="url(#eir)"/>' +
-  '<path d="M362 633C417.3 543.8 521.9 488 620 488 718.1 488 822.7 543.8 878 633 882 651 861.6 709.9 847.6 719.9 786.5 754.8 730.1 804.6 687.6 847.9 657.2 879.4 630 928 620 928 610 928 582.8 879.4 552.4 847.9 509.9 804.6 453.5 754.8 392.4 719.9 378.4 709.9 358 651 362 633Z" fill="url(#ff)"/>' +
-  '<path d="M362 633C417.3 543.8 521.9 488 620 488 718.1 488 822.7 543.8 878 633 882 651 861.6 709.9 847.6 719.9 786.5 754.8 730.1 804.6 687.6 847.9 657.2 879.4 630 928 620 928 610 928 582.8 879.4 552.4 847.9 509.9 804.6 453.5 754.8 392.4 719.9 378.4 709.9 358 651 362 633Z" fill="url(#wf)"/>' +
-  '<path d="M360.5 624.5C413.1 605.5 475.4 636.9 512.5 675.5 589.4 755.3 595 844.1 620 922L624 925 626.9 928.8C622.9 929.5 623 929.5 620 929.5 590.6 929.5 568.5 890.1 539.5 860.5 497.5 817.6 443.1 769.4 383.5 735.5 359.9 722.1 339.5 712.3 323.5 700.5 306.7 688.1 309.8 670 319.5 657.5 330.1 643.8 345.8 629.8 360.5 624.5Z" fill="url(#cl)"/>' +
-  '<path d="M879.5 624.5C826.9 605.5 764.6 636.9 727.5 675.5 650.6 755.3 645 844.1 620 922L616 925 613.1 928.8C617.1 929.5 617 929.5 620 929.5 649.4 929.5 671.5 890.1 700.5 860.5 742.5 817.6 796.9 769.4 856.5 735.5 880.1 722.1 900.5 712.3 916.5 700.5 933.3 688.1 930.2 670 920.5 657.5 909.9 643.8 894.2 629.8 879.5 624.5Z" fill="url(#cr)"/>' +
-  '</g></svg>'
-
-const FOX_DATA_URI = `data:image/svg+xml;base64,${Buffer.from(FOX_SVG, 'utf8').toString('base64')}`
+// Inline vector keeps third-party MCP authorization pages independent of network assets.
+const MARK_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><rect width="1024" height="1024" rx="224" fill="#143B32"/>${Object.values(
+  MORI_MARK_PATHS,
+)
+  .map((d, i) => `<path d="${d}" fill="${MORI_MARK_COLORS[i]}"/>`)
+  .join('')}</svg>`
+const MARK_DATA_URI = `data:image/svg+xml;base64,${Buffer.from(MARK_SVG).toString('base64')}`
 
 const NINE_LIT: Record<OAuthLandingKind, readonly number[]> = {
   // Checkmark pattern matching Kettu's NineDots `done`
@@ -362,10 +344,10 @@ export function renderOAuthLanding(options: OAuthLandingOptions): OAuthLandingRe
     '<meta name="viewport" content="width=device-width,initial-scale=1">',
     '<meta name="color-scheme" content="light dark">',
     '<meta name="robots" content="noindex">',
-    `<link rel="icon" type="image/svg+xml" href="${FOX_DATA_URI}">`,
+    `<link rel="icon" type="image/svg+xml" href="${MARK_DATA_URI}">`,
     `<title>${escapeHtml(pageTitle)}</title>`,
     `<style>${STYLE}</style></head><body>`,
-    `<header><div class="brand"><img src="${FOX_DATA_URI}" alt=""><span>Kettu</span></div>`,
+    `<header><div class="brand"><img src="${MARK_DATA_URI}" alt=""><span>Mori</span></div>`,
     `<span class="pill ${options.kind}">${escapeHtml(badge)}</span></header>`,
     `<main><div class="col"><div class="head">`,
     `<div class="status-row">${nineDotsSvg(options.kind)}${serviceChip}</div>`,
@@ -382,7 +364,7 @@ export function renderOAuthLanding(options: OAuthLandingOptions): OAuthLandingRe
     `</div>`,
     `<p id="close-hint" class="hint">${closeHint}</p>`,
     `</div></main>`,
-    `<footer><span>Kettu</span><span class="dot"></span><span class="mono-foot">127.0.0.1</span><span class="dot"></span><span>${footerNote}</span></footer>`,
+    `<footer><span>Mori</span><span class="dot"></span><span class="mono-foot">127.0.0.1</span><span class="dot"></span><span>${footerNote}</span></footer>`,
     `<script nonce="${nonce}">${script}</script>`,
     '</body></html>',
   ].join('')

@@ -62,7 +62,7 @@ export function NativeInstallDialog({
       <SettingsDialogContent className="mx-sheet-dialog">
         <SettingsDialogHeader title={t('get.nativeSheet.title', { name: texts.title })}>
           {t('get.nativeSheet.byline', {
-            publisher: manifest.official ? 'Kettu' : manifest.publisher,
+            publisher: manifest.publisher,
             version: manifest.version,
           })}
         </SettingsDialogHeader>

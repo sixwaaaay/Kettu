@@ -684,9 +684,9 @@ export class WorkflowSuggestions {
     if (!listingId || !item || !item.version) {
       const why =
         catalog.status === 'signed_out'
-          ? ' This host is not signed in to the Kettu Marketplace.'
+          ? ' This host is not signed in to the public extension catalog.'
           : catalog.status === 'unavailable'
-            ? ' The Kettu Marketplace is unavailable.'
+            ? ' The public extension catalog is unavailable.'
             : ''
       throw new SuggestionRefused(
         'not_found',
@@ -759,7 +759,7 @@ export class WorkflowSuggestions {
       else {
         problems.push({
           at: 'tools',
-          message: `${kind === 'mcp' ? 'MCP server' : 'Skill'} "${ref}" is neither installed in Kettu nor one the Kettu Marketplace installs`,
+          message: `${kind === 'mcp' ? 'MCP server' : 'Skill'} "${ref}" is neither installed in Mori nor one the public extension catalog installs`,
         })
       }
     }

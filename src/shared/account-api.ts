@@ -771,7 +771,7 @@ export class AccountApi {
   }
 
   private unexpected(path: string): AccountServiceError {
-    return new AccountServiceError('server_error', `${path} gave an answer Kettu cannot read`, 200)
+    return new AccountServiceError('server_error', `${path} gave an answer Mori cannot read`, 200)
   }
 }
 

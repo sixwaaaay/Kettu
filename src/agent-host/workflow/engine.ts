@@ -3548,7 +3548,7 @@ export class TaskEngine implements TaskSessionHooks {
       `Changed files are not checked against allowed_paths: ${
         checked
           ? 'the paired computer has no record of the files before the step, as outside Git'
-          : 'the paired computer runs a Kettu that cannot report them'
+          : 'the paired computer runs a Mori that cannot report them'
       }: task=${task.id} step=${round.stepId} host=${hostId}`,
     )
     return null
@@ -4887,7 +4887,7 @@ export class TaskEngine implements TaskSessionHooks {
       }
       const hostId = round.hostId!
       const hostName = round.hostName ?? hostId
-      const coordinatorName = remote.selfHostName() || remote.selfHostId() || 'Kettu'
+      const coordinatorName = remote.selfHostName() || remote.selfHostId() || 'Mori'
       round.startedAt = this.now()
       return {
         task,
@@ -5593,7 +5593,7 @@ export class TaskEngine implements TaskSessionHooks {
       sessionId: task.from?.sessionId ?? task.id,
       title: task.title,
       hostId,
-      hostName: this.deps.remote?.selfHostName() || hostId || 'Kettu',
+      hostName: this.deps.remote?.selfHostName() || hostId || 'Mori',
       report: false,
       ...(task.outside ? { outside: true as const } : {}),
     }
@@ -7614,7 +7614,7 @@ export class TaskEngine implements TaskSessionHooks {
       const { reason, detail } = round.stuck
       const outsideText =
         reason === 'paths_outside'
-          ? `This step changed files outside its allowed_paths:\n${detail ?? ''}\n\nUndo those changes before you report the step again; Kettu checks the files once more.`
+          ? `This step changed files outside its allowed_paths:\n${detail ?? ''}\n\nUndo those changes before you report the step again; Mori checks the files once more.`
           : null
       round.stuck = null
       delete round.awaitingUser

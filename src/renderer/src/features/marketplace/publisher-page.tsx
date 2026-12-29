@@ -69,7 +69,7 @@ export function PublisherPage({
   )
   const isVerified = items.some((item) => item.official && item.handle === handle)
   const isKettuPublisher = isVerified && (handle === 'kettu-labs' || handle === 'kettu')
-  const displayName = formatPublisherLabel(handle, isVerified)
+  const displayName = formatPublisherLabel(handle)
   const totalInstalls = useMemo(
     () => items.reduce((sum, item) => sum + (item.installs ?? 0), 0),
     [items],

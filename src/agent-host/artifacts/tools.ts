@@ -115,7 +115,7 @@ export interface ExternalCallerInfo {
 export function projectHint({ transport }: ExternalCallerInfo): string {
   return transport === 'plugin'
     ? 'Name the project in the call: tools.call(name, input, { project }).'
-    : 'Connect from a registered project folder (stdio bridge) or pass the X-Kettu-Project HTTP header.'
+    : 'Connect from a registered project folder (stdio bridge) or pass the X-Mori-Project HTTP header.'
 }
 
 /**
@@ -597,7 +597,7 @@ export const TOOLS: Tool[] = [
     description:
       'Lists the types an artifact can be made from, such as a document, a slide deck, a sheet or a ' +
       'diagram, which ' +
-      "Kettu shows with a viewer of its own and exports, and the templates of the user's plugins, " +
+      "Mori shows with a viewer of its own and exports, and the templates of the user's plugins, " +
       'each of a type and marked with its plugin; read_artifact_type explains one.',
     inputSchema: object({}),
     outputSchema: output({
@@ -743,7 +743,7 @@ TOOLS.push(
     title: 'Reply to artifact comment',
     description:
       'Replies in a comment thread on an artifact of this project, such as to say what you ' +
-      'changed for it. The user sees it in Kettu.',
+      'changed for it. The user sees it in Mori.',
     inputSchema: object(
       { id: ID, thread: THREAD, text: { type: 'string', minLength: 1, maxLength: COMMENT_CHARS } },
       ['id', 'thread', 'text'],
@@ -1376,10 +1376,7 @@ export class ArtifactTools {
     const artifact = String(o.id ?? 'The artifact')
     switch (error.reason) {
       case 'deleted':
-        return new ToolError(
-          'deleted',
-          `${artifact} was deleted. The user can restore it in Kettu.`,
-        )
+        return new ToolError('deleted', `${artifact} was deleted. The user can restore it in Mori.`)
       case 'conflict': {
         const head = error.state?.version
         const changed = error.state?.changed ?? []
@@ -1491,8 +1488,8 @@ export class ArtifactTools {
     if (!type && !sizes.has(ARTIFACT_ENTRY) && !sizes.has(CANVAS_FILE)) {
       throw invalid(
         base
-          ? `An artifact needs ${ARTIFACT_ENTRY}, the page Kettu opens, or a canvas's ${CANVAS_FILE}, so it cannot be removed.`
-          : `An artifact needs ${ARTIFACT_ENTRY}, the page Kettu opens, or a canvas's ${CANVAS_FILE}: give it in html or files.`,
+          ? `An artifact needs ${ARTIFACT_ENTRY}, the page Mori opens, or a canvas's ${CANVAS_FILE}, so it cannot be removed.`
+          : `An artifact needs ${ARTIFACT_ENTRY}, the page Mori opens, or a canvas's ${CANVAS_FILE}: give it in html or files.`,
       )
     }
     const doc = sizes.has(CANVAS_FILE) && !type ? await this.canvasDoc(base, sizes, changed) : null
@@ -2335,11 +2332,11 @@ export class ArtifactTools {
       return result(
         `Created ${id} version ${version} from the ${name} type` +
           `${template ? ` and the template ${template.id} of the plugin ${template.plugin}` : ''}` +
-          `${filesText(draft.files)}. Kettu shows it with its viewer; change it with ` +
+          `${filesText(draft.files)}. Mori shows it with its viewer; change it with ` +
           `update_artifact.${placesText(id, places, 'Its places')}` +
           notesText(draft.notes) +
           (projectFile
-            ? ` Kettu also saved it in the project as ${projectFile}, with its pictures under ` +
+            ? ` Mori also saved it in the project as ${projectFile}, with its pictures under ` +
               `images/ beside it, and writes every new version of the artifact there; change ` +
               `the artifact, not that file.`
             : ''),

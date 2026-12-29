@@ -70,8 +70,8 @@ export const LINUX_SLEEP_INHIBITOR_COMMANDS = [
   'elogind-inhibit',
 ] as const
 
-const DEFAULT_INHIBITOR_WHO = 'Kettu'
-const DEFAULT_INHIBITOR_WHY = 'Prevent system sleep while Kettu tasks or remote access are active'
+const DEFAULT_INHIBITOR_WHO = 'Mori'
+const DEFAULT_INHIBITOR_WHY = 'Prevent system sleep while Mori tasks or remote access are active'
 const MAX_STDERR_BYTES = 512
 
 /**

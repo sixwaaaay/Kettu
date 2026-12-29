@@ -2,7 +2,7 @@
 
 import { logProcessFailures, openProcessLog, writeLog } from '@shared/log/process-log'
 import { spawn } from 'node:child_process'
-import { mkdtemp, readFile, realpath, rm, writeFile } from 'node:fs/promises'
+import { mkdtemp, readFile, realpath, rm } from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
 import { mcpBridgeFile } from '@shared/mcp-bridge'
@@ -24,7 +24,6 @@ import {
 } from '@shared/report'
 import type { ProxySettings } from '@shared/settings'
 import { version } from '../../package.json'
-import { applyProxy } from '../agent-host/shell-env'
 import { AccountApi, accountBaseUrl, clientInfo } from '../main/account/service'
 import { accountFile, loadAccountDeviceId, readAccount } from '../main/account/store'
 import { readJsonFile } from '../main/json-file'
@@ -56,7 +55,6 @@ import {
 import { DataFolderError, NO_SYSTEM_ENCRYPTION, prepareDataFolder, privateFolder } from './key'
 import { followLogs, noRecordsText, parseTime, readLogs, type LogFilter } from './logs'
 import { forwardHost, pairDevice, sshTarget } from './pair'
-import { downloadVerifiedPackage, RESUME_CACHE_DIR_NAME } from './package-download'
 import { daemonPart, logsOnlyReport, reportsFolder, submitCliBundle } from './problem-report'
 import { ReportOutputError, checkReportOutput, isDiskRefusal, saveReport } from './report-output'
 import { runRequestCommand, watchRequests } from './requests'
@@ -77,7 +75,6 @@ import { resolveCliDaemonTarget, resolveServiceInstallTarget } from './runtime'
 import {
   inspectSystemdService,
   installService,
-  isServiceInstalled,
   restartService,
   runTool,
   serviceCommand,
@@ -85,7 +82,6 @@ import {
   uninstallService,
   type ServiceDeps,
 } from './service'
-import { daemonUserAgent, RELEASES_ENV, resolveReleaseSources, update, UpdateError } from './update'
 
 const SUPPORTED: readonly NodeJS.Platform[] = ['darwin', 'linux']
 const START_WAIT_MS = 20_000
@@ -182,13 +178,13 @@ function relayPairingWarning(relay: RelayReport): string | null {
   if (relay.own) return null
   if (relay.state === 'signed_out' && relay.accountProblem) {
     return (
-      `Note: the daemon cannot use a Kettu account: ${relay.accountProblem}.\n` +
+      `Note: the daemon cannot use an upstream application account: ${relay.accountProblem}.\n` +
       'This pairing code only works on the same local network or VPN.'
     )
   }
   if (relay.state === 'signed_out') {
     return (
-      'Note: this computer is not signed in to a Kettu account and has no relay configured.\n' +
+      'Note: this computer is not signed in to an upstream application account and has no relay configured.\n' +
       'This pairing code only works on the same local network or VPN.\n' +
       'To connect from a phone over the internet, press Ctrl-C and run `mori login` first.'
     )
@@ -259,8 +255,8 @@ async function pair(
     if (command.code && !shortConfig) {
       out(
         settings.cloud.enabled
-          ? 'The Kettu account service URL is invalid, which 8-character codes need. Use the link instead.\n\n'
-          : "8-character codes need Kettu's cloud services, which are off here. Use the link instead.\n\n",
+          ? 'The upstream application account service URL is invalid, which 8-character codes need. Use the link instead.\n\n'
+          : "8-character codes need Mori's cloud services, which are off here. Use the link instead.\n\n",
       )
     }
     return await pairDevice(
@@ -378,7 +374,7 @@ async function direct(
 /** 格式化输出对外开放 Kettu 内置 MCP 的状态与接入指引（stdio 桥接与本地 HTTP 端点）。 */
 function externalMcpReport(status: ExternalMcpStatus): string {
   const lines: string[] = []
-  lines.push(`External Kettu MCP: ${status.enabled ? 'on' : 'off'}`)
+  lines.push(`External Mori MCP: ${status.enabled ? 'on' : 'off'}`)
   lines.push(`Tools exposed: ${status.toolCount} (active connections: ${status.activeConnections})`)
   if (!status.enabled) {
     lines.push('Run `mori mcp on` to enable external local agents to connect.')
@@ -459,27 +455,6 @@ async function terminal(
   }
 }
 
-/** Runs an install script with its output on this terminal, and resolves to its exit code. */
-async function runInstallScript(
-  script: string,
-  args: string[],
-  env: Record<string, string>,
-  baseEnv: NodeJS.ProcessEnv = process.env,
-): Promise<number> {
-  const dir = await mkdtemp(path.join(os.tmpdir(), 'kettu-update-'))
-  try {
-    const file = path.join(dir, 'install.sh')
-    await writeFile(file, script)
-    return await new Promise<number>((resolve, reject) => {
-      spawn('/bin/sh', [file, ...args], { stdio: 'inherit', env: { ...baseEnv, ...env } })
-        .once('error', reject)
-        .once('exit', (code, signal) => resolve(code ?? (signal ? 128 : 1)))
-    })
-  } finally {
-    await rm(dir, { recursive: true, force: true })
-  }
-}
-
 /**
  * `mori ssh-setup`: what the desktop app connects with when it adds this computer over SSH, as
  * one line of JSON, once the device its request names is added. The login it came over proves the
@@ -549,7 +524,7 @@ const NOT_SUBMITTED: Record<ReportSubmitFailure, string> = {
     'Too many reports were submitted today; attach the saved file to an issue, or submit it tomorrow',
   unauthorized: 'The sign-in has ended; run mori login, then mori report again',
   signed_out: 'Not signed in; run mori login, then mori report again',
-  network: 'Could not reach Kettu; check the connection and run mori report --submit again',
+  network: 'Could not reach Mori; check the connection and run mori report --submit again',
   failed: 'The report could not be submitted',
 }
 
@@ -632,15 +607,21 @@ async function report(
     )
 
     const reportSettings = await readSettings(data)
+    if (!reportSettings.cloud.enabled) {
+      out(
+        'Reports stay local. Review the ZIP, then attach it to an issue in the Mori repository.\n',
+      )
+      return 0
+    }
     const signIn = daemonSignIn(data, reportSettings.proxy, ownRelayBypassUrls(reportSettings))
     let submit = command.submit
     if (!submit && questions) {
       if (!(await signIn.signedIn())) {
-        out('To submit reports to Kettu and get an id for an issue, sign in with mori login.\n')
+        out('To submit reports to Mori and get an id for an issue, sign in with mori login.\n')
         return 0
       }
       const answer = await questions.ask(
-        'Submit it to Kettu too, for an id to put in an issue? [y/N] ',
+        'Submit it to Mori too, for an id to put in an issue? [y/N] ',
       )
       submit = /^y(es)?$/i.test(answer?.trim() ?? '')
     }
@@ -960,7 +941,7 @@ async function run(
       if (isWslLinux(process.platform, process.env, procVersion)) {
         out(
           'Note: WSL 2 may stop idle distributions once all Windows WSL terminals close. ' +
-            'Add this distribution in Kettu for Windows (Add computer › WSL) for automatic wake ' +
+            'Add this distribution in Mori for Windows (Add computer › WSL) for automatic wake ' +
             'and keepalive, or set vmIdleTimeout=-1 in %USERPROFILE%\\.wslconfig for standalone headless use.\n',
         )
       }
@@ -1051,12 +1032,12 @@ async function run(
       return sshSetup(socket, command.request)
 
     case 'login':
-    case 'logout': {
-      const code = await account(
-        command.kind,
-        data,
-        command.kind === 'login' ? command.noQr : false,
+      throw new Failure(
+        'Mori needs no application account. Connect this server from the desktop over SSH.',
       )
+
+    case 'logout': {
+      const code = await account(command.kind, data, false)
       // A running daemon signs in to the relay, or out of it, with the new sign-in at once.
       await callControl(socket, 'account.reload', undefined, 5000).catch((error: unknown) => {
         if (error instanceof ControlError && error.code === 'unavailable') {
@@ -1186,70 +1167,10 @@ async function run(
       return 0
     }
 
-    case 'update': {
-      if (process.env.MORI_SERVER_ID) {
-        throw new Failure(
-          'Updates are disabled for the Mori server. Deploy a new Mori daemon package from the controller instead.',
-        )
-      }
-      const running = target.running !== undefined ? target.running : await statusOf(socket)
-      const serviceInstalled = await isServiceInstalled(service)
-      const settings = await readSettings(data)
-      const releases = resolveReleaseSources(process.env[RELEASES_ENV], {
-        cloudEnabled: settings.cloud.enabled,
-        source: settings.updates.source,
-      })
-      const ownRelayUrls = ownRelayBypassUrls(settings)
-      const updateFetch = proxiedFetch(
-        () => settings.proxy,
-        process.env,
-        () => ownRelayUrls,
+    case 'update':
+      throw new Failure(
+        'Updates are disabled for Mori. Deploy a new Mori daemon package from the controller instead.',
       )
-      const installBaseEnv = applyProxy(
-        process.env,
-        settings.proxy,
-        process.platform === 'darwin' ? 'darwin' : 'linux',
-        ownRelayUrls.length > 0 ? { ownRelayUrl: ownRelayUrls[0], ownRelayUrls } : undefined,
-      )
-      const ua = daemonUserAgent(version, process.platform, process.arch)
-      const fetchFn = ((input, init) => updateFetch(String(input), init ?? {})) as typeof fetch
-      return update({
-        version,
-        bundleDir: __dirname,
-        releases,
-        channel: command.channel ?? settings.updates.channel,
-        userAgent: ua,
-        fetch: fetchFn,
-        service: serviceInstalled,
-        foreground: running !== null && !running.service,
-        beforeInstall:
-          serviceInstalled && running?.service
-            ? () => confirmServiceRestart(socket, running, 'update', command.force)
-            : undefined,
-        downloadPackage: ({ version: targetVersion, fileName, expectedSha256, sources }) =>
-          downloadVerifiedPackage({
-            version: targetVersion,
-            fileName,
-            expectedSha256,
-            sources,
-            userAgent: ua,
-            fetch: fetchFn,
-            resumeDir: path.join(data, RESUME_CACHE_DIR_NAME),
-            onLog: (message) => out(`${message}\n`),
-          }),
-        install: (script, args, env) =>
-          runInstallScript(
-            script,
-            args,
-            {
-              ...env,
-              ...(releases.length === 1 && releases[0] ? { [RELEASES_ENV]: releases[0] } : {}),
-            },
-            installBaseEnv,
-          ),
-        write: out,
-      })
-    }
   }
 }
 
@@ -1359,7 +1280,6 @@ async function main(argv: string[]): Promise<number> {
       error instanceof AlreadyRunning ||
       error instanceof DataFolderError ||
       error instanceof ServiceError ||
-      error instanceof UpdateError ||
       isDiskRefusal(error)
     process.stderr.write(
       `mori: ${known ? (error as Error).message : ((error as Error)?.stack ?? String(error))}\n`,
@@ -1579,7 +1499,7 @@ async function remoteHosts(
           found.state === 'signed_out' ? await callControl(socket, 'relay.get', undefined) : null
         out(
           relay?.state === 'signed_out' && relay.accountProblem
-            ? `The daemon cannot use a Kettu account to find hosts: ${relay.accountProblem}.\n`
+            ? `The daemon cannot use an upstream application account to find hosts: ${relay.accountProblem}.\n`
             : discoveredHostsReport(found),
         )
       } else {
@@ -1614,13 +1534,13 @@ async function remoteHosts(
       if (!settings.cloud.enabled) {
         client.close()
         throw new Failure(
-          'Short pairing codes require Kettu cloud services; paste the full pairing link instead.',
+          'Short pairing codes require upstream cloud services; paste the full pairing link instead.',
         )
       }
       const shortConfig = shortPairingConfig(settings.proxy, ownRelayBypassUrls(settings))
       if (!shortConfig) {
         client.close()
-        throw new Failure('The Kettu account service URL is invalid.')
+        throw new Failure('The upstream application account service URL is invalid.')
       }
       const redeemed = await redeemShortPairingCode({
         base: shortConfig.base,
@@ -1639,7 +1559,7 @@ async function remoteHosts(
           not_found:
             'That pairing code is invalid, expired, or has already been used. Run `mori pair --code` on the host for a new code.',
           rate_limited: 'Too many pairing code attempts; wait a moment and try again.',
-          unreachable: 'Could not reach Kettu to look up that pairing code. Check your connection.',
+          unreachable: 'Could not reach Mori to look up that pairing code. Check your connection.',
         } as const
         throw new Failure(messages[redeemed.reason])
       }

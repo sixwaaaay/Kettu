@@ -60,6 +60,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@renderer/components/ui
 import { Glyph } from '@renderer/features/shell/glyph'
 import { NO_PROJECT_ICON } from '@renderer/features/shell/no-project-icon'
 import { ProjectFolderMark } from '@renderer/features/shell/project-icon'
+import { openComputerSettings } from '@renderer/features/settings/host-sections'
 import { attachGlideFill, supportsFineHover, type GlideFillOptions } from '@renderer/lib/glide-fill'
 import { errorMessage, hostAt } from '@renderer/lib/host'
 import { useHostHas } from '@renderer/lib/host-features'
@@ -211,7 +212,7 @@ function Browser({
   purpose: 'project' | 'attach'
   initialFolder?: string
 }) {
-  const { t } = useTranslation(['session', 'common', 'composer', 'web', 'shell'])
+  const { t } = useTranslation(['session', 'common', 'composer', 'web', 'shell', 'settings'])
   const otherHost = useOtherHost(hostId)
   const webHost = useWebHostStore((s) => s.host)
   const activeHost = hostId !== null ? otherHost : isWeb ? webHost : null
@@ -915,6 +916,19 @@ function Browser({
                 </EmptyTitle>
                 <EmptyDescription>{t('newSession.hostFolders.hostOfflineHint')}</EmptyDescription>
               </EmptyHeader>
+              {hostId !== null && (
+                <EmptyContent>
+                  <Button
+                    variant="outline"
+                    onClick={() => {
+                      onAsking()
+                      openComputerSettings(hostId)
+                    }}
+                  >
+                    {t('settings:hosts.page.settings.open', { name })}
+                  </Button>
+                </EmptyContent>
+              )}
             </Empty>
           ) : offer && suggestions.length > 0 ? (
             <>

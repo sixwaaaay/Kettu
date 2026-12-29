@@ -10,7 +10,6 @@ export const SETTINGS_SECTIONS = [
   'notifications',
   'shortcuts',
   'browser',
-  'account',
   'hosts',
   'agents',
   'roles',
@@ -39,7 +38,8 @@ export const SETTINGS_PARTS = {
   usage: 'storage',
   migration: 'storage',
   devices: 'permissions',
-  sync: 'account',
+  account: 'general',
+  sync: 'hosts',
   sharing: 'artifacts',
   archived: 'storage',
   git: 'devtools',
@@ -52,7 +52,7 @@ export const SETTINGS_PARTS = {
 export type SettingsPart = SettingsSection | keyof typeof SETTINGS_PARTS
 
 /** Parts that are a page of their own inside their section, opened from a row there. */
-const PART_PAGES: ReadonlySet<SettingsPart> = new Set(['sync', 'archived'])
+const PART_PAGES: ReadonlySet<SettingsPart> = new Set(['archived'])
 
 /** First row to focus when opening a former top-level section by its legacy alias. */
 const PART_DEFAULT_ROWS: Partial<Record<SettingsPart, string>> = {
@@ -88,6 +88,7 @@ export function settingsPlace(
   item: string | null,
 ): { section: SettingsSection; item: string | null } {
   const section = sectionOfPart(part)
+  if (part === 'account' || part === 'sync') return { section, item: null }
   if (section === part) return { section, item }
   if (PART_PAGES.has(part)) return { section, item: part }
   return { section, item: item === null ? null : `${part}:${item}` }
